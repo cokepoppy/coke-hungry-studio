@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#f6ead4">
+  <meta name="description" content="A cozy animal logic puzzle. Place one animal in each row, column and color, and give every pup some space.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Zoodoku</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-button back-button" id="backButton" aria-label="Levels" title="Levels"><span aria-hidden="true">‹</span></button>
+      <div class="heading">
+        <div class="level-name" id="levelName">Level 1</div>
+        <div class="hearts" id="hearts" aria-label="3 hearts"></div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button rule-button" id="rulesButton" aria-label="How to play" title="How to play">!</button>
+        <button class="icon-button gear-button" id="settingsButton" aria-label="Settings" title="Settings"><span aria-hidden="true">⚙</span></button>
+      </div>
+    </header>
+
+    <section class="rule-card" id="ruleCard" aria-label="How to play" hidden>
+      <div class="rule-item"><div class="rule-doodle"><span class="doodle-paw">🐾</span><i>×</i></div><p>One animal<br>per color</p></div>
+      <div class="rule-item"><div class="rule-doodle"><i>×</i><span class="doodle-paw">🐾</span><i>×</i></div><p>One animal per<br>row and column</p></div>
+      <div class="rule-item"><div class="rule-doodle no-touch"><i>×</i><i>×</i><span class="doodle-paw">🐾</span><i>×</i><i>×</i></div><p>Animals cannot<br>be adjacent</p></div>
+    </section>
+
+    <section class="pet-progress" id="petProgress" aria-label="Animals remaining"></section>
+
+    <main class="play-area">
+      <div class="board-frame" id="boardFrame">
+        <div class="board" id="board" role="grid" aria-label="Puzzle board"></div>
+      </div>
+      <div class="gesture-tip" id="gestureTip">Double-tap to place · Swipe to mark X</div>
+      <div class="tool-row">
+        <button class="tool-button" id="hintButton" aria-label="Show a clue" title="Show a clue">
+          <span class="tool-emoji" aria-hidden="true">🔎</span><span class="tool-count" id="hintCount">3</span>
+        </button>
+        <button class="tool-button" id="helpButton" aria-label="Place a helpful animal" title="Place a helpful animal">
+          <span class="tool-emoji" aria-hidden="true">💡</span><span class="tool-count" id="helpCount">3</span>
+        </button>
+      </div>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="overlay" id="overlay" hidden>
+    <section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"></section>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

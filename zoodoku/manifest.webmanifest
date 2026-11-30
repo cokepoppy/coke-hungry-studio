@@ -1,0 +1,12 @@
+{
+  "name": "Zoodoku — Animal Logic Puzzles",
+  "short_name": "Zoodoku",
+  "description": "A cozy animal logic puzzle.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6ead4",
+  "theme_color": "#f6ead4",
+  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
