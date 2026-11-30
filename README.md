@@ -1,0 +1,27 @@
+# Hungry Studio mobile web game recreations
+
+This repository holds the 15 mobile web games being recreated from the Hungry Studio 16-game collection. The existing Solitaire Master work is a separate reference project and is not counted here.
+
+Each game lives in its own directory and is developed on its own branch. The target is a touch-friendly game that opens and plays in mobile Chrome. Each game has a two-day time cap; the implementation focuses on its core rules, progression where the original has it, distinctive screen layout, feedback animation, and sound.
+
+## Games
+
+| # | Game | Directory | Status |
+|---|---|---|---|
+| 1 | Block Blast! | [block-blast/](block-blast/) | Classic first playable slice |
+| 2 | Block Blast Lite | block-blast-lite/ | Queued |
+| 3 | Block Journey! | block-journey/ | Queued |
+| 4 | Double Tile! Mahjong Puzzle | double-tile-mahjong/ | Queued |
+| 5 | GOGO! Blast | gogo-blast/ | Queued |
+| 6 | Mahjong Blast — Wonders Solitaire | mahjong-blast-wonders/ | Queued |
+| 7 | Match Out! — Triple 3D Puzzle | match-out/ | Queued |
+| 8 | MathCross Master! | mathcross-master/ | Queued |
+| 9 | Nut Sort GO! | nut-sort-go/ | Queued |
+| 10 | Rotate Rings | rotate-rings/ | Queued |
+| 11 | Splash Buster — Cannon Smash 3D | splash-buster/ | Queued |
+| 12 | Sudoku Blast! — Classic 9×9 Puzzle | sudoku-blast/ | Queued |
+| 13 | Tap Tile! | tap-tile/ | Queued |
+| 14 | Word Solitaire Go | word-solitaire-go/ | Queued |
+| 15 | Zoodoku! | zoodoku/ | Queued |
+
+See [RESEARCH_PLAYBOOK.md](RESEARCH_PLAYBOOK.md) for the reusable video, rules, animation, and audio study process.

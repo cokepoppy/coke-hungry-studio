@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+    <meta name="theme-color" content="#36599a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Block Blast!</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <div class="ambient-grid" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <div class="best-score" aria-label="Best score">
+          <svg class="crown-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M4 11.5 10 16l6-10 6 10 6-4.5-2.2 12.1H6.2L4 11.5Z" fill="currentColor"/>
+            <path d="M7 26h18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+            <circle cx="4" cy="10" r="2.2" fill="currentColor"/>
+            <circle cx="16" cy="5" r="2.2" fill="currentColor"/>
+            <circle cx="28" cy="12" r="2.2" fill="currentColor"/>
+          </svg>
+          <span id="bestScore">0</span>
+        </div>
+        <div class="topbar-spacer"></div>
+        <button class="settings-button" id="settingsButton" type="button" aria-label="Open settings">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M13.3 3.7h5.4l.7 3.1c.8.3 1.5.7 2.2 1.3l3-.9 2.7 4.7-2.3 2.2c.1.8.1 1.7 0 2.5l2.3 2.2-2.7 4.7-3-.9c-.7.6-1.4 1-2.2 1.3l-.7 3.1h-5.4l-.7-3.1c-.8-.3-1.5-.7-2.2-1.3l-3 .9-2.7-4.7L7 16.6a10 10 0 0 1 0-2.5l-2.3-2.2 2.7-4.7 3 .9c.7-.6 1.4-1 2.2-1.3l.7-3.1Z" fill="currentColor"/>
+            <circle cx="16" cy="15.4" r="4.1" fill="#36599a"/>
+          </svg>
+        </button>
+      </header>
+
+      <section class="score-panel" aria-label="Current score">
+        <div class="score-value" id="scoreValue" aria-live="polite">0</div>
+        <div class="combo-pill" id="comboPill" aria-live="polite" hidden>
+          <span class="combo-spark" aria-hidden="true">✦</span>
+          <span id="comboValue">COMBO 2</span>
+        </div>
+      </section>
+
+      <section class="board-stage" aria-label="Puzzle board">
+        <div class="board-frame" id="boardFrame">
+          <canvas id="boardCanvas" role="grid" aria-label="8 by 8 block puzzle board"></canvas>
+          <div class="board-feedback" id="boardFeedback" aria-live="polite"></div>
+          <div class="board-hint" id="boardHint">Drag a block onto the board</div>
+        </div>
+      </section>
+
+      <section class="tray-area" aria-label="Available blocks">
+        <div class="piece-tray" id="pieceTray">
+          <button class="piece-slot" type="button" data-slot="0" aria-label="Block 1"></button>
+          <button class="piece-slot" type="button" data-slot="1" aria-label="Block 2"></button>
+          <button class="piece-slot" type="button" data-slot="2" aria-label="Block 3"></button>
+        </div>
+        <div class="bottom-note" id="bottomNote">Complete a row or column to clear blocks</div>
+      </section>
+    </main>
+
+    <div class="drag-piece" id="dragPiece" aria-hidden="true"></div>
+    <canvas class="effect-layer" id="effectCanvas" aria-hidden="true"></canvas>
+    <div class="effect-text-layer" id="effectTextLayer" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="modal-layer" id="modalLayer" aria-hidden="true">
+      <section class="modal-card settings-card" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+        <header class="modal-header">
+          <button class="modal-close" type="button" data-close aria-label="Close settings">×</button>
+          <h1 id="settingsTitle">Settings</h1>
+          <span class="modal-header-balance" aria-hidden="true"></span>
+        </header>
+        <div class="setting-list">
+          <div class="setting-row">
+            <span class="setting-icon" aria-hidden="true">♫</span>
+            <span class="setting-copy"><strong>Music</strong><small>Soft background melody</small></span>
+            <button class="toggle" id="musicToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle music"><span></span></button>
+          </div>
+          <div class="setting-row">
+            <span class="setting-icon" aria-hidden="true">◖</span>
+            <span class="setting-copy"><strong>Sound effects</strong><small>Placement and clear sounds</small></span>
+            <button class="toggle" id="soundToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle sound effects"><span></span></button>
+          </div>
+          <div class="setting-row">
+            <span class="setting-icon" aria-hidden="true">✳</span>
+            <span class="setting-copy"><strong>Vibration</strong><small>Short touch feedback</small></span>
+            <button class="toggle" id="vibrationToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle vibration"><span></span></button>
+          </div>
+        </div>
+        <div class="settings-actions">
+          <button class="secondary-button" id="howToButton" type="button">How to play</button>
+          <button class="primary-button" id="settingsNewGame" type="button">New game</button>
+        </div>
+        <p class="settings-footnote">Classic · Endless puzzle</p>
+      </section>
+
+      <section class="modal-card help-card" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+        <header class="modal-header">
+          <button class="modal-close" type="button" data-close aria-label="Close help">×</button>
+          <h1 id="helpTitle">How to play</h1>
+          <span class="modal-header-balance" aria-hidden="true"></span>
+        </header>
+        <div class="help-steps">
+          <div class="help-step"><span>1</span><p>Drag one of your three blocks onto an open space.</p></div>
+          <div class="help-step"><span>2</span><p>Fill a complete row or column to clear it from the board.</p></div>
+          <div class="help-step"><span>3</span><p>Clear lines on consecutive turns to build a combo.</p></div>
+          <div class="help-step"><span>4</span><p>Keep space open. The game ends when none of your blocks fit.</p></div>
+        </div>
+        <button class="primary-button full-width" type="button" data-close>Got it</button>
+      </section>
+
+      <section class="modal-card game-over-card" id="gameOverModal" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle" hidden>
+        <div class="result-crown" aria-hidden="true">♛</div>
+        <p class="result-kicker" id="recordKicker">ROUND COMPLETE</p>
+        <h1 id="gameOverTitle">No more moves</h1>
+        <p class="result-label">Score</p>
+        <div class="result-score" id="finalScore">0</div>
+        <div class="result-best"><span>Best score</span><strong id="finalBest">0</strong></div>
+        <button class="primary-button full-width result-button" id="playAgainButton" type="button">Play again</button>
+        <button class="text-button full-width" id="closeResultButton" type="button">Back to board</button>
+      </section>
+    </div>
+
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
