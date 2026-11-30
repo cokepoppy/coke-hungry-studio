@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+    <meta name="theme-color" content="#278ac7">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="A relaxing, no-timer Mahjong solitaire puzzle. Match open tiles and clear the board.">
+    <title>Mahjong Blast — Wonders Solitaire</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="home-screen" id="homeScreen" aria-label="Mahjong Blast home">
+        <div class="sky-cloud cloud-a" aria-hidden="true"></div>
+        <div class="sky-cloud cloud-b" aria-hidden="true"></div>
+        <div class="home-topline">
+          <div class="coin-pill" aria-label="Coins"><span>✦</span><b id="coinCount">0</b><i>＋</i></div>
+          <button class="round-button home-settings" id="homeSettingsButton" type="button" aria-label="Settings">⚙</button>
+        </div>
+        <div class="home-landscape" aria-hidden="true">
+          <div class="far-hill"></div>
+          <div class="castle">
+            <i class="castle-tower tower-left"></i><i class="castle-tower tower-right"></i>
+            <i class="castle-roof roof-left"></i><i class="castle-roof roof-right"></i>
+            <i class="castle-main"></i><i class="castle-door"></i><i class="castle-flag">⚑</i>
+            <i class="castle-window window-a"></i><i class="castle-window window-b"></i>
+          </div>
+          <div class="near-hill"></div>
+          <div class="pathway"></div>
+        </div>
+        <div class="home-logo" aria-label="Mahjong Blast">
+          <span class="logo-top">MAHJONG</span>
+          <span class="logo-main">BLAST</span>
+          <span class="logo-ribbon">WONDERS SOLITAIRE</span>
+        </div>
+        <div class="home-tile-stack" aria-hidden="true">
+          <span class="home-tile tile-a">中</span><span class="home-tile tile-b">東</span><span class="home-tile tile-c">🀙</span>
+        </div>
+        <div class="home-menu">
+          <p class="level-caption">YOUR JOURNEY</p>
+          <button class="primary-button play-button" id="playButton" type="button">
+            <span class="play-level" id="homeLevelLabel">Level 1</span><span class="play-chevron">›</span>
+          </button>
+          <button class="daily-button" id="dailyButton" type="button"><span>✦</span> Daily Puzzle <b>NEW</b></button>
+          <p class="home-caption">A little calm, one pair at a time</p>
+        </div>
+      </section>
+
+      <section class="game-screen" id="gameScreen" hidden aria-label="Mahjong Blast game">
+        <div class="crest-watermark" aria-hidden="true"><span>✦</span><i>MB</i><span>✦</span></div>
+        <header class="game-hud">
+          <button class="round-button hud-back" id="backButton" type="button" aria-label="Back to home">‹</button>
+          <div class="hud-metric"><span>Level</span><strong id="levelValue">1</strong></div>
+          <div class="hud-metric"><span>Score</span><strong id="scoreValue">0</strong></div>
+          <div class="hud-metric"><span>Matches</span><strong id="matchesValue">0</strong></div>
+          <button class="round-button hud-settings" id="settingsButton" type="button" aria-label="Settings">⚙</button>
+        </header>
+        <div class="instruction-bar" id="instructionBar" hidden>
+          <p id="instructionText">Tap two identical tiles to match and remove them.</p>
+          <button id="skipInstruction" type="button" aria-label="Dismiss tutorial">Skip</button>
+        </div>
+        <section class="board-stage" id="boardStage" aria-label="Mahjong tile board">
+          <div class="board" id="board" role="grid" aria-label="Layered mahjong tiles"></div>
+          <div class="combo-banner" id="comboBanner" aria-live="polite"></div>
+          <div class="score-pop-layer" id="scorePopLayer" aria-hidden="true"></div>
+        </section>
+        <footer class="powerups" aria-label="Game tools">
+          <button class="tool-button" id="shuffleButton" type="button" aria-label="Shuffle tiles">
+            <span class="tool-icon shuffle-icon" aria-hidden="true">⤨</span><span class="tool-count" id="shuffleCount">3</span><span class="tool-label">Shuffle</span>
+          </button>
+          <button class="tool-button" id="hintButton" type="button" aria-label="Show a matching pair">
+            <span class="tool-icon hint-icon" aria-hidden="true">♧</span><span class="tool-count" id="hintCount">3</span><span class="tool-label">Hint</span>
+          </button>
+        </footer>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="modal-layer" id="modalLayer" aria-hidden="true">
+        <section class="modal-card settings-card" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+          <header class="modal-header"><button class="modal-close" type="button" data-close aria-label="Close settings">×</button><h1 id="settingsTitle">Settings</h1><span></span></header>
+          <div class="settings-icon-row">
+            <button class="sound-tile" id="quickMusicToggle" type="button" aria-label="Toggle music" title="Music">♫</button>
+            <button class="sound-tile" id="quickSoundToggle" type="button" aria-label="Toggle sound effects" title="Sound effects">◖</button>
+            <button class="sound-tile" id="vibrationTile" type="button" aria-label="Toggle vibration" title="Vibration">▣</button>
+          </div>
+          <div class="setting-row"><strong>Highlight Free Tiles</strong><button class="toggle" id="highlightToggle" type="button" role="switch" aria-checked="false" aria-label="Highlight free tiles"><i></i></button></div>
+          <div class="setting-row"><strong>Music</strong><button class="toggle" id="musicToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle music"><i></i></button></div>
+          <div class="setting-row"><strong>Sound Effects</strong><button class="toggle" id="soundToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle sound effects"><i></i></button></div>
+          <div class="setting-row language-row"><strong>Language</strong><span>English <b>›</b></span></div>
+          <div class="settings-actions"><button class="soft-button" id="restartButton" type="button">Restart Level</button><button class="primary-button" type="button" data-close>Done</button></div>
+          <button class="text-button" id="howToButton" type="button">How to Play</button>
+        </section>
+
+        <section class="modal-card help-card" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+          <header class="modal-header"><button class="modal-close" type="button" data-close aria-label="Close help">×</button><h1 id="helpTitle">How to Play</h1><span></span></header>
+          <div class="help-copy">
+            <p>Tap two matching tiles that are free on top and open on at least one side.</p>
+            <p>Clear upper layers and outer tiles to uncover the ones beneath.</p>
+            <p>Use Shuffle to rearrange the remaining faces, or Hint to find a free pair.</p>
+            <p>There is no timer. Clear every tile to finish the level.</p>
+          </div>
+          <button class="primary-button full-width" type="button" data-close>Got it</button>
+        </section>
+
+        <section class="modal-card stuck-card" id="stuckModal" role="dialog" aria-modal="true" aria-labelledby="stuckTitle" hidden>
+          <div class="medallion small-medallion">↻</div><p class="modal-kicker">TAKE A BREATH</p><h1 id="stuckTitle">No open pairs</h1>
+          <p class="stuck-copy">Give the remaining tiles a fresh arrangement.</p>
+          <button class="primary-button full-width" id="stuckShuffleButton" type="button">Shuffle Tiles</button>
+          <button class="text-button" id="stuckRestartButton" type="button">Restart Level</button>
+        </section>
+
+        <section class="result-card" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+          <div class="result-glow" aria-hidden="true"></div><div class="result-trophy" aria-hidden="true">♛</div>
+          <p class="result-kicker" id="resultKicker">LEVEL COMPLETE</p><h1 id="resultTitle">Unbelievable!</h1>
+          <p class="result-label">Score</p><strong class="result-score" id="resultScore">0</strong>
+          <div class="result-progress"><span id="resultProgress">Level 1 complete</span><b>✦ <span id="resultCoins">+10</span></b></div>
+          <button class="primary-button full-width result-primary" id="resultPrimary" type="button">Next Level</button>
+          <button class="result-secondary" id="resultSecondary" type="button">Back to Home</button>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>

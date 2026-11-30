@@ -1,0 +1,14 @@
+{
+  "name": "Mahjong Blast — Wonders Solitaire",
+  "short_name": "Mahjong Blast",
+  "description": "A calm, timer-free Mahjong solitaire puzzle.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#278ac7",
+  "theme_color": "#278ac7",
+  "icons": [
+    { "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
