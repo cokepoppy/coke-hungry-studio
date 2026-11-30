@@ -1,0 +1,591 @@
+import { WordSolitaireAudio } from './audio.js';
+
+const SAVE_KEY = 'coke-hungry-word-solitaire-go-v1';
+const CATEGORIES = [
+  { id: 'FRUITS', words: ['APPLE', 'PEAR', 'PLUM', 'KIWI'] },
+  { id: 'MUSIC', words: ['PIANO', 'DRUM', 'FLUTE', 'VIOLIN'] },
+  { id: 'OCEAN', words: ['WHALE', 'CORAL', 'SHARK', 'TIDE'] },
+  { id: 'KITCHEN', words: ['WHISK', 'KETTLE', 'LADLE', 'OVEN'] },
+  { id: 'WEATHER', words: ['STORM', 'BREEZE', 'FROST', 'RAIN'] },
+  { id: 'SPORTS', words: ['TENNIS', 'SOCCER', 'GOLF', 'RUGBY'] },
+  { id: 'PLANETS', words: ['MARS', 'VENUS', 'SATURN', 'EARTH'] },
+  { id: 'FLOWERS', words: ['LOTUS', 'TULIP', 'DAISY', 'ORCHID'] },
+  { id: 'COLORS', words: ['CRIMSON', 'INDIGO', 'AMBER', 'TEAL'] },
+  { id: 'ANIMALS', words: ['OTTER', 'FALCON', 'PANDA', 'ZEBRA'] },
+  { id: 'GEMS', words: ['RUBY', 'OPAL', 'JADE', 'GARNET'] },
+  { id: 'DESSERTS', words: ['DONUT', 'ECLAIR', 'GELATO', 'TART'] },
+  { id: 'TOOLS', words: ['HAMMER', 'WRENCH', 'CHISEL', 'PLIERS'] },
+  { id: 'FABRICS', words: ['SILK', 'DENIM', 'VELVET', 'LINEN'] },
+  { id: 'VEHICLES', words: ['COUPE', 'TRUCK', 'SCOOTER', 'FERRY'] },
+  { id: 'INSECTS', words: ['BEETLE', 'MOTH', 'ANT', 'FIREFLY'] }
+];
+const CATEGORY_BY_ID = Object.fromEntries(CATEGORIES.map((category) => [category.id, category]));
+const LEVEL_SETS = [
+  ['FRUITS', 'MUSIC', 'OCEAN'], ['KITCHEN', 'WEATHER', 'SPORTS'],
+  ['PLANETS', 'FLOWERS', 'COLORS', 'ANIMALS'], ['GEMS', 'DESSERTS', 'TOOLS', 'FABRICS'],
+  ['VEHICLES', 'INSECTS', 'OCEAN', 'FRUITS'], ['MUSIC', 'KITCHEN', 'ANIMALS', 'COLORS']
+];
+
+const ui = {
+  level: document.getElementById('levelValue'), movesPill: document.getElementById('movesPill'), moves: document.getElementById('movesValue'),
+  stock: document.getElementById('stockSlot'), stockCount: document.getElementById('stockCount'), waste: document.getElementById('wasteSlot'),
+  foundations: document.getElementById('foundationGrid'), tableau: document.getElementById('tableau'), instruction: document.getElementById('instructionStrip'),
+  undo: document.getElementById('undoButton'), hint: document.getElementById('hintButton'), joker: document.getElementById('jokerButton'), jokerCount: document.getElementById('jokerCount'),
+  draw: document.getElementById('drawButton'), toast: document.getElementById('toast'), modalLayer: document.getElementById('modalLayer'),
+  win: document.getElementById('winModal'), fail: document.getElementById('failModal'), settingsModal: document.getElementById('settingsModal'), helpModal: document.getElementById('helpModal'),
+  wonLevel: document.getElementById('wonLevel'), wonMoves: document.getElementById('wonMoves'), next: document.getElementById('nextButton'),
+  extra: document.getElementById('extraMovesButton'), retry: document.getElementById('retryButton'), settings: document.getElementById('settingsButton'), help: document.getElementById('helpButton'),
+  soundToggle: document.getElementById('soundToggle'), musicToggle: document.getElementById('musicToggle'), restart: document.getElementById('restartCurrentButton')
+};
+
+const audio = new WordSolitaireAudio();
+const state = {
+  level: 1, movesLeft: 26, jokers: 2, stock: [], waste: [], foundations: [], tableau: [[], [], [], []],
+  selected: null, hintIds: [], hintedFoundation: -1, history: [], ended: false, bonusUsed: false,
+  music: true, sound: true, toastTimer: 0, hintTimer: 0, animateCardIds: new Set(), flippedCardIds: new Set(), animateFoundation: -1, animationTimer: 0
+};
+
+function shuffle(items) {
+  const result = [...items];
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(Math.random() * (index + 1));
+    [result[index], result[swap]] = [result[swap], result[index]];
+  }
+  return result;
+}
+
+function copyCard(card) { return { ...card }; }
+
+function loadPreferences() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}');
+    if (Number.isFinite(saved.level)) state.level = Math.max(1, Math.floor(saved.level));
+    state.sound = saved.sound !== false;
+    state.music = saved.music !== false;
+  } catch {}
+  audio.setEffectsEnabled(state.sound);
+  audio.setMusicEnabled(state.music);
+  syncAudioToggles();
+}
+
+function savePreferences() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ level: state.level, sound: state.sound, music: state.music })); } catch {}
+}
+
+function syncAudioToggles() {
+  for (const [button, enabled] of [[ui.soundToggle, state.sound], [ui.musicToggle, state.music]]) {
+    button.setAttribute('aria-pressed', String(enabled));
+    button.querySelector('i').textContent = enabled ? 'ON' : 'OFF';
+  }
+}
+
+function levelRules(level) {
+  const groups = LEVEL_SETS[(level - 1) % LEVEL_SETS.length];
+  return { groups, moves: groups.length === 3 ? 26 : 36, columnCounts: groups.length === 3 ? [2, 3, 3, 2] : [3, 3, 3, 3] };
+}
+
+function makeDeck(groups) {
+  const cards = [];
+  let id = 1;
+  for (const group of groups) {
+    cards.push({ id: id++, groupId: group, isGroup: true, text: group, faceUp: false });
+    for (const word of CATEGORY_BY_ID[group].words) cards.push({ id: id++, groupId: group, isGroup: false, text: word, faceUp: false });
+  }
+  return shuffle(cards);
+}
+
+function startLevel(level = state.level) {
+  clearTimeout(state.animationTimer);
+  clearTimeout(state.hintTimer);
+  state.animateCardIds.clear();
+  state.flippedCardIds.clear();
+  state.animateFoundation = -1;
+  const rules = levelRules(level);
+  state.level = level;
+  state.movesLeft = rules.moves;
+  state.jokers = 2;
+  state.ended = false;
+  state.bonusUsed = false;
+  state.selected = null;
+  state.hintIds = [];
+  state.hintedFoundation = -1;
+  state.history = [];
+  state.foundations = rules.groups.map(() => ({ groupId: null, words: [] }));
+
+  const deck = makeDeck(rules.groups);
+  let cursor = 0;
+  state.tableau = rules.columnCounts.map((count) => {
+    const column = deck.slice(cursor, cursor + count);
+    cursor += count;
+    return column;
+  });
+  for (const column of state.tableau) column.forEach((card) => { card.faceUp = false; });
+  for (const column of state.tableau) if (column.length) column[column.length - 1].faceUp = true;
+
+  // Give the opening position at least one visible group card, matching the store-described first action.
+  if (!state.tableau.some((column) => column.at(-1)?.isGroup)) {
+    let hiddenGroup = null;
+    for (let col = 0; col < state.tableau.length && !hiddenGroup; col += 1) {
+      const index = state.tableau[col].findIndex((card) => card.isGroup);
+      if (index >= 0) hiddenGroup = { col, index };
+    }
+    const targetCol = state.tableau.findIndex((column) => column.length && !column.at(-1).isGroup);
+    if (hiddenGroup && targetCol >= 0) {
+      const target = state.tableau[targetCol];
+      const groupCard = state.tableau[hiddenGroup.col][hiddenGroup.index];
+      const exposedCard = target[target.length - 1];
+      state.tableau[hiddenGroup.col][hiddenGroup.index] = exposedCard;
+      target[target.length - 1] = groupCard;
+      groupCard.faceUp = true;
+      exposedCard.faceUp = false;
+    }
+  }
+  state.stock = deck.slice(cursor).map((card) => ({ ...card, faceUp: false }));
+  state.waste = [];
+  closeModal();
+  renderAll();
+  savePreferences();
+}
+
+function saveSnapshot() {
+  state.history.push({
+    movesLeft: state.movesLeft, jokers: state.jokers, bonusUsed: state.bonusUsed,
+    stock: state.stock.map(copyCard), waste: state.waste.map(copyCard),
+    foundations: state.foundations.map((foundation) => ({ groupId: foundation.groupId, words: [...foundation.words] })),
+    tableau: state.tableau.map((column) => column.map(copyCard))
+  });
+  if (state.history.length > 60) state.history.shift();
+}
+
+function restoreSnapshot(snapshot) {
+  state.movesLeft = snapshot.movesLeft;
+  state.jokers = snapshot.jokers;
+  state.bonusUsed = snapshot.bonusUsed;
+  state.stock = snapshot.stock.map(copyCard);
+  state.waste = snapshot.waste.map(copyCard);
+  state.foundations = snapshot.foundations.map((foundation) => ({ groupId: foundation.groupId, words: [...foundation.words] }));
+  state.tableau = snapshot.tableau.map((column) => column.map(copyCard));
+  state.selected = null;
+  state.hintIds = [];
+  state.hintedFoundation = -1;
+}
+
+function toast(message, duration = 1650) {
+  ui.toast.textContent = message;
+  ui.toast.classList.add('show');
+  clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(() => ui.toast.classList.remove('show'), duration);
+}
+
+function setModal(modal) {
+  for (const card of [ui.win, ui.fail, ui.settingsModal, ui.helpModal]) card.hidden = card !== modal;
+  ui.modalLayer.hidden = !modal;
+  ui.modalLayer.setAttribute('aria-hidden', String(!modal));
+}
+
+function closeModal() { setModal(null); }
+
+function selectedCards() {
+  if (!state.selected) return [];
+  if (state.selected.loc === 'waste') return state.waste.length ? [state.waste[state.waste.length - 1]] : [];
+  const column = state.tableau[state.selected.col];
+  if (!column || !column[state.selected.index]) return [];
+  const run = column.slice(state.selected.index);
+  const first = run[0];
+  if (first.isGroup) return run.length === 1 ? run : [];
+  if (run.every((card) => card.faceUp && !card.isGroup && card.groupId === first.groupId)) return run;
+  return run.length === 1 && first.faceUp ? run : [];
+}
+
+function canUseFoundation(foundationIndex, cards = selectedCards()) {
+  if (!cards.length) return false;
+  const foundation = state.foundations[foundationIndex];
+  const first = cards[0];
+  if (first.isGroup) return cards.length === 1 && !foundation.groupId;
+  return foundation.groupId === first.groupId && foundation.words.length + cards.length <= 4 && cards.every((card) => !card.isGroup && card.groupId === foundation.groupId);
+}
+
+function canMoveToColumn(columnIndex, cards = selectedCards()) {
+  if (!cards.length || !state.tableau[columnIndex]) return false;
+  if (state.selected?.loc === 'tableau' && state.selected.col === columnIndex) return false;
+  const destination = state.tableau[columnIndex];
+  if (!destination.length) return true;
+  const top = destination[destination.length - 1];
+  if (!top.faceUp) return false;
+  const first = cards[0];
+  return !first.isGroup && first.groupId === top.groupId;
+}
+
+function flipNewTops() {
+  const revealed = [];
+  for (const column of state.tableau) {
+    const top = column[column.length - 1];
+    if (top && !top.faceUp) {
+      top.faceUp = true;
+      revealed.push(top.id);
+      audio.play('flip');
+    }
+  }
+  return revealed;
+}
+
+function finishMove({ sound = 'place', check = true, animateIds = [], foundationIndex = -1 } = {}) {
+  state.movesLeft = Math.max(0, state.movesLeft - 1);
+  state.selected = null;
+  state.hintIds = [];
+  state.hintedFoundation = -1;
+  document.querySelectorAll('.arriving,.revealed,.foundation-slot.changed').forEach((element) => element.classList.remove('arriving', 'revealed', 'changed'));
+  clearTimeout(state.animationTimer);
+  state.animateCardIds = new Set(animateIds);
+  state.flippedCardIds = new Set(flipNewTops());
+  state.animateFoundation = foundationIndex;
+  audio.play(sound);
+  renderAll();
+  state.animationTimer = setTimeout(() => {
+    document.querySelectorAll('.arriving,.revealed,.foundation-slot.changed').forEach((element) => element.classList.remove('arriving', 'revealed', 'changed'));
+    state.animateCardIds.clear();
+    state.flippedCardIds.clear();
+    state.animateFoundation = -1;
+  }, 440);
+  if (check) checkRoundEnd();
+}
+
+function checkRoundEnd() {
+  if (state.ended) return;
+  if (state.foundations.length && state.foundations.every((foundation) => foundation.groupId && foundation.words.length === 4)) {
+    state.ended = true;
+    ui.wonLevel.textContent = String(state.level);
+    ui.wonMoves.textContent = String(state.movesLeft);
+    audio.play('win');
+    setTimeout(() => setModal(ui.win), 320);
+    return;
+  }
+  if (state.movesLeft <= 0) {
+    state.ended = true;
+    audio.play('error');
+    setModal(ui.fail);
+  }
+}
+
+function drawStock() {
+  if (state.ended) return;
+  audio.unlock();
+  state.selected = null;
+  state.hintIds = [];
+  state.hintedFoundation = -1;
+  if (!state.stock.length && !state.waste.length) return toast('No cards left to draw');
+  saveSnapshot();
+  if (state.stock.length) {
+    const card = state.stock.pop();
+    card.faceUp = true;
+    state.waste.push(card);
+    finishMove({ sound: 'flip', animateIds: [card.id] });
+  } else {
+    state.stock = state.waste.reverse().map((card) => ({ ...card, faceUp: false }));
+    state.waste = [];
+    finishMove({ sound: 'flip' });
+  }
+}
+
+function removeSelectedSource(cards) {
+  if (state.selected.loc === 'waste') {
+    state.waste.pop();
+    return;
+  }
+  const column = state.tableau[state.selected.col];
+  column.splice(state.selected.index, cards.length);
+}
+
+function placeOnFoundation(foundationIndex) {
+  if (state.ended || !state.selected) return;
+  const cards = selectedCards();
+  if (!canUseFoundation(foundationIndex, cards)) {
+    toast('Place the group card first, or choose its matching group');
+    audio.play('error');
+    return;
+  }
+  saveSnapshot();
+  const foundation = state.foundations[foundationIndex];
+  const lead = cards[0];
+  removeSelectedSource(cards);
+  if (lead.isGroup) {
+    foundation.groupId = lead.groupId;
+    toast(`${lead.groupId} group opened`);
+  } else {
+    for (const card of cards) foundation.words.push(card.text);
+    if (foundation.words.length === 4) toast(`${foundation.groupId} complete!`);
+  }
+  finishMove({ sound: foundation.words.length === 4 ? 'group' : 'place', animateIds: cards.map((card) => card.id), foundationIndex });
+}
+
+function moveToColumn(columnIndex) {
+  if (state.ended || !state.selected) return false;
+  const cards = selectedCards();
+  if (!canMoveToColumn(columnIndex, cards)) return false;
+  saveSnapshot();
+  removeSelectedSource(cards);
+  state.tableau[columnIndex].push(...cards.map(copyCard));
+  finishMove({ sound: 'place', animateIds: cards.map((card) => card.id) });
+  return true;
+}
+
+function selectCard(card, source) {
+  if (state.ended || !card?.faceUp) return;
+  if (state.selected && source.loc === 'tableau' && state.selected.loc === 'tableau' && source.col === state.selected.col && source.index === state.selected.index) {
+    state.selected = null;
+  } else {
+    state.selected = source;
+  }
+  state.hintIds = [];
+  state.hintedFoundation = -1;
+  audio.unlock();
+  audio.play('select');
+  renderAll();
+}
+
+function handleTableauClick(event) {
+  if (state.ended) return;
+  const cardButton = event.target.closest('[data-card-id]');
+  const columnElement = event.target.closest('[data-column-index]');
+  if (!columnElement) return;
+  const columnIndex = Number(columnElement.dataset.columnIndex);
+  if (cardButton) {
+    const columnIndexOfCard = Number(cardButton.dataset.columnIndex);
+    const index = Number(cardButton.dataset.cardIndex);
+    const card = state.tableau[columnIndexOfCard]?.[index];
+    if (!card?.faceUp) return;
+    if (state.selected && index === state.tableau[columnIndexOfCard].length - 1 && moveToColumn(columnIndexOfCard)) return;
+    selectCard(card, { loc: 'tableau', col: columnIndexOfCard, index });
+    return;
+  }
+  if (state.selected && moveToColumn(columnIndex)) return;
+  if (state.tableau[columnIndex].length === 0) toast('Select a card to move it into this column');
+}
+
+function handleWasteClick() {
+  if (!state.waste.length || state.ended) return;
+  const card = state.waste[state.waste.length - 1];
+  if (state.selected?.loc === 'waste' && state.selected.cardId === card.id) state.selected = null;
+  else state.selected = { loc: 'waste', cardId: card.id };
+  state.hintIds = [];
+  state.hintedFoundation = -1;
+  audio.unlock();
+  audio.play('select');
+  renderAll();
+}
+
+function allFaceUpCards() {
+  const cards = [];
+  if (state.waste.length) cards.push({ card: state.waste[state.waste.length - 1], source: { loc: 'waste', cardId: state.waste[state.waste.length - 1].id } });
+  for (let col = 0; col < state.tableau.length; col += 1) {
+    const column = state.tableau[col];
+    const index = column.length - 1;
+    if (index >= 0 && column[index].faceUp) cards.push({ card: column[index], source: { loc: 'tableau', col, index } });
+  }
+  return cards;
+}
+
+function useHint() {
+  if (state.ended) return;
+  audio.unlock();
+  const options = allFaceUpCards();
+  let choice = options.find(({ card }) => card.isGroup && state.foundations.some((foundation) => !foundation.groupId));
+  let foundationIndex = choice ? state.foundations.findIndex((foundation) => !foundation.groupId) : -1;
+  if (!choice) {
+    for (const candidate of options) {
+      const index = state.foundations.findIndex((foundation) => foundation.groupId === candidate.card.groupId && foundation.words.length < 4);
+      if (!candidate.card.isGroup && index >= 0) { choice = candidate; foundationIndex = index; break; }
+    }
+  }
+  if (!choice) {
+    if (state.stock.length || state.waste.length) toast('Draw a card to uncover another option');
+    else toast('Look for a word stack that can move between columns');
+    return;
+  }
+  state.selected = choice.source;
+  state.hintIds = [choice.card.id];
+  state.hintedFoundation = foundationIndex;
+  renderAll();
+  toast(choice.card.isGroup ? `Open the ${choice.card.groupId} group` : `${choice.card.text} fits ${choice.card.groupId}`);
+  clearTimeout(state.hintTimer);
+  state.hintTimer = setTimeout(() => { state.hintIds = []; state.hintedFoundation = -1; renderAll(); }, 2300);
+}
+
+function useJoker() {
+  if (state.ended || state.jokers <= 0) return;
+  audio.unlock();
+  const choices = allFaceUpCards();
+  let choice = choices.find(({ card }) => card.isGroup && state.foundations.some((foundation) => !foundation.groupId));
+  let foundationIndex = choice ? state.foundations.findIndex((foundation) => !foundation.groupId) : -1;
+  if (!choice) {
+    choice = choices.find(({ card }) => !card.isGroup && state.foundations.some((foundation) => foundation.groupId === card.groupId && foundation.words.length < 4));
+    foundationIndex = choice ? state.foundations.findIndex((foundation) => foundation.groupId === choice.card.groupId && foundation.words.length < 4) : -1;
+  }
+  if (!choice || foundationIndex < 0) return toast('No visible card can use the joker right now');
+  state.selected = choice.source;
+  const cards = selectedCards().slice(0, 1);
+  if (!cards.length || !canUseFoundation(foundationIndex, cards)) return toast('No legal joker move');
+  saveSnapshot();
+  state.jokers -= 1;
+  const foundation = state.foundations[foundationIndex];
+  removeSelectedSource(cards);
+  if (cards[0].isGroup) foundation.groupId = cards[0].groupId;
+  else foundation.words.push(cards[0].text);
+  state.selected = null;
+  finishMove({ sound: foundation.words.length === 4 ? 'group' : 'place', animateIds: cards.map((card) => card.id), foundationIndex });
+  toast('Joker placed a card');
+}
+
+function useUndo() {
+  if (!state.history.length || state.ended) return toast('Nothing to undo');
+  audio.unlock();
+  restoreSnapshot(state.history.pop());
+  audio.play('flip');
+  renderAll();
+  toast('Last move restored');
+}
+
+function showExtraMoves() {
+  if (state.bonusUsed) return toast('The extra move offer was already used');
+  state.movesLeft += 10;
+  state.bonusUsed = true;
+  state.ended = false;
+  closeModal();
+  audio.unlock();
+  audio.play('place');
+  renderAll();
+  toast('+10 moves');
+}
+
+function renderCard(card, source) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = `card${card.isGroup ? ' group-card-face' : ''}${card.faceUp ? '' : ' face-down'}`;
+  if (!card.faceUp) {
+    button.disabled = true;
+    button.setAttribute('aria-label', 'Face-down word card');
+    const mark = document.createElement('span');
+    mark.className = 'card-back-mark'; mark.textContent = '✦'; mark.setAttribute('aria-hidden', 'true'); button.append(mark);
+    return button;
+  }
+  button.setAttribute('aria-label', `${card.isGroup ? 'Group' : 'Word'} ${card.text}`);
+  button.dataset.cardId = String(card.id);
+  if (source.loc === 'tableau') {
+    button.dataset.columnIndex = String(source.col);
+    button.dataset.cardIndex = String(source.index);
+  }
+  if (state.selected && ((source.loc === 'waste' && state.selected.loc === 'waste' && state.selected.cardId === card.id) || (source.loc === 'tableau' && state.selected.loc === 'tableau' && state.selected.col === source.col && state.selected.index === source.index))) button.classList.add('selected');
+  if (state.hintIds.includes(card.id)) button.classList.add('hinted');
+  if (state.animateCardIds.has(card.id)) button.classList.add('arriving');
+  if (state.flippedCardIds.has(card.id)) button.classList.add('revealed');
+  if (card.isGroup) {
+    const tag = document.createElement('span'); tag.className = 'card-tag'; tag.textContent = 'GROUP'; button.append(tag);
+  }
+  const word = document.createElement('span'); word.className = 'card-word'; word.textContent = card.text; button.append(word);
+  if (source.loc === 'waste') button.dataset.wasteCard = 'true';
+  return button;
+}
+
+function renderStock() {
+  ui.stockCount.textContent = state.stock.length ? String(state.stock.length) : (state.waste.length ? '↻' : '0');
+  ui.stock.classList.toggle('empty', !state.stock.length);
+  ui.stock.disabled = !state.stock.length && !state.waste.length || state.ended;
+  ui.stock.setAttribute('aria-label', state.stock.length ? `Draw a word card, ${state.stock.length} left` : state.waste.length ? 'Recycle the waste pile' : 'No cards left');
+  ui.waste.replaceChildren();
+  if (state.waste.length) ui.waste.append(renderCard(state.waste[state.waste.length - 1], { loc: 'waste' }));
+}
+
+function renderFoundations() {
+  ui.foundations.style.setProperty('--foundation-count', String(state.foundations.length));
+  ui.foundations.replaceChildren();
+  state.foundations.forEach((foundation, index) => {
+    const slot = document.createElement('button');
+    slot.type = 'button'; slot.className = 'foundation-slot'; slot.dataset.foundationIndex = String(index);
+    if (state.selected && selectedCards().length && canUseFoundation(index)) slot.classList.add('can-drop');
+    if (state.hintedFoundation === index) slot.classList.add('hinted');
+    if (state.animateFoundation === index) slot.classList.add('changed');
+    if (!foundation.groupId) {
+      const label = document.createElement('span'); label.className = 'foundation-empty-label'; label.textContent = 'GROUP'; slot.append(label);
+      slot.setAttribute('aria-label', `Empty group slot ${index + 1}`);
+    } else {
+      if (foundation.words.length === 4) slot.classList.add('done');
+      const group = document.createElement('span'); group.className = 'card group-card-face';
+      const tag = document.createElement('span'); tag.className = 'card-tag'; tag.textContent = foundation.words.length === 4 ? '✓ DONE' : 'GROUP';
+      const name = document.createElement('span'); name.className = 'card-word'; name.textContent = foundation.groupId;
+      const progress = document.createElement('span'); progress.className = 'found-prog'; progress.textContent = `${foundation.words.length}/4`;
+      group.append(tag,name,progress); slot.append(group);
+      slot.setAttribute('aria-label', `${foundation.groupId}, ${foundation.words.length} of 4 words`);
+    }
+    slot.disabled = state.ended;
+    ui.foundations.append(slot);
+  });
+}
+
+function renderTableau() {
+  ui.tableau.replaceChildren();
+  state.tableau.forEach((column, colIndex) => {
+    const columnElement = document.createElement('div');
+    columnElement.className = `tab-column${column.length ? '' : ' empty-column'}`;
+    columnElement.dataset.columnIndex = String(colIndex);
+    if (state.selected && canMoveToColumn(colIndex)) columnElement.classList.add('can-drop');
+    if (!column.length) {
+      const mark = document.createElement('span'); mark.className = 'empty-drop-mark'; mark.setAttribute('aria-hidden', 'true');
+      columnElement.setAttribute('aria-label', `Empty tableau column ${colIndex + 1}`);
+      columnElement.append(mark);
+    } else {
+      column.forEach((card, cardIndex) => columnElement.append(renderCard(card, { loc: 'tableau', col: colIndex, index: cardIndex })));
+    }
+    ui.tableau.append(columnElement);
+  });
+}
+
+function renderAll() {
+  ui.level.textContent = `LEVEL ${state.level}`;
+  ui.moves.textContent = String(state.movesLeft);
+  ui.movesPill.classList.toggle('low', state.movesLeft <= 5);
+  ui.jokerCount.textContent = String(state.jokers);
+  ui.undo.disabled = state.history.length === 0 || state.ended;
+  ui.hint.disabled = state.ended;
+  ui.joker.disabled = state.jokers <= 0 || state.ended;
+  ui.draw.disabled = (!state.stock.length && !state.waste.length) || state.ended;
+  ui.draw.querySelector('span').textContent = state.stock.length ? '↓' : '↻';
+  ui.instruction.textContent = state.selected ? 'Choose a glowing group or matching column' : 'Open a group card, then sort its four words';
+  renderStock();
+  renderFoundations();
+  renderTableau();
+}
+
+function openSettings() { audio.unlock(); setModal(ui.settingsModal); }
+
+ui.stock.addEventListener('click', drawStock);
+ui.draw.addEventListener('click', drawStock);
+ui.waste.addEventListener('click', handleWasteClick);
+ui.tableau.addEventListener('click', handleTableauClick);
+ui.foundations.addEventListener('click', (event) => {
+  const slot = event.target.closest('[data-foundation-index]');
+  if (slot) placeOnFoundation(Number(slot.dataset.foundationIndex));
+});
+ui.undo.addEventListener('click', useUndo);
+ui.hint.addEventListener('click', useHint);
+ui.joker.addEventListener('click', useJoker);
+ui.settings.addEventListener('click', openSettings);
+ui.help.addEventListener('click', () => { audio.unlock(); setModal(ui.helpModal); });
+ui.next.addEventListener('click', () => { state.level += 1; startLevel(state.level); audio.unlock(); audio.startMusic(); });
+ui.retry.addEventListener('click', () => startLevel(state.level));
+ui.extra.addEventListener('click', showExtraMoves);
+ui.restart.addEventListener('click', () => startLevel(state.level));
+ui.soundToggle.addEventListener('click', () => {
+  state.sound = !state.sound; audio.setEffectsEnabled(state.sound); syncAudioToggles(); savePreferences(); audio.play('select');
+});
+ui.musicToggle.addEventListener('click', () => {
+  state.music = !state.music; audio.setMusicEnabled(state.music); syncAudioToggles(); savePreferences();
+  if (state.music) { audio.unlock(); audio.startMusic(); }
+});
+document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', closeModal));
+ui.modalLayer.addEventListener('click', (event) => { if (event.target === ui.modalLayer) closeModal(); });
+window.addEventListener('resize', renderAll, { passive: true });
+document.addEventListener('visibilitychange', () => { if (document.hidden) audio.suspend(); });
+
+loadPreferences();
+startLevel(state.level);
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));

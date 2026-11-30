@@ -1,0 +1,10 @@
+{
+  "name": "Word Solitaire Go — Word Associations",
+  "short_name": "Word Solitaire",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#123c39",
+  "theme_color": "#154c47",
+  "orientation": "portrait",
+  "icons": [{ "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

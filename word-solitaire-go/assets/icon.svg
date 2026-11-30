@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#287b70"/><stop offset="1" stop-color="#10433f"/></linearGradient><linearGradient id="c" x2="0" y2="1"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#e8dfca"/></linearGradient></defs>
+  <rect width="96" height="96" rx="23" fill="url(#g)"/>
+  <g transform="translate(17 16) rotate(-9 22 31)"><rect width="42" height="58" rx="7" y="4" fill="#98732a"/><rect width="42" height="56" rx="7" fill="url(#c)" stroke="#fff1b2" stroke-width="2"/><text x="21" y="24" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" font-weight="bold" fill="#7d5811">GROUP</text><text x="21" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#493713">FRUIT</text></g>
+  <g transform="translate(41 33) rotate(8 20 25)"><rect width="39" height="50" rx="7" y="4" fill="#76856f"/><rect width="39" height="48" rx="7" fill="url(#c)" stroke="#fff" stroke-width="2"/><text x="19.5" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#365b48">PEAR</text></g>
+</svg>

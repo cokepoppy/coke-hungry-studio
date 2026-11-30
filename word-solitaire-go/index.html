@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#154c47">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Sort word cards into their meaning groups in a calm solitaire puzzle.">
+    <title>Word Solitaire Go — Word Associations</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <div class="felt-pattern" aria-hidden="true"></div>
+      <header class="hud">
+        <button class="hud-icon" id="helpButton" type="button" aria-label="How to play">?</button>
+        <div class="level-pill" id="levelValue">LEVEL 1</div>
+        <div class="moves-pill" id="movesPill"><span>MOVES</span><b id="movesValue">26</b></div>
+        <button class="hud-icon" id="settingsButton" type="button" aria-label="Settings">⚙</button>
+      </header>
+
+      <section class="playfield" aria-label="Word solitaire board">
+        <div class="top-row">
+          <div class="stock-zone" aria-label="Draw pile">
+            <button class="card-slot stock-slot" id="stockSlot" type="button" aria-label="Draw a word card">
+              <span class="deck-mark" aria-hidden="true">✦</span><b id="stockCount">8</b>
+            </button>
+            <div class="waste-slot" id="wasteSlot" aria-label="Drawn word card"></div>
+          </div>
+          <div class="foundation-grid" id="foundationGrid" aria-label="Word groups"></div>
+        </div>
+
+        <div class="instruction-strip" id="instructionStrip" aria-live="polite">Open a group card, then sort its four words</div>
+
+        <section class="tableau" id="tableau" aria-label="Word card columns"></section>
+      </section>
+
+      <footer class="toolbar" aria-label="Game tools">
+        <button class="tool-button" id="undoButton" type="button" aria-label="Undo last move"><span>↶</span><small>Undo</small></button>
+        <button class="tool-button" id="hintButton" type="button" aria-label="Show a hint"><span>💡</span><small>Hint</small></button>
+        <button class="tool-button joker-tool" id="jokerButton" type="button" aria-label="Use a joker"><span>🃏</span><small>Joker</small><b id="jokerCount">2</b></button>
+        <button class="tool-button" id="drawButton" type="button" aria-label="Draw next card"><span>↓</span><small>Draw</small></button>
+      </footer>
+
+      <div class="toast" id="toast" aria-live="polite"></div>
+      <div class="modal-layer" id="modalLayer" hidden>
+        <section class="modal-card result-card" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winTitle" hidden>
+          <div class="modal-sparkle" aria-hidden="true">✦ ✧ ✦</div><span class="ribbon">ALL SET!</span>
+          <h1 id="winTitle">Well done!</h1><p>All word groups sorted.</p>
+          <div class="result-stats"><span>LEVEL <b id="wonLevel">1</b></span><span>MOVES LEFT <b id="wonMoves">0</b></span></div>
+          <button class="primary-button" id="nextButton" type="button">Next level <i>›</i></button>
+        </section>
+        <section class="modal-card result-card" id="failModal" role="dialog" aria-modal="true" aria-labelledby="failTitle" hidden>
+          <div class="modal-sparkle fail-sparkle" aria-hidden="true">↻</div><span class="ribbon ribbon-red">ROUND ENDED</span>
+          <h1 id="failTitle">Out of moves</h1><p>There are still words left to sort.</p>
+          <button class="primary-button" id="extraMovesButton" type="button">+10 extra moves</button>
+          <button class="secondary-button" id="retryButton" type="button">Restart level</button>
+        </section>
+        <section class="modal-card settings-card" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+          <button class="close-button" type="button" data-close aria-label="Close">×</button><span class="ribbon">SETTINGS</span>
+          <h1 id="settingsTitle">Quiet focus</h1>
+          <button class="setting-row" id="soundToggle" type="button" aria-pressed="true"><span>◖</span><b>Sound effects</b><i>ON</i></button>
+          <button class="setting-row" id="musicToggle" type="button" aria-pressed="true"><span>♫</span><b>Calm music</b><i>ON</i></button>
+          <button class="secondary-button" id="restartCurrentButton" type="button">Restart current level</button>
+          <button class="primary-button" type="button" data-close>Resume</button>
+        </section>
+        <section class="modal-card help-card" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+          <button class="close-button" type="button" data-close aria-label="Close">×</button><span class="ribbon">HOW TO PLAY</span>
+          <h1 id="helpTitle">Find the right connections</h1>
+          <div class="how-example"><span class="example-group">FRUITS</span><span>APPLE</span><span>PEAR</span><span>PLUM</span><span>KIWI</span></div>
+          <p>First place a gold GROUP card into an empty group slot. Then move word cards from the tableau or draw pile onto the matching group. Reveal covered cards and sort every group before your moves run out.</p>
+          <button class="primary-button" type="button" data-close>Got it</button>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
