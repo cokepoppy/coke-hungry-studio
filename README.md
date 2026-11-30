@@ -18,7 +18,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 8 | MathCross Master! | [mathcross-master/](mathcross-master/) | First playable cross-math slice with touch placement, progression, hints, and audio |
 | 9 | Nut Sort GO! | [nut-sort-go/](nut-sort-go/) | First playable nut-and-bolt sort slice with room building, moves, boosters, and rewards |
 | 10 | Rotate Rings | [rotate-rings/](rotate-rings/) | First playable interlocked-ring slice with drag rotation, release order, score, and clear loop |
-| 11 | Splash Buster — Cannon Smash 3D | splash-buster/ | Queued |
+| 11 | Splash Buster — Cannon Smash 3D | [splash-buster/](splash-buster/) | First playable cannon physics slice with trajectory, limited shots, chain collapse, and stars |
 | 12 | Sudoku Blast! — Classic 9×9 Puzzle | sudoku-blast/ | Queued |
 | 13 | Tap Tile! | tap-tile/ | Queued |
 | 14 | Word Solitaire Go | word-solitaire-go/ | Queued |

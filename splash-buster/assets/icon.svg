@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5ed6f0"/><stop offset="1" stop-color="#d3f7f6"/></linearGradient><linearGradient id="barrel" x2="0" y2="1"><stop stop-color="#ffa94e"/><stop offset="1" stop-color="#e24e63"/></linearGradient></defs>
+  <rect width="128" height="128" rx="28" fill="url(#sky)"/><path d="M0 91q31-18 64 0t64 0v37H0z" fill="#55c8ae"/>
+  <path d="M29 80 79 43q6-5 11 1l8 10q4 5-2 9L47 98z" fill="url(#barrel)" stroke="#a83e5a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="36" cy="88" r="14" fill="#40536d" stroke="#fff2c6" stroke-width="5"/><path d="m89 30 5 11 11 3-10 6-1 12-8-9-12 2 7-10-5-11 11 4z" fill="#fff36b"/>
+</svg>

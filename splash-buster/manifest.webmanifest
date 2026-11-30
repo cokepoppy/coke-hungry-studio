@@ -1,0 +1,11 @@
+{
+  "name": "Splash Buster — Cannon Smash 3D",
+  "short_name": "Splash Buster",
+  "description": "Aim the cannon, topple colorful towers, and trigger chain reactions.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#a5eaf0",
+  "theme_color": "#7bdcf0",
+  "icons": [{ "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
