@@ -1,0 +1,75 @@
+# Rotate Rings reference notes
+
+Audit date: 2026-11-30. Keep source video/audio and extracted review frames outside Git. Record public links, absolute media times, hashes, observations, and uncertainty here.
+
+## Sources and confidence
+
+| Source | Evidence | Confidence |
+|---|---|---|
+| [Google Play: Rotate Rings](https://play.google.com/store/apps/details?id=com.nebula.rotaterings) | Exact title and publisher Nebula Studio; drag-to-rotate; align openings across layered circles; unlock loops layer by layer; C rings, D rings, S locks; hints; offline and no timer pressure. The listing showed updated 2026-11-27 during this audit. | First-party store page. Rules/features are descriptive copy, not a complete interaction specification. |
+| [App Store: Rotate Rings](https://apps.apple.com/us/app/rotate-rings/id6793924927) | Confirms product identity, drag rotation, gap alignment, C/D/S and triangle-frame families, clear feedback, and hints. | First-party store page. |
+| [HURELAX / Nebula Studio](https://www.hurelax.com/) | Identifies the publisher/studio. The current games grid did not show Rotate Rings at audit time. | First-party corporate site; no game-specific manual found there. |
+| [IOSTouchplayHD gameplay capture](https://www.youtube.com/watch?v=tJ0kVDFUmQU) | Tutorial gesture, early board geometry, piece removal, score changes, result panel, and later metal-coupled rod/shape obstacles. Title “Rotate Rings (by Nebula Studio) IOS Gameplay Video (HD)”; uploader IOSTouchplayHD; uploaded 2026-09-13; 12:53. | Third-party real-play capture, not an official channel. Directly useful for visible actions and timing. |
+
+YouTube metadata lists 1178×2560 at 60 fps. The temporary review proxy was format 135 MP4 at 392×854/30 fps; SHA-256 `0e75c919e2aa61ada527819e9cc5f8ad00f6b1153b9013ab87ed8b04fe544039`. It is a lower-resolution review copy, so it is used for layout and transitions, not as evidence that the game itself runs at 30 fps. The downloaded M4A format 140 SHA-256 is `6ae3c17ac455347fc2d514f5c58d583839f85f1f6770402d43da6deb667f38ac`.
+
+## Frame-by-frame review
+
+Frames were extracted with the AVFoundation helper `tools/extract_video_window.swift` in the Solitaire Master reference project. The helper uses zero seek tolerance, saves requested and actual decoded time, source PTS/time scale, source-file SHA-256, PNG-byte SHA-256, CSV, and JSON. The proxy's source time scale is 15,360. Review passes:
+
+| Pass | Source-time window | Interval | Count | Use |
+|---|---:|---:|---:|---|
+| Overview | 0–180 s | 1 s | 181 | Tutorial, level transitions, board families, and later obstacles. |
+| Tutorial action | 2–6.5 s | 1/30 s | 136 | Bracket hand prompt, first rotation, score, and fade. |
+| Level 4 clear | 39–44.5 s | 1/30 s | 166 | Compare source frames around a mid-board clear and score change. |
+
+Reproduce a focused window on macOS with a local review video:
+
+```sh
+swift /path/to/coke-solitaire-master/tools/extract_video_window.swift \
+  /tmp/rotate-rings-video.mp4 2 6.5 0.033333333 /tmp/rotate-rings-tutorial-frames
+```
+
+The complete PNGs and manifests remained in `/tmp/rotate-rings-research/` and were not committed. A sparse contact sheet located likely input/result windows; the 1/30 s pass then retained adjacent decoded frames so motion and score timing could be compared instead of inferred from the overview alone.
+
+Selected one-second overview PNG hashes (SHA-256 of saved PNG bytes):
+
+| Time | Observation | PNG SHA-256 |
+|---:|---|---|
+| 2 s | Level 1, score 0, two C rings, hand prompt | `aae906c6b5a9ee388c7f0b06c700ee286e07344e6eab4457846caf31fac1fa1c` |
+| 4 s | First ring rotation begins | `339dd9c07f410e12919e85603320c24f8c10bb7b67b547db90bae4857e268fd7` |
+| 6 s | Score reaches 200; rings fade | `3d571705c2eabff1d928f09f30fc861d6f61b5c200f0f5391363e9d34ee490d7` |
+| 7 s | Trophy and “Level Complete” | `663d32494de51c085aea6e460a61299f28e353e8793046eef809338480c0f0d4` |
+| 10 s | Level 2, three linked C rings | `4fc361d1ad88d0025fce2e5f8bc9ca401b54968d436231723de4d58bd40b6d18` |
+| 14 s | Level 2 score 100; one piece has cleared | `16a11ad17832d89bdb0e9ca079f0d408f9ef7484b07404c7aec4626ba86405f3` |
+| 16 s | Level 2 score 300; remaining rings fade | `ee7b9ba9ed6ee0c27ebd16f19111b9eaf50b4f37eb7a7ce89e7d3f43ebddcf01` |
+| 20 s | Level 3, four C rings | `225709cda42ccbbc0f7f5fbb2443ece269c638d4b4115236a89101f86c25a9aa` |
+| 31 s | Level 4, mixed ring/link board | `ffb4753fe18ec8cff6fdd38e4f8c14fc124b312de1e09fc829daebac4a619c2c` |
+| 40 s | Level 4 score 100 and one faded ring | `62189caf9245459919ec41f7e133959d3c7fc64e2871cc663d0aabf80200294e` |
+| 43 s | Level 4 score 200 after next clear | `03ef304c1fe3536666b2af640e91fc5a048779de59cae878b01b405be9fe618a` |
+| 59 s | Level 4 score 1000 and final clear animation | `cf256b53e07ec557f19b03ef6c8d910b7706fcff89e1e65d8dc4f66f60102c53` |
+| 82 s | Level 6 with C loops and a red U-shaped link | `38899fa9a3fda359a2d77c710d5f33991593f531759f62452ff8a1344fb5f095` |
+| 132 s | Level 8 with full loops mixed with C rings | `a0aecbd3b3f5597857dea80ee1b62cdd74ccc6cc22bc1cab88a40b56f34071e8` |
+
+The first-action dense ledger records 3.5667 s / PTS 54,784 / hash `f970c9742aa86ced589cfd1e5ebd4bd322e3092e1a7262b36b28d6540197c948`; 4.9667 s / PTS 76,288 / hash `c6198432339996d2a813f6a8a3d07068f04250337d49f63a155fe3ddff7368d2`; 5.5667 s / PTS 85,504 / hash `c5e0ecb88c4130e036747a725638e4681a908e4efc0dd085b9fa6e19015587b5`; and 5.9667 s / PTS 91,648 / hash `ba83dcef2e359ded3d34df75b67998d06690401c5f72107d8dee2f6cd747c6e2`. These samples bracket rotation, score arrival, and fade; the source shows the exact mechanic and visible cue more clearly than the sparse sheet.
+
+## Observed rules and progression
+
+- The level starts directly on a portrait puzzle screen: “Level” top center, gear at top right, score below, and a cream background. No in-game timer or move counter is visible in the first 180 seconds.
+- Level 1 starts with two colored C loops joined by matching tabs. The tutorial says “Rotate the ring to the correct position to untie it”. A drag starts around 3.77 s; the score is 200 by the 5.5667 s decoded frame and both loops fade by about 5.97 s. The 7 s frame shows the trophy/ribbon result. Result score 200 and a Level 2 button follow around 8–9 s.
+- Level 2 starts with three C loops. At 14 s score is 100 and one ring has cleared; around 16 s score is 300 and the remaining pieces clear. This supports 100 points per released ring and a level-local score that resets at the next level.
+- Level 3 shows four C loops linked in a compact diamond. Level 4 introduces a larger set (eight rings plus two rod/link pieces), silver couplers, and a more tangled arrangement. Level 5–8 continue with C loops, near-closed loops, straight rods, bent hooks, and U-shaped links.
+- The repeated core interaction is a continuous touch drag that rotates the selected piece. Align its opening/connector path, then release it from the tangle. Clear feedback removes a piece, increments score, and eventually runs a trophy, fireworks, “Level Complete” ribbon, and next-level transition.
+- The score evidence supports 100 per removed component, but the result score can be higher than the ring count if non-ring link pieces score too. No hidden move penalty was visible. The exact physical collision solver and all booster behavior are not established by this recording.
+
+Implementation uses explicit unlock angles and dependency links rather than reproducing the original 3D collision engine. This keeps the game solvable and gives the same observe → rotate → release → score loop while making the interlock order matter. It uses vectors for ring, rod, and frame silhouettes and provides authored later levels instead of copying the original level catalog.
+
+## Audio review
+
+The downloaded M4A is stereo AAC, 44,100 Hz, 772.9908 s. macOS `afconvert` produced stereo signed PCM16 WAV SHA-256 `24c47778ab48ab27ba5376eb723cb3375e22a0a52bf30390201efc878b4bdb77`. A 40 ms RMS/peak/spectrum audit returned median RMS 0 (the capture has quiet/silent intervals), p95 0.07046851, and max 0.22762288. Candidate transients near 6.00 s and 8.72 s align broadly with scoring/result moments, but the recording contains an overlaid music/effects track and does not isolate the in-game stems. Do not infer exact ring-cue identity from correlation alone.
+
+The web build uses original Web Audio: a quiet, looping soft mallet/pad bed, a short rotational shimmer while turning, a light magnetic catch when an opening aligns, a bright release sparkle per piece, and a compact ascending result flourish. The cues are separate from music controls and are not copied source recordings.
+
+## Fidelity limits
+
+The official Play/App Store pages are detailed feature summaries but do not expose the collision algorithm. The corporate website is not yet listing this game. The YouTube source is third-party and provides only some stages and one recording session. The web version therefore recreates the observed early rules, scoring, result loop, beige portrait UI, and common piece families; exact 3D physics, full campaign level data, ads, purchases, and precise music stems remain unverified.

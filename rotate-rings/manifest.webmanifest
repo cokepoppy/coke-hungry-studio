@@ -1,0 +1,12 @@
+{
+  "name": "Rotate Rings",
+  "short_name": "Rotate Rings",
+  "description": "Rotate interlocked rings, align the gaps, and clear each puzzle.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7ebd4",
+  "theme_color": "#f7ebd4",
+  "icons": [{ "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
