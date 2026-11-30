@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+    <meta name="theme-color" content="#d9a66f">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="description" content="Relax with warm wooden cross-math number puzzles. Fill every equation and grow your flower collection.">
+    <title>MathCross Master!</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="home-screen" id="homeScreen" aria-label="MathCross Master home">
+        <header class="home-topbar">
+          <button class="round-avatar" type="button" aria-label="Player profile">☺</button>
+          <div class="coin-counter"><span class="coin-glyph">●</span><b id="homeCoins">10</b><span class="coin-plus">+</span></div>
+          <button class="round-gear" id="homeSettings" type="button" aria-label="Settings">⚙</button>
+        </header>
+        <div class="brand-lockup" aria-label="MathCross Master">
+          <span>MathCross</span><strong>Master!</strong>
+        </div>
+        <section class="garden-card" aria-label="Flower collection progress">
+          <div class="garden-flower" aria-hidden="true"><i>✿</i><span>🌹</span><b>▱</b></div>
+          <div class="garden-progress"><span>DAILY COLLECTION</span><strong id="flowerProgress">0 / 30</strong><div class="progress-track"><i id="flowerProgressFill"></i></div></div>
+          <button class="garden-arrow" id="galleryButton" type="button" aria-label="Open flower collection">›</button>
+        </section>
+        <div class="home-level-ribbon"><span class="ribbon-star">★</span><b id="homeLevel">LEVEL 1</b><span class="ribbon-star">★</span></div>
+        <div class="mode-row" aria-label="Puzzle mode">
+          <button class="mode-card is-active" type="button" data-mode="level"><span>▦</span><b>Levels</b></button>
+          <button class="mode-card" type="button" data-mode="daily"><span>☼</span><b>Daily</b></button>
+          <button class="mode-card" type="button" data-mode="endless"><span>∞</span><b>Endless</b></button>
+        </div>
+        <button class="difficulty-button" id="difficultyButton" type="button" aria-label="Change difficulty"><span>DIFFICULTY</span><b id="difficultyLabel">Easy</b><i>⌄</i></button>
+        <button class="play-button" id="playButton" type="button"><span id="playLabel">LEVEL 1</span><i>›</i></button>
+        <button class="new-game-button" id="newGameButton" type="button">New Game</button>
+        <nav class="home-nav" aria-label="Main navigation">
+          <button type="button" class="nav-current" aria-label="Puzzles">▦</button>
+          <button type="button" id="dailyNav" aria-label="Daily puzzles">☼</button>
+          <button type="button" id="galleryNav" aria-label="Flower collection">❀</button>
+        </nav>
+      </section>
+
+      <section class="game-screen" id="gameScreen" hidden aria-label="MathCross puzzle">
+        <header class="game-header">
+          <button class="back-button" id="backButton" type="button" aria-label="Back to home">‹</button>
+          <div class="game-level-title" id="gameTitle">LEVEL 1</div>
+          <div class="game-coin-counter"><span>●</span><b id="gameCoins">10</b></div>
+        </header>
+        <div class="puzzle-status-row">
+          <button class="difficulty-tag" id="gameDifficulty" type="button" aria-label="Current difficulty">Easy</button>
+          <div class="timer-pause"><span id="timerValue">00:00</span><button id="pauseButton" type="button" aria-label="Pause puzzle">Ⅱ</button></div>
+        </div>
+        <section class="board-stage" aria-label="Cross math board">
+          <div class="puzzle-board" id="puzzleBoard" role="grid" aria-label="Number equations"></div>
+        </section>
+        <section class="number-shelf" aria-label="Available number tiles">
+          <div class="shelf-label" id="shelfLabel">CHOOSE A NUMBER</div>
+          <div class="number-tray" id="numberTray"></div>
+        </section>
+        <footer class="game-actions" aria-label="Puzzle tools">
+          <button class="tool-button undo-tool" id="undoButton" type="button" aria-label="Undo last placement"><span>↶</span></button>
+          <div class="action-spacer"></div>
+          <button class="tool-button notes-tool" id="notesButton" type="button" aria-pressed="false" aria-label="Toggle notes"><span>✎</span><small>Notes</small></button>
+          <button class="tool-button hint-tool" id="hintButton" type="button" aria-label="Reveal a number"><span>⌕</span><small>99</small></button>
+        </footer>
+        <div class="floating-number" id="floatingNumber" aria-hidden="true"></div>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="modal-layer" id="modalLayer" aria-hidden="true" hidden>
+        <section class="dialog-card tutorial-card" id="tutorialModal" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" hidden>
+          <button class="modal-close" type="button" data-close aria-label="Close tutorial">×</button>
+          <div class="dialog-kicker">HOW TO PLAY</div>
+          <h1 id="tutorialTitle">Fill every crossing equation</h1>
+          <div class="tutorial-mini-board" aria-hidden="true"><span>3</span><i>+</i><span>6</span><i>=</i><b>?</b><em>2</em><em>5</em><em>9</em></div>
+          <p>Tap an empty square and choose its number, tap a green number before its square, or drag the tile into place. Make every row and column equation correct to finish.</p>
+          <p class="tutorial-note">Multiplication and division come before addition and subtraction. There is no time limit.</p>
+          <button class="green-button full-width" id="tutorialContinue" type="button">Got It</button>
+        </section>
+        <section class="dialog-card pause-card" id="pauseModal" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+          <button class="modal-close" type="button" data-close aria-label="Close pause menu">×</button>
+          <div class="dialog-kicker">TAKE YOUR TIME</div><h1 id="pauseTitle">Puzzle paused</h1>
+          <button class="green-button full-width" id="resumeButton" type="button">Continue</button>
+          <button class="wood-button full-width" id="restartButton" type="button">Restart level</button>
+          <button class="text-button" id="pauseHomeButton" type="button">Back to levels</button>
+        </section>
+        <section class="dialog-card win-card" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winTitle" hidden>
+          <div class="win-sparkles" aria-hidden="true">✦　✧　✦</div>
+          <div class="dialog-kicker">PUZZLE COMPLETE</div><h1 id="winTitle">Congratulations!</h1>
+          <div class="win-bouquet" aria-hidden="true"><span>🌹</span><i>🌿</i><b>▱</b></div>
+          <div class="win-reward"><span>+25</span><b>●</b><small>COINS</small></div>
+          <div class="win-summary"><span>TIME</span><b id="winTime">00:00</b><span>EQUATIONS</span><b id="winEquations">5 / 5</b></div>
+          <button class="green-button full-width" id="continueButton" type="button">Next Level</button>
+          <button class="text-button" id="winHomeButton" type="button">Back to levels</button>
+        </section>
+        <section class="dialog-card settings-card" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+          <button class="modal-close" type="button" data-close aria-label="Close settings">×</button>
+          <div class="dialog-kicker">SETTINGS</div><h1 id="settingsTitle">A quieter corner</h1>
+          <button class="setting-row" id="musicToggle" type="button" aria-pressed="true"><span>♫ Music</span><b>ON</b></button>
+          <button class="setting-row" id="effectsToggle" type="button" aria-pressed="true"><span>♪ Sound effects</span><b>ON</b></button>
+          <button class="setting-row" id="vibrationToggle" type="button" aria-pressed="true"><span>▧ Vibration</span><b>ON</b></button>
+          <p class="settings-note">Original sounds made for this web version.</p>
+          <button class="green-button full-width" type="button" data-close>Done</button>
+        </section>
+        <section class="dialog-card gallery-card" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryTitle" hidden>
+          <button class="modal-close" type="button" data-close aria-label="Close collection">×</button>
+          <div class="dialog-kicker">YOUR COLLECTION</div><h1 id="galleryTitle">A garden in progress</h1>
+          <div class="gallery-plant" aria-hidden="true">🌹</div>
+          <p>Solve puzzles to gather flowers for your garden.</p>
+          <div class="gallery-count" id="galleryCount">0 flowers collected</div>
+          <button class="green-button full-width" type="button" data-close>Back to puzzle</button>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>

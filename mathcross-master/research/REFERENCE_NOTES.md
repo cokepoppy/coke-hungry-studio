@@ -1,0 +1,58 @@
+# MathCross Master! reference notes
+
+Research date: 2026-11-30. The game has a two-day implementation cap; this is a focused mobile slice, not a dump of original level data.
+
+## First-party references
+
+- Google Play listing: https://play.google.com/store/apps/details?id=com.nebula.crossmath — listing title “MathCross Master!”, package `com.nebula.crossmath`, publisher Nebula Studio, support/developer entity HURELAX PTE. LTD. The listing describes crossing row and column equations, + − × ÷, multiplication/division before addition/subtraction, dragging number tiles, daily quests, flower/trophy collection, Easy/Standard/Hard/Expert, endless play, hints/notes, and no time pressure. The listing says updated Aug 19, 2026.
+- HURELAX / Nebula Studio official site: https://www.hurelax.com/ — lists MathCross Master! in its game collection and describes it as number puzzles combining logic and calculation. No separate public detail page with level data or gameplay sound assets was found.
+- Apple listing: https://apps.apple.com/us/app/mathcross-master/id6752387377?platform=vision — Nebula Studio listing; HURELAX PTE. LTD. is the seller. It repeats the no-timer cross-math, daily puzzle, and difficulty claims.
+
+## Video review
+
+- Public video: https://www.youtube.com/watch?v=ytm2llCmpsk
+- Title: “MathCross Master! (by Nebula Studio) IOS Gameplay Video (HD)”; uploader IOSTouchplayHD; published 2025-12-21; duration 741 seconds. This is a third-party gameplay upload, not an official channel video.
+- `yt-dlp` metadata reports 1178×2560 at 60 fps. The temporary review rendition used format 134 at 294×640, 30 fps (video-only), with separate format 139 AAC audio. The review files stayed in `/tmp/mathcross-research/` and are not part of this repository.
+- Review-copy video SHA-256: `58959f17cc5bd91d5fe2797f7b7889eda4654759f20c0a6e5294176a123f976d`.
+- Review-copy M4A SHA-256: `185c3188f98c987ce4c4f7abaa113a0df9949c0190ffa903a978199332f71ac7`.
+- One-second frames were extracted from 0–180 seconds with the AVFoundation tool at `/Users/shangguanchenhuan/Documents/home2025/coke-solitaire-master/tools/extract_video_window.swift`; dense windows were extracted at 0.1 seconds for 13.8–17 seconds and at 30 fps for 22–34 seconds. The temporary frame manifest includes actual decoded timestamps, PTS, and PNG hashes. Container time scale is 11988.
+- Selected one-second frame PNG SHA-256 values (overview samples):
+
+| Time | Observation | PNG SHA-256 |
+|---:|---|---|
+| 3 s | Home screen with title, flower pot, level button, and New Game | `a4f8dd8a329fb02d32de72ca426a30f8fb5b80f601d9f7c3cc9a4fd12f9ae0ca` |
+| 5 s | Settings screen with sound and vibration toggles | `953962b74d565e67d88045a5650ce13a11652398e427e7e56aca5b40d274e473` |
+| 10 s | First-step tutorial over a cross-math grid | `c17364cc23ce97bfe10fb93f5f7088648fbcf22c5c3272814f067f438021785f` |
+| 14 s | Tutorial demonstrates selecting a number tile | `dc66915186a2cc033aeb691d1a416f70a1be5234fab0f881ec2966f34b148aa5` |
+| 17 s | Rule card explains completing every row/column equation | `07bca022b1042bf55174e556f4d1eb9bb55b851efcf569b9da3161038817f87b` |
+| 24 s | Level 1 board and five green number tiles | `5510060336bb1a9db3ddfdf81f0d1007fc04ab0c670ff4e8860152c6f4b7aaf4` |
+| 31 s | Most Level 1 blanks have been filled and the tray is nearly empty | `a3d33c9adb649a2c9154b4e013c339ca6dea4863844a4a2e61d9ed8075ef42cc` |
+| 34 s | Congratulations / flower reward panel and Level 2 button | `b57d7807a117433b1cc2a21b4c61ee94a1345f9d046a025dab3bed6af02d74b3` |
+| 50 s | Level 2 is almost complete, with solved cells highlighted green | `03e4b3406032dcbafe68d8a6807bd91e6bf05525fe94f6420c1015392574aadb` |
+| 69 s | Level 4 begins with a wider equation arrangement | `8ae9acdab3e860dde6a83d2038093b3cbf4fb6fd89329b8fe75dc06a7a34d0f9` |
+| 88 s | Level 5 uses a larger, more irregular connected board | `db24b22f199a220544908ac4eec53588034db089a08dd7e68f8b499c59f54197` |
+| 117 s | Another flower reward after level completion | `022ab8e6f8bf788d4d5327ce74b63186432023a82bb6b78777f709255ccf2727` |
+
+## What the capture shows
+
+| Before-state | Input / event | Observed result | Evidence |
+|---|---|---|---|
+| Home, Level 1 not started | Tap Level 1 / New Game | A brief tutorial appears, then the puzzle board | 3–10 s, 22 s |
+| Tutorial board has a blank square | Tap an empty square, select a number; next tutorial step also shows drag-to-cell | Both tapping and dragging number tiles are taught | 10–16 s; exact tutorial transitions appear at 0.1 s frame sampling |
+| Level 1: 3 + 6 = blank; vertical 6 + blank = 8; middle blank + 8 = blank; lower 8 − blank = 3; vertical blank + 1 = blank | Place the available numbers 2, 5, 6, 9, 10 | The solution is 9, 2, 10, 5, 6. The tray removes used tiles and completed equation cells turn green. | 22–32 s; the layout and initial bank are clear at 24 s |
+| All Level 1 blanks filled | Finish the five crossing equations | Congratulations panel shows a flower/progress reward and a Level 2 button | 33–35 s |
+| Next level selected | Fill a new set of number tiles | The wood palette and board rules persist; later layouts have more crossings and larger values | 36–50 s (Level 2), 54–64 s (Level 3), 69–85 s (Level 4), 88–115 s (Level 5) |
+
+The video’s upper-right clock increments while the official listing says there is no time pressure; it is treated here as an elapsed-time display, not a loss timer. The video shows a wood-texture background, beveled tan number/operator squares, darker brown empty slots, green number tiles, a back button, coin counter, Easy label, pause control, undo, a hint-like magnifier, and a bulb-like tool. The source capture does not make the latter tool’s complete behavior unambiguous; this web version uses candidate notes for that affordance and a reveal hint for the magnifier.
+
+## Music and sound review
+
+- The review AAC decoded to stereo PCM at 22050 Hz. WAV SHA-256: `6d044076a291ad4096c8b454921bedf2a6ce985afe0fc5c35b1b910ff551f2f6`.
+- A 40 ms RMS/spectral audit across 740.946 s found median RMS `0.00212726`, 95th percentile RMS `0.0877386`, and max RMS `0.17554051`. Short peaks recur near visible placements and level transitions, but this third-party capture does not cleanly separate game cues, background music, and the upload mix. A waveform peak alone is not assigned to a specific action.
+- The implementation therefore uses original Web Audio: a quiet, slow pentatonic loop, a short wooden placement tick, a three-note solved-equation chime, a soft hint/undo cue, and a rising completion flourish. Music and effects have separate toggles, AudioContext resumes after a user gesture, and the loop stops while the page is hidden.
+
+## Fidelity decisions and open gaps
+
+- The observed first Easy board, board-cell colors, green number bank, touch/drag input, elapsed clock, undo, hint, settings, level reward, and flower progress are reproduced in HTML/CSS/JavaScript.
+- Procedural puzzles follow crossing row/column equations and integer arithmetic. The checker evaluates multiplication/division before addition/subtraction. The reference app’s original level bank, exact board-generation algorithm, exact hint economy, full collection content, and clean source sound files are not public in the reviewed material, so generated later boards and flower art are approximations.
+- The reference app has a fuller level map, character/profile decorations, daily quest rewards, and likely more collection/event screens than this first playable web slice. Only the central level/daily/endless loop and a compact flower collection panel are included under the per-game time cap.

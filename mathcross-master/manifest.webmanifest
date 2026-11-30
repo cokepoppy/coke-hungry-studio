@@ -1,0 +1,12 @@
+{
+  "name": "MathCross Master!",
+  "short_name": "MathCross",
+  "description": "Warm cross-math puzzles for your daily break.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#d9a66f",
+  "theme_color": "#d9a66f",
+  "icons": [{ "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
