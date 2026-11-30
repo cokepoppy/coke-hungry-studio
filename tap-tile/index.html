@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#2794ef">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="A sunny harbor tile puzzle. Tap three matching tiles to clear them.">
+    <title>Tap Tile! — Triple Match, Pure Zen</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="game-shell" id="gameShell">
+      <svg class="harbor-art" viewBox="0 0 430 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#267ee7"/><stop offset=".52" stop-color="#59bcf7"/><stop offset=".72" stop-color="#b4eaff"/><stop offset="1" stop-color="#42b7e5"/></linearGradient>
+          <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#34b7d9"/><stop offset=".5" stop-color="#1c94ce"/><stop offset="1" stop-color="#1473ba"/></linearGradient>
+          <linearGradient id="sand" x2="0" y2="1"><stop stop-color="#f3dc9d"/><stop offset="1" stop-color="#d9ba72"/></linearGradient>
+          <filter id="soft"><feGaussianBlur stdDeviation="12"/></filter>
+        </defs>
+        <rect width="430" height="900" fill="url(#sky)"/>
+        <g fill="#eefaff" opacity=".77" filter="url(#soft)"><ellipse cx="58" cy="128" rx="82" ry="26"/><ellipse cx="339" cy="180" rx="104" ry="33"/><ellipse cx="225" cy="94" rx="52" ry="20"/></g>
+        <g fill="#fff" opacity=".78"><ellipse cx="55" cy="129" rx="54" ry="12"/><ellipse cx="91" cy="125" rx="32" ry="17"/><ellipse cx="337" cy="177" rx="67" ry="15"/><ellipse cx="376" cy="172" rx="36" ry="20"/><ellipse cx="224" cy="97" rx="37" ry="10"/></g>
+        <path d="M0 366 Q105 328 216 359 T430 349 V505 H0Z" fill="#afd0df" opacity=".68"/>
+        <g fill="#eff5ed" opacity=".9">
+          <path d="M3 382h35v92H3zM41 355h22v119H41zM70 370h42v104H70zM117 346h28v128h-28zM151 373h43v101h-43zM198 358h33v116h-33zM236 367h48v107h-48zM288 345h30v129h-30zM322 372h42v102h-42zM368 350h25v124h-25zM397 377h33v97h-33z"/>
+          <path d="M0 404h430v5H0zM0 434h430v4H0z" opacity=".6"/>
+        </g>
+        <g fill="#c0d9e3" opacity=".9"><path d="M12 389h5v10h-5zM29 410h4v12h-4zM52 372h4v11h-4zM83 388h6v12h-6zM125 360h6v11h-6zM169 386h6v12h-6zM210 371h5v12h-5zM252 381h7v13h-7zM298 358h5v12h-5zM338 386h6v12h-6zM377 363h6v11h-6zM409 387h7v12h-7z"/></g>
+        <path d="M0 464q90-22 172 2t258-5v76H0z" fill="#769cb2" opacity=".9"/>
+        <g fill="#fff8eb" stroke="#f1f6f7" stroke-width="5" stroke-linejoin="round">
+          <path d="M235 450q38-18 76 0l-35 47h-8z"/><path d="M270 450q34-28 69 0l-34 47h-8z"/><path d="M304 450q35-20 67 0l-34 47h-8z"/>
+          <path d="M245 497h130l-20 11h-92z" fill="#d7edf4"/>
+        </g>
+        <path d="M0 515q60-14 120 0t120 0t120 0t120 0v385H0z" fill="url(#sea)"/>
+        <g fill="none" stroke="#a8f0f2" stroke-width="3" opacity=".42"><path d="M-20 556q70-15 140 0t140 0t190 0M-10 603q50-11 100 0t100 0t120 0t140 0M-20 669q80-14 160 0t160 0t150 0M-10 754q58-12 116 0t116 0t116 0t116 0M-20 824q71-13 142 0t142 0t142 0"/></g>
+        <path d="M0 800q75-54 147-10t137-17q58-27 146-2v129H0z" fill="url(#sand)"/>
+        <g fill="#4ca85a"><circle cx="28" cy="791" r="27"/><circle cx="57" cy="789" r="22"/><circle cx="392" cy="774" r="31"/><circle cx="361" cy="781" r="23"/></g>
+        <g fill="#8d613d"><path d="M39 790h8v35h-8zM386 775h9v48h-9z"/></g>
+        <g fill="#e9cf8a" opacity=".9"><path d="M0 836q50-8 97 1t95 0v63H0zM282 823q80-11 148 2v75H282z"/></g>
+      </svg>
+
+      <header class="hud">
+        <button class="level-back" id="restartButton" type="button" aria-label="Restart level">‹</button>
+        <div class="level-title">Level <strong id="levelValue">1</strong></div>
+        <button class="level-help" id="helpButton" type="button" aria-label="How to play">?</button>
+      </header>
+
+      <section class="tray-wrap" aria-label="Seven tile tray">
+        <div class="tray" id="tray" role="list" aria-label="Collected tiles"></div>
+        <div class="tray-warning" id="trayWarning" aria-live="polite">Careful!</div>
+      </section>
+
+      <section class="board-stage" id="boardStage" aria-label="Tile board">
+        <div class="board" id="board"></div>
+        <div class="toast" id="toast" aria-live="polite"></div>
+        <div class="particle-layer" id="particleLayer" aria-hidden="true"></div>
+      </section>
+
+      <footer class="controls" aria-label="Game tools">
+        <button class="tool-button" id="undoButton" type="button" aria-label="Undo last tile"><span class="tool-icon">↶</span><b class="tool-count" id="undoCount">1</b></button>
+        <button class="tool-button" id="hintButton" type="button" aria-label="Hint"><span class="tool-icon">💡</span><b class="tool-count" id="hintCount">1</b></button>
+        <button class="tool-button" id="shuffleButton" type="button" aria-label="Shuffle tiles"><span class="tool-icon">⟳</span><b class="tool-count" id="shuffleCount">1</b></button>
+        <button class="tool-button settings-tool" id="settingsButton" type="button" aria-label="Settings"><span class="tool-icon">⚙</span></button>
+      </footer>
+
+      <div class="modal-layer" id="modalLayer" hidden>
+        <section class="modal-card" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winTitle" hidden>
+          <div class="koala" aria-hidden="true">🐨</div><span class="ribbon">INSIGHTFUL</span>
+          <h1 id="winTitle">Brilliant!</h1><p>You surpassed <b>96%</b> of players!</p>
+          <div class="chest-progress"><span>🎁</span><i><b></b></i><small>LEVEL CHEST</small></div>
+          <button class="primary-button" id="nextLevelButton" type="button">Level 2 <span>›</span></button>
+        </section>
+        <section class="modal-card" id="failModal" role="dialog" aria-modal="true" aria-labelledby="failTitle" hidden>
+          <div class="sad-koala" aria-hidden="true">🐨</div><span class="ribbon ribbon-red">TRAY FULL</span>
+          <h1 id="failTitle">One more move?</h1><p>Clear a triple before the seven slots fill.</p>
+          <button class="primary-button" id="retryButton" type="button">Try Again</button>
+        </section>
+        <section class="modal-card settings-card" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+          <button class="close-button" type="button" data-close aria-label="Close settings">×</button>
+          <span class="ribbon">GAME SETTINGS</span><h1 id="settingsTitle">Take a breath</h1>
+          <button class="setting-row" id="musicToggle" type="button" aria-pressed="true"><span>♫</span><b>Music</b><i>ON</i></button>
+          <button class="setting-row" id="soundToggle" type="button" aria-pressed="true"><span>◖</span><b>Sound effects</b><i>ON</i></button>
+          <button class="primary-button" type="button" data-close>Continue</button>
+        </section>
+        <section class="modal-card help-card" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+          <button class="close-button" type="button" data-close aria-label="Close help">×</button>
+          <span class="ribbon">HOW TO PLAY</span><h1 id="helpTitle">Triple match, pure zen</h1>
+          <div class="how-triple"><span>🍃</span><span>🍃</span><span>🍃</span><b>✦</b></div>
+          <p>Tap any uncovered tile. Collect three matching tiles to clear them. Keep the tray from filling all seven slots, and clear the whole board to move on.</p>
+          <button class="primary-button" type="button" data-close>Got it</button>
+        </section>
+      </div>
+      <div class="screen-flash" id="screenFlash" aria-hidden="true"></div>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>

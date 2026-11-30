@@ -1,0 +1,10 @@
+{
+  "name": "Tap Tile! — Triple Match, Pure Zen",
+  "short_name": "Tap Tile!",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#2b94ed",
+  "theme_color": "#2794ef",
+  "orientation": "portrait",
+  "icons": [{ "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
