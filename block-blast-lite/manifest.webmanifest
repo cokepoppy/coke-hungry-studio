@@ -1,0 +1,19 @@
+{
+  "name": "Block Blast Lite — Classic Puzzle",
+  "short_name": "Block Blast Lite",
+  "description": "A lightweight endless block puzzle for mobile.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#36599a",
+  "theme_color": "#36599a",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

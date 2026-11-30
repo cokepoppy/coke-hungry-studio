@@ -9,7 +9,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | # | Game | Directory | Status |
 |---|---|---|---|
 | 1 | Block Blast! | [block-blast/](block-blast/) | Classic first playable slice |
-| 2 | Block Blast Lite | block-blast-lite/ | Queued |
+| 2 | Block Blast Lite | [block-blast-lite/](block-blast-lite/) | In progress |
 | 3 | Block Journey! | block-journey/ | Queued |
 | 4 | Double Tile! Mahjong Puzzle | double-tile-mahjong/ | Queued |
 | 5 | GOGO! Blast | gogo-blast/ | Queued |
