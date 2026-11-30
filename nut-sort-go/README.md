@@ -1,0 +1,26 @@
+# Nut Sort GO!
+
+A mobile-first, installable web recreation of the core Nut Sort GO loop: move colored nuts between bolts, complete color stacks, earn screws, and restore a cozy room. The board supports touch, pointer, and mouse input.
+
+## Run
+
+Serve this directory as a static site, then open its URL in mobile Chrome. For example, from this directory run `python3 -m http.server 8000` and visit `http://<computer-lan-ip>:8000/` on the phone. The app uses ES modules, local storage, Web Audio, and a service worker.
+
+## Included
+
+- Seeded, solvable level generation with increasing colors, bolt counts, and puzzle length.
+- One-nut moves onto an empty bolt or a bolt topped by the same color; four matching nuts complete a stack.
+- Tutorial, tap and drag controls, undo, hint, extra-bolt booster, restart, and progress persistence.
+- Level-clear reward, screw wallet, and a three-step room-restoration loop.
+- CSS/SVG bolt-and-nut artwork, animated sorting feedback, completion sparkle, vibration, and original procedural Web Audio music/effects.
+
+## References
+
+- [Nut Sort GO! on Google Play](https://play.google.com/store/apps/details?id=com.nebula.nutsort)
+- [HURELAX / Nebula Studio games](https://www.hurelax.com/)
+- [Nut Sort GO! gameplay capture on YouTube](https://www.youtube.com/watch?v=IMDGCcRem4s) — third-party recording by IOSTouchplayHD, used for visual and interaction study.
+- See [reference notes](research/REFERENCE_NOTES.md) for frame timestamps, evidence, hashes, audio analysis, and known limits.
+
+## Fidelity limits
+
+The source video exposes only a short tutorial, early levels, and one room loop. This recreation models the observed rules and progression shape with generated levels; it does not reproduce the original full level catalog, 3D assets, ads, purchases, or complete room catalog. The video audio is a mixed track, so the web music and effects are original synthesized cues with similar light, bright feedback rather than copied recordings.

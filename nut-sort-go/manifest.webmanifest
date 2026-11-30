@@ -1,0 +1,12 @@
+{
+  "name": "Nut Sort GO!",
+  "short_name": "Nut Sort GO",
+  "description": "Sort colorful nuts and restore a cozy room.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10122f",
+  "theme_color": "#111238",
+  "icons": [{ "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

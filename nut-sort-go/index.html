@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+    <meta name="theme-color" content="#111238">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Sort colorful nuts onto bolts, earn screws, and restore a cozy room.">
+    <title>Nut Sort GO!</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="home-screen" id="homeScreen" aria-label="Nut Sort room">
+        <header class="home-hud">
+          <div class="brand-mark" aria-label="Nut Sort GO"><b>NUT</b><strong>SORT</strong><i>GO!</i></div>
+          <div class="screw-wallet"><span class="screw-coin">✿</span><b id="homeScrews">0</b><button id="screwInfo" type="button" aria-label="Screws info">＋</button></div>
+          <button class="settings-icon" id="homeSettings" type="button" aria-label="Settings">⚙</button>
+        </header>
+        <div class="room-nameplate"><span>MY ROOM</span><strong id="roomTitle">Sunlit Lounge</strong><i id="roomStageLabel">RESTORE 0 / 3</i></div>
+        <section class="room-diorama" id="roomDiorama" data-stage="0" aria-label="Room to decorate">
+          <div class="room-glow"></div>
+          <svg class="room-art" viewBox="0 0 360 270" role="img" aria-label="A cozy isometric room">
+            <defs>
+              <linearGradient id="wallLeft" x2="1" y2="1"><stop stop-color="#fff1c9"/><stop offset="1" stop-color="#e8ca8d"/></linearGradient>
+              <linearGradient id="wallRight" x2="0" y2="1"><stop stop-color="#f8dfae"/><stop offset="1" stop-color="#d6ad72"/></linearGradient>
+              <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#f3b45b"/><stop offset="1" stop-color="#cf7d34"/></linearGradient>
+              <linearGradient id="sofa" x2="0" y2="1"><stop stop-color="#55d4cc"/><stop offset="1" stop-color="#129ba5"/></linearGradient>
+              <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".3"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <ellipse cx="182" cy="236" rx="149" ry="22" fill="#186b99" opacity=".23"/>
+            <polygon points="52,53 183,17 307,61 171,105" fill="#fff2d3" stroke="#b98248" stroke-width="3"/>
+            <polygon points="52,53 171,105 171,206 52,147" fill="url(#wallLeft)" stroke="#b98248" stroke-width="3"/>
+            <polygon points="171,105 307,61 307,158 171,206" fill="url(#wallRight)" stroke="#b98248" stroke-width="3"/>
+            <polygon points="52,147 171,206 307,158 194,229" fill="url(#floor)" stroke="#b98248" stroke-width="3"/>
+            <path d="M68 74l91 41M68 93l91 41M68 112l91 41M68 131l91 41" stroke="#d6b276" stroke-width="2" opacity=".45"/>
+            <path d="M183 124l106-35M183 148l106-35M183 173l106-35" stroke="#c59459" stroke-width="2" opacity=".38"/>
+            <g class="window-decor">
+              <polygon points="201,73 277,49 277,107 201,133" fill="#fff7d5" stroke="#9e6734" stroke-width="5"/>
+              <polygon points="207,78 271,58 271,101 207,124" fill="#7de2f4"/>
+              <path d="M239 68v46M207 101l64-20" stroke="#fff1ce" stroke-width="4"/>
+              <path d="M200 73l-12-7v61l12 6M279 49l10 7v53l-10-8" fill="#f5a949" stroke="#aa6d34" stroke-width="3"/>
+            </g>
+            <g class="plant-decor" filter="url(#shadow)">
+              <path d="M80 185v-26m0 12c-17-2-21-12-17-19 12 0 19 7 17 19m1-10c13-14 25-12 28-5-7 12-18 14-28 5m-1-8c-1-14 7-22 15-22 5 11 0 20-15 22" fill="none" stroke="#42aa58" stroke-width="5" stroke-linecap="round"/>
+              <path d="M66 177h29l-4 22H70z" fill="#ee8a39" stroke="#aa5926" stroke-width="3"/>
+              <path d="M67 180h27" stroke="#ffd078" stroke-width="4"/>
+            </g>
+            <g class="rug-decor"><polygon points="105,202 191,173 254,199 169,232" fill="#ef7359" stroke="#fff0c2" stroke-width="3"/><path d="M123 203l61-20m-45 33l61-20m-30 4l42-14" stroke="#ffbd69" stroke-width="3" opacity=".8"/></g>
+            <g class="sofa-decor" filter="url(#shadow)">
+              <polygon points="70,158 109,142 165,166 125,183" fill="#f6cb7e" stroke="#8a5933" stroke-width="3"/>
+              <polygon points="70,158 125,183 125,207 70,181" fill="#159aa1" stroke="#176e78" stroke-width="3"/>
+              <polygon points="125,183 165,166 165,190 125,207" fill="#107e89" stroke="#176e78" stroke-width="3"/>
+              <polygon points="76,148 112,134 159,155 125,171" fill="url(#sofa)" stroke="#167982" stroke-width="3"/>
+              <polygon points="76,148 125,171 125,185 76,163" fill="#36bdb6" stroke="#167982" stroke-width="3"/>
+              <polygon points="128,172 159,158 159,174 128,188" fill="#18a7aa" stroke="#167982" stroke-width="3"/>
+              <path d="M82 184v12m36-2v12m37-29v12" stroke="#80532d" stroke-width="4"/>
+              <path d="M102 150l17 8v15l-17-8z" fill="#f5e7c6" stroke="#c29459" stroke-width="2"/>
+            </g>
+            <g class="table-decor" filter="url(#shadow)">
+              <polygon points="176,186 220,171 259,186 216,203" fill="#b86e35" stroke="#754322" stroke-width="3"/>
+              <polygon points="185,188 216,199 216,215 185,202" fill="#915326"/>
+              <polygon points="250,188 216,202 216,217 250,202" fill="#7b4725"/>
+              <polygon points="192,174 219,165 244,175 217,186" fill="#f4bd66" stroke="#905525" stroke-width="2"/>
+              <path d="M207 171l11 4 10-4" fill="none" stroke="#fff2c8" stroke-width="2"/>
+            </g>
+            <g class="lamp-decor" filter="url(#shadow)">
+              <path d="M273 149v-39" stroke="#896039" stroke-width="4"/>
+              <path d="M258 112l8-18h22l8 18z" fill="#ffd56b" stroke="#9a632f" stroke-width="3"/>
+              <ellipse cx="277" cy="150" rx="12" ry="5" fill="#9d6330"/>
+            </g>
+            <g class="picture-decor"><rect x="82" y="79" width="42" height="32" rx="2" fill="#f7e7bd" stroke="#9e6734" stroke-width="3"/><path d="M88 105l9-13 8 7 7-10 9 16z" fill="#65bc83"/><circle cx="112" cy="87" r="4" fill="#efb548"/></g>
+            <g class="build-sparkle"><path d="M172 38l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff589"/><path d="M305 133l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff589"/></g>
+          </svg>
+          <div class="room-screw-float" id="roomScrewFloat" aria-hidden="true">+12 <span>✿</span></div>
+        </section>
+        <div class="room-caption"><span id="roomHint">A little room to make your own</span><div class="room-progress-dots" id="roomDots"><i class="is-done"></i><i></i><i></i></div></div>
+        <button class="build-button" id="buildButton" type="button">
+          <span class="build-icon">⌁</span><span class="build-copy"><b id="buildLabel">HOLD TO BUILD</b><small id="buildCost">EARN SCREWS IN PUZZLES</small></span><span class="build-progress" id="buildProgress"></span>
+        </button>
+        <div class="home-level-card"><span>YOUR NEXT SORT</span><strong id="homeLevel">LEVEL 1</strong><button id="playButton" type="button"><span>PLAY</span><i>›</i></button></div>
+        <nav class="home-nav" aria-label="Room navigation">
+          <button class="is-active" type="button" aria-label="Room">⌂</button><button id="roomsButton" type="button" aria-label="Rooms">▦</button><button id="homeSettingsNav" type="button" aria-label="Settings">⚙</button>
+        </nav>
+      </section>
+
+      <section class="game-screen" id="gameScreen" hidden aria-label="Nut sorting puzzle">
+        <header class="game-hud">
+          <button class="hud-circle" id="restartButton" type="button" aria-label="Restart level">↶</button>
+          <div class="level-block"><strong id="levelTitle">LEVEL 1</strong><span class="sort-progress"><i id="progressNut">✿</i><b id="progressCount">0 / 2</b></span></div>
+          <button class="hud-circle" id="gameSettings" type="button" aria-label="Settings">⚙</button>
+        </header>
+        <section class="sort-stage" aria-label="Bolts and nuts">
+          <div class="bolt-field" id="boltField" aria-label="Sort the nuts"></div>
+          <div class="move-callout" id="moveCallout" role="status" aria-live="polite"></div>
+        </section>
+        <footer class="sort-tools" aria-label="Sorting tools">
+          <button class="hex-tool" id="undoButton" type="button" aria-label="Undo move"><span>↶</span><small>UNDO</small></button>
+          <button class="hex-tool" id="hintButton" type="button" aria-label="Show a useful move"><span>♧</span><small>HINT</small></button>
+          <button class="hex-tool" id="addBoltButton" type="button" aria-label="Add an empty bolt"><span class="bolt-plus-icon">＋</span><small>ADD BOLT</small></button>
+        </footer>
+        <div class="nut-ghost" id="nutGhost" aria-hidden="true"></div>
+      </section>
+
+      <div class="modal-layer" id="modalLayer" aria-hidden="true" hidden>
+        <section class="dialog-card tutorial-card" id="tutorialModal" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" hidden>
+          <button class="modal-close" type="button" data-close aria-label="Close tutorial">×</button>
+          <div class="dialog-kicker">SORTING BASICS</div><h1 id="tutorialTitle">One nut at a time</h1>
+          <div class="tutorial-bolts" aria-hidden="true"><span class="mini-bolt"><i class="red"></i><i class="red"></i></span><span class="mini-bolt"><i class="yellow"></i></span><span class="mini-bolt"></span></div>
+          <p>Tap the top nut, then tap another bolt. You can also drag it. A nut can only sit on the same color or on an empty bolt.</p>
+          <p class="tutorial-subcopy">Sort every color into a full bolt. Earn screws to restore your room.</p>
+          <button class="blue-button full-width" id="tutorialContinue" type="button">LET'S SORT</button>
+        </section>
+        <section class="dialog-card settings-card" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+          <button class="modal-close" type="button" data-close aria-label="Close settings">×</button>
+          <div class="dialog-kicker">SETTINGS</div><h1 id="settingsTitle">Game settings</h1>
+          <button class="setting-row" id="musicToggle" type="button" aria-pressed="true"><span>♫ Music</span><b>ON</b></button>
+          <button class="setting-row" id="effectsToggle" type="button" aria-pressed="true"><span>♪ Sound effects</span><b>ON</b></button>
+          <button class="setting-row" id="vibrationToggle" type="button" aria-pressed="true"><span>▧ Vibration</span><b>ON</b></button>
+          <button class="blue-button full-width" type="button" data-close>DONE</button>
+        </section>
+        <section class="dialog-card win-card" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winTitle" hidden>
+          <div class="win-confetti" aria-hidden="true">✦　✧　✦</div><div class="dialog-kicker">LEVEL <span id="winLevel">1</span> CLEARED</div>
+          <h1 id="winTitle">WELL DONE</h1><div class="win-board" id="winBoard" aria-hidden="true"></div>
+          <div class="screw-reward"><span>✿</span><b id="rewardValue">+12</b><small>SCREWS</small></div>
+          <button class="blue-button full-width" id="nextButton" type="button">NEXT</button>
+          <button class="text-button" id="winHomeButton" type="button">ROOM</button>
+        </section>
+        <section class="dialog-card room-modal" id="roomModal" role="dialog" aria-modal="true" aria-labelledby="roomModalTitle" hidden>
+          <button class="modal-close" type="button" data-close aria-label="Close room list">×</button>
+          <div class="dialog-kicker">ROOMS</div><h1 id="roomModalTitle">Your cozy spaces</h1>
+          <div class="room-list-row"><span>☼</span><div><b>Sunlit Lounge</b><small id="roomListProgress">Restore 0 / 3</small></div><i>›</i></div>
+          <p>Complete nut sort levels to earn screws and unlock room décor.</p>
+          <button class="blue-button full-width" type="button" data-close>BACK</button>
+        </section>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
