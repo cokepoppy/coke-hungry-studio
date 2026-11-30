@@ -19,7 +19,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 9 | Nut Sort GO! | [nut-sort-go/](nut-sort-go/) | First playable nut-and-bolt sort slice with room building, moves, boosters, and rewards |
 | 10 | Rotate Rings | [rotate-rings/](rotate-rings/) | First playable interlocked-ring slice with drag rotation, release order, score, and clear loop |
 | 11 | Splash Buster — Cannon Smash 3D | [splash-buster/](splash-buster/) | First playable cannon physics slice with trajectory, limited shots, chain collapse, and stars |
-| 12 | Sudoku Blast! — Classic 9×9 Puzzle | sudoku-blast/ | Queued |
+| 12 | Sudoku Blast! — Classic 9×9 Puzzle | [sudoku-blast/](sudoku-blast/) | First playable 9×9 slice with six difficulties, daily puzzles, notes, hints, Killer, and Super variant |
 | 13 | Tap Tile! | tap-tile/ | Queued |
 | 14 | Word Solitaire Go | word-solitaire-go/ | Queued |
 | 15 | Zoodoku! | zoodoku/ | Queued |

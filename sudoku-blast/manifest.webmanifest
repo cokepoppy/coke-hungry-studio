@@ -1,0 +1,14 @@
+{
+  "name": "Sudoku Blast!",
+  "short_name": "Sudoku Blast",
+  "description": "A touch-first Sudoku puzzle with a daily challenge and six levels.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffaf1",
+  "theme_color": "#fffaf1",
+  "icons": [
+    { "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+    <meta name="theme-color" content="#fffaf1">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="description" content="A calm, touch-first Sudoku puzzle with daily challenges and six levels of difficulty.">
+    <title>Sudoku Blast!</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="home-screen" id="homeScreen" aria-label="Sudoku Blast home">
+        <header class="home-topbar">
+          <button class="profile-dot" id="statsButton" type="button" aria-label="View your stats"><span>✦</span></button>
+          <div class="brand-small"><span class="brand-mark">▦</span><b>Sudoku <strong>Blast!</strong></b></div>
+          <button class="icon-button" id="settingsButton" type="button" aria-label="Settings"><span>⚙</span></button>
+        </header>
+
+        <div class="home-content">
+          <div class="welcome-copy">
+            <p class="eyebrow"><i></i> A FRESH PUZZLE IS WAITING</p>
+            <h1>Find your<br><span>clear moment.</span></h1>
+            <p class="welcome-description">A little logic, a little calm.<br>One number at a time.</p>
+          </div>
+
+          <button class="daily-card" id="dailyButton" type="button">
+            <span class="daily-icon" aria-hidden="true"><span>✦</span></span>
+            <span class="daily-copy"><small>DAILY SUDOKU <b id="dailyDate">TODAY</b></small><strong id="dailyStatus">Your daily challenge</strong><span id="streakLabel">Build a streak, one grid at a time</span></span>
+            <span class="daily-arrow" aria-hidden="true">›</span>
+          </button>
+
+          <section class="difficulty-section" aria-label="Choose difficulty">
+            <div class="section-heading"><span>CHOOSE YOUR LEVEL</span><button id="difficultyInfo" type="button" aria-label="Difficulty information">ⓘ</button></div>
+            <div class="difficulty-grid" id="difficultyGrid">
+              <button type="button" class="difficulty-chip is-selected" data-difficulty="0"><strong>Quick</strong><small>Gentle start</small></button>
+              <button type="button" class="difficulty-chip" data-difficulty="1"><strong>Easy</strong><small>Take it slow</small></button>
+              <button type="button" class="difficulty-chip" data-difficulty="2"><strong>Medium</strong><small>Find a rhythm</small></button>
+              <button type="button" class="difficulty-chip" data-difficulty="3"><strong>Hard</strong><small>Stay focused</small></button>
+              <button type="button" class="difficulty-chip" data-difficulty="4"><strong>Expert</strong><small>Think deeper</small></button>
+              <button type="button" class="difficulty-chip" data-difficulty="5"><strong>Master</strong><small>For the bold</small></button>
+            </div>
+          </section>
+
+          <section class="mode-section" aria-label="Choose Sudoku mode">
+            <div class="section-heading"><span>PUZZLE STYLE</span><span class="tiny-note">Switch any time</span></div>
+            <div class="mode-row" id="modeRow">
+              <button type="button" class="mode-choice is-selected" data-mode="classic"><span class="mode-icon classic-icon">▦</span><span><strong>Classic</strong><small>Just the grid</small></span></button>
+              <button type="button" class="mode-choice" data-mode="killer"><span class="mode-icon killer-icon">Σ</span><span><strong>Killer</strong><small>Sum the cages</small></span></button>
+              <button type="button" class="mode-choice" data-mode="super"><span class="mode-icon super-icon">✧</span><span><strong>Super</strong><small>Extra regions</small></span></button>
+            </div>
+          </section>
+
+          <button class="play-button" id="playButton" type="button"><span class="play-glyph" aria-hidden="true">▶</span><span id="playLabel">Start a puzzle</span><span class="play-arrow" aria-hidden="true">›</span></button>
+          <button class="continue-link" id="continueButton" type="button" hidden>Continue your saved game <span>›</span></button>
+          <p class="home-footnote"><span>✦</span> Your progress stays right here on this device.</p>
+        </div>
+      </section>
+
+      <section class="game-screen" id="gameScreen" hidden aria-label="Sudoku puzzle">
+        <header class="game-header">
+          <button class="back-button" id="backButton" type="button" aria-label="Back to home">‹</button>
+          <div class="game-title"><strong id="gameModeTitle">Classic Sudoku</strong><span id="gameLevelTitle">QUICK · PUZZLE 1</span></div>
+          <button class="icon-button game-settings" id="gameSettingsButton" type="button" aria-label="Game settings">⚙</button>
+        </header>
+
+        <div class="game-status-row">
+          <div class="status-pill"><span class="status-sparkle">✦</span><span id="gameDifficultyLabel">Quick</span></div>
+          <div class="timer-pill"><span aria-hidden="true">◷</span><time id="timerValue">00:00</time></div>
+          <div class="mistakes-pill" aria-label="Mistakes"><span aria-hidden="true">♥</span><span id="mistakeValue">0</span><small>/ 3</small></div>
+        </div>
+
+        <div class="board-heading"><span id="boardHint">Tap a cell, then choose a number</span><span class="remaining-label"><b id="filledCount">0</b><i>/ 81</i></span></div>
+        <section class="board-wrap" aria-label="Sudoku board">
+          <div class="sudoku-board" id="sudokuBoard" role="grid" aria-label="Nine by nine Sudoku board"></div>
+          <div class="board-flash" id="boardFlash" aria-hidden="true"></div>
+        </section>
+
+        <div class="tool-row" aria-label="Puzzle tools">
+          <button class="tool-button" id="undoButton" type="button" aria-label="Undo last move"><span class="tool-icon">↶</span><small>Undo</small></button>
+          <button class="tool-button" id="eraseButton" type="button" aria-label="Erase selected cell"><span class="tool-icon erase-icon">⌫</span><small>Erase</small></button>
+          <button class="tool-button notes-button" id="notesButton" type="button" aria-pressed="false" aria-label="Toggle pencil notes"><span class="tool-icon">✎</span><small>Notes</small></button>
+          <button class="tool-button hint-button" id="hintButton" type="button" aria-label="Use a hint"><span class="tool-icon">✦</span><small>Hint <b id="hintCount">3</b></small></button>
+        </div>
+
+        <div class="number-pad" id="numberPad" aria-label="Number pad"></div>
+        <p class="game-footnote" id="gameFootnote">Rows, columns and boxes each need 1–9.</p>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="modal-layer" id="modalLayer" aria-hidden="true" hidden>
+        <section class="dialog-card settings-dialog" id="settingsDialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+          <button class="modal-close" type="button" data-close aria-label="Close settings">×</button>
+          <div class="dialog-kicker">YOUR COMFORT</div><h2 id="settingsTitle">Make it yours</h2>
+          <button class="setting-row" id="musicToggle" type="button" aria-pressed="true"><span><i>♫</i> Music</span><b>ON</b></button>
+          <button class="setting-row" id="effectsToggle" type="button" aria-pressed="true"><span><i>♪</i> Sound effects</span><b>ON</b></button>
+          <button class="setting-row" id="autoNotesToggle" type="button" aria-pressed="true"><span><i>✎</i> Clear notes as you fill</span><b>ON</b></button>
+          <button class="green-button full-width" type="button" data-close>Done</button>
+          <p class="dialog-note">Original sounds composed for this web version.</p>
+        </section>
+
+        <section class="dialog-card stats-dialog" id="statsDialog" role="dialog" aria-modal="true" aria-labelledby="statsTitle" hidden>
+          <button class="modal-close" type="button" data-close aria-label="Close statistics">×</button>
+          <div class="dialog-kicker">YOUR LITTLE WINS</div><h2 id="statsTitle">Sudoku stats</h2>
+          <div class="stats-grid"><div><b id="statSolved">0</b><span>PUZZLES SOLVED</span></div><div><b id="statStreak">0</b><span>DAY STREAK</span></div><div><b id="statBest">—</b><span>BEST TIME</span></div><div><b id="statHints">0</b><span>HINTS USED</span></div></div>
+          <button class="green-button full-width" type="button" data-close>Lovely</button>
+        </section>
+
+        <section class="dialog-card result-dialog" id="resultDialog" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+          <div class="result-stars" aria-hidden="true">✦　✧　✦</div>
+          <div class="dialog-kicker" id="resultKicker">PUZZLE COMPLETE</div><h2 id="resultTitle">Beautifully done!</h2>
+          <p class="result-copy" id="resultCopy">Every number found its place.</p>
+          <div class="result-time"><span>YOUR TIME</span><b id="resultTime">00:00</b></div>
+          <button class="green-button full-width" id="nextPuzzleButton" type="button">Next puzzle</button>
+          <button class="text-button" id="resultHomeButton" type="button">Back to home</button>
+        </section>
+
+        <section class="dialog-card info-dialog" id="infoDialog" role="dialog" aria-modal="true" aria-labelledby="infoTitle" hidden>
+          <button class="modal-close" type="button" data-close aria-label="Close information">×</button>
+          <div class="dialog-kicker">A NOTE ON DIFFICULTY</div><h2 id="infoTitle">Take it at your pace</h2>
+          <p>Quick through Master bring fewer clues and more deduction. Every board has a single solution. You can make mistakes, erase a number, add pencil notes, or use a hint whenever you need a nudge.</p>
+          <button class="green-button full-width" type="button" data-close>Got it</button>
+        </section>
+      </div>
+    </main>
+    <script src="./audio.js"></script>
+    <script src="./game.js"></script>
+  </body>
+</html>
