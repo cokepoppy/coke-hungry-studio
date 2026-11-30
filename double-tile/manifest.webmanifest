@@ -1,0 +1,19 @@
+{
+  "name": "Double Tile! — Mahjong Puzzle",
+  "short_name": "Double Tile!",
+  "description": "A layered tile matching puzzle for mobile.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#a45c31",
+  "theme_color": "#b76b35",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

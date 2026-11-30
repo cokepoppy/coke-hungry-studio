@@ -1,0 +1,26 @@
+# Double Tile! — Mahjong Puzzle
+
+Mobile-first web recreation of a layered pair-matching tile puzzle, tuned for portrait Chrome.
+
+## Run
+
+From the repository root:
+
+~~~sh
+python3 -m http.server 4173
+~~~
+
+Open http://localhost:4173/double-tile/ in mobile Chrome. The page is designed to work offline after its first successful load.
+
+## Gameplay slice
+
+- Tap two identical exposed tiles to clear the pair. Upper tiles cover the tiles below them; matching them reveals the lower layer.
+- Progress through authored first levels and generated later boards. Local progress, score record, coins, boosters, and audio settings persist in the browser.
+- Hint points to an available pair. Shuffle creates new pairs and guarantees an exposed match.
+- Pair clears use a short lift, flash, and burst animation with score, combo, vibration, and original synthesized audio feedback.
+
+The store listing confirms pair matching, level progression, and Hint/Shuffle boosters; the tutorial footage demonstrates that upper tiles unlock lower ones. Exact level data and special-tile logic are not published. This slice models the demonstrated layer rule with original representative layouts; it does not claim to reproduce the hundreds of original levels exactly.
+
+## Research
+
+See [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for first-party references, sampled video timestamps, SHA-256 records, gameplay observations, audio limits, and the two-day scope boundary.
