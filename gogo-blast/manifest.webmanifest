@@ -1,0 +1,19 @@
+{
+  "name": "GOGO! Blast — Arrow Puzzle",
+  "short_name": "GOGO! Blast",
+  "description": "A relaxing arrow escape puzzle for mobile.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f6fc",
+  "theme_color": "#f2f6fc",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

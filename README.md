@@ -12,7 +12,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 2 | Block Blast Lite | [block-blast-lite/](block-blast-lite/) | Classic with Beta skin; first playable slice |
 | 3 | Block Journey! | [block-journey/](block-journey/) | Classic and inferred Journey; first playable slice |
 | 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | First playable layered-pair slice |
-| 5 | GOGO! Blast | gogo-blast/ | Queued |
+| 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | First playable arrow-path slice; Play publisher is Nebula Studio |
 | 6 | Mahjong Blast — Wonders Solitaire | mahjong-blast-wonders/ | Queued |
 | 7 | Match Out! — Triple 3D Puzzle | match-out/ | Queued |
 | 8 | MathCross Master! | mathcross-master/ | Queued |
