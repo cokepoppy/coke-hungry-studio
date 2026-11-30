@@ -14,7 +14,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | First playable layered-pair slice |
 | 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | First playable arrow-path slice; Play publisher is Nebula Studio |
 | 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | First playable layered Mahjong solitaire slice; current Play publisher is Nebula Studio |
-| 7 | Match Out! — Triple 3D Puzzle | match-out/ | Queued |
+| 7 | Match Out! — Triple 3D Puzzle | [match-out/](match-out/) | First playable triple-object slice with timer, goals, tray, boosters, and result loop |
 | 8 | MathCross Master! | mathcross-master/ | Queued |
 | 9 | Nut Sort GO! | nut-sort-go/ | Queued |
 | 10 | Rotate Rings | rotate-rings/ | Queued |

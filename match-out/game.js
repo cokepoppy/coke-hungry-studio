@@ -1,0 +1,536 @@
+import { MatchOutAudio } from './audio.js';
+
+const STORAGE_KEY = 'coke-hungry-match-out-v1';
+const ITEM_TYPES = [
+  { id: 'strawberry', label: 'Strawberry', emoji: '🍓' }, { id: 'avocado', label: 'Avocado', emoji: '🥑' },
+  { id: 'robot', label: 'Robot', emoji: '🤖' }, { id: 'bear', label: 'Teddy Bear', emoji: '🧸' },
+  { id: 'corn', label: 'Corn', emoji: '🌽' }, { id: 'carrot', label: 'Carrot', emoji: '🥕' },
+  { id: 'pineapple', label: 'Pineapple', emoji: '🍍' }, { id: 'banana', label: 'Banana', emoji: '🍌' },
+  { id: 'grape', label: 'Grapes', emoji: '🍇' }, { id: 'apple', label: 'Apple', emoji: '🍎' },
+  { id: 'orange', label: 'Orange', emoji: '🍊' }, { id: 'pear', label: 'Pear', emoji: '🍐' },
+  { id: 'bread', label: 'Bread', emoji: '🍞' }, { id: 'donut', label: 'Donut', emoji: '🍩' },
+  { id: 'cake', label: 'Cake', emoji: '🍰' }, { id: 'burger', label: 'Burger', emoji: '🍔' },
+  { id: 'duck', label: 'Duck', emoji: '🦆' }, { id: 'car', label: 'Toy Car', emoji: '🚗' },
+  { id: 'gift', label: 'Gift', emoji: '🎁' }, { id: 'ball', label: 'Ball', emoji: '⚽' },
+  { id: 'cupcake', label: 'Cupcake', emoji: '🧁' }, { id: 'cookie', label: 'Cookie', emoji: '🍪' }
+];
+const TYPE_BY_ID = Object.fromEntries(ITEM_TYPES.map((type) => [type.id, type]));
+
+const ui = {
+  home: document.getElementById('homeScreen'), game: document.getElementById('gameScreen'),
+  homeLevel: document.getElementById('homeLevelValue'), coins: document.getElementById('coinValue'),
+  play: document.getElementById('playButton'), homeSettings: document.getElementById('homeSettingsButton'), settingsButton: document.getElementById('settingsButton'),
+  level: document.getElementById('levelValue'), timer: document.getElementById('timerValue'), timerPill: document.getElementById('timerPill'),
+  goals: document.getElementById('goalRow'), bar: document.getElementById('collectionBar'), stage: document.getElementById('boardStage'), pile: document.getElementById('objectPile'),
+  combo: document.getElementById('comboBanner'), floatLayer: document.getElementById('floatLayer'), boosters: document.getElementById('boosters'), toast: document.getElementById('toast'),
+  modalLayer: document.getElementById('modalLayer'), tutorial: document.getElementById('tutorialModal'), tutorialContinue: document.getElementById('tutorialContinue'),
+  settings: document.getElementById('settingsModal'), result: document.getElementById('resultModal'), fail: document.getElementById('failModal'),
+  musicToggle: document.getElementById('musicToggle'), soundToggle: document.getElementById('soundToggle'), vibrationToggle: document.getElementById('vibrationToggle'),
+  homeFromSettings: document.getElementById('homeFromSettings'), resultTime: document.getElementById('resultTime'), stars: document.getElementById('starRow'),
+  resultContinue: document.getElementById('resultContinue'), retry: document.getElementById('retryButton'), failHome: document.getElementById('failHomeButton'),
+  hintCount: document.getElementById('hintCount'), gloveCount: document.getElementById('gloveCount'), shuffleCount: document.getElementById('shuffleCount'), timeCount: document.getElementById('timeCount'),
+  gloveLabel: document.getElementById('gloveLabel'), shuffleLabel: document.getElementById('shuffleLabel'), timeLabel: document.getElementById('timeLabel')
+};
+
+const audio = new MatchOutAudio();
+const state = {
+  level: 1, coins: 100, objects: [], goals: [], tray: [], matched: 0, combo: 0, lastMatchAt: 0,
+  timeLeft: 300, timerId: 0, timePaused: false, processing: false, tileWidth: 0, shape: null,
+  hintCount: 3, gloveCount: 3, shuffleCount: 3, timeCount: 3,
+  music: true, sound: true, vibration: false, tutorialSeen: false, highlighted: [], hintTimer: 0, toastTimer: 0
+};
+
+function type(id) { return TYPE_BY_ID[id]; }
+function shuffle(items) {
+  for (let index = items.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(Math.random() * (index + 1));
+    [items[index], items[swap]] = [items[swap], items[index]];
+  }
+  return items;
+}
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    state.level = Number.isFinite(saved.level) ? Math.max(1, Math.floor(saved.level)) : 1;
+    state.coins = Number.isFinite(saved.coins) ? Math.max(0, Math.floor(saved.coins)) : 100;
+    for (const key of ['hintCount', 'gloveCount', 'shuffleCount', 'timeCount']) {
+      if (Number.isFinite(saved[key])) state[key] = Math.max(0, Math.min(5, Math.floor(saved[key])));
+    }
+    state.music = saved.music !== false;
+    state.sound = saved.sound !== false;
+    state.vibration = saved.vibration === true;
+    state.tutorialSeen = saved.tutorialSeen === true;
+  } catch (error) {}
+  audio.setMusicEnabled(state.music);
+  audio.setEffectsEnabled(state.sound);
+  ui.musicToggle.setAttribute('aria-pressed', String(state.music));
+  ui.soundToggle.setAttribute('aria-pressed', String(state.sound));
+  ui.vibrationToggle.setAttribute('aria-pressed', String(state.vibration));
+  ui.musicToggle.classList.toggle('is-off', !state.music);
+  ui.soundToggle.classList.toggle('is-off', !state.sound);
+  ui.vibrationToggle.classList.toggle('is-off', !state.vibration);
+  updateHome();
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      level: state.level, coins: state.coins, hintCount: state.hintCount, gloveCount: state.gloveCount,
+      shuffleCount: state.shuffleCount, timeCount: state.timeCount, music: state.music, sound: state.sound,
+      vibration: state.vibration, tutorialSeen: state.tutorialSeen
+    }));
+  } catch (error) {}
+}
+
+function updateHome() {
+  ui.homeLevel.textContent = String(state.level);
+  ui.coins.textContent = String(state.coins);
+}
+
+function levelGoals(level) {
+  if (level === 1) return [{ id: 'strawberry', remaining: 3 }, { id: 'avocado', remaining: 3 }, { id: 'robot', remaining: 3 }];
+  if (level === 2) return [{ id: 'bear', remaining: 18 }];
+  if (level === 3) return [{ id: 'grape', remaining: 12 }, { id: 'banana', remaining: 12 }, { id: 'duck', remaining: 6 }];
+  if (level === 4) return [{ id: 'donut', remaining: 12 }, { id: 'pineapple', remaining: 9 }, { id: 'apple', remaining: 6 }];
+  const candidates = shuffle(ITEM_TYPES.map((item) => item.id));
+  return [{ id: candidates[0], remaining: 12 }, { id: candidates[1], remaining: 9 }, { id: candidates[2], remaining: 6 }];
+}
+
+function boardShape(level) {
+  if (level === 1) return { rows: 3, cols: 3, layers: [{ rows: 3, cols: 3, row: 0, col: 0, layer: 0 }] };
+  return { rows: 6, cols: 7, layers: [{ rows: 6, cols: 7, row: 0, col: 0, layer: 0 }, { rows: 3, cols: 7, row: 1, col: 0, layer: 1 }] };
+}
+
+function createCells(shape) {
+  const cells = [];
+  for (const layer of [...shape.layers].reverse()) {
+    for (let row = 0; row < layer.rows; row += 1) {
+      for (let col = 0; col < layer.cols; col += 1) {
+        cells.push({ row: row + layer.row, col: col + layer.col, layer: layer.layer });
+      }
+    }
+  }
+  return cells;
+}
+
+function createPieces(goals, total) {
+  const goalIds = new Set(goals.map((goal) => goal.id));
+  const groups = [];
+  for (const goal of goals) {
+    for (let count = 0; count < goal.remaining; count += 3) groups.push([goal.id, goal.id, goal.id]);
+  }
+  const fillers = ITEM_TYPES.map((item) => item.id).filter((id) => !goalIds.has(id));
+  const fillerGroups = (total - groups.length * 3) / 3;
+  for (let index = 0; index < fillerGroups; index += 1) {
+    const id = fillers[index % fillers.length];
+    groups.push([id, id, id]);
+  }
+  const leading = groups.slice(0, 2).flat();
+  const remainder = shuffle(groups.slice(2).flat());
+  return [...leading, ...remainder];
+}
+
+function beginLevel() {
+  closeModal();
+  stopTimer();
+  state.processing = false;
+  state.timePaused = false;
+  state.tray = [];
+  state.matched = 0;
+  state.combo = 0;
+  state.lastMatchAt = 0;
+  state.timeLeft = 300;
+  state.highlighted = [];
+  state.goals = levelGoals(state.level);
+  state.shape = boardShape(state.level);
+  let cells = createCells(state.shape);
+  if (state.level > 1) {
+    const surface = shuffle(cells.filter((cell) => cell.layer === 1));
+    cells = [...surface, ...cells.filter((cell) => cell.layer !== 1)];
+  }
+  const pieces = createPieces(state.goals, cells.length);
+  state.objects = cells.map((cell, index) => ({
+    id: index, ...cell, typeId: pieces[index], taken: false, gone: false,
+    tilt: Math.round((Math.random() - .5) * 14)
+  }));
+  ui.home.hidden = true;
+  ui.game.hidden = false;
+  updateHUD();
+  renderGoals();
+  renderTray();
+  renderBoard();
+  audio.unlock();
+  audio.startMusic();
+  startTimer();
+  if (state.level === 1 && !state.tutorialSeen) showModal(ui.tutorial, false);
+  saveState();
+}
+
+function updateHUD() {
+  ui.level.textContent = String(state.level);
+  ui.hintCount.textContent = String(state.hintCount);
+  ui.gloveCount.textContent = String(state.gloveCount);
+  ui.shuffleCount.textContent = String(state.shuffleCount);
+  ui.timeCount.textContent = String(state.timeCount);
+  updateBoosters();
+  updateTimerText();
+}
+
+function updateBoosters() {
+  const unlockedAt = { hint: 3, glove: 4, shuffle: 6, time: 9 };
+  for (const button of ui.boosters.querySelectorAll('[data-booster]')) {
+    const kind = button.dataset.booster;
+    const locked = state.level < unlockedAt[kind];
+    button.classList.toggle('is-locked', locked);
+    if (locked) {
+      button.querySelector('.booster-icon').textContent = '♙';
+      button.querySelector('small').textContent = `Lv.${unlockedAt[kind]}`;
+    } else {
+      const icon = { hint: '🔍', glove: '🧤', shuffle: '↻', time: '⏱' }[kind];
+      button.querySelector('.booster-icon').textContent = icon;
+      button.querySelector('small').textContent = { hint: 'Hint', glove: 'Glove', shuffle: 'Shuffle', time: '+20s' }[kind];
+    }
+  }
+}
+
+function renderGoals() {
+  ui.goals.replaceChildren();
+  for (const goal of state.goals) {
+    const chip = document.createElement('div');
+    chip.className = `goal-chip${goal.remaining === 0 ? ' is-done' : ''}`;
+    chip.setAttribute('aria-label', `${type(goal.id).label}: ${goal.remaining} left`);
+    chip.innerHTML = `<span class="goal-emoji">${type(goal.id).emoji}</span><b class="goal-count">${goal.remaining}</b>`;
+    ui.goals.appendChild(chip);
+  }
+}
+
+function isCovered(object) {
+  return state.objects.some((other) => !other.gone && !other.taken && other.layer > object.layer && Math.abs(other.row - object.row) < .86 && Math.abs(other.col - object.col) < .86);
+}
+
+function isAvailable(object) { return !object.gone && !object.taken && !isCovered(object); }
+
+function renderBoard() {
+  if (ui.game.hidden || !state.shape) return;
+  const rect = ui.stage.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const maxLayer = Math.max(...state.shape.layers.map((layer) => layer.layer));
+  const tileWidth = Math.min(48, (rect.width - 30 - maxLayer * 5) / state.shape.cols, (rect.height - 28 - maxLayer * 6) / (state.shape.rows * .98));
+  const stepX = tileWidth * 1.03;
+  const stepY = tileWidth * .96;
+  state.tileWidth = tileWidth;
+  const width = (state.shape.cols - 1) * stepX + tileWidth + maxLayer * 5;
+  const height = (state.shape.rows - 1) * stepY + tileWidth + maxLayer * 6;
+  ui.pile.style.width = `${width}px`;
+  ui.pile.style.height = `${height}px`;
+  ui.pile.replaceChildren();
+  const shown = state.objects.filter((object) => !object.gone);
+  for (const object of shown) {
+    const available = isAvailable(object);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `object-item${available ? ' is-available' : ' is-covered'}${state.highlighted.includes(object.id) ? ' is-hinted' : ''}${object.id === state.pickingId ? ' is-picked' : ''}`;
+    button.setAttribute('aria-label', `${type(object.typeId).label}${available ? ', available' : ', covered'}`);
+    button.dataset.objectId = String(object.id);
+    button.style.width = `${tileWidth}px`;
+    button.style.height = `${tileWidth}px`;
+    button.style.left = `${object.col * stepX + object.layer * 5}px`;
+    button.style.top = `${object.row * stepY - object.layer * 6}px`;
+    button.style.zIndex = String(object.layer * 1000 + object.row * 20 + object.col);
+    button.style.setProperty('--tilt', `${object.tilt}deg`);
+    const emoji = document.createElement('span');
+    emoji.className = 'object-emoji';
+    emoji.textContent = type(object.typeId).emoji;
+    button.appendChild(emoji);
+    button.addEventListener('click', () => pickObject(object.id));
+    ui.pile.appendChild(button);
+  }
+}
+
+function renderTray() {
+  ui.bar.replaceChildren();
+  for (let index = 0; index < 7; index += 1) {
+    const slot = document.createElement('div');
+    slot.className = `collection-slot${state.tray[index] ? ' has-item' : ''}`;
+    slot.setAttribute('role', 'listitem');
+    if (state.tray[index]) {
+      const item = document.createElement('span');
+      item.className = `slot-emoji${state.clearingIds?.includes(state.tray[index].id) ? ' is-clearing' : ''}`;
+      item.textContent = type(state.tray[index].typeId).emoji;
+      slot.appendChild(item);
+    }
+    ui.bar.appendChild(slot);
+  }
+}
+
+function pickObject(id) {
+  if (state.processing || state.timePaused) return;
+  const object = state.objects.find((item) => item.id === id);
+  if (!object || object.gone || object.taken) return;
+  if (!isAvailable(object)) {
+    showToast('Clear the items on top first.');
+    audio.playBlocked();
+    if (state.vibration && navigator.vibrate) navigator.vibrate(14);
+    return;
+  }
+  object.taken = true;
+  state.pickingId = object.id;
+  state.tray.push({ id: object.id, typeId: object.typeId });
+  audio.playPick();
+  if (state.vibration && navigator.vibrate) navigator.vibrate(8);
+  renderBoard();
+  renderTray();
+  window.setTimeout(() => {
+    object.gone = true;
+    if (state.pickingId === object.id) state.pickingId = -1;
+    renderBoard();
+  }, 280);
+
+  const matchingItems = state.tray.filter((item) => item.typeId === object.typeId);
+  if (matchingItems.length >= 3) {
+    completeTriple(matchingItems.slice(0, 3));
+  } else if (state.tray.length >= 7) {
+    window.setTimeout(() => showFail('The bar is full'), 300);
+  }
+}
+
+function completeTriple(triple) {
+  state.processing = true;
+  state.clearingIds = triple.map((item) => item.id);
+  const now = performance.now();
+  state.combo = now - state.lastMatchAt < 3100 ? state.combo + 1 : 1;
+  state.lastMatchAt = now;
+  const points = 60 + Math.max(0, state.combo - 1) * 25;
+  audio.playTriple(state.combo);
+  if (state.vibration && navigator.vibrate) navigator.vibrate(state.combo > 1 ? [10,18,10] : 16);
+  renderTray();
+  if (state.combo >= 2) showCombo();
+  showScore(points);
+  if (state.combo >= 2) burstSparks();
+  window.setTimeout(() => {
+    const clearedType = triple[0].typeId;
+    const clearedIds = new Set(triple.map((item) => item.id));
+    state.tray = state.tray.filter((item) => !clearedIds.has(item.id));
+    state.clearingIds = [];
+    state.matched += 1;
+    state.goals.forEach((goal) => {
+      if (goal.id === clearedType) goal.remaining = Math.max(0, goal.remaining - 3);
+    });
+    state.coins += state.goals.some((goal) => goal.id === clearedType) ? 1 : 0;
+    renderGoals();
+    renderTray();
+    updateHome();
+    saveState();
+    state.processing = false;
+    if (state.goals.every((goal) => goal.remaining === 0)) {
+      window.setTimeout(showWin, 260);
+    }
+  }, 350);
+}
+
+function showScore(points) {
+  const score = document.createElement('span');
+  score.className = 'float-score';
+  score.textContent = `+${points}`;
+  score.style.left = `${38 + Math.random() * 24}%`;
+  score.style.top = `${43 + Math.random() * 12}%`;
+  ui.floatLayer.appendChild(score);
+  window.setTimeout(() => score.remove(), 800);
+}
+
+function showCombo() {
+  ui.combo.textContent = state.combo >= 2 ? `Combo ${state.combo}` : 'Triple!';
+  ui.combo.classList.remove('show');
+  void ui.combo.offsetWidth;
+  ui.combo.classList.add('show');
+  window.setTimeout(() => ui.combo.classList.remove('show'), 900);
+}
+
+function burstSparks() {
+  const colors = ['#ffe66b', '#f88bd5', '#83ddff', '#c1ff88'];
+  for (let index = 0; index < 18; index += 1) {
+    const spark = document.createElement('i');
+    spark.className = 'spark';
+    spark.style.left = `${18 + Math.random() * 64}%`;
+    spark.style.top = `${33 + Math.random() * 35}%`;
+    spark.style.setProperty('--spark', colors[index % colors.length]);
+    spark.style.setProperty('--dx', `${Math.round((Math.random() - .5) * 120)}px`);
+    spark.style.setProperty('--dy', `${Math.round((Math.random() - .5) * 120)}px`);
+    ui.stage.appendChild(spark);
+    window.setTimeout(() => spark.remove(), 720);
+  }
+}
+
+function availableGroups() {
+  const available = state.objects.filter((object) => isAvailable(object));
+  const grouped = new Map();
+  available.forEach((object) => grouped.set(object.typeId, [...(grouped.get(object.typeId) || []), object]));
+  return [...grouped.values()].filter((group) => group.length >= 3);
+}
+
+function useBooster(kind) {
+  if (state.processing || state.timePaused) return;
+  const unlockLevel = { hint: 3, glove: 4, shuffle: 6, time: 9 }[kind];
+  if (state.level < unlockLevel) { showToast(`Unlocks at Level ${unlockLevel}`); audio.playBlocked(); return; }
+  const countKey = { hint: 'hintCount', glove: 'gloveCount', shuffle: 'shuffleCount', time: 'timeCount' }[kind];
+  if (state[countKey] <= 0) { showToast('No boosters left.'); return; }
+  if (kind === 'hint') {
+    const group = availableGroups().sort((a, b) => {
+      const aGoal = state.goals.some((goal) => goal.id === a[0].typeId && goal.remaining > 0) ? 1 : 0;
+      const bGoal = state.goals.some((goal) => goal.id === b[0].typeId && goal.remaining > 0) ? 1 : 0;
+      return bGoal - aGoal;
+    })[0];
+    if (!group) { showToast('No open triple.'); return; }
+    state[countKey] -= 1;
+    state.highlighted = group.slice(0, 3).map((object) => object.id);
+    window.clearTimeout(state.hintTimer);
+    state.hintTimer = window.setTimeout(() => { state.highlighted = []; renderBoard(); }, 1500);
+    audio.playHint();
+    renderBoard();
+  } else if (kind === 'glove') {
+    if (!state.tray.length) { showToast('The collection bar is empty.'); return; }
+    const removed = state.tray.pop();
+    const object = state.objects.find((item) => item.id === removed.id);
+    if (object) { object.taken = false; object.gone = false; }
+    state[countKey] -= 1;
+    audio.playGlove();
+    renderBoard();
+    renderTray();
+    showToast('Last item returned to the pile.');
+  } else if (kind === 'shuffle') {
+    const remaining = state.objects.filter((object) => !object.taken && !object.gone);
+    const typeIds = shuffle(remaining.map((object) => object.typeId));
+    remaining.forEach((object, index) => { object.typeId = typeIds[index]; });
+    state[countKey] -= 1;
+    audio.playShuffle();
+    renderBoard();
+    showToast('The pile has been shuffled.');
+  } else {
+    state.timeLeft += 20;
+    state[countKey] -= 1;
+    audio.playTime();
+    updateTimerText();
+    showToast('20 seconds added.');
+  }
+  updateHUD();
+  saveState();
+}
+
+function startTimer() {
+  stopTimer();
+  state.timerId = window.setInterval(() => {
+    if (state.timePaused || ui.game.hidden) return;
+    state.timeLeft = Math.max(0, state.timeLeft - 1);
+    updateTimerText();
+    if (state.timeLeft <= 0) showFail('Time ran out');
+  }, 1000);
+}
+
+function stopTimer() {
+  if (state.timerId) window.clearInterval(state.timerId);
+  state.timerId = 0;
+}
+
+function updateTimerText() {
+  const minutes = Math.floor(state.timeLeft / 60);
+  const seconds = state.timeLeft % 60;
+  ui.timer.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+  ui.timerPill.classList.toggle('is-low', state.timeLeft <= 30);
+}
+
+function showModal(target, pause = true) {
+  for (const modal of [ui.tutorial, ui.settings, ui.result, ui.fail]) modal.hidden = modal !== target;
+  ui.modalLayer.setAttribute('aria-hidden', 'false');
+  state.timePaused = pause && target !== ui.tutorial;
+}
+
+function closeModal() {
+  ui.modalLayer.setAttribute('aria-hidden', 'true');
+  for (const modal of [ui.tutorial, ui.settings, ui.result, ui.fail]) modal.hidden = true;
+  state.timePaused = false;
+}
+
+function showToast(message) {
+  ui.toast.textContent = message;
+  ui.toast.classList.add('show');
+  window.clearTimeout(state.toastTimer);
+  state.toastTimer = window.setTimeout(() => ui.toast.classList.remove('show'), 1500);
+}
+
+function showWin() {
+  state.timePaused = true;
+  stopTimer();
+  const stars = state.timeLeft >= 60 ? 3 : state.timeLeft >= 25 ? 2 : 1;
+  ui.stars.textContent = `${'★ '.repeat(stars)}${'☆ '.repeat(3 - stars)}`;
+  ui.resultTime.textContent = ui.timer.textContent;
+  audio.playWin();
+  showModal(ui.result, true);
+}
+
+function showFail(message) {
+  if (ui.game.hidden || !ui.fail.hidden) return;
+  state.timePaused = true;
+  stopTimer();
+  document.getElementById('failTitle').textContent = message;
+  audio.playFail();
+  showModal(ui.fail, true);
+}
+
+function returnHome() {
+  closeModal();
+  stopTimer();
+  ui.game.hidden = true;
+  ui.home.hidden = false;
+  state.timePaused = false;
+  state.processing = false;
+  updateHome();
+  saveState();
+}
+
+function continueToNextLevel() {
+  state.level += 1;
+  updateHome();
+  saveState();
+  returnHome();
+}
+
+ui.play.addEventListener('click', beginLevel);
+ui.homeSettings.addEventListener('click', () => { audio.unlock(); showModal(ui.settings, false); });
+ui.settingsButton.addEventListener('click', () => { audio.unlock(); showModal(ui.settings, true); });
+ui.tutorialContinue.addEventListener('click', () => { state.tutorialSeen = true; saveState(); closeModal(); });
+ui.resultContinue.addEventListener('click', continueToNextLevel);
+ui.retry.addEventListener('click', beginLevel);
+ui.failHome.addEventListener('click', returnHome);
+ui.homeFromSettings.addEventListener('click', returnHome);
+ui.musicToggle.addEventListener('click', () => {
+  state.music = !state.music;
+  audio.setMusicEnabled(state.music);
+  ui.musicToggle.setAttribute('aria-pressed', String(state.music));
+  ui.musicToggle.classList.toggle('is-off', !state.music);
+  saveState();
+});
+ui.soundToggle.addEventListener('click', () => {
+  state.sound = !state.sound;
+  audio.setEffectsEnabled(state.sound);
+  ui.soundToggle.setAttribute('aria-pressed', String(state.sound));
+  ui.soundToggle.classList.toggle('is-off', !state.sound);
+  saveState();
+});
+ui.vibrationToggle.addEventListener('click', () => {
+  state.vibration = !state.vibration;
+  ui.vibrationToggle.setAttribute('aria-pressed', String(state.vibration));
+  ui.vibrationToggle.classList.toggle('is-off', !state.vibration);
+  saveState();
+});
+ui.boosters.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-booster]');
+  if (button) useBooster(button.dataset.booster);
+});
+for (const button of document.querySelectorAll('[data-close]')) button.addEventListener('click', closeModal);
+ui.modalLayer.addEventListener('click', (event) => { if (event.target === ui.modalLayer) closeModal(); });
+window.addEventListener('resize', renderBoard, { passive: true });
+window.addEventListener('orientationchange', () => window.setTimeout(renderBoard, 120), { passive: true });
+
+loadState();
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));

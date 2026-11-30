@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+    <meta name="theme-color" content="#171d43">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Find and match triples of 3D objects before time runs out.">
+    <title>Match Out! — Triple 3D Puzzle</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="home-screen" id="homeScreen" aria-label="Match Out home">
+        <div class="home-stars" aria-hidden="true"></div>
+        <div class="home-topline">
+          <div class="life-pill"><span>♥</span><b id="lifeValue">5</b><i>Full</i></div>
+          <div class="coin-pill"><span>◉</span><b id="coinValue">100</b><button type="button" aria-label="Get coins">＋</button></div>
+          <button class="gear-button" id="homeSettingsButton" type="button" aria-label="Settings">⚙</button>
+        </div>
+        <div class="home-title"><span>MATCH</span><b>OUT!</b><small>TRIPLE 3D PUZZLE</small></div>
+        <div class="level-chip"><small>YOUR PUZZLE</small><strong id="homeLevelValue">1</strong><span>LEVEL</span></div>
+        <div class="home-pile" aria-hidden="true">
+          <span class="home-object home-object-a">🍓</span><span class="home-object home-object-b">🧸</span>
+          <span class="home-object home-object-c">🥑</span><span class="home-object home-object-d">🍩</span>
+          <span class="home-object home-object-e">🍍</span><span class="home-object home-object-f">🤖</span>
+          <span class="home-object home-object-g">🍊</span><span class="home-object home-object-h">🎁</span>
+        </div>
+        <button class="play-button" id="playButton" type="button"><span>Play</span><i>›</i></button>
+        <nav class="bottom-nav" aria-label="Main menu">
+          <button type="button" aria-label="Shop">▰</button><button type="button" aria-label="Favorites">♥</button>
+          <button class="nav-active" type="button" aria-label="Home">⌂</button><button type="button" aria-label="Friends">♟</button><button type="button" aria-label="Trophies">♜</button>
+        </nav>
+      </section>
+
+      <section class="game-screen" id="gameScreen" hidden aria-label="Match Out puzzle">
+        <header class="game-top">
+          <div class="level-label">Lv <strong id="levelValue">1</strong></div>
+          <div class="timer-pill" id="timerPill"><span>⏱</span><strong id="timerValue">05:00</strong></div>
+          <button class="gear-button small-gear" id="settingsButton" type="button" aria-label="Settings">⚙</button>
+        </header>
+        <section class="goal-row" id="goalRow" aria-label="Level goals"></section>
+        <section class="collection-area" aria-label="Collection bar">
+          <div class="collection-label">COLLECT 3 TO CLEAR</div>
+          <div class="collection-bar" id="collectionBar" role="list" aria-label="Collected objects"></div>
+        </section>
+        <section class="board-stage" id="boardStage" aria-label="3D objects">
+          <div class="object-pile" id="objectPile"></div>
+          <div class="combo-banner" id="comboBanner" aria-live="polite"></div>
+          <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+        </section>
+        <footer class="boosters" id="boosters" aria-label="Boosters">
+          <button class="booster" type="button" data-booster="hint" aria-label="Hint">
+            <span class="booster-icon">🔍</span><b class="booster-count" id="hintCount">3</b><small>Hint</small>
+          </button>
+          <button class="booster" type="button" data-booster="glove" aria-label="Remove last item">
+            <span class="booster-icon">🧤</span><b class="booster-count" id="gloveCount">3</b><small id="gloveLabel">Lv.4</small>
+          </button>
+          <button class="booster" type="button" data-booster="shuffle" aria-label="Shuffle objects">
+            <span class="booster-icon">↻</span><b class="booster-count" id="shuffleCount">3</b><small id="shuffleLabel">Lv.6</small>
+          </button>
+          <button class="booster" type="button" data-booster="time" aria-label="Add time">
+            <span class="booster-icon">⏱</span><b class="booster-count" id="timeCount">3</b><small id="timeLabel">Lv.9</small>
+          </button>
+        </footer>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="modal-layer" id="modalLayer" aria-hidden="true">
+        <section class="tutorial-card" id="tutorialModal" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" hidden>
+          <button class="modal-close" type="button" data-close aria-label="Close tutorial">×</button>
+          <p class="modal-kicker">HOW TO PLAY</p><h1 id="tutorialTitle">Collect 3 identical items to eliminate</h1>
+          <div class="tutorial-trio" aria-hidden="true"><span>🍓</span><span>🍓</span><span>🍓</span><b>›</b><i>✨</i></div>
+          <p class="tutorial-copy">Tap objects to place them in the bar. Match a trio before the bar fills, and collect every goal item before time runs out.</p>
+          <button class="green-button full-width" id="tutorialContinue" type="button">Got It</button>
+        </section>
+        <section class="settings-card" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+          <header class="modal-header"><button class="modal-close" type="button" data-close aria-label="Close settings">×</button><h1 id="settingsTitle">Settings</h1><span></span></header>
+          <div class="settings-audio-row">
+            <button class="sound-toggle" id="musicToggle" type="button" aria-pressed="true" aria-label="Toggle music">♫</button>
+            <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="Toggle sound effects">◖</button>
+            <button class="sound-toggle is-off" id="vibrationToggle" type="button" aria-pressed="false" aria-label="Toggle vibration">▧</button>
+          </div>
+          <p class="settings-note">Music and sound effects are made for this web version.</p>
+          <button class="green-button full-width" type="button" data-close>Continue</button>
+          <button class="text-button" id="homeFromSettings" type="button">Back to Level Map</button>
+        </section>
+        <section class="result-card" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+          <div class="result-confetti" aria-hidden="true">✦ ✧ ✦</div><span class="result-ribbon">WELL DONE!</span>
+          <div class="star-row" id="starRow" aria-label="Three stars">★ ★ ★</div>
+          <h1 id="resultTitle">Level Complete</h1><p class="result-time">⏱ <b id="resultTime">04:56</b></p>
+          <button class="green-button full-width" id="resultContinue" type="button">Continue</button>
+        </section>
+        <section class="result-card fail-card" id="failModal" role="dialog" aria-modal="true" aria-labelledby="failTitle" hidden>
+          <div class="fail-mark">!</div><span class="result-ribbon">TRY AGAIN</span>
+          <h1 id="failTitle">The bar is full</h1><p class="fail-copy">Make triples faster to keep your collection clear.</p>
+          <button class="green-button full-width" id="retryButton" type="button">Retry Level</button>
+          <button class="text-button" id="failHomeButton" type="button">Back to Level Map</button>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>

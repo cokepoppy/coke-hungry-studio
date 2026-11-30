@@ -1,0 +1,46 @@
+# Match Out! reference notes
+
+## Official sources
+
+- Hungry Studio site: [About Hungry Studio](https://www.hungrystudio.com/en/about-us). It confirms the developer and describes the company's casual-game focus. Search did not reveal a dedicated Match Out website page.
+- Official listing: [Match Out! — App Store](https://apps.apple.com/us/app/match-out/id6503449621). Checked 2026-11-30. Store subtitle: “Triple Tile 3D Puzzle Game”; developer Hungry Studio; version 1.1.0 dated 2025-01-16.
+- The listing describes finding and matching three identical 3D objects, collecting until the board is cleared, completing each level's objectives within a time limit, and using boosters. It mentions themes including fruits, toys and cakes.
+
+## YouTube frame review
+
+- Sampled capture: [Match Out! (by Hungry Studio) IOS Gameplay Video (HD)](https://www.youtube.com/watch?v=LTIpQTqAdgE), uploaded by IOSTouchplayHD on 2025-08-12. It is a third-party recording, not an official Hungry Studio upload.
+- Video listing reports 884×1920 at 60 fps and 961 seconds. The temporary review copy used the available 294×640, 30 fps rendition (format 134). Video SHA-256: `8eda805845450266a7d44e2e0fbd9be99449bd75c7f36c9ebc6190b69c551327`.
+- A first pass extracted one frame per second from 0–120s. Action windows were extracted every 0.1s from 7–15s and 26–35s. The downloaded stream's source time scale is 11,976.
+- Observations:
+  - Around 3–6s, a title splash shows `MATCH OUT!` over a mound of bright toys and food objects.
+  - At 7s, Level 1 shows a 05:00 timer, three goal icons with a count of 3, and the tutorial “Collect 3 identical items to eliminate.” The easy board presents strawberry, avocado and robot groups.
+  - Around 12s, the tutorial says to collect every goal item before time runs out. Selected pieces lift/fly toward the goal area and their remaining counts change.
+  - Around 20–21s, Level 1 resolves into a darkened “Well Done!” card with three stars, remaining time, and Continue.
+  - Around 23s, a `Select Boosters` level dialog appears before play. At 25s, Level 2 has one teddy-bear goal with 18 pieces, a 05:00 timer, a horizontal seven-slot bar, and a dense mound of 3D objects.
+  - In the 26–34s action window, tapping an exposed object sends it into the bar; matching sets clear with bright circular/sparkle feedback. The next level result appears after the target counter reaches zero, with objects still visible behind the dimmed result.
+  - At 49s, Level 3 has several fruit goals. A tutorial points to the Hint booster and says it can collect three goal items. Around 110s, a glove booster card says it knocks off the last item from the bar. The bottom row has four circular boosters, with locked boosters marked by level.
+  - The HUD keeps level and timer at the top, target icons immediately below, then the collection bar. The play field uses a muted lavender background. Settings show music, sound, and vibration toggles.
+- Selected frame hashes (SHA-256 of saved PNG bytes):
+
+| Requested source time | Actual decoded time | Observation | PNG SHA-256 |
+|---:|---:|---|---|
+| 7.0s | 6.9806s | Level 1 goal/tutorial state | `0bf68cfde16e751f2f63dfba4078777876955651d28a973dbe5c62c5ec9f5862` |
+| 12.0s | 11.9906s | Collect-goal tutorial | `90c2b5bcfe2a126ae66c0a4700389f2ec5a59fd3496985a9b95c10e394974cb6` |
+| 14.0s | 13.9947s | Level 1 board after tutorial | `c602eaa289d676d569b491d725f4db4ce9f82c95ed1e8e35e8a5b7cd133c6331` |
+| 20.0s | 19.9733s | Three-star level result | `8957fee2022e00a16fd246adb9415f741e6f1301e5d098763065a8b9eae41b5e` |
+| 26.0s | 25.9853s | Level 2 mound and bear goal | `6c29c2e9bba430f4e3f96c2363fb2309ecd79e98ad6b114fc0f4b982f856f04c` |
+| 28.1s | 28.0895s | Clear feedback around the collection bar | `d9183072338e1bfb34d0bb282ff792081d93427a5df306e66bf438821d379342` |
+| 32.7s | 32.6987s | Level 2 goal almost complete | `b5864a5bd01904c6772f05bf0e2f1ae5ad3289c7da77e140d3e853a891c0d369` |
+| 33.8s | 33.7675s | Level 2 result entrance | `b7cd7e751a33ec0f105cb8977843b0ed47d50cae494c941cdcacbcdf5660f666` |
+
+## Audio review
+
+- Downloaded audio: AAC stereo, 44.1 kHz, about 961 seconds. Audio SHA-256: `657bbd9f45d72eacd33e4a78efac1f9ca2aea1728780c7a48d04be4d2a37fe87`.
+- A 28-second PCM16 crop covers source time 7–35s. WAV SHA-256: `7a56a16ba70e3c7f9d9405470675fc4fd884f6811a9401632f1d32a9bfe3715d`. 50ms-window analysis shows prominent bursts near 12.35s, 18.75s, 22.35s and 23.7s, but the capture mixes game audio with the recording's music and possible voice/video sound design. Those peaks cannot identify the isolated original cues.
+- The recreation uses its own low-volume plucked loop, short per-object taps, a brighter three-note clear cue, and separate hint/glove/shuffle/time/win/loss sounds. No source recording is reused.
+
+## Implementation choices and unknowns
+
+- Implemented: tap exposed items into a seven-slot bar; clear any three matching items; decrement a matching goal by three; win when all goal counts reach zero; fail when the bar fills or the timer expires.
+- The recording supports the seven-slot bar, timer, objectives and boosters, but it does not expose every blocker, all special-item rules, precise scoring, star thresholds, or booster unlock levels. The 5-minute timer and staged level goals mirror the sampled early levels; later goals and unlock points are representative approximations.
+- The object pile uses mobile emoji with CSS depth, layering and shadows instead of the original detailed 3D models. The public listing and video do not provide the original level layouts or asset/audio files.

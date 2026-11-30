@@ -1,0 +1,14 @@
+{
+  "name": "Match Out! — Triple 3D Puzzle",
+  "short_name": "Match Out!",
+  "description": "Find and match triples of 3D objects before time runs out.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#171a3a",
+  "theme_color": "#171a3a",
+  "icons": [
+    { "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
