@@ -23,4 +23,7 @@ Open http://localhost:4173/block-journey/ in mobile Chrome. The page is designed
 
 ## Current fidelity gaps
 
-**Status: Not passed for the requested 80–90% target.** The 390×844 Classic board now aligns closely with the sampled 384×854 recording, including its flat 8×8 grid, three observed block colors, score placement, clear points, and row-aligned combo/blue clear feedback. The custom start screen, settings, exact piece queue, and Journey objectives/art/progression have not been verified against the original app. Journey is still a compact playable inference. The original music and isolated sound cues are also unavailable, so the current Web Audio cues do not count as a sound match.
+**Overall status: Not passed for the requested 80–90% target.** The new 384×854 static Classic benchmark records 97.4% of the whole screen and 81.7%–97.1% of its measured regions within a maximum per-channel RGB difference of 16. That is one visual checkpoint, with the score set manually and no gameplay move replayed. It does not establish fidelity for the full game. The custom start screen, settings, gameplay state transitions, exact piece sequence, and Journey objectives/art/progression still need source comparison. Journey remains an explicit inference. The recording mixes music and effects, so the procedural Web Audio is still a placeholder rather than a verified sound match.
+
+- Reproduction screenshot and region measurements: [research/classic-visual-audit/](research/classic-visual-audit/)
+- The shared minimum acceptance gate: [../RESEARCH_PLAYBOOK.md](../RESEARCH_PLAYBOOK.md#6-fidelity-acceptance-gate)

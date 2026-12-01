@@ -9,9 +9,9 @@ const JOURNEY_LEVELS = [
   { title: 'Aurora Peak', art: 'A bright view from the summit', goals: [{ token: 'leaf', icon: '❧', count: 3 }, { token: 'star', icon: '✦', count: 3 }, { token: 'heart', icon: '♥', count: 2 }], seeds: [[0, 2, 'star'], [0, 5, 'heart'], [3, 1, 'leaf'], [3, 6, 'star'], [6, 2, 'heart'], [7, 5, 'leaf'], [5, 4, 'star'], [6, 6, 'leaf']] }
 ];
 const PALETTE = [
-  { name: 'red', light: '#efa0a2', main: '#e85b66', dark: '#a7454d' },
-  { name: 'blue', light: '#a3c8ed', main: '#498fdd', dark: '#30639e' },
-  { name: 'yellow', light: '#f8dfa0', main: '#f2bf58', dark: '#ad843c' }
+  { name: 'red', light: '#f4a0a4', main: '#e1505c', dark: '#883843' },
+  { name: 'blue', light: '#99c7fb', main: '#3c83e7', dark: '#2459a0' },
+  { name: 'yellow', light: '#f5d990', main: '#e7b54d', dark: '#92703a' }
 ];
 const TOKEN_ICONS = { heart: '♥', leaf: '❧', star: '✦' };
 
@@ -250,7 +250,7 @@ function drawBoard(now) {
   const cell = state.cellSize;
   const clearingProgress = state.clearing ? clamp((now - state.clearing.start) / state.clearing.duration, 0, 1) : 0;
 
-  boardContext.fillStyle = '#e6ddd2';
+  boardContext.fillStyle = '#ded3c7';
   boardContext.fillRect(0, 0, rect.width, rect.height);
   for (let row = 0; row < SIZE; row += 1) {
     for (let col = 0; col < SIZE; col += 1) {
@@ -264,17 +264,17 @@ function drawBoard(now) {
       if (value) {
         drawCube(boardContext, x, y, cell, PALETTE[value.color], alpha, scale, value.token);
       } else {
-        boardContext.fillStyle = '#e6ddd2';
+        boardContext.fillStyle = '#ded3c7';
         boardContext.fillRect(x, y, cell, cell);
         boardContext.lineWidth = 1;
-        boardContext.strokeStyle = 'rgba(112, 101, 89, .28)';
+        boardContext.strokeStyle = 'rgba(124, 116, 104, .28)';
         boardContext.strokeRect(x + .5, y + .5, cell - 1, cell - 1);
       }
     }
   }
 
   boardContext.lineWidth = 1.5;
-  boardContext.strokeStyle = '#5c554b';
+  boardContext.strokeStyle = '#433b29';
   boardContext.strokeRect(.75, .75, rect.width - 1.5, rect.height - 1.5);
 
   if (state.clearing && clearingProgress < .76) {
@@ -373,11 +373,11 @@ function resizeEffectCanvas() {
 function buildMiniPiece(piece, slot) {
   const grid = document.createElement('span');
   grid.className = 'mini-piece';
-  const cell = Math.floor(Math.min(
-    19,
-    (slot.clientWidth - 28) / piece.shape.cols,
-    (slot.clientHeight - 22) / piece.shape.rows
-  ));
+  const cell = Math.min(
+    20,
+    (slot.clientWidth - 11.4) / piece.shape.cols,
+    (slot.clientHeight - 12) / piece.shape.rows
+  );
   const pieceCell = Math.max(13, cell);
   grid.style.setProperty('--piece-cell', pieceCell + 'px');
   grid.style.gridTemplateColumns = 'repeat(' + piece.shape.cols + ', var(--piece-cell))';

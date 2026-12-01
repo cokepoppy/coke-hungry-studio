@@ -1,12 +1,13 @@
-const CACHE = 'block-journey-shell-v7';
+const CACHE = 'block-journey-shell-v9';
 const SHELL = [
   './',
   './index.html',
-  './styles.css?v=7',
-  './game.js?v=7',
+  './styles.css?v=9',
+  './game.js?v=9',
   './audio.js',
   './manifest.webmanifest',
-  './assets/icon.svg'
+  './assets/icon.svg',
+  './assets/fonts/roboto-latin-variable.woff2'
 ];
 
 self.addEventListener('install', (event) => {

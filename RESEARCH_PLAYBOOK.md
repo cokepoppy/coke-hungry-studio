@@ -37,3 +37,16 @@ Implement separate controls for effects and music. Resume AudioContext only afte
 - Day 2: visual polish, animation timing, audio, persistence, responsive layout, mobile Chrome preview, and cleanup.
 
 Prefer CSS/SVG/Canvas assets made for the project over copied promotional images. Keep a short README.md in the game directory with its run path, source links, implemented modes, and unresolved fidelity gaps.
+
+
+## 6. Fidelity acceptance gate
+
+Do not call a game an 80–90% recreation based on one attractive screenshot or a playable prototype. Keep a scorecard for the screens and states shown in source material, grouped into visual UI, core rules/scoring, interaction and progression, animation timing, and music/effects. Each entry must cite a first-party source or a timestamped gameplay reference and say whether it was reproduced, inferred, or left open.
+
+- **Visual UI:** capture at the reference viewport and compare without resizing. For each representative screen and major region, at least 80% of pixels must have a maximum RGB-channel difference of 16 or less. Exclude only identified recorder/OS overlays, and report both the whole-screen and per-region measurements so blank backgrounds cannot hide a mismatch.
+- **Rules and interaction:** replay every observed rule case and compare the board/state, score, available pieces, and result. A title cannot pass while its main mode, win/loss loop, or required touch gesture is still a placeholder.
+- **Animation:** inspect a dense source-frame window at the source frame rate. Record the start, peak, settle, and exit frame for each important effect; verify the same order and timing locally.
+- **Audio:** compare music and action cues separately when the source allows it. If a recording mixes music, effects, and edits so a cue cannot be identified, mark audio as unverified and keep the title below the overall gate.
+- **Progression:** verify observed level goals, success/failure, retry/next-level behavior, and persistence. Do not present inferred goals or artwork as source-accurate.
+
+The 80% per-region rule is a minimum visual benchmark, not an overall pass. Every major dimension must have source-backed evidence; any unverified major mode or audio layer keeps the game marked **Not passed**. Respect the two-day cap and report the remaining gaps at the cap rather than hiding them behind an overall percentage.

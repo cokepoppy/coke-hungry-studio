@@ -1,0 +1,76 @@
+{
+  "viewport": {
+    "width": 384,
+    "height": 854,
+    "device_scale_factor": 1,
+    "mobile": true,
+    "touch": true
+  },
+  "reference": {
+    "video": "https://www.youtube.com/watch?v=1aSz5oSI_0s",
+    "video_sha256": "57589bf9cb27f116bd6f520a6e074ee652c11e6ac980c2173e892b6a57b67684",
+    "timestamp_seconds": 12.0,
+    "frame": "frame-00006-req-012.000000-pts-184320.png",
+    "frame_sha256": "f03617ca5be460ccbb7e5ec4f256b00e2b6d9a4c5f3d99eb3d4d519db32766d1"
+  },
+  "rendered": {
+    "path": "local-12s.png",
+    "sha256": "b13c9643b25ee95ccfa6a24e1c6a714e609eaa1dcaa8c198ced06ed6b5f080f0",
+    "browser": "Google Chrome headless, macOS"
+  },
+  "ignored_source_only_overlays": [
+    {
+      "name": "screen_recorder_timer",
+      "x": 356,
+      "y": 126,
+      "width": 28,
+      "height": 32
+    },
+    {
+      "name": "screen_recorder_edge_control",
+      "x": 5,
+      "y": 458,
+      "width": 6,
+      "height": 65
+    }
+  ],
+  "comparison": {
+    "screen": {
+      "mean_absolute_rgb_error": 2.128484,
+      "exact_rgb_pixel_fraction": 0.62495944,
+      "max_channel_delta_le_8_fraction": 0.94808511,
+      "max_channel_delta_le_16_fraction": 0.9736109,
+      "pixel_count": 326650
+    },
+    "header": {
+      "mean_absolute_rgb_error": 4.368793,
+      "exact_rgb_pixel_fraction": 0.8080102,
+      "max_channel_delta_le_8_fraction": 0.89719388,
+      "max_channel_delta_le_16_fraction": 0.91438776,
+      "pixel_count": 19600
+    },
+    "main_score": {
+      "mean_absolute_rgb_error": 18.974181,
+      "exact_rgb_pixel_fraction": 0.60950855,
+      "max_channel_delta_le_8_fraction": 0.77724359,
+      "max_channel_delta_le_16_fraction": 0.81695157,
+      "pixel_count": 5616
+    },
+    "board": {
+      "mean_absolute_rgb_error": 3.13416,
+      "exact_rgb_pixel_fraction": 0.39866144,
+      "max_channel_delta_le_8_fraction": 0.91493713,
+      "max_channel_delta_le_16_fraction": 0.971226,
+      "pixel_count": 118336
+    },
+    "tray": {
+      "mean_absolute_rgb_error": 4.061083,
+      "exact_rgb_pixel_fraction": 0.54772727,
+      "max_channel_delta_le_8_fraction": 0.84789562,
+      "max_channel_delta_le_16_fraction": 0.89461279,
+      "pixel_count": 23760
+    }
+  },
+  "state_setup": "The tray shapes/colors were deterministically seeded to match the frame. The local score was set to 148 in the DOM after starting Classic; no gameplay move was replayed for this static capture.",
+  "acceptance_note": "This only measures one static Classic screen. It does not establish full-game fidelity, Journey rules/art/progression, transition/effect timing, or sound similarity."
+}
