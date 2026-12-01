@@ -5,11 +5,11 @@ const ADVENTURE_SIZE = 8;
 const STORAGE_KEY = 'hungry-studio-block-blast-classic-v1';
 const PALETTE = [
   { name: 'cyan', light: '#9cf0ff', main: '#43c9f2', dark: '#1491cb' },
-  { name: 'blue', light: '#9db9ff', main: '#6288f8', dark: '#345bd1' },
-  { name: 'green', light: '#a4f6a1', main: '#59d66f', dark: '#2ca951' },
-  { name: 'orange', light: '#ffd198', main: '#ffad4d', dark: '#e47723' },
-  { name: 'yellow', light: '#fff3a5', main: '#ffd953', dark: '#dfa52c' },
-  { name: 'red', light: '#ffaaa0', main: '#ff665f', dark: '#d33c3e' },
+  { name: 'blue', light: '#91b1ff', main: '#425ade', dark: '#233581' },
+  { name: 'green', light: '#8cf496', main: '#38ab3c', dark: '#1f692f' },
+  { name: 'orange', light: '#ffb87c', main: '#e46a20', dark: '#913d0c' },
+  { name: 'yellow', light: '#ffe068', main: '#e9af34', dark: '#9a6821' },
+  { name: 'red', light: '#ef7e7d', main: '#cb2f2e', dark: '#7f1c20' },
   { name: 'purple', light: '#e4b1ff', main: '#b674ed', dark: '#8349c9' }
 ];
 
@@ -66,6 +66,7 @@ const state = {
   board: [],
   pieces: [],
   score: 0,
+  scoreBumpTimer: 0,
   best: 0,
   combo: 0,
   selected: null,
@@ -210,71 +211,8 @@ function randomPieces() {
   renderTray();
 }
 
-function pathRoundRect(ctx, x, y, width, height, radius) {
-  const r = Math.min(radius, width / 2, height / 2);
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.lineTo(x + width - r, y);
-  ctx.quadraticCurveTo(x + width, y, x + width, y + r);
-  ctx.lineTo(x + width, y + height - r);
-  ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
-  ctx.lineTo(x + r, y + height);
-  ctx.quadraticCurveTo(x, y + height, x, y + height - r);
-  ctx.lineTo(x, y + r);
-  ctx.quadraticCurveTo(x, y, x + r, y);
-  ctx.closePath();
-}
-
 function drawCube(ctx, x, y, size, palette, alpha, scale) {
-  const opacity = alpha === undefined ? 1 : alpha;
-  const shrink = scale === undefined ? 1 : scale;
-  const inset = (size * (1 - shrink)) / 2;
-  const px = x + inset;
-  const py = y + inset;
-  const side = size - inset * 2;
-  if (side < 1) return;
-  const radius = Math.max(1, side * 0.055);
-  ctx.save();
-  ctx.globalAlpha = opacity;
-  ctx.shadowColor = 'rgba(4, 10, 25, .3)';
-  ctx.shadowBlur = Math.max(1, side * .045);
-  ctx.shadowOffsetY = Math.max(1, side * .025);
-  pathRoundRect(ctx, px, py, side, side, radius);
-  ctx.fillStyle = palette.dark;
-  ctx.fill();
-  ctx.shadowColor = 'transparent';
-  ctx.shadowBlur = 0;
-  ctx.shadowOffsetY = 0;
-  pathRoundRect(ctx, px + side * .045, py + side * .045, side * .91, side * .91, radius * .66);
-  const face = ctx.createLinearGradient(px, py + side * .05, px, py + side * .94);
-  face.addColorStop(0, palette.light);
-  face.addColorStop(.16, palette.main);
-  face.addColorStop(.86, palette.main);
-  face.addColorStop(1, palette.dark);
-  ctx.fillStyle = face;
-  ctx.fill();
-  ctx.beginPath();
-  ctx.moveTo(px + side * .11, py + side * .12);
-  ctx.lineTo(px + side * .89, py + side * .12);
-  ctx.lineTo(px + side * .81, py + side * .2);
-  ctx.lineTo(px + side * .19, py + side * .2);
-  ctx.closePath();
-  ctx.fillStyle = 'rgba(255,255,255,.16)';
-  ctx.fill();
-  ctx.beginPath();
-  ctx.moveTo(px + side * .12, py + side * .16);
-  ctx.lineTo(px + side * .12, py + side * .83);
-  ctx.strokeStyle = 'rgba(255,255,255,.32)';
-  ctx.lineWidth = Math.max(1, side * .035);
-  ctx.lineCap = 'round';
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(px + side * .18, py + side * .88);
-  ctx.lineTo(px + side * .86, py + side * .88);
-  ctx.strokeStyle = 'rgba(5,20,58,.3)';
-  ctx.lineWidth = Math.max(1, side * .04);
-  ctx.stroke();
-  ctx.restore();
+  drawAdventureCube(ctx, x, y, size, palette, alpha, scale);
 }
 
 function drawAdventureCube(ctx, x, y, size, palette, alpha, scale) {
@@ -304,7 +242,10 @@ function drawAdventureCube(ctx, x, y, size, palette, alpha, scale) {
   ctx.lineTo(px + side - bevel, py + bevel);
   ctx.lineTo(px + bevel, py + bevel);
   ctx.closePath();
-  ctx.fillStyle = palette.light;
+  const topFacet = ctx.createLinearGradient(px, py, px, py + bevel);
+  topFacet.addColorStop(0, palette.light);
+  topFacet.addColorStop(1, palette.main);
+  ctx.fillStyle = topFacet;
   ctx.fill();
   ctx.beginPath();
   ctx.moveTo(px, py);
@@ -315,12 +256,20 @@ function drawAdventureCube(ctx, x, y, size, palette, alpha, scale) {
   ctx.fillStyle = 'rgba(255,255,255,.19)';
   ctx.fill();
   ctx.beginPath();
+  ctx.moveTo(px + side, py);
+  ctx.lineTo(px + side - bevel, py + bevel);
+  ctx.lineTo(px + side - bevel, py + side - bevel);
+  ctx.lineTo(px + side, py + side);
+  ctx.closePath();
+  ctx.fillStyle = palette.dark;
+  ctx.fill();
+  ctx.beginPath();
   ctx.moveTo(px + bevel, py + side - bevel);
   ctx.lineTo(px + side - bevel, py + side - bevel);
   ctx.lineTo(px + side, py + side);
   ctx.lineTo(px, py + side);
   ctx.closePath();
-  ctx.fillStyle = 'rgba(67,17,31,.22)';
+  ctx.fillStyle = palette.dark;
   ctx.fill();
   ctx.restore();
 }
@@ -345,10 +294,10 @@ function drawBoard(now) {
   boardContext.clearRect(0, 0, rect.width, rect.height);
 
   const cell = state.cellSize;
-  const gap = Math.max(1.5, cell * .045);
+  const gap = Math.max(1.5, cell * (state.mode === 'adventure' ? .045 : .03));
   const clearingProgress = state.clearing ? clamp((now - state.clearing.start) / state.clearing.duration, 0, 1) : 0;
 
-  boardContext.fillStyle = state.mode === 'adventure' ? '#202c56' : '#192642';
+  boardContext.fillStyle = state.mode === 'adventure' ? '#202c56' : '#1d223e';
   boardContext.fillRect(0, 0, rect.width, rect.height);
   boardContext.beginPath();
   for (let index = 1; index < size; index += 1) {
@@ -606,7 +555,8 @@ function updateScore(delta) {
   ui.score.classList.remove('bump');
   void ui.score.offsetWidth;
   ui.score.classList.add('bump');
-  window.setTimeout(() => ui.score.classList.remove('bump'), 150);
+  window.clearTimeout(state.scoreBumpTimer);
+  state.scoreBumpTimer = window.setTimeout(() => ui.score.classList.remove('bump'), 420);
   if (state.mode === 'adventure' && state.adventureObjectiveKind === 'score') {
     addAdventureProgress(delta);
   }

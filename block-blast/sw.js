@@ -1,9 +1,9 @@
-const CACHE = 'block-blast-shell-v9';
+const CACHE = 'block-blast-shell-v11';
 const SHELL = [
   './',
   './index.html',
-  './styles.css?v=9',
-  './game.js?v=9',
+  './styles.css?v=11',
+  './game.js?v=11',
   './audio.js',
   './manifest.webmanifest',
   './assets/icon.svg'
