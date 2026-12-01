@@ -36,3 +36,9 @@ Temporary source copies are in /tmp/block-blast-research/ and are not tracked by
 The clip contains a mixed 44.1 kHz stereo track. Strong RMS windows near 26.71 s, 27.25 s, 28.08 s, 30.24–30.36 s, and 31.07–31.16 s overlap the reviewed action windows, but the promo mix does not isolate game effects from music and edit sound design. The observed loudness alone cannot identify which cue belongs to placement, line clear, or combo.
 
 The web version therefore schedules original short Web Audio cues at the observed action points and provides a quiet original ambient loop. The procedural sounds match the broad bright/chiming character and short event timing without reusing the captured recording. A clean in-game audio source has not yet been found.
+
+## Fidelity pass — 2026-12-01
+
+Compared the mobile build with official source frames at 27.133 s and 29.5–30.5 s. The updated Classic surface uses a flatter royal-blue background, a flat dark 8×8 grid, harder beveled block faces, a pink-purple score glow, and an unboxed piece tray. The 60-second banner and timer remain excluded from Classic because the source recording labels them as a challenge event.
+
+At a 390×844 browser viewport, dragging a four-cell bar onto the board placed it and updated the score to 4. A separate 3×3 placement produced 9 points. These are interaction checks in browser emulation; the exact official score formula, block distribution, Adventure/Daily flows, and isolated source audio remain unverified. See the game README for the current limit.

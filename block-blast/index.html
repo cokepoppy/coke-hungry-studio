@@ -10,7 +10,7 @@
     <title>Block Blast!</title>
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./styles.css?v=4">
   </head>
   <body>
     <main class="app-shell">
@@ -48,7 +48,7 @@
         <div class="board-frame" id="boardFrame">
           <canvas id="boardCanvas" role="grid" aria-label="8 by 8 block puzzle board"></canvas>
           <div class="board-feedback" id="boardFeedback" aria-live="polite"></div>
-          <div class="board-hint" id="boardHint">Drag a block onto the board</div>
+          <div class="board-hint is-hidden" id="boardHint">Drag a block onto the board</div>
         </div>
       </section>
 
@@ -125,6 +125,6 @@
       </section>
     </div>
 
-    <script type="module" src="./game.js"></script>
+    <script type="module" src="./game.js?v=4"></script>
   </body>
 </html>
