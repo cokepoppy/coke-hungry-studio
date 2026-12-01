@@ -1,6 +1,6 @@
 # MathCross Master! reference notes
 
-Research date: 2026-11-30. The game has a two-day implementation cap; this is a focused mobile slice, not a dump of original level data.
+Research date: 2026-12-01. The game has a two-day implementation cap; this is a focused mobile recreation, not a dump of original level data.
 
 ## First-party references
 
@@ -56,3 +56,13 @@ The video’s upper-right clock increments while the official listing says there
 - The observed first Easy board, board-cell colors, green number bank, touch/drag input, elapsed clock, undo, hint, settings, level reward, and flower progress are reproduced in HTML/CSS/JavaScript.
 - Procedural puzzles follow crossing row/column equations and integer arithmetic. The checker evaluates multiplication/division before addition/subtraction. The reference app’s original level bank, exact board-generation algorithm, exact hint economy, full collection content, and clean source sound files are not public in the reviewed material, so generated later boards and flower art are approximations.
 - The reference app has a fuller level map, character/profile decorations, daily quest rewards, and likely more collection/event screens than this first playable web slice. Only the central level/daily/endless loop and a compact flower collection panel are included under the per-game time cap.
+
+## Visual and interaction audit — 2026-12-01
+
+- The sampled 294×640 Level 1 frame at 24 s was compared with a 390×844 Chrome viewport. The seven-column board spans about x=42–251 and y=133–402 in the source; the implementation's board spans x=57–333 and y=173–528. After scaling the source by the viewport ratio, the board bounds differ by under 6 px. Tile size, board structure, source numbers, wood/tan cell palette, green number bank, and control row were adjusted to match that frame.
+- The source home frame at 3 s was used to move the header and coin counter, single-line title, rose/pot progress ring, side Quests and Daily buttons, Level button, and orange New Game button to the same screen-height positions. A small original SVG rose and pot stands in for the source flower artwork.
+- The source Level 1 answer bank is 2, 5, 6, 9, 10, filling blanks with 9, 2, 10, 5, 6. Those values were entered through the mobile UI. The crossing equations completed, the matching cells turned green, the coin count rose from 10 to 35, and the collection meter reached 35/60.
+- The completion layout now uses the source's full-screen wood backdrop, top home/coin row, Congratulations title, partially filled flower ring, daily quest strip, and Level 2 button. This replaces the generic centered reward modal.
+- The source-matched Quests and Daily shortcuts are active: Quests opens the daily challenge panel, Daily selects the daily puzzle mode, and the trophy shortcut selects Endless. A full-screen decorative layer initially swallowed side-button taps; pointer events were restored and both side paths were checked in mobile Chrome.
+- During the mobile interaction audit, `game.js` had an extra `);` after `onTrayClick`; the browser could not parse the module and therefore the start button did nothing. The syntax error is fixed. Checks must use module mode (`node --check --input-type=module < game.js`), which detects this error while plain `node --check game.js` did not in this environment.
+- This is not an 80–90% pass. The source uses more detailed flower and UI art; the quest chest, profile/trophy assets, collection screens, and daily quest state remain simplified. Only the first Easy board has a fully observed solution; generated progression, exact later level layouts and collection economy remain approximate. The gameplay upload has music and effects mixed together, so the Web Audio score and effects are original approximations, not copies of the source recordings.

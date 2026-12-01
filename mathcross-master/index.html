@@ -17,32 +17,35 @@
     <main class="app-shell">
       <section class="home-screen" id="homeScreen" aria-label="MathCross Master home">
         <header class="home-topbar">
-          <button class="round-avatar" type="button" aria-label="Player profile">☺</button>
+          <div class="top-shortcuts">
+            <button class="round-avatar" id="levelNav" type="button" aria-label="Level mode">●</button>
+            <button class="round-trophy" id="endlessNav" type="button" aria-label="Endless mode">♛</button>
+          </div>
           <div class="coin-counter"><span class="coin-glyph">●</span><b id="homeCoins">10</b><span class="coin-plus">+</span></div>
           <button class="round-gear" id="homeSettings" type="button" aria-label="Settings">⚙</button>
         </header>
-        <div class="brand-lockup" aria-label="MathCross Master">
-          <span>MathCross</span><strong>Master!</strong>
-        </div>
-        <section class="garden-card" aria-label="Flower collection progress">
-          <div class="garden-flower" aria-hidden="true"><i>✿</i><span>🌹</span><b>▱</b></div>
-          <div class="garden-progress"><span>DAILY COLLECTION</span><strong id="flowerProgress">0 / 30</strong><div class="progress-track"><i id="flowerProgressFill"></i></div></div>
-          <button class="garden-arrow" id="galleryButton" type="button" aria-label="Open flower collection">›</button>
+        <div class="brand-lockup" aria-label="MathCross Master!"><span>MathCross Master!</span></div>
+        <section class="home-garden" aria-label="Flower collection progress">
+          <button class="side-shortcut quests-shortcut" id="galleryButton" type="button" aria-label="Open flower collection"><span class="shortcut-art">▣</span><b>Quests</b></button>
+          <div class="plant-stage">
+            <div class="plant-orbit" aria-hidden="true">
+              <svg class="plant-art" viewBox="0 0 150 155" role="img" aria-label="Rose in a flower pot">
+                <ellipse cx="75" cy="143" rx="39" ry="7" fill="#8d6b4c" opacity=".18"/>
+                <path d="M73 115C67 91 53 73 49 57M76 113C78 85 94 63 98 45M74 113C75 88 70 64 70 48" fill="none" stroke="#397143" stroke-width="4" stroke-linecap="round"/>
+                <path d="M57 83C38 79 33 66 36 61c12-1 22 6 25 17M86 91c18-3 25-13 23-21-13 0-22 7-26 19M70 78c-16-6-19-17-15-23 12 3 18 10 19 21M91 67c16-9 17-20 11-25-12 5-16 13-14 24" fill="#5c9b56" stroke="#397b47" stroke-width="2"/>
+                <path d="M49 124 57 94h38l8 30-10 15H58z" fill="#c8c0d6" stroke="#8f86a4" stroke-width="2"/>
+                <path d="M55 97h42l-3 8H57z" fill="#eee5de" stroke="#a59ab0" stroke-width="2"/>
+                <path d="M54 43c-4-9 2-16 10-15 2-9 15-11 19-3 9-4 17 4 12 12 8 6 4 17-6 17-6 7-18 4-18-3-10 2-17-1-17-8z" fill="#df4351" stroke="#a82642" stroke-width="2"/>
+                <path d="M64 31c6 2 10 7 12 13m9-14c-6 3-9 8-10 14m16-2c-6 0-11 2-15 7m-21-1c6-2 11-1 16 3" fill="none" stroke="#f27b72" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <button class="flower-progress" id="galleryNav" type="button" aria-label="Open flower collection"><span>💧</span><b id="flowerProgress">0 / 60</b></button>
+          </div>
+          <button class="side-shortcut daily-shortcut" id="dailyNav" type="button" aria-label="Daily puzzle"><span class="shortcut-art">✓</span><b>Daily</b></button>
         </section>
-        <div class="home-level-ribbon"><span class="ribbon-star">★</span><b id="homeLevel">LEVEL 1</b><span class="ribbon-star">★</span></div>
-        <div class="mode-row" aria-label="Puzzle mode">
-          <button class="mode-card is-active" type="button" data-mode="level"><span>▦</span><b>Levels</b></button>
-          <button class="mode-card" type="button" data-mode="daily"><span>☼</span><b>Daily</b></button>
-          <button class="mode-card" type="button" data-mode="endless"><span>∞</span><b>Endless</b></button>
-        </div>
-        <button class="difficulty-button" id="difficultyButton" type="button" aria-label="Change difficulty"><span>DIFFICULTY</span><b id="difficultyLabel">Easy</b><i>⌄</i></button>
-        <button class="play-button" id="playButton" type="button"><span id="playLabel">LEVEL 1</span><i>›</i></button>
+        <button class="play-button" id="playButton" type="button"><span id="playLabel">LEVEL 1</span><small><span id="homeLevel">00:00</span> — <b id="difficultyLabel">Easy</b></small></button>
+        <button class="difficulty-button" id="difficultyButton" type="button" aria-label="Change difficulty"><span>Change difficulty</span><i>⌄</i></button>
         <button class="new-game-button" id="newGameButton" type="button">New Game</button>
-        <nav class="home-nav" aria-label="Main navigation">
-          <button type="button" class="nav-current" aria-label="Puzzles">▦</button>
-          <button type="button" id="dailyNav" aria-label="Daily puzzles">☼</button>
-          <button type="button" id="galleryNav" aria-label="Flower collection">❀</button>
-        </nav>
       </section>
 
       <section class="game-screen" id="gameScreen" hidden aria-label="MathCross puzzle">
@@ -90,13 +93,32 @@
           <button class="text-button" id="pauseHomeButton" type="button">Back to levels</button>
         </section>
         <section class="dialog-card win-card" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winTitle" hidden>
-          <div class="win-sparkles" aria-hidden="true">✦　✧　✦</div>
-          <div class="dialog-kicker">PUZZLE COMPLETE</div><h1 id="winTitle">Congratulations!</h1>
-          <div class="win-bouquet" aria-hidden="true"><span>🌹</span><i>🌿</i><b>▱</b></div>
-          <div class="win-reward"><span>+25</span><b>●</b><small>COINS</small></div>
-          <div class="win-summary"><span>TIME</span><b id="winTime">00:00</b><span>EQUATIONS</span><b id="winEquations">5 / 5</b></div>
-          <button class="green-button full-width" id="continueButton" type="button">Next Level</button>
-          <button class="text-button" id="winHomeButton" type="button">Back to levels</button>
+          <header class="win-topbar">
+            <button class="round-avatar win-home-button" id="winHomeButton" type="button" aria-label="Back to levels">⌂</button>
+            <div class="coin-counter win-coins"><span class="coin-glyph">●</span><b id="winCoins">35</b></div>
+          </header>
+          <h1 id="winTitle">Congratulations!</h1>
+          <div class="win-garden" aria-label="Flower collection progress">
+            <div class="win-orbit" aria-hidden="true">
+              <svg class="win-plant" viewBox="0 0 150 155">
+                <ellipse cx="75" cy="143" rx="39" ry="7" fill="#8d6b4c" opacity=".18"/>
+                <path d="M73 115C67 91 53 73 49 57M76 113C78 85 94 63 98 45M74 113C75 88 70 64 70 48" fill="none" stroke="#397143" stroke-width="4" stroke-linecap="round"/>
+                <path d="M57 83C38 79 33 66 36 61c12-1 22 6 25 17M86 91c18-3 25-13 23-21-13 0-22 7-26 19M70 78c-16-6-19-17-15-23 12 3 18 10 19 21M91 67c16-9 17-20 11-25-12 5-16 13-14 24" fill="#5c9b56" stroke="#397b47" stroke-width="2"/>
+                <path d="M49 124 57 94h38l8 30-10 15H58z" fill="#c8c0d6" stroke="#8f86a4" stroke-width="2"/>
+                <path d="M55 97h42l-3 8H57z" fill="#eee5de" stroke="#a59ab0" stroke-width="2"/>
+                <path d="M54 43c-4-9 2-16 10-15 2-9 15-11 19-3 9-4 17 4 12 12 8 6 4 17-6 17-6 7-18 4-18-3-10 2-17-1-17-8z" fill="#df4351" stroke="#a82642" stroke-width="2"/>
+                <path d="M64 31c6 2 10 7 12 13m9-14c-6 3-9 8-10 14m16-2c-6 0-11 2-15 7m-21-1c6-2 11-1 16 3" fill="none" stroke="#f27b72" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="win-flower-progress"><span>💧</span><b id="winFlowerProgress">35 / 60</b></div>
+          </div>
+          <section class="quest-strip" aria-label="Daily quest progress">
+            <div class="quest-item"><b>1/4</b><small>No mistakes</small></div>
+            <div class="quest-item"><b>0/1</b><small>Daily level</small></div>
+            <div class="quest-item"><b>1/40</b><small>Subtraction</small></div>
+            <div class="quest-chest" aria-hidden="true">▣</div>
+          </section>
+          <button class="green-button win-level-button" id="continueButton" type="button">LEVEL 2</button>
         </section>
         <section class="dialog-card settings-card" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
           <button class="modal-close" type="button" data-close aria-label="Close settings">×</button>
@@ -114,6 +136,12 @@
           <p>Solve puzzles to gather flowers for your garden.</p>
           <div class="gallery-count" id="galleryCount">0 flowers collected</div>
           <button class="green-button full-width" type="button" data-close>Back to puzzle</button>
+        </section>
+        <section class="dialog-card quest-card" id="questModal" role="dialog" aria-modal="true" aria-labelledby="questTitle" hidden>
+          <button class="modal-close" type="button" data-close aria-label="Close quests">×</button>
+          <div class="dialog-kicker">DAILY CHALLENGES</div><h1 id="questTitle">Daily Quests</h1>
+          <div class="quest-list"><div><b>1 / 4</b><span>No mistakes</span></div><div><b>0 / 1</b><span>Complete a daily level</span></div><div><b>1 / 40</b><span>Solve subtraction equations</span></div></div>
+          <button class="green-button full-width" type="button" data-close>Continue</button>
         </section>
       </div>
     </main>

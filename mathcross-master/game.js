@@ -4,10 +4,10 @@ const $ = (selector) => document.querySelector(selector);
 const ui = {
   home: $('#homeScreen'), game: $('#gameScreen'), homeCoins: $('#homeCoins'), gameCoins: $('#gameCoins'),
   homeLevel: $('#homeLevel'), playLabel: $('#playLabel'), flowerProgress: $('#flowerProgress'),
-  flowerFill: $('#flowerProgressFill'), difficultyLabel: $('#difficultyLabel'), difficultyButton: $('#difficultyButton'),
+  flowerFill: $('.plant-orbit'), difficultyLabel: $('#difficultyLabel'), difficultyButton: $('#difficultyButton'),
   gameTitle: $('#gameTitle'), gameDifficulty: $('#gameDifficulty'), timer: $('#timerValue'), board: $('#puzzleBoard'),
   tray: $('#numberTray'), shelfLabel: $('#shelfLabel'), modal: $('#modalLayer'), tutorial: $('#tutorialModal'),
-  pause: $('#pauseModal'), win: $('#winModal'), settings: $('#settingsModal'), gallery: $('#galleryModal'),
+  pause: $('#pauseModal'), win: $('#winModal'), settings: $('#settingsModal'), gallery: $('#galleryModal'), quest: $('#questModal'),
   toast: $('#toast'), floating: $('#floatingNumber'), musicToggle: $('#musicToggle'), effectsToggle: $('#effectsToggle'),
   vibrationToggle: $('#vibrationToggle'),
 };
@@ -292,12 +292,12 @@ function homeLabel() {
 function updateHome() {
   ui.homeCoins.textContent = String(state.coins);
   ui.gameCoins.textContent = String(state.coins);
-  ui.homeLevel.textContent = state.mode === 'daily' ? 'DAILY PUZZLE' : 'LEVEL ' + state.level;
+  ui.homeLevel.textContent = '00:00';
   ui.playLabel.textContent = homeLabel();
   ui.difficultyLabel.textContent = state.difficulty;
-  const progress = Math.min(30, state.flowers);
-  ui.flowerProgress.textContent = progress + ' / 30';
-  ui.flowerFill.style.width = Math.max(4, (progress / 30) * 100) + '%';
+  const progress = Math.min(60, state.flowers);
+  ui.flowerProgress.textContent = progress + ' / 60';
+  ui.flowerFill.style.setProperty('--flower-progress', (progress / 60) * 100 + '%');
   document.querySelectorAll('.mode-card').forEach((button) => button.classList.toggle('is-active', button.dataset.mode === state.mode));
   ui.musicToggle.setAttribute('aria-pressed', String(state.musicEnabled));
   ui.musicToggle.querySelector('b').textContent = state.musicEnabled ? 'ON' : 'OFF';
@@ -305,7 +305,8 @@ function updateHome() {
   ui.effectsToggle.querySelector('b').textContent = state.effectsEnabled ? 'ON' : 'OFF';
   ui.vibrationToggle.setAttribute('aria-pressed', String(state.vibrationEnabled));
   ui.vibrationToggle.querySelector('b').textContent = state.vibrationEnabled ? 'ON' : 'OFF';
-  $('#galleryCount').textContent = state.flowers + (state.flowers === 1 ? ' flower collected' : ' flowers collected');
+  const flowerCount = Math.floor(state.flowers / 35);
+  $('#galleryCount').textContent = flowerCount + (flowerCount === 1 ? ' flower collected' : ' flowers collected');
 }
 
 function getValue(cell) {
@@ -557,11 +558,13 @@ function completePuzzle() {
   state.won = true;
   stopTimer();
   state.coins += 25;
-  state.flowers += 1;
+  state.flowers = Math.min(60, state.flowers + state.tileList.length * 7);
   if (state.mode === 'daily') state.dailyDoneKey = todayKey();
-  $('#winTime').textContent = formatTime(state.elapsed);
-  $('#winEquations').textContent = state.puzzle.equations.length + ' / ' + state.puzzle.equations.length;
-  $('#continueButton').textContent = state.mode === 'daily' ? 'Claim Flower' : 'Next Level';
+  $('#winCoins').textContent = String(state.coins);
+  const flowerProgress = Math.min(60, state.flowers);
+  $('#winFlowerProgress').textContent = flowerProgress + ' / 60';
+  $('#winModal .win-orbit').style.setProperty('--flower-progress', (flowerProgress / 60) * 100 + '%');
+  $('#continueButton').textContent = state.mode === 'daily' ? 'CLAIM FLOWER' : 'LEVEL ' + (state.level + 1);
   audio.playWin();
   vibrate([18, 25, 36]);
   updateHome();
@@ -634,7 +637,7 @@ function onTrayClick(event) {
     }
   }
   renderAll();
-});
+}
 
 function onTrayPointerDown(event) {
   const tileButton = event.target.closest('.number-tile');
@@ -733,6 +736,8 @@ ui.difficultyButton.addEventListener('click', cycleDifficulty);
 ui.gameDifficulty.addEventListener('click', cycleDifficulty);
 document.querySelectorAll('.mode-card').forEach((button) => button.addEventListener('click', () => chooseMode(button.dataset.mode)));
 $('#homeSettings').addEventListener('click', showSettings);
+$('#levelNav').addEventListener('click', () => chooseMode('level'));
+$('#endlessNav').addEventListener('click', () => chooseMode('endless'));
 $('#backButton').addEventListener('click', goHome);
 $('#pauseButton').addEventListener('click', () => showDialog(ui.pause));
 $('#tutorialContinue').addEventListener('click', () => { state.tutorialSeen = true; saveState(); closeDialog(); });
@@ -745,7 +750,7 @@ $('#undoButton').addEventListener('click', undoMove);
 $('#hintButton').addEventListener('click', revealHint);
 $('#notesButton').addEventListener('click', toggleNotes);
 $('#dailyNav').addEventListener('click', setDaily);
-$('#galleryButton').addEventListener('click', () => showDialog(ui.gallery));
+$('#galleryButton').addEventListener('click', () => showDialog(ui.quest));
 $('#galleryNav').addEventListener('click', () => showDialog(ui.gallery));
 ui.musicToggle.addEventListener('click', () => toggleAudio('music'));
 ui.effectsToggle.addEventListener('click', () => toggleAudio('effects'));

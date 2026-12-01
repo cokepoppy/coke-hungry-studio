@@ -4,6 +4,8 @@ This repository holds the 15 mobile web games being recreated from the Hungry St
 
 Each game lives in its own directory and is developed on its own branch. The target is a touch-friendly game that opens and plays in mobile Chrome. Each game has a two-day time cap; the implementation focuses on its core rules, progression where the original has it, distinctive screen layout, feedback animation, and sound.
 
+Playable does not mean 80–90% fidelity. A game is only marked as meeting that target after its main screens, touch loop, progression, animations, and audio have been compared with source footage. No game is currently marked as having passed that fidelity audit; the table below tracks implementation and audit progress.
+
 ## Games
 
 | # | Game | Directory | Status |
@@ -14,8 +16,8 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | First playable layered-pair slice |
 | 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | First playable arrow-path slice; Play publisher is Nebula Studio |
 | 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | First playable layered Mahjong solitaire slice; current Play publisher is Nebula Studio |
-| 7 | Match Out! — Triple 3D Puzzle | [match-out/](match-out/) | First playable triple-object slice with timer, goals, tray, boosters, and result loop |
-| 8 | MathCross Master! | [mathcross-master/](mathcross-master/) | First playable cross-math slice with touch placement, progression, hints, and audio |
+| 7 | Match Out! — Triple 3D Puzzle | [match-out/](match-out/) | Level 1 layout and completion loop checked; original 3D art/audio still missing; below target |
+| 8 | MathCross Master! | [mathcross-master/](mathcross-master/) | Home, Level 1, and result layouts calibrated; first level loop verified; 80–90% target not yet met |
 | 9 | Nut Sort GO! | nut-sort-go/ | Queued |
 | 10 | Rotate Rings | rotate-rings/ | Queued |
 | 11 | Splash Buster — Cannon Smash 3D | splash-buster/ | Queued |
