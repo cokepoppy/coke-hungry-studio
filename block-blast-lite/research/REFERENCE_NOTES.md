@@ -33,13 +33,21 @@ Temporary source copies are in /tmp/block-blast-research/ and are not tracked by
 - A 0.5-second review pass extracted 121 frames. Its manifest and contact sheets remain in the temporary research folder.
 - Dense 30 fps passes cover 26.5–28.5 s and 29.5–31.5 s. The PNG hashes, actual media times, and PTS are in each temporary manifest.json.
 
+## Frame-by-frame clear effect notes — 2026-12-01
+
+- At 26.900 s the challenge footage shows a pink heart bloom behind the score; by 26.933 s the clear transition is visible as two bright gold vertical beams through the affected columns. Small square sparks move along the beams while the affected blocks contract/fade.
+- The beams and sparks remain visible through about 27.100 s and have mostly dissipated by 27.167 s. The clearing animation is therefore roughly 0.2–0.27 s in this clip. This is one recorded event, not a universal timing measurement.
+- The white “Combo 7” feedback is prominent directly under the score. The score counts upward across adjacent frames (451 → 454 → 456) around the piece placement; the promo banner covers part of the gameplay UI, so it does not establish the exact score formula.
+- The Lite recreation now uses a short score count-up, a pink score-heart pulse, a larger combo label, and column/row gold beams with square sparks. These are visual matches to the shared challenge clip; they are not evidence that Lite has been compared frame-for-frame to an installed Lite build.
+- The clip is edited, has a 60-second challenge banner/timer, and its audio mixes music with effects. Exact Lite screen layout, scoring, original music/effects, and game-over behavior remain unverified.
+
 ## Lite listing and shared gameplay observations
 
 - The board is 8×8, dark navy, and nearly full-screen width in portrait. The playable cells are small raised cubes with rounded/beveled edges and bright cyan, blue, green, orange, yellow, red, and purple fills.
 - The visible HUD puts the crown/best score at top-left, settings at top-right, a large changing score above the board, and three pieces in a tray below it.
 - The Lite listing says the same full gameplay is kept while reducing app size and optimizing startup/performance. It does not specify different board rules or a separate progression mode.
 - This challenge video adds a 60-second timer and a “Challenging the highest score in 60s” banner. Those are treated as challenge-only controls, not part of the Classic screen.
-- At about 26.93 s a vertical line-clear beam starts; the affected cells shrink/fade over roughly 0.2–0.3 s. A score increase follows, and “Combo 7” is visible by about 27.53 s.
+- At about 26.93 s vertical gold line-clear beams with square sparks start; the affected cells shrink/fade over roughly 0.2–0.3 s. A score increase follows, and “Combo 7” is visible during the clear sequence.
 - In the next sequence, “Combo 8” appears around 30.0 s, a +90 score popup appears around 30.3 s, “Combo 10” around 30.57 s, and +220 Good! around 30.83 s. These are timing observations from one edited challenge clip, not a universal timing contract.
 - Store text confirms that rows and columns clear and combos reward planning. It does not publish the complete scoring formula, so exact score multipliers remain unverified. The playable implementation uses 1 point per placed block, 80 per cleared row or column, and 10 bonus points per consecutive clear after the first.
 

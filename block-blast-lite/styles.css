@@ -155,6 +155,8 @@ button {
 }
 
 .score-value {
+  position: relative;
+  isolation: isolate;
   color: #fff;
   font-size: clamp(39px, 10vw, 56px);
   font-weight: 900;
@@ -166,27 +168,54 @@ button {
   transition: transform .13s cubic-bezier(.2, .8, .2, 1);
 }
 
+.score-value::before {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 1.72em;
+  height: 1.55em;
+  background: linear-gradient(150deg, #ff88fa 4%, #f42de9 58%, #cf18d7 100%);
+  clip-path: polygon(50% 96%, 12% 62%, 5% 48%, 3% 35%, 8% 23%, 18% 15%, 29% 15%, 40% 23%, 50% 35%, 60% 23%, 71% 15%, 82% 15%, 92% 23%, 97% 35%, 95% 48%, 88% 62%);
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 12px rgba(255, 48, 239, .92));
+  transform: translate(-50%, -48%) scale(.34);
+}
+
 .score-value.bump {
   transform: scale(1.13);
 }
 
+.score-value.bump::before {
+  animation: score-heart-pulse .62s cubic-bezier(.16, .82, .25, 1) both;
+}
+
+@keyframes score-heart-pulse {
+  0% { opacity: 0; transform: translate(-50%, -48%) scale(.32); }
+  24% { opacity: .94; transform: translate(-50%, -48%) scale(1.08); }
+  58% { opacity: .72; transform: translate(-50%, -48%) scale(.97); }
+  100% { opacity: 0; transform: translate(-50%, -48%) scale(1.24); }
+}
+
 .combo-pill {
   position: absolute;
-  right: 50%;
-  bottom: 0;
+  top: 100%;
+  left: 50%;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 10px;
-  border: 1px solid rgba(175, 228, 255, .5);
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(53, 164, 234, .42), rgba(32, 97, 181, .24));
-  color: #eaf8ff;
-  font-size: 11px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #f4fbff;
+  font-size: clamp(19px, 5.4vw, 28px);
   font-weight: 900;
-  letter-spacing: .07em;
-  text-shadow: 0 1px 3px rgba(18, 56, 112, .65);
-  transform: translateX(50%);
+  letter-spacing: -.035em;
+  text-shadow: 0 2px 0 rgba(25, 66, 125, .55), 0 0 10px rgba(211, 249, 255, .85);
+  white-space: nowrap;
+  transform: translate(-50%, -6%);
 }
 
 .combo-pill[hidden] {
@@ -194,8 +223,17 @@ button {
 }
 
 .combo-spark {
-  color: #ffe167;
-  font-size: 12px;
+  display: none;
+}
+
+.combo-pill.pop {
+  animation: combo-pop .3s cubic-bezier(.15, .9, .3, 1.3) both;
+}
+
+@keyframes combo-pop {
+  0% { opacity: 0; transform: translate(-50%, 5%) scale(.78); }
+  70% { opacity: 1; transform: translate(-50%, -7%) scale(1.1); }
+  100% { opacity: 1; transform: translate(-50%, -6%) scale(1); }
 }
 
 .board-stage {
