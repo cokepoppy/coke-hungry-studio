@@ -73,3 +73,11 @@ The web build uses original Web Audio: a quiet, looping soft mallet/pad bed, a s
 ## Fidelity limits
 
 The official Play/App Store pages are detailed feature summaries but do not expose the collision algorithm. The corporate website is not yet listing this game. The YouTube source is third-party and provides only some stages and one recording session. The web version therefore recreates the observed early rules, scoring, result loop, beige portrait UI, and common piece families; exact 3D physics, full campaign level data, ads, purchases, and precise music stems remain unverified.
+
+## Opening-board coordinate calibration — 2026-12-01
+
+- Rechecked the original 392×854 proxy frames at 2.067 s (Level 1), 10 s (Level 2), 20 s (Level 3), and 31 s (Level 4), plus the 30 fps Level 4 clear window at 39.9–40.3 s.
+- The earlier board used a 390×620 SVG viewBox inside a shorter playfield while the tutorial card was visible. At 392×854, that scaled the rings to about 0.79 and compressed their horizontal spacing. The first three layouts therefore looked smaller and more centered than the sampled frames. The tutorial card also sat roughly 14 px too close to the bottom edge.
+- Repositioned Level 1's two rings to source centers near (115, 498) and (268, 498), Level 2's three rings near (140, 470), (264, 470), and (203, 580), and Level 3's four-ring diamond near (201, 363), (130, 498), (282, 498), and (198, 629). These are screen-space estimates mapped back through the current SVG viewport; they are evidence-based layout approximations, not pixel-difference measurements.
+- Repositioned the Level 4 ring-and-link cluster from the observed frame geometry and moved the tutorial card down to the recorded bottom margin on Levels 1–3. The Level 4 39.9–40.3 s sequence keeps the roughly 0.38 s release fade and score-at-clear-start behavior already represented in the build.
+- Runtime screenshot and touch verification were not completed in this pass. The current open local preview uses a `file:` URL and the browser policy denied access to it, so these edits are not marked as visually passed. The 3D molded material, complete source level catalog, physics, and isolated source audio remain open fidelity gaps.
