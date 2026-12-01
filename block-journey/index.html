@@ -10,7 +10,7 @@
     <title>Block Journey — Block Puzzle</title>
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./styles.css?v=9">
+    <link rel="stylesheet" href="./styles.css?v=13">
   </head>
   <body>
     <section class="home-screen" id="homeScreen" aria-label="Block Journey home">
@@ -27,8 +27,65 @@
       <p class="home-caption">A little block puzzle, a long way to go</p>
     </section>
 
+    <section class="journey-hub" id="journeyHub" aria-label="Journey home" hidden>
+      <div class="beach-scene" aria-hidden="true">
+        <div class="beach-sky"></div><div class="beach-water"></div>
+        <span class="palm palm-left">🌴</span><span class="palm palm-right">🌴</span>
+        <span class="beach-drink drink-left">🍹</span><span class="beach-drink drink-right">🍨</span>
+      </div>
+      <header class="journey-hub-header">
+        <div class="journey-currency"><span class="coin-glyph">●</span><strong id="journeyCoins">0</strong><button id="journeyAddCoins" type="button" aria-label="More coins">＋</button></div>
+        <div class="journey-lives">❤️ <b>5</b></div>
+      </header>
+      <button class="hub-settings" id="journeyHubSettings" type="button" aria-label="Settings">⚙</button>
+      <div class="hub-ad">ADS</div>
+      <div class="journey-destination">
+        <p>YOUR NEXT STOP</p>
+        <button class="level-map-button" id="journeyLevelButton" type="button"><span class="map-pin">✦</span><strong>Level <b id="hubLevel">1</b></strong><small>PLAY</small></button>
+      </div>
+      <nav class="journey-bottom-nav" aria-label="Journey navigation">
+        <button type="button" id="journeyBagTab" aria-label="Travel bag">▱</button>
+        <button class="selected" type="button" aria-label="Home">⌂</button>
+        <button type="button" disabled aria-label="Locked destination">🔒</button>
+      </nav>
+      <button class="hub-back" id="journeyHubBack" type="button">‹ Modes</button>
+    </section>
+
     <main class="app-shell">
       <div class="ambient-grid" aria-hidden="true"></div>
+
+      <section class="journey-play-screen" id="journeyPlayScreen" aria-label="Journey tile puzzle" hidden>
+        <header class="journey-game-header">
+          <button class="journey-back-button" id="journeyExitButton" type="button" aria-label="Back to Journey home">‹</button>
+          <div class="journey-game-coins"><span class="coin-glyph">●</span><strong id="playCoins">0</strong></div>
+          <div class="board-progress" id="boardProgress" aria-label="Board progress"><i class="active"></i><i></i></div>
+          <button class="journey-game-settings" id="journeyGameSettings" type="button" aria-label="Settings">⚙</button>
+        </header>
+        <div class="journey-level-label" id="journeyGameLevel">LEVEL 1</div>
+        <div class="journey-board-wrap">
+          <div class="journey-board" id="journeyBoard" role="group" aria-label="Tap an available tile"></div>
+        </div>
+        <div class="last-click-hint" id="lastClickHint" aria-live="polite">Tap a lit tile to move it to the tray</div>
+        <div class="journey-tray-wrap">
+          <div class="journey-tray" id="journeyTray" aria-label="Seven tile tray"></div>
+        </div>
+        <nav class="journey-boosters" aria-label="Boosters">
+          <button class="booster undo-booster locked" id="journeyUndoButton" type="button" aria-label="Undo last tile"><span>↶</span><small>🔒</small></button>
+          <button class="booster locked" type="button" disabled aria-label="Locked booster"><span>✦</span><small>🔒</small></button>
+          <button class="booster locked" type="button" disabled aria-label="Locked booster"><span>▦</span><small>🔒</small></button>
+        </nav>
+        <div class="journey-result-shade" id="journeyResultShade" hidden>
+          <section class="journey-result-card" role="dialog" aria-modal="true" aria-labelledby="journeyResultTitle">
+            <div class="journey-result-spark">✦</div>
+            <h2 id="journeyResultTitle">WELL DONE!</h2>
+            <p id="journeyResultCopy">Level complete</p>
+            <div class="journey-reward" id="journeyResultReward"><span class="coin-glyph">●</span> +10</div>
+            <button class="journey-result-button" id="journeyClaimButton" type="button">Continue</button>
+            <button class="journey-result-button" id="journeyRetryButton" type="button" hidden>Retry level</button>
+            <button class="journey-result-link" id="journeyLeaveResult" type="button">Back to Journey</button>
+          </section>
+        </div>
+      </section>
 
       <header class="topbar">
         <div class="best-score" aria-label="Best score">
@@ -49,8 +106,6 @@
 
       <section class="score-panel" aria-label="Current score">
         <div class="score-value" id="scoreValue" aria-live="polite">0</div>
-        <div class="journey-level-tag" id="journeyLevelTag" hidden>LEVEL 1 · HEART OF LIGHT</div>
-        <div class="journey-targets" id="journeyTargets" hidden aria-label="Journey collection goals"></div>
         <div class="combo-pill" id="comboPill" aria-live="polite" hidden>
           <span class="combo-spark" aria-hidden="true">✦</span>
           <span id="comboValue">COMBO 2</span>
@@ -121,24 +176,9 @@
           <div class="help-step"><span>2</span><p>Fill a complete row or column to clear it from the board.</p></div>
           <div class="help-step"><span>3</span><p>Clear lines on consecutive turns to build a combo.</p></div>
           <div class="help-step"><span>4</span><p>Keep space open. The game ends when none of your blocks fit.</p></div>
-          <div class="help-step"><span>5</span><p>In Journey, clear a line through a glowing block to collect it and finish the level goals.</p></div>
+          <div class="help-step"><span>5</span><p>In Journey, tap lit tiles into the seven-slot tray. Three matching tiles clear; finish both boards to complete the level.</p></div>
         </div>
         <button class="primary-button full-width" type="button" data-close>Got it</button>
-      </section>
-
-      <section class="modal-card journey-card" id="journeyIntroModal" role="dialog" aria-modal="true" aria-labelledby="journeyIntroTitle" hidden>
-        <header class="modal-header">
-          <button class="modal-close" type="button" data-close aria-label="Close journey level">×</button>
-          <h1 id="journeyIntroTitle">Heart of Light</h1>
-          <span class="modal-header-balance" aria-hidden="true"></span>
-        </header>
-        <div class="journey-art" aria-hidden="true">
-          <div class="journey-sun"></div><div class="journey-hill hill-back"></div><div class="journey-hill hill-front"></div>
-          <span class="journey-art-heart">♥</span><span class="journey-art-star">✦</span>
-        </div>
-        <p class="journey-level-copy" id="journeyLevelCopy">Level 1 · Clear lines to collect the glowing pieces.</p>
-        <div class="journey-intro-goals" id="journeyIntroGoals"></div>
-        <button class="primary-button full-width" id="beginJourneyButton" type="button">Start journey</button>
       </section>
 
       <section class="modal-card game-over-card" id="gameOverModal" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle" hidden>
@@ -149,11 +189,10 @@
         <div class="result-score" id="finalScore">0</div>
         <div class="result-best"><span>Best score</span><strong id="finalBest">0</strong></div>
         <button class="primary-button full-width result-button" id="playAgainButton" type="button">Play again</button>
-        <button class="primary-button full-width result-button" id="nextJourneyButton" type="button" hidden>Next level</button>
         <button class="text-button full-width" id="closeResultButton" type="button">Back to board</button>
       </section>
     </div>
 
-    <script type="module" src="./game.js?v=9"></script>
+    <script type="module" src="./game.js?v=13"></script>
   </body>
 </html>

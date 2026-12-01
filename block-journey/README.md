@@ -1,6 +1,6 @@
 # Block Journey
 
-Mobile-first recreation slice for Block Journey. Classic visuals and clear feedback were revised against a third-party gameplay recording; Journey mode remains an explicitly inferred approximation.
+Mobile web recreation of the HungryStudio Block Journey app. Classic keeps its source-aligned 8×8 block board. Journey now has a separate tap-to-match loop based on recent third-party gameplay notes. The work is still **not** at the requested 80–90% whole-game fidelity level.
 
 ## Run
 
@@ -10,20 +10,20 @@ From the repository root:
 python3 -m http.server 4173
 ~~~
 
-Open http://localhost:4173/block-journey/ in mobile Chrome. The page is designed to work offline after its first successful load.
+Open `http://localhost:4173/block-journey/` in mobile Chrome. The service worker precaches the page and game modules for later offline play.
 
-## Reference and scope
+## What is implemented
 
-- First-party sources, video timestamps, extracted-frame hashes, rule notes, and audio limits: [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md)
-- Frame-time and SHA-256 ledgers for the reviewed video ranges: [research/classic-video-audit/](research/classic-video-audit/)
-- Classic: drag one of three pieces onto an 8×8 board, clear full rows and columns, and continue until no current piece fits.
-- Journey: four replayable seeded levels ask the player to clear lines through glowing marked blocks. The listing confirms a Journey mode built around illustrated jigsaw scenes, but does not document its puzzle rules; the collect-the-marked-blocks loop is an explicit playable inference, not a verified copy of the original level system.
-- Best score, Journey progress, and audio preferences persist locally.
-- The mobile version uses original Canvas drawing and procedural Web Audio cues. Video and captured game audio are not bundled.
+- **Classic:** drag one of three pieces onto an 8×8 board, clear complete rows and columns, and continue until no current piece fits.
+- **Journey:** tap available travel-themed tiles into a seven-slot tray; three matching tiles clear; complete two boards per level while the tray carries over; numbered suitcases release tiles into the space below; level completion awards 10 coins. Early boards show covered tiles, and the first undo booster unlocks at Level 4.
+- Journey levels 1–4 use deterministic reconstructed shapes and tile counts. Later levels repeat the Level 4 layout with the same theme set. These are playable approximations, not recovered original level files.
+- Progress, coins, best score, and audio preferences persist locally. The page supports touch and pointer input at mobile widths.
 
-## Current fidelity gaps
+## Reference status and limits
 
-**Overall status: Not passed for the requested 80–90% target.** The new 384×854 static Classic benchmark records 97.4% of the whole screen and 81.7%–97.1% of its measured regions within a maximum per-channel RGB difference of 16. That is one visual checkpoint, with the score set manually and no gameplay move replayed. It does not establish fidelity for the full game. The custom start screen, settings, gameplay state transitions, exact piece sequence, and Journey objectives/art/progression still need source comparison. Journey remains an explicit inference. The recording mixes music and effects, so the procedural Web Audio is still a placeholder rather than a verified sound match.
-
-- Reproduction screenshot and region measurements: [research/classic-visual-audit/](research/classic-visual-audit/)
-- The shared minimum acceptance gate: [../RESEARCH_PLAYBOOK.md](../RESEARCH_PLAYBOOK.md#6-fidelity-acceptance-gate)
+- [Research notes](research/REFERENCE_NOTES.md) and the [fidelity scorecard](research/FIDELITY_SCORECARD.md) separate first-party claims, third-party observation, tests, and reconstruction decisions.
+- The current Google Play listing confirms Classic and Journey but describes Journey as a cube-block jigsaw mode. A Nov 2026 independent review describes a seven-slot tile matcher for a game titled Block Journey, but does not identify the Android package. That identity/version difference is unresolved; the implementation follows the newer tile-matcher observation as a working assumption.
+- The Classic static benchmark reaches 97.4% of the whole frame and 81.7%–97.1% in measured regions at a max per-channel RGB difference of 16. It is one manually seeded 384×854 screen, not evidence for Journey or the full game.
+- Journey home art uses CSS shapes and emoji tiles. No source screenshot comparison has been made for its home, puzzle, suitcase animation, board transition, win/loss, or boosters.
+- Music and effects are procedural Web Audio cues. Their timing and mix have not been matched against a clean source recording.
+- **Overall status: Not passed.** The acceptance gate requires source-backed visual comparisons across major screens, verified rules/progression, animation review, and audio comparison. See [the shared fidelity gate](../RESEARCH_PLAYBOOK.md#6-fidelity-acceptance-gate).

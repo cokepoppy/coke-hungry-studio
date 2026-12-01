@@ -110,6 +110,29 @@ export class GameAudio {
     this.tone(560, 0.045, 0.035, 'sine', this.effectsGain, now);
   }
 
+  playTileDrop() {
+    if (!this.context || !this.effectsEnabled) return;
+    const now = this.context.currentTime;
+    this.tone(480, 0.07, 0.038, 'sine', this.effectsGain, now);
+    this.tone(360, 0.11, 0.024, 'triangle', this.effectsGain, now + 0.035);
+  }
+
+  playTileMatch() {
+    if (!this.context || !this.effectsEnabled) return;
+    const now = this.context.currentTime;
+    [523.25, 659.25, 783.99, 1046.5].forEach((note, index) => {
+      this.tone(note, 0.17 + index * 0.025, 0.045, index % 2 ? 'triangle' : 'sine', this.effectsGain, now + index * 0.045);
+    });
+    this.tone(1568, 0.22, 0.018, 'sine', this.effectsGain, now + 0.09);
+  }
+
+  playSuitcase() {
+    if (!this.context || !this.effectsEnabled) return;
+    const now = this.context.currentTime;
+    this.tone(175, 0.075, 0.04, 'triangle', this.effectsGain, now);
+    this.tone(698.46, 0.16, 0.027, 'sine', this.effectsGain, now + 0.06);
+  }
+
   playInvalid() {
     if (!this.context || !this.effectsEnabled) return;
     const now = this.context.currentTime;

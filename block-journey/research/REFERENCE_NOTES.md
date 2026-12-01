@@ -11,6 +11,12 @@ Fidelity status: **Not passed**. Classic has a source-matched visual revision; J
 - No official HungryStudio gameplay video with frame-level footage was found in the reviewed YouTube results. The Google Play listing is the first-party source for mode names and broad descriptions; the detailed Classic observations below come from a third-party recording and are labeled as such.
 - An App Store result for the name “Block Journey” belongs to Stickhero Limited (`com.puzzlegame.block.puzzle.free`), not HungryStudio; it was excluded as a gameplay reference.
 
+## Recent Journey evidence and identity caveat
+
+- [PlayTruffle: Block Journey Review — Suitcases That Unpack New Tiles](https://playtruffle.com/reviews/block-journey-review/), published Nov 23, 2026, describes its own hands-on play: tap-three matching, a seven-slot tray, two boards per level with tray carry-over, covered tiles, numbered cases that release tiles into the empty cell beneath, a 10-coin level reward, and a free undo booster introduced after Level 3. It reports examples of one case with 5 drops on Level 3 board 1, two cases with 4 drops on board 2, and four cases marked 4/5/3/4 in Level 4.
+- The review uses the same title but does not identify the package name or publisher. Its tap-match rules conflict with the official Google Play description of Journey as a cube-block jigsaw mode. They may describe a later variant, a redesigned mode, or a different same-title product. Treat this as recent same-title evidence, not first-party confirmation.
+- The local Journey implementation follows the tile-matcher mechanics as a working reconstruction. Level layouts, tile sequences, exact board shapes, home art, colors, animation timing, and post-Level-4 progression are inferred. The implementation is not labeled source-accurate until the Android package/version and corresponding first-party gameplay can be matched.
+
 ## Video review and frame ledger
 
 - [Block Journey - Puzzle Games - Gameplay (Android, iOS)](https://www.youtube.com/watch?v=1aSz5oSI_0s), BDP Droid, published 2023-12-17. Third-party footage, not an official HungryStudio upload.
@@ -28,13 +34,16 @@ Fidelity status: **Not passed**. Classic has a source-matched visual revision; J
 - The 30 fps audit around 9.70–9.90 s shows two cleared rows and two cleared columns filling together with broad blue bands. By 9.90 s, pale square particles appear over the intersections as the cleared cells fade. The Classic effect now fills each affected row and column with a blue gradient band and pale center glint instead of sweeping a narrow beam diagonally across the board; the short-lived board-frame glow was removed because it is not visible in these frames.
 - Combo banners at 140 s, 440 s, and 560 s align to the cleared row: respectively a middle row, two lower-middle rows, and the bottom row. The banner band and label now use the center of the cleared rows, scaled for multiple rows. The 140 s and 440 s frames show “Combo” while 560 s shows “Combo 2”; the local count remains based on the implemented streak state.
 - The 36 s and 42 s screenshots show one `+60 Great!` and one `+120 Great!` message per clear. The recreation previously rendered both a floating score and the same score inside its feedback text; the duplicate floating score was removed. Combo clears show the combo label without an additional duplicate point string.
-- These are observations from a third-party screen recording of Classic. The official Google Play listing confirms Classic and Journey modes, row/column clears, and illustrated Journey levels, but does not specify the exact Journey rules or art. Journey remains an unverified four-level placeholder mode.
+- These are observations from a third-party screen recording of Classic. The official Google Play listing confirms Classic and Journey modes, row/column clears, and illustrated Journey levels, but does not specify the exact Journey rules or art. The separate PlayTruffle article reports a tap-match Journey loop; its product identity is unverified as noted above.
 
 ## Implementation decisions and limits
 
 - Classic follows the first-party row/column rules and sampled 8×8 board. Placement adds the number of cells in the piece; line-clear awards use the observed +60 and +120 examples. The exact score schedule and piece-generation sequence have not been recovered from the source.
-- Journey's illustration/jigsaw framing is verified only at a high level by the Play listing. The current four-level implementation seeds marked cells and asks players to clear lines through them; this mechanic, titles, artwork, seeds, goals, and progression are original placeholders, not verified original rules.
-- The initial mode screen, settings layout, loss flow, Journey artwork, exact level logic, and original music still need direct comparison before this game can be marked 80–90% faithful.
+- Journey now implements the PlayTruffle-observed tile loop: bottom-accessible tiles enter a seven-slot grouped tray, triples clear, two boards share one tray, cases release tiles below, and a win awards 10 coins. The Android package/version was not established from that review, so these mechanics remain a source identity assumption.
+- Journey's level maps, exact tile sequence, case release sequence, board art, tropical home art, lives behavior, booster effects, loss recovery, and progression beyond Level 4 are reconstructed. The “bag”, “ADS”, and locked tab are visual-only affordances; lives are displayed but not spent.
+- The Journey UI is a CSS/emoji approximation. No source-frame pixel comparison exists for its home, gameplay, board transition, case animation, reward, loss, settings, or boosters.
+- Original music and effects remain open. The current Web Audio is synthesized placeholder audio; it is not a transcription of the game mix.
+- The initial mode screen and settings flow also need source comparison before this game can be marked 80–90% faithful.
 
 
 ## Static Classic screenshot benchmark — 2026-12-01
@@ -45,3 +54,10 @@ Fidelity status: **Not passed**. Classic has a source-matched visual revision; J
 - The score `148` was inserted into the local DOM after opening Classic, and the tray was seeded to match the frame. This is a static visual replay, not a replayed game action. It only clears the minimum visual benchmark for this single Classic state. It does not cover start/settings/game-over screens, gameplay transitions, clear animations, Journey mode, audio, or full-game 80–90% fidelity.
 - Roboto variable font is bundled for Android-consistent numerals; its SIL Open Font License is in `../assets/fonts/OFL.txt`.
 - Chrome mobile emulation at 384×854 and DPR 1 accepted a touch drag of a seeded vertical four-block piece into the top-left board cell. Score changed from 0 to 4 and the tray slot cleared. Responsive board bounds at 384×854, 390×844, 360×800, and 412×915 were respectively `[22,198,340]`, `[22,190,346]`, `[22,183,316]`, and `[22,214.5,368]` for x, y, and width.
+
+## Journey mode reconstruction and mobile interaction check — 2026-12-01
+
+- The initial screen now opens on a tropical beach-style Journey hub with coins, lives, a level button, a settings button, and a three-item bottom bar. The board screen has two progress dots, a responsive tile field, seven tray slots, and three turquoise booster buttons; the first undo is enabled from Level 4. This arrangement follows the PlayTruffle descriptions but has not been pixel-compared with its screenshots.
+- On the 384×854 mobile viewport, Level 1 opened with a covered center tile. Three apple taps cleared from the grouped tray. A UI-driven playthrough cleared both boards in 36 tile taps total (three manual taps plus 33 further taps), displayed `WELL DONE!` and `+10`, then returned to the hub at Level 2 with 10 coins. Level 2 cleared in 36 taps. Level 3, including both case boards, cleared in 36 taps total (one direct case test plus 35 further taps).
+- A direct tap beneath a Level 3 case changed its count from 5 to 4 and replaced the selected tile with a newly released tile. Level 4 showed cases `4, 5, 3, 4` and a `Free` undo. Tapping under the first case changed 4 to 3; undo restored the original tile and count 4, emptied the tray, and changed the booster badge to `1`.
+- Seven non-matching tiles filled the tray and opened the inferred “No more moves” retry result. The reference reviewer explicitly could not confirm the original full-tray recovery flow, so this screen is an implementation choice. These touch checks verify the local mechanics, not source equivalence. No Journey source-frame pixel comparison or original audio comparison exists, so they do not establish 80–90% fidelity.

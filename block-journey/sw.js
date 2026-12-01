@@ -1,10 +1,11 @@
-const CACHE = 'block-journey-shell-v9';
+const CACHE = 'block-journey-shell-v13';
 const SHELL = [
   './',
   './index.html',
-  './styles.css?v=9',
-  './game.js?v=9',
-  './audio.js',
+  './styles.css?v=13',
+  './game.js?v=13',
+  './journey.js?v=13',
+  './audio.js?v=13',
   './manifest.webmanifest',
   './assets/icon.svg',
   './assets/fonts/roboto-latin-variable.woff2'

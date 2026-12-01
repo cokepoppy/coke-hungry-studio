@@ -1,19 +1,13 @@
-import { GameAudio } from './audio.js';
+import { GameAudio } from './audio.js?v=13';
+import { JourneyMode } from './journey.js?v=13';
 
 const SIZE = 8;
 const STORAGE_KEY = 'hungry-studio-block-journey-v1';
-const JOURNEY_LEVELS = [
-  { title: 'Heart of Light', art: 'A warm sunset trail', goals: [{ token: 'heart', icon: '♥', count: 3 }], seeds: [[1, 2, 'heart'], [1, 6, 'heart'], [6, 4, 'heart']] },
-  { title: 'Garden Walk', art: 'A quiet garden path', goals: [{ token: 'leaf', icon: '❧', count: 3 }, { token: 'star', icon: '✦', count: 2 }], seeds: [[0, 3, 'leaf'], [3, 0, 'star'], [3, 7, 'star'], [7, 4, 'leaf'], [5, 5, 'leaf']] },
-  { title: 'Starlight Sea', art: 'A night beneath the stars', goals: [{ token: 'star', icon: '✦', count: 4 }, { token: 'heart', icon: '♥', count: 2 }], seeds: [[1, 1, 'star'], [1, 6, 'heart'], [4, 3, 'star'], [6, 6, 'heart'], [7, 2, 'star'], [5, 5, 'star']] },
-  { title: 'Aurora Peak', art: 'A bright view from the summit', goals: [{ token: 'leaf', icon: '❧', count: 3 }, { token: 'star', icon: '✦', count: 3 }, { token: 'heart', icon: '♥', count: 2 }], seeds: [[0, 2, 'star'], [0, 5, 'heart'], [3, 1, 'leaf'], [3, 6, 'star'], [6, 2, 'heart'], [7, 5, 'leaf'], [5, 4, 'star'], [6, 6, 'leaf']] }
-];
 const PALETTE = [
   { name: 'red', light: '#f4a0a4', main: '#e1505c', dark: '#883843' },
   { name: 'blue', light: '#99c7fb', main: '#3c83e7', dark: '#2459a0' },
   { name: 'yellow', light: '#f5d990', main: '#e7b54d', dark: '#92703a' }
 ];
-const TOKEN_ICONS = { heart: '♥', leaf: '❧', star: '✦' };
 
 function shape(name, cells) {
   const rows = Math.max.apply(null, cells.map((cell) => cell[0])) + 1;
@@ -62,6 +56,7 @@ const effectContext = effectCanvas.getContext('2d');
 const dragPiece = document.getElementById('dragPiece');
 const traySlots = Array.from(document.querySelectorAll('.piece-slot'));
 const audio = new GameAudio();
+let journeyMode;
 
 const state = {
   board: [],
@@ -75,9 +70,8 @@ const state = {
   particles: [],
   locked: false,
   gameOver: false,
-  mode: 'classic',
   journeyLevel: 0,
-  targetsRemaining: {},
+  journeyCoins: 0,
   hintShown: true,
   vibration: true,
   boardRect: null,
@@ -100,12 +94,6 @@ const ui = {
   settingsModal: document.getElementById('settingsModal'),
   helpModal: document.getElementById('helpModal'),
   gameOverModal: document.getElementById('gameOverModal'),
-  journeyIntroModal: document.getElementById('journeyIntroModal'),
-  journeyLevelTag: document.getElementById('journeyLevelTag'),
-  journeyTargets: document.getElementById('journeyTargets'),
-  journeyIntroTitle: document.getElementById('journeyIntroTitle'),
-  journeyLevelCopy: document.getElementById('journeyLevelCopy'),
-  journeyIntroGoals: document.getElementById('journeyIntroGoals'),
   homeScreen: document.getElementById('homeScreen'),
   homeBestScore: document.getElementById('homeBestScore'),
   homeJourneyLevel: document.getElementById('homeJourneyLevel'),
@@ -114,7 +102,6 @@ const ui = {
   recordKicker: document.getElementById('recordKicker'),
   gameOverTitle: document.getElementById('gameOverTitle'),
   playAgainButton: document.getElementById('playAgainButton'),
-  nextJourneyButton: document.getElementById('nextJourneyButton'),
   closeResultButton: document.getElementById('closeResultButton'),
   toast: document.getElementById('toast'),
   musicToggle: document.getElementById('musicToggle'),
@@ -139,6 +126,7 @@ function loadSavedState() {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     state.best = Number.isFinite(saved.best) ? Math.max(0, saved.best) : 0;
     state.journeyLevel = Number.isFinite(saved.journeyLevel) ? Math.max(0, Math.floor(saved.journeyLevel)) : 0;
+    state.journeyCoins = Number.isFinite(saved.journeyCoins) ? Math.max(0, Math.floor(saved.journeyCoins)) : 0;
     state.vibration = saved.vibration !== false;
     audio.setMusicEnabled(saved.music !== false);
     audio.setEffectsEnabled(saved.sound !== false);
@@ -164,6 +152,7 @@ function savePreferences() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       best: state.best,
       journeyLevel: state.journeyLevel,
+      journeyCoins: state.journeyCoins,
       music: audio.musicEnabled,
       sound: audio.effectsEnabled,
       vibration: state.vibration
@@ -204,7 +193,7 @@ function pathRoundRect(ctx, x, y, width, height, radius) {
   ctx.closePath();
 }
 
-function drawCube(ctx, x, y, size, palette, alpha, scale, token) {
+function drawCube(ctx, x, y, size, palette, alpha, scale) {
   const opacity = alpha === undefined ? 1 : alpha;
   const shrink = scale === undefined ? 1 : scale;
   const inset = (size * (1 - shrink)) / 2;
@@ -219,13 +208,6 @@ function drawCube(ctx, x, y, size, palette, alpha, scale, token) {
   ctx.lineWidth = 1;
   ctx.strokeStyle = 'rgba(76, 66, 57, .8)';
   ctx.strokeRect(px + .5, py + .5, Math.max(0, side - 1), Math.max(0, side - 1));
-  if (token) {
-    ctx.fillStyle = 'rgba(255, 250, 231, .96)';
-    ctx.font = '900 ' + Math.max(10, side * .45) + 'px Georgia, serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(TOKEN_ICONS[token] || '✦', px + side / 2, py + side / 2 + .5);
-  }
   ctx.restore();
 }
 
@@ -262,7 +244,7 @@ function drawBoard(now) {
       const value = state.board[row][col];
 
       if (value) {
-        drawCube(boardContext, x, y, cell, PALETTE[value.color], alpha, scale, value.token);
+        drawCube(boardContext, x, y, cell, PALETTE[value.color], alpha, scale);
       } else {
         boardContext.fillStyle = '#ded3c7';
         boardContext.fillRect(x, y, cell, cell);
@@ -511,14 +493,6 @@ function finishPiece(slotIndex, row, col) {
     fullLines.cols.forEach((clearCol) => {
       for (let clearRow = 0; clearRow < SIZE; clearRow += 1) clearCells.add(clearRow + ',' + clearCol);
     });
-    const collected = {};
-    if (state.mode === 'journey') {
-      clearCells.forEach((key) => {
-        const [targetRow, targetCol] = key.split(',').map(Number);
-        const token = state.board[targetRow][targetCol] && state.board[targetRow][targetCol].token;
-        if (token && state.targetsRemaining[token] > 0) collected[token] = (collected[token] || 0) + 1;
-      });
-    }
     state.clearing = {
       cells: clearCells,
       rows: fullLines.rows,
@@ -527,8 +501,7 @@ function finishPiece(slotIndex, row, col) {
       start: performance.now(),
       bonus: bonus,
       streak: state.combo,
-      lines: lineCount,
-      collected: collected
+      lines: lineCount
     };
     spawnClearParticles(clearCells);
     if (lineCount >= 2) shakeBoard();
@@ -558,74 +531,13 @@ function completeClear() {
   });
   state.clearing = null;
   updateScore(completed.bonus);
-  if (state.mode === 'journey') {
-    Object.entries(completed.collected || {}).forEach(([token, amount]) => {
-      state.targetsRemaining[token] = Math.max(0, (state.targetsRemaining[token] || 0) - amount);
-    });
-    renderJourneyTargets();
-  }
   const label = completed.streak >= 2 ? 'Combo ' + completed.streak : 'Great!';
   const points = completed.streak >= 2 ? '' : '+' + completed.bonus;
   showFeedback(label, points, completed.lines >= 2, completed.rows);
   vibrate(completed.lines >= 2 ? [13, 24, 20] : 16);
   state.locked = false;
   drawBoard(performance.now());
-  if (state.mode === 'journey' && Object.values(state.targetsRemaining).every((amount) => amount <= 0)) {
-    finishJourneyLevel();
-    return;
-  }
   settleTrayAfterMove();
-}
-
-function currentJourneyLevel() {
-  return JOURNEY_LEVELS[state.journeyLevel % JOURNEY_LEVELS.length];
-}
-
-function renderJourneyTargets() {
-  const level = currentJourneyLevel();
-  ui.journeyTargets.replaceChildren();
-  level.goals.forEach((goal) => {
-    const target = document.createElement('span');
-    target.className = 'journey-target' + (state.targetsRemaining[goal.token] <= 0 ? ' done' : '');
-    target.textContent = goal.icon + ' ' + Math.max(0, state.targetsRemaining[goal.token] || 0);
-    ui.journeyTargets.appendChild(target);
-  });
-}
-
-function openJourneyIntro() {
-  const level = currentJourneyLevel();
-  ui.homeScreen.classList.add('is-hidden');
-  ui.journeyIntroTitle.textContent = level.title;
-  ui.journeyLevelCopy.textContent = 'Level ' + (state.journeyLevel + 1) + ' · ' + level.art + '. Clear lines that cross glowing pieces.';
-  ui.journeyIntroGoals.replaceChildren();
-  level.goals.forEach((goal) => {
-    const chip = document.createElement('span');
-    chip.className = 'journey-goal-chip';
-    chip.textContent = goal.icon + ' ' + goal.count;
-    ui.journeyIntroGoals.appendChild(chip);
-  });
-  showModal('journeyIntroModal');
-}
-
-function finishJourneyLevel() {
-  const completedLevel = state.journeyLevel + 1;
-  state.gameOver = true;
-  state.selected = null;
-  state.drag = null;
-  renderTray();
-  state.journeyLevel += 1;
-  savePreferences();
-  ui.homeJourneyLevel.textContent = String(state.journeyLevel + 1);
-  audio.playVictory();
-  showFeedback('WELL DONE!', 'Journey level complete');
-  ui.gameOverTitle.textContent = 'Level complete';
-  ui.recordKicker.textContent = 'JOURNEY · LEVEL ' + completedLevel;
-  ui.finalScore.textContent = String(state.score);
-  ui.finalBest.textContent = String(state.best);
-  ui.playAgainButton.hidden = true;
-  ui.nextJourneyButton.hidden = false;
-  ui.closeResultButton.textContent = 'Back to journey';
-  window.setTimeout(() => showModal('gameOverModal'), 430);
 }
 
 function settleTrayAfterMove() {
@@ -652,17 +564,15 @@ function endGame() {
   audio.playGameOver();
   ui.finalScore.textContent = String(state.score);
   ui.finalBest.textContent = String(state.best);
-  ui.gameOverTitle.textContent = state.mode === 'journey' ? 'No more moves' : 'No more moves';
-  ui.recordKicker.textContent = state.mode === 'journey' ? 'JOURNEY · TRY AGAIN' : state.score > 0 && state.score === state.best ? 'NEW BEST SCORE' : 'ROUND COMPLETE';
+  ui.gameOverTitle.textContent = 'No more moves';
+  ui.recordKicker.textContent = state.score > 0 && state.score === state.best ? 'NEW BEST SCORE' : 'ROUND COMPLETE';
   ui.playAgainButton.hidden = false;
-  ui.nextJourneyButton.hidden = true;
-  ui.playAgainButton.textContent = state.mode === 'journey' ? 'Retry level' : 'Play again';
-  ui.closeResultButton.textContent = state.mode === 'journey' ? 'Back to journey' : 'Back to board';
+  ui.playAgainButton.textContent = 'Play again';
+  ui.closeResultButton.textContent = 'Back to board';
   window.setTimeout(() => showModal('gameOverModal'), 260);
 }
 
-function startNewGame(mode, preserveHome) {
-  state.mode = mode || state.mode || 'classic';
+function startNewGame(preserveHome) {
   if (preserveHome) ui.homeScreen.classList.remove('is-hidden');
   else ui.homeScreen.classList.add('is-hidden');
   closeModal();
@@ -680,26 +590,9 @@ function startNewGame(mode, preserveHome) {
   ui.boardHint.classList.remove('is-hidden');
   ui.bottomNote.textContent = 'Complete a row or column to clear blocks';
   ui.playAgainButton.hidden = false;
-  ui.nextJourneyButton.hidden = true;
   ui.gameOverTitle.textContent = 'No more moves';
-  ui.playAgainButton.textContent = state.mode === 'journey' ? 'Retry level' : 'Play again';
-  ui.closeResultButton.textContent = state.mode === 'journey' ? 'Back to journey' : 'Back to board';
-  if (state.mode === 'journey') {
-    const level = currentJourneyLevel();
-    state.targetsRemaining = Object.fromEntries(level.goals.map((goal) => [goal.token, goal.count]));
-    level.seeds.forEach(([row, col, token], index) => {
-      state.board[row][col] = { color: index % PALETTE.length, token: token };
-    });
-    ui.journeyLevelTag.textContent = 'LEVEL ' + (state.journeyLevel + 1) + ' · ' + level.title.toUpperCase();
-    ui.journeyLevelTag.hidden = false;
-    ui.journeyTargets.hidden = false;
-    renderJourneyTargets();
-    ui.bottomNote.textContent = 'Clear a line with a glowing piece to collect it';
-  } else {
-    state.targetsRemaining = {};
-    ui.journeyLevelTag.hidden = true;
-    ui.journeyTargets.hidden = true;
-  }
+  ui.playAgainButton.textContent = 'Play again';
+  ui.closeResultButton.textContent = 'Back to board';
   ui.homeBestScore.textContent = String(state.best);
   ui.homeJourneyLevel.textContent = String(state.journeyLevel + 1);
   updateComboDisplay();
@@ -996,18 +889,17 @@ function onBoardPointerDown(event) {
 }
 
 function showModal(id) {
-  [ui.settingsModal, ui.helpModal, ui.journeyIntroModal, ui.gameOverModal].forEach((modal) => {
+  [ui.settingsModal, ui.helpModal, ui.gameOverModal].forEach((modal) => {
     modal.hidden = modal.id !== id;
   });
   ui.modalLayer.classList.add('open');
   ui.modalLayer.setAttribute('aria-hidden', 'false');
 }
 
-function closeModal(returnHome) {
+function closeModal() {
   ui.modalLayer.classList.remove('open');
   ui.modalLayer.setAttribute('aria-hidden', 'true');
-  [ui.settingsModal, ui.helpModal, ui.journeyIntroModal, ui.gameOverModal].forEach((modal) => { modal.hidden = true; });
-  if (returnHome) ui.homeScreen.classList.remove('is-hidden');
+  [ui.settingsModal, ui.helpModal, ui.gameOverModal].forEach((modal) => { modal.hidden = true; });
 }
 
 function togglePreference(button, change) {
@@ -1028,17 +920,11 @@ function bindEvents() {
   document.getElementById('startClassicButton').addEventListener('click', () => {
     audio.unlock();
     audio.playTap();
-    startNewGame('classic');
+    startNewGame();
   });
   document.getElementById('startJourneyButton').addEventListener('click', () => {
     audio.unlock();
-    audio.playTap();
-    openJourneyIntro();
-  });
-  document.getElementById('beginJourneyButton').addEventListener('click', () => {
-    audio.unlock();
-    audio.playTap();
-    startNewGame('journey');
+    journeyMode.openHub();
   });
   document.getElementById('settingsButton').addEventListener('click', () => {
     audio.unlock();
@@ -1059,22 +945,16 @@ function bindEvents() {
     audio.playTap();
     startNewGame();
   });
-  ui.nextJourneyButton.addEventListener('click', () => {
-    audio.unlock();
-    audio.playTap();
-    startNewGame('journey');
-  });
   ui.closeResultButton.addEventListener('click', () => {
     audio.playTap();
     closeModal();
-    if (state.mode === 'journey') ui.homeScreen.classList.remove('is-hidden');
   });
   document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => {
     audio.playTap();
-    closeModal(!ui.journeyIntroModal.hidden);
+    closeModal();
   }));
   ui.modalLayer.addEventListener('click', (event) => {
-    if (event.target === ui.modalLayer && !state.gameOver) closeModal(!ui.journeyIntroModal.hidden);
+    if (event.target === ui.modalLayer && !state.gameOver) closeModal();
   });
   ui.musicToggle.addEventListener('click', () => {
     togglePreference(ui.musicToggle, () => audio.setMusicEnabled(!audio.musicEnabled));
@@ -1087,7 +967,7 @@ function bindEvents() {
   });
   window.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
-      if (ui.modalLayer.classList.contains('open')) closeModal(!ui.journeyIntroModal.hidden);
+      if (ui.modalLayer.classList.contains('open')) closeModal();
       else if (state.selected !== null) {
         state.selected = null;
         renderTray();
@@ -1100,11 +980,24 @@ function bindEvents() {
 
 function boot() {
   loadSavedState();
+  journeyMode = new JourneyMode({
+    audio: audio,
+    getProgress: () => ({ level: state.journeyLevel, coins: state.journeyCoins }),
+    saveProgress: (progress) => {
+      state.journeyLevel = progress.level;
+      state.journeyCoins = progress.coins;
+      savePreferences();
+      ui.homeJourneyLevel.textContent = String(state.journeyLevel + 1);
+    },
+    onSettings: () => { audio.unlock(); showModal('settingsModal'); },
+    onToast: showToast
+  });
   bindEvents();
   state.dpr = Math.min(2, window.devicePixelRatio || 1);
   state.effectDpr = state.dpr;
-  startNewGame('classic', true);
+  startNewGame(true);
   resizeCanvases();
+  journeyMode.openHub();
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
   }
