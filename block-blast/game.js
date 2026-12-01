@@ -278,6 +278,38 @@ function isClearingCell(row, col) {
   return state.clearing && state.clearing.cells.has(row + ',' + col);
 }
 
+function drawClassicClearBeam(ctx, rect, cell, axis, line, progress, beam) {
+  const pulse = Math.sin(Math.PI * clamp(progress, 0, 1));
+  if (pulse < .015) return;
+  const center = (line + .5) * cell;
+  const vertical = axis === 'column';
+  const outer = vertical
+    ? ctx.createLinearGradient(center - cell * .48, 0, center + cell * .48, 0)
+    : ctx.createLinearGradient(0, center - cell * .48, 0, center + cell * .48);
+  outer.addColorStop(0, 'rgba(255,255,255,0)');
+  outer.addColorStop(.5, beam.main);
+  outer.addColorStop(1, 'rgba(255,255,255,0)');
+
+  const core = vertical
+    ? ctx.createLinearGradient(center - cell * .1, 0, center + cell * .1, 0)
+    : ctx.createLinearGradient(0, center - cell * .1, 0, center + cell * .1);
+  core.addColorStop(0, 'rgba(255,255,255,0)');
+  core.addColorStop(.5, '#fff');
+  core.addColorStop(1, 'rgba(255,255,255,0)');
+
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  ctx.fillStyle = outer;
+  ctx.globalAlpha = .44 * pulse;
+  ctx.fillRect(0, 0, rect.width, rect.height);
+  ctx.fillStyle = core;
+  ctx.globalAlpha = .7 * pulse;
+  ctx.shadowColor = beam.light;
+  ctx.shadowBlur = cell * .2;
+  ctx.fillRect(0, 0, rect.width, rect.height);
+  ctx.restore();
+}
+
 function drawBoard(now) {
   const rect = boardCanvas.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
@@ -330,19 +362,20 @@ function drawBoard(now) {
     }
   }
 
-  if (state.clearing && clearingProgress < .76) {
-    const glow = Math.sin(clearingProgress * Math.PI / .76) * .24;
-    boardContext.save();
-    boardContext.fillStyle = state.mode === 'adventure'
-      ? 'rgba(255, 62, 66, ' + Math.max(0, glow * 1.8) + ')'
-      : 'rgba(182, 238, 255, ' + Math.max(0, glow) + ')';
-    if (state.mode === 'adventure') {
+  if (state.clearing && clearingProgress < 1) {
+    if (state.mode === 'classic') {
+      state.clearing.cols.forEach((col) => drawClassicClearBeam(boardContext, rect, cell, 'column', col, clearingProgress, state.clearing.beam));
+      state.clearing.rows.forEach((row) => drawClassicClearBeam(boardContext, rect, cell, 'row', row, clearingProgress, state.clearing.beam));
+    } else if (clearingProgress < .76) {
+      const glow = Math.sin(clearingProgress * Math.PI / .76) * .24;
+      boardContext.save();
+      boardContext.fillStyle = 'rgba(255, 62, 66, ' + Math.max(0, glow * 1.8) + ')';
       boardContext.shadowColor = 'rgba(255, 50, 60, .9)';
       boardContext.shadowBlur = cell * .32;
+      state.clearing.rows.forEach((row) => boardContext.fillRect(0, row * cell, rect.width, cell));
+      state.clearing.cols.forEach((col) => boardContext.fillRect(col * cell, 0, cell, rect.height));
+      boardContext.restore();
     }
-    state.clearing.rows.forEach((row) => boardContext.fillRect(0, row * cell, rect.width, cell));
-    state.clearing.cols.forEach((col) => boardContext.fillRect(col * cell, 0, cell, rect.height));
-    boardContext.restore();
   }
 
   drawPlacementPreview();
@@ -664,6 +697,7 @@ function finishPiece(slotIndex, row, col) {
       }, {}),
       rows: fullLines.rows,
       cols: fullLines.cols,
+      beam: piecePalette(piece.color),
       duration: state.mode === 'adventure' ? 380 : 250,
       start: performance.now(),
       bonus: bonus,
@@ -677,8 +711,10 @@ function finishPiece(slotIndex, row, col) {
     }
     spawnClearParticles(clearCells);
     if (state.mode === 'classic') floatScore(bonus);
-    boardFrame.classList.add('glow');
-    window.setTimeout(() => boardFrame.classList.remove('glow'), 310);
+    if (state.mode === 'adventure') {
+      boardFrame.classList.add('glow');
+      window.setTimeout(() => boardFrame.classList.remove('glow'), 310);
+    }
     if (lineCount >= 2) shakeBoard();
     audio.playClear(lineCount, state.combo);
     if (state.combo >= 2) window.setTimeout(() => audio.playCombo(state.combo), 130);
