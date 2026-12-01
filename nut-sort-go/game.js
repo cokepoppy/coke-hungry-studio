@@ -2,11 +2,11 @@ import { NutSortAudio } from './audio.js';
 
 const $ = (selector) => document.querySelector(selector);
 const ui = {
-  home: $('#homeScreen'), game: $('#gameScreen'), homeScrews: $('#homeScrews'), homeLevel: $('#homeLevel'),
+  home: $('#homeScreen'), game: $('#gameScreen'), homeScrews: $('#homeScrews'), homeLevel: $('#homeLevel'), buildCloseButton: $('#buildCloseButton'),
   room: $('#roomDiorama'), roomTitle: $('#roomTitle'), roomStageLabel: $('#roomStageLabel'), roomHint: $('#roomHint'),
   roomDots: $('#roomDots'), buildButton: $('#buildButton'), buildLabel: $('#buildLabel'), buildCost: $('#buildCost'),
   buildProgress: $('#buildProgress'), levelTitle: $('#levelTitle'), progressCount: $('#progressCount'),
-  boltField: $('#boltField'), callout: $('#moveCallout'), ghost: $('#nutGhost'), modal: $('#modalLayer'),
+  boltField: $('#boltField'), callout: $('#moveCallout'), hand: $('#tutorialHand'), ghost: $('#nutGhost'), clearEffect: $('#clearEffect'), modal: $('#modalLayer'),
   tutorial: $('#tutorialModal'), settings: $('#settingsModal'), win: $('#winModal'), roomModal: $('#roomModal'),
   toast: $('#toast'), musicToggle: $('#musicToggle'), effectsToggle: $('#effectsToggle'), vibrationToggle: $('#vibrationToggle'),
 };
@@ -21,10 +21,10 @@ const COLORS = [
 ];
 const audio = new NutSortAudio();
 const state = {
-  level: 1, screws: 0, buildStage: 0, tutorialSeen: false, musicEnabled: true, effectsEnabled: true,
+  level: 1, sublevel: 1, screws: 0, runScrews: 0, runSolvedCount: 0, buildStage: 0, roomBuildPrompt: false, tutorialSeen: false, musicEnabled: true, effectsEnabled: true,
   vibrationEnabled: true, tubes: [], colors: [], capacity: CAPACITY, selectedBolt: null, solutionPath: [],
   undoStack: [], lastMovedTo: -1, hintMove: null, won: false, pendingWin: false, pendingReward: 0,
-  suppressClick: false, toastId: null, buildTimer: null, buildStartedAt: 0, draggingBolt: undefined,
+  suppressClick: false, toastId: null, tutorialStep: 0, tutorialTimer: null, buildTimer: null, buildStartedAt: 0, draggingBolt: undefined,
   currentLevelKey: '', savedRun: null,
 };
 
@@ -54,8 +54,31 @@ function topColor(tube) { return tube.length ? tube[tube.length - 1] : null; }
 function colorCountFor(level) { return Math.min(6, 2 + Math.floor((level - 1) / 2)); }
 function emptyCountFor(level) { return level <= 2 ? 1 : 2; }
 function puzzleKey(level) { return 'level-' + level; }
+function currentPuzzleKey() { return state.level === 1 && state.sublevel === 2 ? 'level-1-2' : puzzleKey(state.level); }
 
 function buildPuzzle(level) {
+  if (level === 1 && state.sublevel === 1) {
+    return { key: 'level-1-1', level, colors: ['red'], capacity: CAPACITY, tubes: [['red', 'red'], ['red', 'red']], solutionPath: [{ from: 0, to: 1 }, { from: 0, to: 1 }] };
+  }
+  if (level === 1 && state.sublevel === 2) {
+    return {
+      key: 'level-1-2', level, colors: ['red', 'yellow'], capacity: CAPACITY,
+      tubes: [['red', 'red', 'yellow', 'red'], ['yellow', 'yellow', 'yellow', 'red'], []],
+      solutionPath: [{ from: 1, to: 2 }, { from: 0, to: 2 }, { from: 0, to: 1 }, { from: 0, to: 2 }, { from: 0, to: 2 }],
+    };
+  }
+  if (level === 3) {
+    return {
+      key: 'level-3', level, colors: ['red', 'yellow', 'green'], capacity: CAPACITY,
+      tubes: [['red', 'yellow', 'yellow', 'yellow'], ['green', 'red', 'red', 'red'], ['yellow', 'green', 'green', 'green'], [], []],
+      solutionPath: [
+        { from: 2, to: 3 }, { from: 2, to: 3 }, { from: 2, to: 3 },
+        { from: 1, to: 4 }, { from: 1, to: 4 }, { from: 1, to: 4 },
+        { from: 0, to: 2 }, { from: 0, to: 2 }, { from: 0, to: 2 },
+        { from: 1, to: 3 }, { from: 0, to: 4 },
+      ],
+    };
+  }
   const count = colorCountFor(level);
   const emptyCount = emptyCountFor(level);
   const palette = COLORS.slice(0, count);
@@ -95,8 +118,12 @@ function readSavedState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     state.level = Math.max(1, Number(saved.level) || 1);
+    state.sublevel = state.level === 1 && Number(saved.sublevel) === 2 ? 2 : 1;
     state.screws = Number.isFinite(Number(saved.screws)) ? Math.max(0, Number(saved.screws)) : 0;
+    state.runScrews = Number.isFinite(Number(saved.runScrews)) ? Math.max(0, Number(saved.runScrews)) : 0;
+    state.runSolvedCount = Number.isFinite(Number(saved.runSolvedCount)) ? Math.max(0, Number(saved.runSolvedCount)) : 0;
     state.buildStage = Math.max(0, Math.min(3, Number(saved.buildStage) || 0));
+    state.roomBuildPrompt = Boolean(saved.roomBuildPrompt);
     state.tutorialSeen = Boolean(saved.tutorialSeen);
     state.musicEnabled = saved.musicEnabled !== false;
     state.effectsEnabled = saved.effectsEnabled !== false;
@@ -115,7 +142,9 @@ function saveState() {
     } : state.savedRun;
     state.savedRun = run;
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      level: state.level, screws: state.screws, buildStage: state.buildStage, tutorialSeen: state.tutorialSeen,
+      level: state.level, sublevel: state.sublevel, screws: state.screws, runScrews: state.runScrews,
+      runSolvedCount: state.runSolvedCount,
+      buildStage: state.buildStage, roomBuildPrompt: state.roomBuildPrompt, tutorialSeen: state.tutorialSeen,
       musicEnabled: state.musicEnabled, effectsEnabled: state.effectsEnabled, vibrationEnabled: state.vibrationEnabled,
       pendingWin: state.pendingWin, pendingReward: state.pendingReward,
       run,
@@ -125,12 +154,17 @@ function saveState() {
 
 function updateHome() {
   ui.homeScrews.textContent = String(state.screws);
-  ui.homeLevel.textContent = 'LEVEL ' + state.level;
+  ui.homeLevel.textContent = levelLabel(state.level);
   ui.room.dataset.stage = String(state.buildStage);
   ui.roomStageLabel.textContent = 'RESTORE ' + state.buildStage + ' / 3';
   $('#roomListProgress').textContent = 'Restore ' + state.buildStage + ' / 3';
   ui.roomDots.querySelectorAll('i').forEach((dot, index) => dot.classList.toggle('is-done', index < state.buildStage));
   const cost = 12 + state.buildStage * 8;
+  const canBuild = state.screws >= cost && state.buildStage < 3;
+  ui.home.classList.toggle('is-build-mode', state.roomBuildPrompt && canBuild);
+  ui.buildCloseButton.hidden = !(state.roomBuildPrompt && canBuild);
+  ui.buildButton.hidden = !canBuild;
+  $('.home-level-card').hidden = canBuild;
   ui.buildButton.classList.toggle('can-build', state.screws >= cost && state.buildStage < 3);
   ui.buildButton.classList.toggle('is-maxed', state.buildStage >= 3);
   if (state.buildStage >= 3) {
@@ -154,13 +188,17 @@ function updateHome() {
   ui.vibrationToggle.querySelector('b').textContent = state.vibrationEnabled ? 'ON' : 'OFF';
 }
 
+function levelLabel(level) { return level === 1 ? (state.sublevel === 2 ? 'LEVEL 1-2' : '') : 'LEVEL ' + level; }
+
 function openDialog(dialog) {
   ui.modal.hidden = false;
   ui.modal.setAttribute('aria-hidden', 'false');
+  ui.modal.classList.toggle('is-win-layer', dialog === ui.win);
   document.querySelectorAll('.dialog-card').forEach((card) => { card.hidden = card !== dialog; });
 }
 
 function closeDialog() {
+  ui.modal.classList.remove('is-win-layer');
   document.querySelectorAll('.dialog-card').forEach((card) => { card.hidden = true; });
   ui.modal.hidden = true;
   ui.modal.setAttribute('aria-hidden', 'true');
@@ -187,7 +225,7 @@ function vibrate(pattern) {
 }
 
 function beginLevel(resume) {
-  state.currentLevelKey = puzzleKey(state.level);
+  state.currentLevelKey = currentPuzzleKey();
   const savedRun = resume && state.savedRun && state.savedRun.key === state.currentLevelKey ? state.savedRun : null;
   if (state.pendingWin && !savedRun) {
     state.pendingWin = false;
@@ -207,12 +245,16 @@ function beginLevel(resume) {
   audio.unlock();
   audio.startMusic();
   renderBoard();
-  if (!state.tutorialSeen && state.level === 1 && !state.won) openDialog(ui.tutorial);
+  if (!state.tutorialSeen && state.level === 1 && !state.won) startTutorial();
   else if (state.won) showWinDialog();
   saveState();
 }
 
 function goHome() {
+  if (state.pendingWin) {
+    continueToRoom();
+    return;
+  }
   closeDialog();
   ui.game.hidden = true;
   ui.home.hidden = false;
@@ -223,11 +265,12 @@ function goHome() {
 }
 
 function boltLayout(count) {
+  if (count === 2) return { cols: 2, rows: 1, positions: [[1, 1], [1, 2]] };
   if (count <= 3) return { cols: 3, rows: 1, positions: Array.from({ length: count }, (_, index) => [1, index + 1]) };
-  if (count === 4) return { cols: 4, rows: 2, positions: [[1, 2], [1, 4], [2, 1], [2, 3]] };
-  if (count === 5) return { cols: 5, rows: 2, positions: [[1, 2], [1, 4], [2, 1], [2, 3], [2, 5]] };
-  if (count === 6) return { cols: 6, rows: 2, positions: [[1, 1], [1, 3], [1, 5], [2, 2], [2, 4], [2, 6]] };
-  const cols = Math.ceil(count / 2);
+  if (count === 4) return { cols: 2, rows: 2, positions: [[1, 1], [1, 2], [2, 1], [2, 2]] };
+  if (count === 5) return { cols: 3, rows: 2, positions: [[1, 1], [1, 2], [2, 1], [2, 2], [2, 3]] };
+  if (count === 6) return { cols: 3, rows: 2, positions: [[1, 1], [1, 2], [1, 3], [2, 1], [2, 2], [2, 3]] };
+  const cols = count <= 8 ? 4 : 5;
   const positions = [];
   for (let index = 0; index < count; index += 1) {
     const row = index < cols ? 1 : 2;
@@ -259,9 +302,15 @@ function renderBoard() {
   ui.boltField.style.setProperty('--layout-cols', String(layout.cols));
   ui.boltField.style.setProperty('--layout-rows', String(layout.rows));
   ui.boltField.dataset.count = String(state.tubes.length);
+  $('#sortTools').hidden = false;
+  $('#sortTools').style.visibility = state.level < 3 ? 'hidden' : 'visible';
+  $('#restartButton').hidden = state.level < 3;
+  $('#gameSettings').hidden = state.level < 3;
   ui.boltField.replaceChildren();
-  $('#levelTitle').textContent = 'LEVEL ' + state.level;
-  $('#progressCount').textContent = solvedTubeCount() + ' / ' + state.colors.length;
+  $('#levelTitle').textContent = levelLabel(state.level);
+  $('#levelTitle').hidden = !levelLabel(state.level);
+  $('#levelTitle').parentElement.classList.toggle('is-title-hidden', !levelLabel(state.level));
+  $('#progressCount').textContent = String(state.screws);
   for (let index = 0; index < state.tubes.length; index += 1) {
     const tube = state.tubes[index];
     const position = layout.positions[index];
@@ -271,6 +320,7 @@ function renderBoard() {
     bolt.dataset.index = String(index);
     bolt.style.gridRow = String(position[0]);
     bolt.style.gridColumn = String(position[1]);
+    if (state.tubes.length === 5 && position[0] === 1) bolt.classList.add('is-staggered-top');
     bolt.setAttribute('aria-label', tube.length ? 'Bolt ' + (index + 1) + ', top nut ' + colorName(topColor(tube)) + ', ' + tube.length + ' of ' + CAPACITY + ' nuts' : 'Empty bolt ' + (index + 1));
     if (state.selectedBolt === index) bolt.classList.add('is-selected');
     if (state.hintMove && (state.hintMove.from === index || state.hintMove.to === index)) bolt.classList.add('is-hinted');
@@ -281,7 +331,7 @@ function renderBoard() {
     tube.forEach((color, nutIndex) => {
       const nut = document.createElement('span');
       nut.className = 'nut color-' + color + (state.lastMovedTo === index && nutIndex === tube.length - 1 ? ' just-moved' : '');
-      nut.style.bottom = (nutIndex * 22) + 'px';
+      nut.style.bottom = (nutIndex * 24) + 'px';
       nut.setAttribute('aria-hidden', 'true');
       stack.appendChild(nut);
     });
@@ -332,10 +382,25 @@ function moveNut(from, to) {
   audio.playMove();
   vibrate(8);
   renderBoard();
+  if (!(state.level === 1 && state.sublevel === 1)) {
+    const solved = solvedTubeCount();
+    if (solved > state.runSolvedCount) {
+      const newlySolved = solved - state.runSolvedCount;
+      state.runSolvedCount = solved;
+      state.screws += newlySolved * 2;
+      state.runScrews += newlySolved * 2;
+      updateHome();
+      renderBoard();
+    }
+  }
   saveState();
+  if (!state.tutorialSeen && state.level === 1 && state.tutorialStep === 1) {
+    state.tutorialStep = state.sublevel === 1 ? 0 : 2;
+    renderTutorialGuide();
+  }
   if (state.tubes[to].length === CAPACITY && sameColor(state.tubes[to])) {
     audio.playSort(solvedTubeCount());
-    callout('Color sorted!');
+    if (state.tutorialStep !== 2) callout('Color sorted!');
     vibrate([8, 16, 8]);
   }
   if (isWon()) window.setTimeout(completeLevel, 260);
@@ -353,6 +418,10 @@ function handleBoltTap(index) {
     state.hintMove = null;
     audio.playSelect();
     renderBoard();
+    if (!state.tutorialSeen && state.level === 1 && state.tutorialStep === 0) {
+      state.tutorialStep = 1;
+      renderTutorialGuide();
+    }
     return;
   }
   if (state.selectedBolt === index) {
@@ -363,6 +432,47 @@ function handleBoltTap(index) {
     return;
   }
   moveNut(state.selectedBolt, index);
+}
+
+function startTutorial() {
+  state.tutorialStep = state.sublevel === 2 ? 2 : 0;
+  renderTutorialGuide();
+}
+
+function renderTutorialGuide() {
+  const active = !state.tutorialSeen && state.level === 1 && state.tutorialStep < 3;
+  window.clearTimeout(state.tutorialTimer);
+  if (!active) {
+    ui.callout.classList.remove('is-visible');
+    ui.hand.toggleAttribute('hidden', true);
+    return;
+  }
+  const messages = ['Tap to select a nut', 'Tap to move the nut', 'A nut can only go on top of a nut of the same color'];
+  ui.callout.textContent = messages[state.tutorialStep];
+  ui.callout.classList.add('is-visible');
+  const stage = ui.callout.closest('.sort-stage');
+  let targetIndex = state.tutorialStep === 1 ? state.selectedBolt : null;
+  if (state.tutorialStep === 1) {
+    targetIndex = state.tubes.findIndex((tube, index) => index !== state.selectedBolt && legalMove(state.selectedBolt, index, state.tubes));
+  } else if (state.tutorialStep === 0) {
+    targetIndex = state.tubes.findIndex((tube) => tube.length > 0);
+  }
+  if (targetIndex >= 0) {
+    const bolt = ui.boltField.querySelector('[data-index="' + targetIndex + '"]');
+    const boltRect = bolt.getBoundingClientRect();
+    const stageRect = stage.getBoundingClientRect();
+    ui.hand.toggleAttribute('hidden', false);
+    ui.hand.style.left = (boltRect.left - stageRect.left + boltRect.width * .58) + 'px';
+    ui.hand.style.top = (boltRect.top - stageRect.top + boltRect.height * 1.02) + 'px';
+  } else ui.hand.toggleAttribute('hidden', true);
+  if (state.tutorialStep === 2 && state.sublevel === 2) {
+    state.tutorialTimer = window.setTimeout(() => {
+      state.tutorialSeen = true;
+      state.tutorialStep = 3;
+      renderTutorialGuide();
+      saveState();
+    }, 9000);
+  }
 }
 
 function undoMove() {
@@ -451,10 +561,35 @@ function renderWinBoard() {
 }
 
 function completeLevel() {
-  if (state.won || isWon() === false) return;
+  if (state.won || state.pendingWin || isWon() === false) return;
+  if (state.level === 1 && state.sublevel === 1) {
+    state.screws += 4;
+    state.runScrews = 4;
+    updateHome();
+    state.sublevel = 2;
+    state.currentLevelKey = currentPuzzleKey();
+    const puzzle = buildPuzzle(1);
+    state.colors = puzzle.colors.slice();
+    state.tubes = cloneTubes(puzzle.tubes);
+    state.solutionPath = clonePath(puzzle.solutionPath);
+    state.selectedBolt = null;
+    state.undoStack = [];
+    state.runScrews = 0;
+    state.runSolvedCount = 0;
+    state.lastMovedTo = -1;
+    state.hintMove = null;
+    state.won = false;
+    state.pendingWin = false;
+    state.tutorialStep = 2;
+    renderBoard();
+    renderTutorialGuide();
+    saveState();
+    return;
+  }
   state.won = true;
   state.pendingWin = true;
-  state.pendingReward = 10 + Math.min(36, state.level * 2);
+  ui.clearEffect.hidden = false;
+  state.pendingReward = state.level === 1 && state.sublevel === 2 ? 4 : 10 + Math.min(36, state.level * 2);
   state.screws += state.pendingReward;
   state.selectedBolt = null;
   audio.playWin();
@@ -462,22 +597,27 @@ function completeLevel() {
   renderBoard();
   updateHome();
   saveState();
-  window.setTimeout(showWinDialog, 230);
+  window.setTimeout(showWinDialog, 1050);
 }
 
 function showWinDialog() {
+  ui.clearEffect.hidden = true;
   $('#winLevel').textContent = String(state.level);
-  $('#rewardValue').textContent = '+' + state.pendingReward;
+  $('#rewardValue').textContent = 'x' + state.screws;
   renderWinBoard();
   openDialog(ui.win);
 }
 
 function continueToRoom() {
   closeDialog();
-  state.level += 1;
+  state.level += state.level === 1 ? 2 : 1;
+  state.sublevel = 1;
+  state.runScrews = 0;
+  state.runSolvedCount = 0;
   state.pendingWin = false;
   state.pendingReward = 0;
   state.won = false;
+  state.roomBuildPrompt = true;
   state.tubes = [];
   state.colors = [];
   state.solutionPath = [];
@@ -564,6 +704,7 @@ function completeBuild() {
   if (state.screws < cost || state.buildStage >= 3) return;
   state.screws -= cost;
   state.buildStage += 1;
+  state.roomBuildPrompt = false;
   audio.playBuild();
   vibrate([12, 20, 12]);
   updateHome();
@@ -591,6 +732,12 @@ function beginBuild(event) {
 }
 
 function endBuild() { cancelBuild(); }
+
+function dismissBuildPrompt() {
+  state.roomBuildPrompt = false;
+  updateHome();
+  saveState();
+}
 
 function toggleAudio(kind) {
   audio.unlock();
@@ -629,6 +776,7 @@ $('#hintButton').addEventListener('click', showHint);
 $('#addBoltButton').addEventListener('click', addEmptyBolt);
 $('#gameSettings').addEventListener('click', () => openDialog(ui.settings));
 $('#homeSettings').addEventListener('click', () => openDialog(ui.settings));
+$('#buildCloseButton').addEventListener('click', dismissBuildPrompt);
 $('#homeSettingsNav').addEventListener('click', () => openDialog(ui.settings));
 $('#screwInfo').addEventListener('click', () => openDialog(ui.roomModal));
 $('#roomsButton').addEventListener('click', () => openDialog(ui.roomModal));
@@ -657,7 +805,7 @@ readSavedState();
 audio.setMusicEnabled(state.musicEnabled);
 audio.setEffectsEnabled(state.effectsEnabled);
 updateHome();
-if (state.pendingWin && state.savedRun && state.savedRun.won && state.savedRun.key === puzzleKey(state.level)) {
+if (state.pendingWin && state.savedRun && state.savedRun.won && state.savedRun.key === currentPuzzleKey()) {
   state.tubes = cloneTubes(state.savedRun.tubes);
   state.colors = state.savedRun.colors.slice();
   state.solutionPath = clonePath(state.savedRun.solutionPath) || [];

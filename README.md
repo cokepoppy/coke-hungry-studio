@@ -4,19 +4,23 @@ This repository holds the 15 mobile web games being recreated from the Hungry St
 
 Each game lives in its own directory and is developed on its own branch. The target is a touch-friendly game that opens and plays in mobile Chrome. Each game has a two-day time cap; the implementation focuses on its core rules, progression where the original has it, distinctive screen layout, feedback animation, and sound.
 
+## Fidelity gate
+
+No game in this repository has yet passed the requested 80%–90% source comparison. “Playable” means an early prototype only. A game stays below target until its main screens, observed rules and levels, animations, and audio have been compared with reference footage and documented.
+
 ## Games
 
 | # | Game | Directory | Status |
 |---|---|---|---|
-| 1 | Block Blast! | [block-blast/](block-blast/) | Classic first playable slice |
-| 2 | Block Blast Lite | [block-blast-lite/](block-blast-lite/) | Classic with Beta skin; first playable slice |
-| 3 | Block Journey! | [block-journey/](block-journey/) | Classic and inferred Journey; first playable slice |
-| 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | First playable layered-pair slice |
-| 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | First playable arrow-path slice; Play publisher is Nebula Studio |
-| 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | First playable layered Mahjong solitaire slice; current Play publisher is Nebula Studio |
-| 7 | Match Out! — Triple 3D Puzzle | [match-out/](match-out/) | First playable triple-object slice with timer, goals, tray, boosters, and result loop |
-| 8 | MathCross Master! | [mathcross-master/](mathcross-master/) | First playable cross-math slice with touch placement, progression, hints, and audio |
-| 9 | Nut Sort GO! | [nut-sort-go/](nut-sort-go/) | First playable nut-and-bolt sort slice with room building, moves, boosters, and rewards |
+| 1 | Block Blast! | [block-blast/](block-blast/) | Playable prototype; source fidelity not verified |
+| 2 | Block Blast Lite | [block-blast-lite/](block-blast-lite/) | Playable prototype; source fidelity not verified |
+| 3 | Block Journey! | [block-journey/](block-journey/) | Playable prototype; source fidelity not verified |
+| 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | Playable prototype; source fidelity not verified |
+| 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | Playable prototype; source fidelity not verified |
+| 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | Playable prototype; source fidelity not verified |
+| 7 | Match Out! — Triple 3D Puzzle | [match-out/](match-out/) | Playable prototype; source fidelity not verified |
+| 8 | MathCross Master! | [mathcross-master/](mathcross-master/) | Playable prototype; source fidelity not verified |
+| 9 | Nut Sort GO! | [nut-sort-go/](nut-sort-go/) | Playable prototype; source fidelity not verified |
 | 10 | Rotate Rings | rotate-rings/ | Queued |
 | 11 | Splash Buster — Cannon Smash 3D | splash-buster/ | Queued |
 | 12 | Sudoku Blast! — Classic 9×9 Puzzle | sudoku-blast/ | Queued |
