@@ -25,3 +25,5 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 15 | Zoodoku! | [zoodoku/](zoodoku/) | Mobile first-playable slice with verified 4×4 tutorial board, animal placement, X marking, daily puzzle, hints, progression, original Web Audio and offline shell |
 
 See [RESEARCH_PLAYBOOK.md](RESEARCH_PLAYBOOK.md) for the reusable video, rules, animation, and audio study process.
+
+See [FIDELITY_AUDIT.md](FIDELITY_AUDIT.md) for the current evidence-based status of the 15 fidelity retrofits. No game is marked 80–90% without a same-size visual comparison and a verified gameplay/audio sequence.
