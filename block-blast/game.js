@@ -73,7 +73,7 @@ const state = {
   particles: [],
   locked: false,
   gameOver: false,
-  hintShown: true,
+  hintShown: false,
   vibration: true,
   boardRect: null,
   cellSize: 0,
@@ -190,38 +190,46 @@ function drawCube(ctx, x, y, size, palette, alpha, scale) {
   const py = y + inset;
   const side = size - inset * 2;
   if (side < 1) return;
-  const radius = Math.max(2, side * 0.16);
+  const radius = Math.max(1, side * 0.055);
   ctx.save();
   ctx.globalAlpha = opacity;
-  ctx.shadowColor = 'rgba(6, 19, 44, .35)';
-  ctx.shadowBlur = Math.max(1, side * .08);
-  ctx.shadowOffsetY = Math.max(1, side * .035);
-  pathRoundRect(ctx, px + 1, py + 1, side - 2, side - 2, radius);
-  const face = ctx.createLinearGradient(px, py, px, py + side);
-  face.addColorStop(0, palette.light);
-  face.addColorStop(.27, palette.main);
-  face.addColorStop(1, palette.dark);
-  ctx.fillStyle = face;
+  ctx.shadowColor = 'rgba(4, 10, 25, .3)';
+  ctx.shadowBlur = Math.max(1, side * .045);
+  ctx.shadowOffsetY = Math.max(1, side * .025);
+  pathRoundRect(ctx, px, py, side, side, radius);
+  ctx.fillStyle = palette.dark;
   ctx.fill();
   ctx.shadowColor = 'transparent';
   ctx.shadowBlur = 0;
   ctx.shadowOffsetY = 0;
-  ctx.lineWidth = Math.max(1, side * .025);
-  ctx.strokeStyle = 'rgba(255, 255, 255, .4)';
-  ctx.stroke();
-  pathRoundRect(ctx, px + side * .09, py + side * .08, side * .82, side * .82, radius * .72);
-  const inner = ctx.createLinearGradient(px, py + side * .08, px, py + side * .8);
-  inner.addColorStop(0, 'rgba(255,255,255,.15)');
-  inner.addColorStop(.28, 'rgba(255,255,255,.015)');
-  inner.addColorStop(1, 'rgba(4,24,65,.045)');
-  ctx.fillStyle = inner;
+  pathRoundRect(ctx, px + side * .045, py + side * .045, side * .91, side * .91, radius * .66);
+  const face = ctx.createLinearGradient(px, py + side * .05, px, py + side * .94);
+  face.addColorStop(0, palette.light);
+  face.addColorStop(.16, palette.main);
+  face.addColorStop(.86, palette.main);
+  face.addColorStop(1, palette.dark);
+  ctx.fillStyle = face;
   ctx.fill();
   ctx.beginPath();
-  ctx.moveTo(px + side * .16, py + side * .15);
-  ctx.lineTo(px + side * .38, py + side * .15);
-  ctx.strokeStyle = 'rgba(255,255,255,.42)';
-  ctx.lineWidth = Math.max(1.2, side * .035);
+  ctx.moveTo(px + side * .11, py + side * .12);
+  ctx.lineTo(px + side * .89, py + side * .12);
+  ctx.lineTo(px + side * .81, py + side * .2);
+  ctx.lineTo(px + side * .19, py + side * .2);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(255,255,255,.16)';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(px + side * .12, py + side * .16);
+  ctx.lineTo(px + side * .12, py + side * .83);
+  ctx.strokeStyle = 'rgba(255,255,255,.32)';
+  ctx.lineWidth = Math.max(1, side * .035);
   ctx.lineCap = 'round';
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(px + side * .18, py + side * .88);
+  ctx.lineTo(px + side * .86, py + side * .88);
+  ctx.strokeStyle = 'rgba(5,20,58,.3)';
+  ctx.lineWidth = Math.max(1, side * .04);
   ctx.stroke();
   ctx.restore();
 }
@@ -245,11 +253,22 @@ function drawBoard(now) {
   boardContext.clearRect(0, 0, rect.width, rect.height);
 
   const cell = state.cellSize;
-  const gap = Math.max(2, cell * .067);
+  const gap = Math.max(1.5, cell * .045);
   const clearingProgress = state.clearing ? clamp((now - state.clearing.start) / state.clearing.duration, 0, 1) : 0;
 
-  boardContext.fillStyle = '#132646';
+  boardContext.fillStyle = '#192642';
   boardContext.fillRect(0, 0, rect.width, rect.height);
+  boardContext.beginPath();
+  for (let index = 1; index < SIZE; index += 1) {
+    const line = index * cell;
+    boardContext.moveTo(line, 0);
+    boardContext.lineTo(line, rect.height);
+    boardContext.moveTo(0, line);
+    boardContext.lineTo(rect.width, line);
+  }
+  boardContext.strokeStyle = 'rgba(8, 17, 34, .42)';
+  boardContext.lineWidth = Math.max(1, cell * .025);
+  boardContext.stroke();
   for (let row = 0; row < SIZE; row += 1) {
     for (let col = 0; col < SIZE; col += 1) {
       const x = col * cell + gap / 2;
@@ -262,13 +281,6 @@ function drawBoard(now) {
 
       if (value) {
         drawCube(boardContext, x, y, side, PALETTE[value.color], alpha, scale);
-      } else {
-        pathRoundRect(boardContext, x + .5, y + .5, side - 1, side - 1, Math.max(2, side * .13));
-        boardContext.fillStyle = '#1b3155';
-        boardContext.fill();
-        boardContext.lineWidth = 1;
-        boardContext.strokeStyle = 'rgba(101, 143, 202, .13)';
-        boardContext.stroke();
       }
     }
   }
@@ -293,7 +305,7 @@ function drawPlacementPreview() {
   const valid = canPlace(piece.shape, drag.hoverRow, drag.hoverCol);
   const lines = valid ? findLines(piece.shape, drag.hoverRow, drag.hoverCol) : { rows: [], cols: [] };
   const cell = state.cellSize;
-  const gap = Math.max(2, cell * .067);
+  const gap = Math.max(1.5, cell * .045);
   boardContext.save();
   if (valid) {
     boardContext.fillStyle = 'rgba(140, 232, 255, .14)';
@@ -351,8 +363,8 @@ function buildMiniPiece(piece, slot) {
   grid.style.setProperty('--piece-cell', pieceCell + 'px');
   grid.style.gridTemplateColumns = 'repeat(' + piece.shape.cols + ', var(--piece-cell))';
   grid.style.gridTemplateRows = 'repeat(' + piece.shape.rows + ', var(--piece-cell))';
-  grid.style.width = piece.shape.cols * pieceCell + (piece.shape.cols - 1) * 3 + 'px';
-  grid.style.height = piece.shape.rows * pieceCell + (piece.shape.rows - 1) * 3 + 'px';
+  grid.style.width = piece.shape.cols * pieceCell + (piece.shape.cols - 1) * 2 + 'px';
+  grid.style.height = piece.shape.rows * pieceCell + (piece.shape.rows - 1) * 2 + 'px';
   piece.shape.cells.forEach((position) => {
     const cube = document.createElement('span');
     cube.className = 'mini-cube';
@@ -575,9 +587,9 @@ function startNewGame() {
   state.particles = [];
   state.locked = false;
   state.gameOver = false;
-  state.hintShown = true;
+  state.hintShown = false;
   ui.score.textContent = '0';
-  ui.boardHint.classList.remove('is-hidden');
+  ui.boardHint.classList.add('is-hidden');
   ui.bottomNote.textContent = 'Complete a row or column to clear blocks';
   updateComboDisplay();
   randomPieces();
@@ -729,8 +741,8 @@ function prepareDragGhost(piece) {
   grid.className = 'drag-grid';
   grid.style.gridTemplateColumns = 'repeat(' + piece.shape.cols + ', var(--piece-cell))';
   grid.style.gridTemplateRows = 'repeat(' + piece.shape.rows + ', var(--piece-cell))';
-  grid.style.width = piece.shape.cols * state.cellSize + (piece.shape.cols - 1) * 3 + 'px';
-  grid.style.height = piece.shape.rows * state.cellSize + (piece.shape.rows - 1) * 3 + 'px';
+  grid.style.width = piece.shape.cols * state.cellSize + (piece.shape.cols - 1) * 2 + 'px';
+  grid.style.height = piece.shape.rows * state.cellSize + (piece.shape.rows - 1) * 2 + 'px';
   piece.shape.cells.forEach((position) => {
     const cube = document.createElement('span');
     cube.className = 'drag-cube';

@@ -23,4 +23,6 @@ Open http://localhost:4173/block-blast/ in mobile Chrome. The page is designed t
 
 ## Current fidelity gaps
 
-This first playable slice implements Classic. Adventure and daily challenge screens are described in the current listing but need their own focused reference study before they can be represented accurately.
+**Not yet at the 80–90% target.** The first visual pass now follows the official clip's royal-blue field, flat dark grid, beveled cubes, glowing score, and unboxed piece tray. The reference clip is the official 60-second challenge, so its timer and neon challenge banner are kept out of the Classic screen.
+
+Still open: Adventure and daily-puzzle flows; the exact shape distribution and score formula; official level/event screens; and the original music and effect recordings. Current Web Audio is an approximation because the available video track mixes music, effects, and edit sound. The updated build was checked at a 390×844 mobile viewport and a drag successfully placed a 3×3 piece for 9 points; this is browser emulation, not a real-phone Chrome check or a measured visual-similarity score.
