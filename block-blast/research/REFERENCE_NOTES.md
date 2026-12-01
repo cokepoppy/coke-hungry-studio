@@ -59,6 +59,19 @@ The video-only MP4 SHA-256 is `d9dc229c8edd709cdc39789532a7177df177bf541cdde271f
 | 40–42 s | The next level shows a blue-gem target of 6 and gold blocks. The short capture does not fully establish how every gem is collected. |
 | 60 s | A “Well Done!” result appears after the second level sequence. |
 
+Additional checkpoints were reviewed from the same third-party upload after the original first-minute pass:
+
+| Video time | Observed state |
+|---:|---|
+| 4 s | The home screen uses the multicolor Block Blast logo, an Adventure button with a 7-day ribbon, and a Classic button. |
+| 75 s | Adventure shows a score-style target of 380 with visible progress at 208. This is a mid-level state, not an opening seed. |
+| 120 s | A later board displays three collectible counters: 2 blue diamonds, 1 orange token, and 4 stars. The 8×8 board contains red and gold cells with embedded tokens. |
+| 240 s | The multi-token HUD shows counts 2, 1, and 1. This supports decrementing target counters as token cells are cleared, but does not establish every collection rule. |
+| 300 s | A later stage shows a red-star counter at 72 and embedded red-star cells. |
+| 420 s | A later board shows 2 diamonds, 5 orange tokens, and 2 purple stars over gold blocks. |
+
+The source is edited third-party gameplay, so these timestamps do not establish exact level order or every stage transition. The local four-step route implements the observed score and multi-token objective patterns, but later seed coordinates, reward schedules, and the full level catalog remain inferred.
+
 ### Changes made from this evidence
 
 - Added a portrait mode-selection screen and Adventure intro with a level button.

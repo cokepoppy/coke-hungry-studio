@@ -10,7 +10,7 @@
     <title>Block Blast!</title>
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./styles.css?v=7">
+    <link rel="stylesheet" href="./styles.css?v=9">
   </head>
   <body>
     <main class="landing-screen" id="landingScreen">
@@ -51,9 +51,10 @@
         </div>
         <div class="topbar-spacer"></div>
         <div class="adventure-progress" id="adventureProgress" hidden aria-label="Level progress">
-          <div class="adventure-progress-track"><i id="adventureProgressFill"></i></div>
+          <div class="adventure-progress-track" id="adventureProgressTrack"><i id="adventureProgressFill"></i></div>
           <span class="progress-current" id="adventureProgressCurrent">0</span>
           <span class="progress-goal" id="adventureProgressGoal">128</span>
+          <div class="adventure-targets" id="adventureTargets" hidden></div>
         </div>
         <button class="settings-button" id="settingsButton" type="button" aria-label="Open settings">
           <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -161,6 +162,6 @@
       </section>
     </div>
 
-    <script type="module" src="./game.js?v=7"></script>
+    <script type="module" src="./game.js?v=9"></script>
   </body>
 </html>

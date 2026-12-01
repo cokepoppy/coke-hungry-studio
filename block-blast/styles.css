@@ -993,6 +993,11 @@ button {
 .adventure-progress-track i { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#17b6f3,#25d5ff); transition: width .22s ease; }
 .progress-current,.progress-goal { position: relative; z-index: 1; display: grid; width: 31px; height: 31px; flex: 0 0 31px; place-items: center; border: 2px solid rgba(255,255,255,.1); border-radius: 50%; background: #28aee8; color: white; font-size: 13px; font-weight: 950; text-shadow: 0 1px 2px rgba(9,50,97,.4); box-shadow: 0 2px 4px rgba(14,30,72,.35); }
 .progress-goal { margin-left: auto; background: #1d2c59; color: #ffad17; }
+.progress-current[hidden],.progress-goal[hidden] { display: none !important; }
+.adventure-targets { display: flex; align-items: flex-start; justify-content: center; gap: 16px; width: 100%; height: 40px; }
+.adventure-targets[hidden] { display: none !important; }
+.adventure-target { display: grid; min-width: 24px; justify-items: center; gap: 0; color: #fff; font-size: 12px; font-weight: 900; line-height: 1; text-shadow: 0 1px 2px rgba(12,22,53,.7); }
+.adventure-target svg { display: block; width: 27px; height: 27px; filter: drop-shadow(0 2px 2px rgba(13,24,57,.38)); }
 .app-shell.is-adventure .board-stage { grid-row: 2; }
 .app-shell.is-adventure .board-frame { width: min(70vw, 40svh); padding: 0; border: 1px solid #657cbd; border-radius: 5px; background: #202c56; box-shadow: 0 3px 4px rgba(18,31,65,.3); }
 .app-shell.is-adventure #boardCanvas { border-radius: 4px; }

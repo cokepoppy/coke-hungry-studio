@@ -87,7 +87,9 @@ const state = {
   adventureProgress: 0,
   adventureGoal: 128,
   adventureHandIndex: 0,
-  adventureUnlocked: 1
+  adventureUnlocked: 1,
+  adventureObjectiveKind: 'score',
+  adventureTargets: []
 };
 
 const ui = {
@@ -110,9 +112,11 @@ const ui = {
   soundToggle: document.getElementById('soundToggle'),
   vibrationToggle: document.getElementById('vibrationToggle'),
   adventureProgress: document.getElementById('adventureProgress'),
+  adventureProgressTrack: document.getElementById('adventureProgressTrack'),
   adventureProgressFill: document.getElementById('adventureProgressFill'),
   adventureProgressCurrent: document.getElementById('adventureProgressCurrent'),
   adventureProgressGoal: document.getElementById('adventureProgressGoal'),
+  adventureTargets: document.getElementById('adventureTargets'),
   adventureWinModal: document.getElementById('adventureWinModal')
 };
 
@@ -144,7 +148,7 @@ function loadSavedState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     state.best = Number.isFinite(saved.best) ? Math.max(0, saved.best) : 0;
-    state.adventureUnlocked = saved.adventureUnlocked === 2 ? 2 : 1;
+    state.adventureUnlocked = clamp(Number(saved.adventureUnlocked) || 1, 1, 4);
     state.vibration = saved.vibration !== false;
     audio.setMusicEnabled(saved.music !== false);
     audio.setEffectsEnabled(saved.sound !== false);
@@ -184,7 +188,7 @@ function randomPiece() {
   const selectedShape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
   return {
     shape: selectedShape,
-    color: state.mode === 'adventure' ? (state.adventureLevel === 2 ? 4 : 5) : Math.floor(Math.random() * PALETTE.length)
+    color: state.mode === 'adventure' ? (state.adventureLevel === 2 || state.adventureLevel === 4 ? 4 : 5) : Math.floor(Math.random() * PALETTE.length)
   };
 }
 
@@ -371,7 +375,8 @@ function drawBoard(now) {
         const palette = piecePalette(value.color);
         if (state.mode === 'adventure') drawAdventureCube(boardContext, x, y, side, palette, alpha, scale);
         else drawCube(boardContext, x, y, side, palette, alpha, scale);
-        if (value.gem && alpha > .25) drawGem(boardContext, x + side * .27, y + side * .2, side * .46, alpha);
+        const token = value.goal || (value.gem ? 'diamond' : null);
+        if (token && alpha > .25) drawAdventureToken(boardContext, token, x + side * .27, y + side * .2, side * .46, alpha);
       }
     }
   }
@@ -415,6 +420,38 @@ function drawGem(ctx, x, y, size, alpha) {
   ctx.lineTo(x + size * .24, y + size * .36);
   ctx.closePath();
   ctx.fillStyle = 'rgba(255,255,255,.62)';
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawAdventureToken(ctx, token, x, y, size, alpha) {
+  if (token === 'diamond') {
+    drawGem(ctx, x, y, size, alpha);
+    return;
+  }
+  const color = token === 'orange' ? '#ff9f28' : '#ffe35c';
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.beginPath();
+  if (token === 'star') {
+    for (let point = 0; point < 10; point += 1) {
+      const radius = point % 2 === 0 ? size * .5 : size * .22;
+      const angle = -Math.PI / 2 + point * Math.PI / 5;
+      const px = x + size * .5 + Math.cos(angle) * radius;
+      const py = y + size * .5 + Math.sin(angle) * radius;
+      if (point === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+  } else {
+    ctx.moveTo(x + size * .5, y);
+    ctx.lineTo(x + size, y + size * .5);
+    ctx.lineTo(x + size * .5, y + size);
+    ctx.lineTo(x, y + size * .5);
+  }
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.shadowColor = color;
+  ctx.shadowBlur = size * .24;
   ctx.fill();
   ctx.restore();
 }
@@ -570,7 +607,7 @@ function updateScore(delta) {
   void ui.score.offsetWidth;
   ui.score.classList.add('bump');
   window.setTimeout(() => ui.score.classList.remove('bump'), 150);
-  if (state.mode === 'adventure' && state.adventureLevel === 1) {
+  if (state.mode === 'adventure' && state.adventureObjectiveKind === 'score') {
     addAdventureProgress(delta);
   }
   if (state.mode === 'classic' && state.score > state.best) {
@@ -585,6 +622,38 @@ function addAdventureProgress(delta) {
   ui.adventureProgressCurrent.textContent = String(state.adventureProgress);
   ui.adventureProgressGoal.textContent = String(state.adventureGoal);
   ui.adventureProgressFill.style.width = Math.round(state.adventureProgress / state.adventureGoal * 100) + '%';
+}
+
+const ADVENTURE_TOKEN_UI = {
+  diamond: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 12 16 30 3 12Z" fill="#21d5ff"/><path d="M16 2 22 12 16 30 10 12Z" fill="#e4fbff" opacity=".5"/><path d="M3 12h26" stroke="#82efff" stroke-width="2"/></svg>',
+  orange: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 12 8v12l-12 8L4 22V10Z" fill="#ff9c2c"/><path d="m16 2 5 9-5 19-5-19Z" fill="#ffd07a" opacity=".65"/></svg>',
+  star: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 4.1 9.3 10.1 1-7.6 6.8 2.2 10-8.8-5.1-8.8 5.1 2.2-10-7.6-6.8 10.1-1Z" fill="#ffe45a"/><path d="m16 2 1.8 10.4-1.8 11.6-4.4-5.8Z" fill="#fff5ad" opacity=".7"/></svg>'
+};
+
+function renderAdventureObjective() {
+  const isScore = state.adventureObjectiveKind === 'score';
+  ui.adventureProgressTrack.hidden = !isScore;
+  ui.adventureProgressCurrent.hidden = !isScore;
+  ui.adventureProgressGoal.hidden = !isScore;
+  ui.adventureTargets.hidden = isScore;
+  if (isScore) return;
+  ui.adventureTargets.replaceChildren();
+  state.adventureTargets.forEach((target) => {
+    const item = document.createElement('span');
+    item.className = 'adventure-target';
+    item.innerHTML = ADVENTURE_TOKEN_UI[target.kind];
+    const count = document.createElement('b');
+    count.textContent = String(target.remaining);
+    item.appendChild(count);
+    ui.adventureTargets.appendChild(item);
+  });
+  ui.adventureTargets.setAttribute('aria-label', state.adventureTargets.map((target) => target.kind + ' ' + target.remaining).join(', '));
+}
+
+function isAdventureComplete() {
+  return state.adventureObjectiveKind === 'score'
+    ? state.adventureProgress >= state.adventureGoal
+    : state.adventureTargets.every((target) => target.remaining <= 0);
 }
 
 function updateComboDisplay() {
@@ -634,10 +703,13 @@ function finishPiece(slotIndex, row, col) {
     });
     state.clearing = {
       cells: clearCells,
-      gems: Array.from(clearCells).reduce((count, key) => {
+      targets: Array.from(clearCells).reduce((counts, key) => {
         const parts = key.split(',');
-        return count + (state.board[Number(parts[0])][Number(parts[1])] && state.board[Number(parts[0])][Number(parts[1])].gem ? 1 : 0);
-      }, 0),
+        const cell = state.board[Number(parts[0])][Number(parts[1])];
+        const token = cell && (cell.goal || (cell.gem ? 'diamond' : null));
+        if (token) counts[token] = (counts[token] || 0) + 1;
+        return counts;
+      }, {}),
       rows: fullLines.rows,
       cols: fullLines.cols,
       duration: state.mode === 'adventure' ? 380 : 250,
@@ -664,7 +736,7 @@ function finishPiece(slotIndex, row, col) {
     updateComboDisplay();
     state.locked = false;
     drawBoard(performance.now());
-    if (state.mode === 'adventure' && state.adventureProgress >= state.adventureGoal) {
+    if (state.mode === 'adventure' && isAdventureComplete()) {
       finishAdventureLevel();
       renderTray();
       return;
@@ -687,10 +759,11 @@ function completeClear() {
   });
   state.clearing = null;
   if (!completed.scoreAwarded) updateScore(completed.bonus);
-  if (state.mode === 'adventure' && state.adventureLevel === 2 && completed.gems > 0) {
-    state.adventureProgress = Math.min(state.adventureGoal, state.adventureProgress + completed.gems);
-    ui.adventureProgressCurrent.textContent = String(state.adventureProgress);
-    ui.adventureProgressFill.style.width = Math.round(state.adventureProgress / state.adventureGoal * 100) + '%';
+  if (state.mode === 'adventure' && state.adventureObjectiveKind === 'targets') {
+    state.adventureTargets.forEach((target) => {
+      target.remaining = Math.max(0, target.remaining - (completed.targets[target.kind] || 0));
+    });
+    renderAdventureObjective();
   }
   if (state.mode === 'adventure') {
     showAdventureReward(completed.bonus, completed.lines, true);
@@ -702,7 +775,7 @@ function completeClear() {
   vibrate(completed.lines >= 2 ? [13, 24, 20] : 16);
   state.locked = false;
   drawBoard(performance.now());
-  if (state.mode === 'adventure' && state.adventureProgress >= state.adventureGoal) {
+  if (state.mode === 'adventure' && isAdventureComplete()) {
     finishAdventureLevel();
     return;
   }
@@ -740,14 +813,18 @@ function endGame() {
 function startNewGame() {
   closeModal();
   state.board = emptyBoard();
-  if (state.mode === 'adventure' && state.adventureLevel === 1) {
-    [[2, 2], [2, 5], [4, 1], [4, 6], [6, 2], [6, 3], [6, 4], [6, 5]].forEach(([row, col]) => {
-      state.board[row][col] = { color: 5 };
-    });
-  }
-  if (state.mode === 'adventure' && state.adventureLevel === 2) {
-    [[2, 2], [2, 6], [4, 3], [4, 5], [6, 4], [6, 5]].forEach(([row, col]) => {
-      state.board[row][col] = { color: 4, gem: true };
+  if (state.mode === 'adventure') {
+    const level = state.adventureLevel;
+    // Levels 3–4 use observed objective types and a representative seed; only levels 1–2 have a full opening sequence in the reference capture.
+    const seeds = level === 1
+      ? [[2, 2, 5], [2, 5, 5], [4, 1, 5], [4, 6, 5], [6, 2, 5], [6, 3, 5], [6, 4, 5], [6, 5, 5]]
+      : level === 2
+        ? [[2, 2, 4, 'diamond'], [2, 6, 4, 'diamond'], [4, 3, 4, 'diamond'], [4, 5, 4, 'diamond'], [6, 4, 4, 'diamond'], [6, 5, 4, 'diamond']]
+        : level === 3
+          ? [[0, 0, 5], [0, 1, 5], [0, 2, 5], [0, 4, 5], [0, 5, 5], [0, 6, 5], [0, 7, 5], [1, 0, 5], [1, 1, 5], [1, 3, 5], [1, 4, 5], [1, 5, 5], [1, 6, 5], [1, 7, 5], [3, 1, 5], [3, 2, 5], [3, 3, 5], [4, 2, 5], [5, 0, 5], [5, 2, 5], [5, 3, 5], [6, 0, 5], [6, 2, 5], [6, 3, 5], [6, 4, 5], [7, 0, 5], [7, 2, 5], [7, 3, 5], [7, 4, 5]]
+          : [[1, 0, 5], [1, 1, 5], [1, 6, 5], [1, 7, 5], [2, 0, 5], [2, 6, 5], [2, 7, 5], [3, 0, 4, 'diamond'], [3, 1, 4, 'diamond'], [3, 4, 4, 'star'], [3, 5, 5], [3, 6, 4, 'diamond'], [4, 2, 4, 'orange'], [4, 3, 5], [4, 4, 5], [5, 5, 4, 'star'], [0, 3, 4, 'star'], [7, 5, 4, 'star']];
+    seeds.forEach(([row, col, color, goal]) => {
+      state.board[row][col] = goal ? { color, goal } : { color };
     });
   }
   state.score = 0;
@@ -767,6 +844,7 @@ function startNewGame() {
   ui.adventureProgressCurrent.textContent = '0';
   ui.adventureProgressGoal.textContent = String(state.adventureGoal);
   ui.adventureProgressFill.style.width = '0%';
+  renderAdventureObjective();
   ui.boardHint.classList.add('is-hidden');
   ui.bottomNote.textContent = 'Complete a row or column to clear blocks';
   updateComboDisplay();
@@ -794,14 +872,20 @@ function openAdventureIntro() {
 
 function startAdventureLevel(level) {
   state.mode = 'adventure';
-  state.adventureLevel = level;
-  state.adventureGoal = level === 1 ? 128 : 6;
+  state.adventureLevel = clamp(level, 1, 4);
+  state.adventureObjectiveKind = state.adventureLevel === 2 || state.adventureLevel === 4 ? 'targets' : 'score';
+  state.adventureGoal = state.adventureLevel === 1 ? 128 : state.adventureLevel === 3 ? 380 : state.adventureLevel === 4 ? 7 : 6;
+  state.adventureTargets = state.adventureLevel === 2
+    ? [{ kind: 'diamond', remaining: 6 }]
+    : state.adventureLevel === 4
+      ? [{ kind: 'diamond', remaining: 2 }, { kind: 'orange', remaining: 1 }, { kind: 'star', remaining: 4 }]
+      : [];
   document.getElementById('startAdventure').textContent = 'Level ' + state.adventureUnlocked;
   document.getElementById('landingScreen').classList.add('is-hidden');
   document.getElementById('adventureIntro').classList.add('is-hidden');
   document.getElementById('gameShell').classList.remove('is-hidden');
   document.getElementById('gameShell').classList.add('is-adventure');
-  document.getElementById('adventureProgress').setAttribute('aria-label', level === 1 ? 'Blocks placed progress' : 'Gem collection progress');
+  document.getElementById('adventureProgress').setAttribute('aria-label', state.adventureObjectiveKind === 'score' ? 'Level score progress' : 'Collectible goals');
   startNewGame();
   resizeCanvases();
 }
@@ -812,13 +896,13 @@ function finishAdventureLevel() {
   state.drag = null;
   clearDragGhost();
   renderTray();
-  if (state.adventureLevel === 1) state.adventureUnlocked = Math.max(state.adventureUnlocked, 2);
+  state.adventureUnlocked = Math.max(state.adventureUnlocked, Math.min(4, state.adventureLevel + 1));
   savePreferences();
   document.getElementById('startAdventure').textContent = 'Level ' + state.adventureUnlocked;
   document.querySelector('#adventureWinModal .result-kicker').textContent = 'LEVEL ' + state.adventureLevel + ' COMPLETE';
   document.getElementById('adventureWinTitle').innerHTML = state.adventureLevel === 1 ? 'Unbelievable!<br><em>Perfect!</em>' : 'Well Done!<br><em>Perfect!</em>';
-  document.querySelector('.adventure-win-score').textContent = state.adventureLevel === 1 ? '128' : '6';
-  document.getElementById('adventureContinue').textContent = state.adventureLevel === 1 ? 'Continue' : 'Adventure home';
+  document.querySelector('.adventure-win-score').textContent = String(state.adventureGoal);
+  document.getElementById('adventureContinue').textContent = state.adventureLevel < 4 ? 'Continue' : 'Adventure home';
   window.setTimeout(() => showModal('adventureWinModal'), 180);
 }
 
@@ -1219,7 +1303,7 @@ function bindEvents() {
   document.getElementById('adventureContinue').addEventListener('click', () => {
     audio.unlock();
     audio.playTap();
-    if (state.adventureLevel === 1) startAdventureLevel(2);
+    if (state.adventureLevel < 4) startAdventureLevel(state.adventureLevel + 1);
     else openAdventureIntro();
   });
   document.getElementById('adventureExit').addEventListener('click', () => {
