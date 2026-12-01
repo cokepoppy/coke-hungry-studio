@@ -1,4 +1,4 @@
-const CACHE = 'block-blast-lite-shell-v1';
+const CACHE = 'block-blast-lite-shell-v2';
 const SHELL = [
   './',
   './index.html',

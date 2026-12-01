@@ -20,7 +20,14 @@ Implementation branch: codex/block-blast-lite
 
 ## Mobile interaction check — 2026-12-01
 
-At a 390×844 Chrome mobile viewport, the local build showed the 8×8 board. Dragging the initial five-cell line into an open row changed current and best score from 0 to 5 and removed that tray piece. The Beta modal opened, accepted a local test image, applied it to the block faces, and restored the original blocks when removed. This does not verify line-clears, game-over, or a full session, and it is not a pixel-similarity score. Physical Android Chrome remains untested.
+At a 390×844 Chrome mobile viewport, the local build showed the 8×8 board. A five-cell placement changed current and best score from 0 to 5 in the earlier interaction check. On the updated build, a four-cell T placement changed current score from 0 to 4, and a three-cell corner placement changed it from 0 to 3; each consumed the selected tray piece. The Beta modal previously accepted a local test image, applied it to the block faces, and restored the original blocks when removed. This does not verify line-clears, game-over, or a full session, and it is not a pixel-similarity score. Physical Android Chrome remains untested.
+
+## Shared cell-rendering calibration — 2026-12-01
+
+- The official timed challenge footage at 27.0667 s (1080×1920 source frame, from the temporary research copy) shows square block cells with a broad bright top bevel, a lighter left bevel, a saturated flat front, and dark right/bottom bevels. The recreation's board cubes now use a faceted angular outline and corresponding light/dark bevels instead of the previous rounded gradient tile.
+- The canvas bevel is set to about 10.5% of a cell edge. This was visually compared with the source-frame crop in `/tmp/block-blast-research/source-cube-crop.png`; it is a hand-calibrated shape, not a measured whole-screen similarity score.
+- The official observed line-clear transition lasts roughly 0.20–0.27 s; the recreation's clear phase is 250 ms. This is timing from one shared challenge event, not proof that every Lite mode uses the identical effect.
+- No Lite-specific screenshot or video was available for a same-state comparison. This patch does not close the exact scoring/spawn rules, line-clear/game-over full-loop, physical-device interaction, or clean source-audio gaps. Fidelity status remains **not passed**.
 
 ## Shared gameplay video review record
 

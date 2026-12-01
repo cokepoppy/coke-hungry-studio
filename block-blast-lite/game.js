@@ -268,6 +268,15 @@ function pathRoundRect(ctx, x, y, width, height, radius) {
   ctx.closePath();
 }
 
+function pathPolygon(ctx, points) {
+  ctx.beginPath();
+  ctx.moveTo(points[0][0], points[0][1]);
+  for (let index = 1; index < points.length; index += 1) {
+    ctx.lineTo(points[index][0], points[index][1]);
+  }
+  ctx.closePath();
+}
+
 function drawCube(ctx, x, y, size, palette, alpha, scale) {
   const opacity = alpha === undefined ? 1 : alpha;
   const shrink = scale === undefined ? 1 : scale;
@@ -276,46 +285,71 @@ function drawCube(ctx, x, y, size, palette, alpha, scale) {
   const py = y + inset;
   const side = size - inset * 2;
   if (side < 1) return;
-  const radius = Math.max(2, side * 0.16);
+  const bevel = Math.max(2, side * .105);
+  const left = px + 1;
+  const top = py + 1;
+  const right = px + side - 1;
+  const bottom = py + side - 1;
+  const front = [
+    [left + bevel, top + bevel], [right - bevel, top + bevel],
+    [right - bevel, bottom - bevel], [left + bevel, bottom - bevel]
+  ];
   ctx.save();
   ctx.globalAlpha = opacity;
-  ctx.shadowColor = 'rgba(6, 19, 44, .35)';
-  ctx.shadowBlur = Math.max(1, side * .08);
-  ctx.shadowOffsetY = Math.max(1, side * .035);
-  pathRoundRect(ctx, px + 1, py + 1, side - 2, side - 2, radius);
+  ctx.shadowColor = 'rgba(6, 19, 44, .38)';
+  ctx.shadowBlur = Math.max(1, side * .07);
+  ctx.shadowOffsetY = Math.max(1, side * .045);
+  pathPolygon(ctx, [[left + bevel, top], [right - bevel, top], [right, top + bevel], [right, bottom - bevel], [right - bevel, bottom], [left + bevel, bottom], [left, bottom - bevel], [left, top + bevel]]);
+  ctx.fillStyle = palette.dark;
+  ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetY = 0;
+
+  pathPolygon(ctx, front);
   if (photoSkin) {
     ctx.save();
     ctx.clip();
-    ctx.drawImage(photoSkin.image, px, py, side, side);
-    ctx.fillStyle = 'rgba(8, 22, 46, .18)';
-    ctx.fillRect(px, py, side, side);
+    ctx.drawImage(photoSkin.image, front[0][0], front[0][1], front[1][0] - front[0][0], front[2][1] - front[0][1]);
+    ctx.fillStyle = 'rgba(8, 22, 46, .16)';
+    ctx.fill();
     ctx.restore();
   } else {
-    const face = ctx.createLinearGradient(px, py, px, py + side);
-    face.addColorStop(0, palette.light);
-    face.addColorStop(.27, palette.main);
+    const face = ctx.createLinearGradient(front[0][0], front[0][1], front[0][0], front[2][1]);
+    face.addColorStop(0, palette.main);
+    face.addColorStop(.72, palette.main);
     face.addColorStop(1, palette.dark);
     ctx.fillStyle = face;
     ctx.fill();
   }
-  ctx.shadowColor = 'transparent';
-  ctx.shadowBlur = 0;
-  ctx.shadowOffsetY = 0;
-  ctx.lineWidth = Math.max(1, side * .025);
-  ctx.strokeStyle = 'rgba(255, 255, 255, .4)';
+
+  ctx.lineJoin = 'miter';
+  ctx.lineWidth = Math.max(1, side * .018);
+  ctx.strokeStyle = 'rgba(14, 27, 57, .55)';
+  pathPolygon(ctx, front);
   ctx.stroke();
-  pathRoundRect(ctx, px + side * .09, py + side * .08, side * .82, side * .82, radius * .72);
-  const inner = ctx.createLinearGradient(px, py + side * .08, px, py + side * .8);
-  inner.addColorStop(0, 'rgba(255,255,255,.15)');
-  inner.addColorStop(.28, 'rgba(255,255,255,.015)');
-  inner.addColorStop(1, 'rgba(4,24,65,.045)');
-  ctx.fillStyle = inner;
+
+  pathPolygon(ctx, [[left, top + bevel], [left + bevel, top], [left + bevel, top + bevel], [left + bevel, bottom - bevel], [left, bottom - bevel]]);
+  ctx.fillStyle = palette.light;
+  ctx.globalAlpha = opacity * .72;
   ctx.fill();
+  pathPolygon(ctx, [[left + bevel, top], [right - bevel, top], [right - bevel, top + bevel], [left + bevel, top + bevel]]);
+  ctx.fillStyle = palette.light;
+  ctx.fill();
+  pathPolygon(ctx, [[right - bevel, top], [right, top + bevel], [right, bottom - bevel], [right - bevel, bottom], [right - bevel, bottom - bevel], [right - bevel, top + bevel]]);
+  ctx.fillStyle = palette.dark;
+  ctx.globalAlpha = opacity * .9;
+  ctx.fill();
+  pathPolygon(ctx, [[left + bevel, bottom - bevel], [right - bevel, bottom - bevel], [right - bevel, bottom], [left + bevel, bottom]]);
+  ctx.fillStyle = palette.dark;
+  ctx.fill();
+
+  ctx.globalAlpha = opacity * .72;
   ctx.beginPath();
-  ctx.moveTo(px + side * .16, py + side * .15);
-  ctx.lineTo(px + side * .38, py + side * .15);
-  ctx.strokeStyle = 'rgba(255,255,255,.42)';
-  ctx.lineWidth = Math.max(1.2, side * .035);
+  ctx.moveTo(left + bevel * 1.2, top + bevel * .43);
+  ctx.lineTo(right - bevel * 1.2, top + bevel * .43);
+  ctx.strokeStyle = 'rgba(255,255,255,.38)';
+  ctx.lineWidth = Math.max(1, side * .025);
   ctx.lineCap = 'round';
   ctx.stroke();
   ctx.restore();
