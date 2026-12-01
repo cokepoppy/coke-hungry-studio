@@ -1,6 +1,6 @@
 # Block Blast Lite reference notes
 
-Research date: 2026-11-30
+Research date: 2026-12-01
 Implementation branch: codex/block-blast-lite
 
 ## First-party references
@@ -10,6 +10,17 @@ Implementation branch: codex/block-blast-lite
 - [Official Block Blast! YouTube channel](https://www.youtube.com/@BlockBlastOfficial) is the first-party video source. No Lite-specific gameplay upload was found during this research pass.
 - [“Challenging the highest score in 60s”](https://www.youtube.com/watch?v=v1fSYaYFghE) is a 60-second official Block Blast clip used for shared gameplay behavior and animation timing. It is a timed challenge edit rather than an ordinary Classic playthrough.
 - Official developer replies on the Lite listing (Nov 20 and Nov 23, 2026) say a Beta control in the top-right opens a custom photo option. This supports adding a photo-based block skin; exact interaction and presentation are not visible in the cited footage.
+
+## Official Lite listing recheck — 2026-12-01
+
+- The [official Google Play listing](https://play.google.com/store/apps/details?gl=us&hl=en&id=com.blockblast.lite) calls Lite the smaller, faster official version and says it keeps the 8×8 board, drag/drop, row/column clears, combos, high scores, offline play, satisfying effects, and instant feedback. It also includes six screenshot images in the listing; the page's image links were available as references, but the browser image viewer could not render them for a same-size visual comparison.
+- The official listing displays an update date of Nov 20, 2026. HungryStudio replies dated Nov 20, Nov 23, and Nov 25 say to tap Beta in the top-right and choose a favorite photo for the custom block/board image feature. The current recreation has a Beta control and local-photo picker. A local SVG fixture successfully changed block faces, and “Use original blocks” restored the original palette.
+- A focused YouTube search did not surface a Lite-specific first-party gameplay upload. The official Block Blast challenge clip is shared evidence only for the classic loop and effects, and its soundtrack is mixed; do not treat it as Lite-specific audio or as clean source material.
+- App Store search returned a similarly named Lite app by an unrelated developer; it is excluded from this audit. HungryStudio's official Lite store listing is the source of record.
+
+## Mobile interaction check — 2026-12-01
+
+At a 390×844 Chrome mobile viewport, the local build showed the 8×8 board. Dragging the initial five-cell line into an open row changed current and best score from 0 to 5 and removed that tray piece. The Beta modal opened, accepted a local test image, applied it to the block faces, and restored the original blocks when removed. This does not verify line-clears, game-over, or a full session, and it is not a pixel-similarity score. Physical Android Chrome remains untested.
 
 ## Shared gameplay video review record
 
@@ -36,4 +47,4 @@ Temporary source copies are in /tmp/block-blast-research/ and are not tracked by
 
 The clip contains a mixed 44.1 kHz stereo track. Strong RMS windows near 26.71 s, 27.25 s, 28.08 s, 30.24–30.36 s, and 31.07–31.16 s overlap the reviewed action windows, but the promo mix does not isolate game effects from music and edit sound design. The observed loudness alone cannot identify which cue belongs to placement, line clear, or combo.
 
-The web version therefore schedules original short Web Audio cues at the observed action points and provides a quiet original ambient loop. The procedural sounds match the broad bright/chiming character and short event timing without reusing the captured recording. A clean in-game audio source has not yet been found.
+The web version schedules original short Web Audio cues and a quiet ambient loop. They are approximations only; the mixed promo track cannot establish the original music or effect timbre. A clean in-game audio source has not yet been found.
