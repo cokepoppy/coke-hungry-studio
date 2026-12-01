@@ -24,12 +24,12 @@ For a move transition, use a shorter window and dense step, for example `19.5 20
 |---:|---|
 | 4 s | Home menu has Adventure and Classic buttons. |
 | 6 s | Adventure intro, “Take part in the Adventure and win the trophy,” block silhouette, Level 1 CTA. |
-| 10 s | 10×10 board; eight red prefilled cells; objective progress 0/128; opening tray has a 2×3 rectangle, 4-bar, and 5-bar. |
+| 10 s | 8×8 board; eight red prefilled cells; objective progress 0/128; opening tray has a 2×3 rectangle, 4-bar, and 5-bar. |
 | 12 s | First 2×3 placement; progress reads 6. |
-| 20 s | Clear flash appears on filled row; progress reads 20. |
-| 22 s | The subsequent state reads 53, confirming that clear events affect objective progress, without exposing the scoring formula. |
+| 20 s | Progress reads 20 before the next placement and clear. |
+| 20.83–21.60 s | Dense 30 fps review shows the red clear animation, the `30 Good!` reward and thumbs-up icons; progress ends at 53. The placed piece has 3 cells, so this event is consistent with +3 placement progress and +30 clear reward. Other line counts and streaks remain unverified. |
 | 34 s | Progress 128, reward overlay “Unbelievable! Perfect!” |
 | 40–42 s | Next level shows a blue diamond objective of 6 and gold blocks. Gem placement/collection rules remain partially obscured. |
 | 60 s | “Well Done!” result in the second level. |
 
-The playable build follows the observed Level 1 setup and first hand. Its line-clear progress bonus is a local approximation; Level 2 gem positions and clear-to-collect behavior are inferred, not confirmed by the short captured section.
+The earlier playable build had a 10×10 board and incorrect seed coordinates; that was not a faithful reproduction. The corrected build now uses the observed 8×8 geometry, seed positions, and an inferred 30-point single-line bonus. Level 2 gem positions and clear-to-collect behavior are still inferred. The dense transition evidence is in `clear-transition-30fps/`; the source media and PNGs stay outside the repository.

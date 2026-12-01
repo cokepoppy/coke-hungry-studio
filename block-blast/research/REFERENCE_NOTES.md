@@ -52,9 +52,9 @@ The video-only MP4 SHA-256 is `d9dc229c8edd709cdc39789532a7177df177bf541cdde271f
 |---:|---|
 | 4 s | Home screen with Block Blast logo and Adventure/Classic mode buttons. |
 | 6 s | Adventure intro text, a large block silhouette, and a green Level 1 button. |
-| 10 s | Level 1 starts on a 10×10 board with eight red cells already placed, a 0→128 progress bar, and a 2×3 block, four-cell bar, and five-cell bar in the tray. |
+| 10 s | Level 1 starts on an 8×8 board with eight red cells already placed, a 0→128 progress bar, and a 2×3 block, four-cell bar, and five-cell bar in the tray. |
 | 12 s | The first 2×3 placement changes progress from 0 to 6. |
-| 20–22 s | A line-clear flash appears; progress moves from 20 to 53 across the observed clear sequence. This suggests a clear bonus, but does not reveal the full formula. |
+| 20.83–21.60 s | At 30 fps, a red line-clear flash plays for about 0.38 s. The reward shows `30`, `Good!`, and thumbs-up icons. Progress moves from 20 to 53 across the observed clear sequence. The placed 3-cell piece plus the visible 30 reward explains this single event; multiple-line and later streak rules remain unknown. |
 | 34 s | Progress reaches 128 and the game shows a confetti reward with “Unbelievable! Perfect!” |
 | 40–42 s | The next level shows a blue-gem target of 6 and gold blocks. The short capture does not fully establish how every gem is collected. |
 | 60 s | A “Well Done!” result appears after the second level sequence. |
@@ -62,9 +62,11 @@ The video-only MP4 SHA-256 is `d9dc229c8edd709cdc39789532a7177df177bf541cdde271f
 ### Changes made from this evidence
 
 - Added a portrait mode-selection screen and Adventure intro with a level button.
-- Added the Level 1 10×10 starting pattern, observed opening hand, red beveled blocks, and a 128 progress target. The first hand placement was checked at 390×844: progress changed from 0 to 6 and the used piece left the tray.
+- The first implementation incorrectly used 10×10 and shifted several seed cells. A 30 fps recheck of the 9:12 gameplay capture corrected Level 1 to 8×8 and moved the eight seed cells to their observed coordinates. The opening hand and 128 target were retained.
+- The observed single-line event changed progress from 20 to 53 at the start of the clear, showing `30` and thumbs during the red flash, then `Good!` afterward. The code now applies the observed 30-point bonus at clear start and uses a 380 ms red flash. Treat 30 per line as an inference from one event, not as fully established scoring logic.
+- The old 390×844 drag check against the incorrect 10×10 board is invalidated. A fresh Chrome viewport emulation at 390×844 now shows the corrected 8×8 board and observed starting pattern; dragging the 2×3 piece into the lower-left, as in the recording, changes progress 0→6 and removes the used piece. This validates only that opening move, not the full Adventure loop or a similarity percentage. A physical Android handset still needs checking.
 - Added the observed level-complete reward. Level 2 now has a six-gem objective and gold blocks as a **playable approximation**; gem positions and the exact collection rule are inferred from sparse frames.
-- These checks use browser viewport emulation, not a physical phone. The progress scoring formula, the remaining levels, the daily mode, and audio are still unverified. The video audio is a mixed AAC track, not isolated music/effect stems, so the existing procedural Web Audio remains an approximation and is not counted as a fidelity pass.
+- These checks use browser viewport emulation, not a physical phone. The remaining levels, daily mode, full progress formula, and audio are still unverified. The walkthrough audio is a mixed AAC track, not isolated music/effect stems, so procedural Web Audio remains an approximation and is not counted as a fidelity pass. A separate official challenge clip also has a mixed audio track; it still does not expose clean stems.
 
 ### Frame review method
 

@@ -1,7 +1,7 @@
 import { GameAudio } from './audio.js';
 
 const CLASSIC_SIZE = 8;
-const ADVENTURE_SIZE = 10;
+const ADVENTURE_SIZE = 8;
 const STORAGE_KEY = 'hungry-studio-block-blast-classic-v1';
 const PALETTE = [
   { name: 'cyan', light: '#9cf0ff', main: '#43c9f2', dark: '#1491cb' },
@@ -379,7 +379,13 @@ function drawBoard(now) {
   if (state.clearing && clearingProgress < .76) {
     const glow = Math.sin(clearingProgress * Math.PI / .76) * .24;
     boardContext.save();
-    boardContext.fillStyle = 'rgba(182, 238, 255, ' + Math.max(0, glow) + ')';
+    boardContext.fillStyle = state.mode === 'adventure'
+      ? 'rgba(255, 62, 66, ' + Math.max(0, glow * 1.8) + ')'
+      : 'rgba(182, 238, 255, ' + Math.max(0, glow) + ')';
+    if (state.mode === 'adventure') {
+      boardContext.shadowColor = 'rgba(255, 50, 60, .9)';
+      boardContext.shadowBlur = cell * .32;
+    }
     state.clearing.rows.forEach((row) => boardContext.fillRect(0, row * cell, rect.width, cell));
     state.clearing.cols.forEach((col) => boardContext.fillRect(col * cell, 0, cell, rect.height));
     boardContext.restore();
@@ -617,7 +623,7 @@ function finishPiece(slotIndex, row, col) {
     state.combo += 1;
     updateComboDisplay();
     const bonus = state.mode === 'adventure'
-      ? lineCount * 10 + Math.max(0, state.combo - 1) * 10
+      ? lineCount * 30
       : lineCount * CLASSIC_SIZE * 10 + Math.max(0, state.combo - 1) * 10;
     const clearCells = new Set();
     fullLines.rows.forEach((clearRow) => {
@@ -634,14 +640,19 @@ function finishPiece(slotIndex, row, col) {
       }, 0),
       rows: fullLines.rows,
       cols: fullLines.cols,
-      duration: 250,
+      duration: state.mode === 'adventure' ? 380 : 250,
       start: performance.now(),
       bonus: bonus,
       streak: state.combo,
       lines: lineCount
     };
+    if (state.mode === 'adventure') {
+      updateScore(bonus);
+      state.clearing.scoreAwarded = true;
+      showAdventureReward(bonus, lineCount, false);
+    }
     spawnClearParticles(clearCells);
-    floatScore(bonus);
+    if (state.mode === 'classic') floatScore(bonus);
     boardFrame.classList.add('glow');
     window.setTimeout(() => boardFrame.classList.remove('glow'), 310);
     if (lineCount >= 2) shakeBoard();
@@ -675,13 +686,15 @@ function completeClear() {
     state.board[Number(parts[0])][Number(parts[1])] = null;
   });
   state.clearing = null;
-  updateScore(completed.bonus);
+  if (!completed.scoreAwarded) updateScore(completed.bonus);
   if (state.mode === 'adventure' && state.adventureLevel === 2 && completed.gems > 0) {
     state.adventureProgress = Math.min(state.adventureGoal, state.adventureProgress + completed.gems);
     ui.adventureProgressCurrent.textContent = String(state.adventureProgress);
     ui.adventureProgressFill.style.width = Math.round(state.adventureProgress / state.adventureGoal * 100) + '%';
   }
-  if (completed.streak >= 2) {
+  if (state.mode === 'adventure') {
+    showAdventureReward(completed.bonus, completed.lines, true);
+  } else if (completed.streak >= 2) {
     showFeedback('COMBO ' + completed.streak, completed.lines >= 2 ? 'Good!' : '');
   } else if (completed.lines >= 2) {
     showFeedback('NICE CLEAR', 'Good!');
@@ -728,12 +741,12 @@ function startNewGame() {
   closeModal();
   state.board = emptyBoard();
   if (state.mode === 'adventure' && state.adventureLevel === 1) {
-    [[2, 2], [2, 6], [4, 1], [4, 7], [7, 2], [7, 3], [7, 4], [7, 5]].forEach(([row, col]) => {
+    [[2, 2], [2, 5], [4, 1], [4, 6], [6, 2], [6, 3], [6, 4], [6, 5]].forEach(([row, col]) => {
       state.board[row][col] = { color: 5 };
     });
   }
   if (state.mode === 'adventure' && state.adventureLevel === 2) {
-    [[2, 2], [2, 7], [5, 3], [5, 6], [8, 4], [8, 5]].forEach(([row, col]) => {
+    [[2, 2], [2, 6], [4, 3], [4, 5], [6, 4], [6, 5]].forEach(([row, col]) => {
       state.board[row][col] = { color: 4, gem: true };
     });
   }
@@ -837,6 +850,35 @@ function showFeedback(main, sub) {
     subText.textContent = sub;
     ui.feedback.appendChild(subText);
   }
+  ui.feedback.classList.remove('show');
+  void ui.feedback.offsetWidth;
+  ui.feedback.classList.add('show');
+}
+
+function showAdventureReward(points, lines, complete) {
+  ui.feedback.replaceChildren();
+  const score = document.createElement('span');
+  score.className = 'feedback-main';
+  score.textContent = String(points);
+  ui.feedback.appendChild(score);
+
+  if (complete) {
+    const label = document.createElement('span');
+    label.className = 'feedback-sub';
+    label.textContent = lines >= 2 ? 'Great!' : 'Good!';
+    ui.feedback.appendChild(label);
+  }
+
+  const thumbs = document.createElement('span');
+  thumbs.className = 'feedback-thumbs';
+  thumbs.setAttribute('aria-hidden', 'true');
+  for (let index = 0; index < (complete ? 1 : Math.min(3, lines + 2)); index += 1) {
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('viewBox', '0 0 24 24');
+    icon.innerHTML = '<path d="M7.5 10.2 12 3.5c.5-.7 1.7-.4 1.7.5v4.3h4.1c1.4 0 2.4 1.3 2.1 2.6l-1.5 7.1a2.3 2.3 0 0 1-2.2 1.8H8.6a2.2 2.2 0 0 1-2.2-2.2v-5.6c0-.8.4-1.5 1.1-1.8ZM3.5 10.4h2v9.2h-2a1 1 0 0 1-1-1v-7.2a1 1 0 0 1 1-1Z"/>';
+    thumbs.appendChild(icon);
+  }
+  ui.feedback.appendChild(thumbs);
   ui.feedback.classList.remove('show');
   void ui.feedback.offsetWidth;
   ui.feedback.classList.add('show');

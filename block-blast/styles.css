@@ -1003,8 +1003,11 @@ button {
 .app-shell.is-adventure .mini-cube { border-radius: 0; box-shadow: inset 0 2px 0 rgba(255,255,255,.37), inset 0 -3px 0 rgba(101,23,28,.24), 0 1px 2px rgba(27,31,59,.4); }
 .app-shell.is-adventure .bottom-note { display: none; }
 .app-shell.is-adventure .board-hint { display: none; }
-.app-shell.is-adventure .board-feedback { justify-content: center; align-items: center; }
-.app-shell.is-adventure .feedback-main { color: #ff4f50; font-size: clamp(27px, 8vw, 45px); -webkit-text-stroke: 2px #ffef66; text-shadow: 0 3px 0 #a3243e, 0 6px 12px rgba(23,27,54,.7); }
+.app-shell.is-adventure .board-feedback { justify-content: flex-end; align-items: flex-end; padding: 12px 12px 8px; }
+.app-shell.is-adventure .feedback-main { color: #fff; font-size: clamp(27px, 8vw, 45px); -webkit-text-stroke: 1px rgba(255,255,255,.6); text-shadow: 0 2px 4px rgba(23,27,54,.7); }
+.app-shell.is-adventure .feedback-sub { margin-top: -5px; color: #ff424e; font-size: clamp(23px, 6vw, 34px); -webkit-text-stroke: 1px rgba(130,22,42,.3); text-shadow: 0 2px 0 #8e2433, 0 3px 6px rgba(23,27,54,.7); }
+.app-shell.is-adventure .feedback-thumbs { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; margin-top: -2px; }
+.feedback-thumbs svg { width: clamp(18px, 6vw, 30px); height: clamp(18px, 6vw, 30px); overflow: visible; fill: #ffb6bc; filter: drop-shadow(0 1px 1px #ff3347) drop-shadow(0 0 5px rgba(255,74,91,.7)); }
 
 .adventure-win-card { overflow: hidden; text-align: center; background: linear-gradient(180deg, #3b58a1, #253d7a); }
 .adventure-win-card .result-kicker { color: #ffc730; }
