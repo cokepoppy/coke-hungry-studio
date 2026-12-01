@@ -607,11 +607,13 @@ function isAdventureComplete() {
 }
 
 function updateComboDisplay() {
-  if (state.combo >= 2) {
-    ui.comboPill.hidden = false;
-    ui.comboValue.textContent = 'COMBO ' + state.combo;
-  } else {
-    ui.comboPill.hidden = true;
+  const showCombo = state.mode === 'classic' && state.combo >= 2;
+  ui.comboPill.hidden = !showCombo;
+  if (showCombo) {
+    ui.comboValue.textContent = String(state.combo);
+    ui.comboPill.classList.remove('pop');
+    void ui.comboPill.offsetWidth;
+    ui.comboPill.classList.add('pop');
   }
 }
 
@@ -717,9 +719,7 @@ function completeClear() {
   }
   if (state.mode === 'adventure') {
     showAdventureReward(completed.bonus, completed.lines, true);
-  } else if (completed.streak >= 2) {
-    showFeedback('COMBO ' + completed.streak, completed.lines >= 2 ? 'Good!' : '');
-  } else if (completed.lines >= 2) {
+  } else if (completed.streak < 2 && completed.lines >= 2) {
     showFeedback('NICE CLEAR', 'Good!');
   }
   vibrate(completed.lines >= 2 ? [13, 24, 20] : 16);

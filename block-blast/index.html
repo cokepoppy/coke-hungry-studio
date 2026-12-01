@@ -10,7 +10,7 @@
     <title>Block Blast!</title>
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./styles.css?v=11">
+    <link rel="stylesheet" href="./styles.css?v=13">
   </head>
   <body>
     <main class="landing-screen" id="landingScreen">
@@ -66,15 +66,15 @@
 
       <section class="score-panel" aria-label="Current score">
         <div class="score-value" id="scoreValue" aria-live="polite">0</div>
-        <div class="combo-pill" id="comboPill" aria-live="polite" hidden>
-          <span class="combo-spark" aria-hidden="true">✦</span>
-          <span id="comboValue">COMBO 2</span>
-        </div>
       </section>
 
       <section class="board-stage" aria-label="Puzzle board">
         <div class="board-frame" id="boardFrame">
           <canvas id="boardCanvas" role="grid" aria-label="8 by 8 block puzzle board"></canvas>
+          <div class="combo-pill" id="comboPill" aria-live="polite" hidden>
+            <span class="combo-label">Combo</span>
+            <span class="combo-number" id="comboValue">2</span>
+          </div>
           <div class="board-feedback" id="boardFeedback" aria-live="polite"></div>
           <div class="board-hint is-hidden" id="boardHint">Drag a block onto the board</div>
         </div>
@@ -162,6 +162,6 @@
       </section>
     </div>
 
-    <script type="module" src="./game.js?v=11"></script>
+    <script type="module" src="./game.js?v=13"></script>
   </body>
 </html>
