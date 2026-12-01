@@ -44,3 +44,9 @@
 - Implemented: tap exposed items into a seven-slot bar; clear any three matching items; decrement a matching goal by three; win when all goal counts reach zero; fail when the bar fills or the timer expires.
 - The recording supports the seven-slot bar, timer, objectives and boosters, but it does not expose every blocker, all special-item rules, precise scoring, star thresholds, or booster unlock levels. The 5-minute timer and staged level goals mirror the sampled early levels; later goals and unlock points are representative approximations.
 - The object pile uses mobile emoji with CSS depth, layering and shadows instead of the original detailed 3D models. The public listing and video do not provide the original level layouts or asset/audio files.
+
+## Tutorial fidelity correction — 2026-12-01
+
+- The sampled Level 1 footage is already interactive while its tutorial text is visible: “Collect 3 identical items to eliminate” is present around 7 s, and the instruction changes to collecting every goal before time runs out around 12 s after play has begun.
+- The previous web build paused behind a blocking “Got It” modal. It now uses a small non-blocking coach inside the object stage, advances to the goal reminder after the first triple, and dismisses after a short interval or level completion. This follows the observed tutorial sequence more closely while keeping the board tappable.
+- This adjustment closes one visible interaction mismatch only. It does not verify exact level object positions, source 3D models, later progression, win thresholds, or original audio, and Match Out is not marked passed.

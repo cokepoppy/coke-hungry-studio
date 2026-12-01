@@ -52,6 +52,7 @@
           <div class="object-pile" id="objectPile"></div>
           <div class="combo-banner" id="comboBanner" aria-live="polite"></div>
           <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+          <div class="tutorial-coach" id="tutorialCoach" aria-live="polite" hidden></div>
         </section>
         <footer class="boosters" id="boosters" aria-label="Boosters">
           <button class="booster" type="button" data-booster="hint" aria-label="Hint">
@@ -71,13 +72,6 @@
 
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
       <div class="modal-layer" id="modalLayer" aria-hidden="true">
-        <section class="tutorial-card" id="tutorialModal" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" hidden>
-          <button class="modal-close" type="button" data-close aria-label="Close tutorial">×</button>
-          <p class="modal-kicker">HOW TO PLAY</p><h1 id="tutorialTitle">Collect 3 identical items to eliminate</h1>
-          <div class="tutorial-trio" aria-hidden="true"><span>🍓</span><span>🍓</span><span>🍓</span><b>›</b><i>✨</i></div>
-          <p class="tutorial-copy">Tap objects to place them in the bar. Match a trio before the bar fills, and collect every goal item before time runs out.</p>
-          <button class="green-button full-width" id="tutorialContinue" type="button">Got It</button>
-        </section>
         <section class="settings-card" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
           <header class="modal-header"><button class="modal-close" type="button" data-close aria-label="Close settings">×</button><h1 id="settingsTitle">Settings</h1><span></span></header>
           <div class="settings-audio-row">

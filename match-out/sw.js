@@ -1,4 +1,4 @@
-const CACHE = 'match-out-v1';
+const CACHE = 'match-out-v2';
 const FILES = ['./', './index.html', './styles.css', './game.js', './audio.js', './manifest.webmanifest', './assets/icon.svg'];
 
 self.addEventListener('install', (event) => {

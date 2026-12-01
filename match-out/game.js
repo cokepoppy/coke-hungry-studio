@@ -23,7 +23,7 @@ const ui = {
   level: document.getElementById('levelValue'), timer: document.getElementById('timerValue'), timerPill: document.getElementById('timerPill'),
   goals: document.getElementById('goalRow'), bar: document.getElementById('collectionBar'), stage: document.getElementById('boardStage'), pile: document.getElementById('objectPile'),
   combo: document.getElementById('comboBanner'), floatLayer: document.getElementById('floatLayer'), boosters: document.getElementById('boosters'), toast: document.getElementById('toast'),
-  modalLayer: document.getElementById('modalLayer'), tutorial: document.getElementById('tutorialModal'), tutorialContinue: document.getElementById('tutorialContinue'),
+  tutorialCoach: document.getElementById('tutorialCoach'), modalLayer: document.getElementById('modalLayer'),
   settings: document.getElementById('settingsModal'), result: document.getElementById('resultModal'), fail: document.getElementById('failModal'),
   musicToggle: document.getElementById('musicToggle'), soundToggle: document.getElementById('soundToggle'), vibrationToggle: document.getElementById('vibrationToggle'),
   homeFromSettings: document.getElementById('homeFromSettings'), resultTime: document.getElementById('resultTime'), stars: document.getElementById('starRow'),
@@ -37,7 +37,8 @@ const state = {
   level: 1, coins: 100, objects: [], goals: [], tray: [], matched: 0, combo: 0, lastMatchAt: 0,
   timeLeft: 300, timerId: 0, timePaused: false, processing: false, tileWidth: 0, shape: null,
   hintCount: 3, gloveCount: 3, shuffleCount: 3, timeCount: 3,
-  music: true, sound: true, vibration: false, tutorialSeen: false, highlighted: [], hintTimer: 0, toastTimer: 0
+  music: true, sound: true, vibration: false, tutorialSeen: false, tutorialStage: 0, tutorialTimer: 0,
+  highlighted: [], hintTimer: 0, toastTimer: 0
 };
 
 function type(id) { return TYPE_BY_ID[id]; }
@@ -163,7 +164,8 @@ function beginLevel() {
   audio.unlock();
   audio.startMusic();
   startTimer();
-  if (state.level === 1 && !state.tutorialSeen) showModal(ui.tutorial, false);
+  if (state.level === 1 && !state.tutorialSeen) showTutorialCoach(1);
+  else hideTutorialCoach(false);
   saveState();
 }
 
@@ -323,7 +325,12 @@ function completeTriple(triple) {
     updateHome();
     saveState();
     state.processing = false;
+    if (state.level === 1 && state.tutorialStage === 1) {
+      showTutorialCoach(2);
+      state.tutorialTimer = window.setTimeout(() => hideTutorialCoach(true), 3200);
+    }
     if (state.goals.every((goal) => goal.remaining === 0)) {
+      hideTutorialCoach(true);
       window.setTimeout(showWin, 260);
     }
   }, 350);
@@ -440,15 +447,39 @@ function updateTimerText() {
 }
 
 function showModal(target, pause = true) {
-  for (const modal of [ui.tutorial, ui.settings, ui.result, ui.fail]) modal.hidden = modal !== target;
+  for (const modal of [ui.settings, ui.result, ui.fail]) modal.hidden = modal !== target;
   ui.modalLayer.setAttribute('aria-hidden', 'false');
-  state.timePaused = pause && target !== ui.tutorial;
+  state.timePaused = pause;
 }
 
 function closeModal() {
   ui.modalLayer.setAttribute('aria-hidden', 'true');
-  for (const modal of [ui.tutorial, ui.settings, ui.result, ui.fail]) modal.hidden = true;
+  for (const modal of [ui.settings, ui.result, ui.fail]) modal.hidden = true;
   state.timePaused = false;
+}
+
+function showTutorialCoach(stage) {
+  state.tutorialStage = stage;
+  window.clearTimeout(state.tutorialTimer);
+  ui.tutorialCoach.textContent = stage === 1
+    ? 'Collect 3 identical items to eliminate.'
+    : 'Collect every goal item before time runs out.';
+  ui.tutorialCoach.hidden = false;
+  ui.tutorialCoach.classList.remove('is-visible');
+  void ui.tutorialCoach.offsetWidth;
+  ui.tutorialCoach.classList.add('is-visible');
+}
+
+function hideTutorialCoach(markSeen) {
+  window.clearTimeout(state.tutorialTimer);
+  state.tutorialTimer = 0;
+  state.tutorialStage = 0;
+  ui.tutorialCoach.hidden = true;
+  ui.tutorialCoach.classList.remove('is-visible');
+  if (markSeen) {
+    state.tutorialSeen = true;
+    saveState();
+  }
 }
 
 function showToast(message) {
@@ -459,6 +490,7 @@ function showToast(message) {
 }
 
 function showWin() {
+  hideTutorialCoach(true);
   state.timePaused = true;
   stopTimer();
   const stars = state.timeLeft >= 60 ? 3 : state.timeLeft >= 25 ? 2 : 1;
@@ -470,6 +502,7 @@ function showWin() {
 
 function showFail(message) {
   if (ui.game.hidden || !ui.fail.hidden) return;
+  hideTutorialCoach(false);
   state.timePaused = true;
   stopTimer();
   document.getElementById('failTitle').textContent = message;
@@ -478,6 +511,7 @@ function showFail(message) {
 }
 
 function returnHome() {
+  hideTutorialCoach(false);
   closeModal();
   stopTimer();
   ui.game.hidden = true;
@@ -498,7 +532,6 @@ function continueToNextLevel() {
 ui.play.addEventListener('click', beginLevel);
 ui.homeSettings.addEventListener('click', () => { audio.unlock(); showModal(ui.settings, false); });
 ui.settingsButton.addEventListener('click', () => { audio.unlock(); showModal(ui.settings, true); });
-ui.tutorialContinue.addEventListener('click', () => { state.tutorialSeen = true; saveState(); closeModal(); });
 ui.resultContinue.addEventListener('click', continueToNextLevel);
 ui.retry.addEventListener('click', beginLevel);
 ui.failHome.addEventListener('click', returnHome);

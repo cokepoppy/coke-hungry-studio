@@ -39,6 +39,8 @@ body { color:var(--white); } button { color:inherit;font:inherit; } button:focus
 .collection-slot { position:relative;display:grid;min-width:0;place-items:center;border:1px solid rgba(22,27,64,.38);border-radius:4px;background:linear-gradient(180deg,#555b91,#414675);box-shadow:inset 0 1px rgba(255,255,255,.08); }.collection-slot.has-item { border-color:#babff2;background:linear-gradient(180deg,#6a70a8,#555b8e);box-shadow:0 1px 0 rgba(255,255,255,.2),inset 0 1px rgba(255,255,255,.16); }.slot-emoji { font-size:19px;filter:drop-shadow(0 1px 1px rgba(2,9,34,.4)); }.slot-emoji.is-clearing { animation:slot-clear .35s ease forwards; }
 .board-stage { position:relative;z-index:1;display:grid;min-height:0;flex:1;place-items:center;overflow:hidden;background:linear-gradient(180deg,#8588b7,#8184b3 58%,#777baa); }
 .board-stage::before { position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.15),transparent 66%);content:"";pointer-events:none; }
+.tutorial-coach { position:absolute;z-index:5;top:12px;left:50%;width:min(88%,350px);padding:9px 13px;border:1px solid rgba(255,255,255,.6);border-radius:12px;background:linear-gradient(180deg,rgba(250,248,255,.97),rgba(223,222,255,.96));box-shadow:0 3px 0 #6d67a2,0 6px 14px rgba(20,22,61,.24);color:#434579;font-size:12px;font-weight:900;line-height:1.28;text-align:center;text-shadow:0 1px rgba(255,255,255,.6);pointer-events:none;transform:translate(-50%,-8px); }
+.tutorial-coach.is-visible { animation:coach-in .24s cubic-bezier(.18,.8,.24,1) both; }
 .object-pile { position:relative;z-index:2;flex:none; }
 .object-item { position:absolute;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:white;cursor:pointer;transform-origin:center;transition:filter .12s ease; }
 .object-item::before { position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.16),transparent 47%);content:"";pointer-events:none; }
@@ -72,6 +74,7 @@ body { color:var(--white); } button { color:inherit;font:inherit; } button:focus
 @keyframes spark-fly { 0% { opacity:0;transform:scale(.4); } 22% { opacity:1; } 100% { opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2); } }
 @keyframes slot-clear { 0% { opacity:1;transform:scale(1); } 38% { opacity:1;transform:scale(1.4); } 100% { opacity:0;transform:scale(.3) translateY(-12px); } }
 @keyframes timer-pulse { 0%,100% { filter:brightness(1); } 50% { filter:brightness(1.2); } }
+@keyframes coach-in { from { opacity:0;transform:translate(-50%,-10px) scale(.96); } to { opacity:1;transform:translate(-50%,0) scale(1); } }
 @keyframes modal-in { from { opacity:0;transform:translateY(10px) scale(.97); } to { opacity:1;transform:translateY(0) scale(1); } }
 
 @media (max-height:700px) { .home-title { margin-top:3vh; }.home-pile { top:35%;height:35%; }.play-button { margin-bottom:8px;min-height:46px; }.game-top { height:43px; }.goal-row { min-height:42px; }.boosters { min-height:68px; }.booster { height:60px; }.booster-icon { width:34px;height:34px; } }
