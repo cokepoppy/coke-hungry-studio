@@ -8,7 +8,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 
 | # | Game | Directory | Status |
 |---|---|---|---|
-| 1 | Block Blast! | [block-blast/](block-blast/) | Classic first playable slice |
+| 1 | Block Blast! | [block-blast/](block-blast/) | Classic + opening Adventure; fidelity retrofit in progress |
 | 2 | Block Blast Lite | [block-blast-lite/](block-blast-lite/) | Classic with Beta skin; first playable slice |
 | 3 | Block Journey! | [block-journey/](block-journey/) | Classic and inferred Journey; first playable slice |
 | 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | First playable layered-pair slice |

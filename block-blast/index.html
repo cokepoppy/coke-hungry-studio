@@ -3,20 +3,42 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-    <meta name="theme-color" content="#36599a">
+    <meta name="theme-color" content="#1a4db7">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Block Blast!</title>
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./styles.css?v=4">
+    <link rel="stylesheet" href="./styles.css?v=5">
   </head>
   <body>
-    <main class="app-shell">
+    <main class="landing-screen" id="landingScreen">
+      <div class="brand-lockup" aria-label="Block Blast Adventure Master">
+        <div class="brand-block"><span>B</span><span>L</span><span class="brand-o">O<i>♛</i></span><span>C</span><span>K</span></div>
+        <div class="brand-blast">BLAST</div>
+        <div class="brand-subtitle">ADVENTURE MASTER</div>
+      </div>
+      <div class="mode-buttons">
+        <button class="mode-button adventure-choice" id="openAdventure" type="button"><span class="mode-icon">◷</span><span>Adventure</span><i class="mode-ribbon">7 day</i><b class="mode-notice"></b></button>
+        <button class="mode-button classic-choice" id="openClassic" type="button"><span class="mode-icon">∞</span><span>Classic</span></button>
+      </div>
+    </main>
+
+    <main class="adventure-intro is-hidden" id="adventureIntro">
+      <header class="adventure-titlebar"><button id="introBack" class="nav-back" type="button" aria-label="Back">‹</button><h1>Adventure</h1></header>
+      <p class="adventure-pitch">Take part in the Adventure<br>and win the trophy.</p>
+      <div class="adventure-silhouette" aria-hidden="true">
+        <i class="r0">■■■■■■</i><i class="r1">■■■■■■■■</i><i class="r2">■■■■■■■■■</i><i class="r3">■■■■■■■■</i><i class="r4">　■■■■</i><i class="r5">　■■■■■■■</i><i class="r6">　■■■■■■■■</i><i class="r7">　■■■■■■■■</i><i class="r8">■■■■■■■■■■</i><i class="r9">■■■■■■■■■■■</i><i class="r10">■■■■■■■■■■</i><i class="r11">　■■■■　■■</i><i class="r12">　■■■</i><i class="r13">　■■</i>
+      </div>
+      <footer class="adventure-footer"><button class="level-button" id="startAdventure" type="button">Level 1</button></footer>
+    </main>
+
+    <main class="app-shell is-hidden" id="gameShell">
       <div class="ambient-grid" aria-hidden="true"></div>
 
       <header class="topbar">
+        <button class="adventure-back" id="adventureBack" type="button" aria-label="Back to Adventure">‹</button>
         <div class="best-score" aria-label="Best score">
           <svg class="crown-icon" viewBox="0 0 32 32" aria-hidden="true">
             <path d="M4 11.5 10 16l6-10 6 10 6-4.5-2.2 12.1H6.2L4 11.5Z" fill="currentColor"/>
@@ -28,6 +50,11 @@
           <span id="bestScore">0</span>
         </div>
         <div class="topbar-spacer"></div>
+        <div class="adventure-progress" id="adventureProgress" hidden aria-label="Level progress">
+          <div class="adventure-progress-track"><i id="adventureProgressFill"></i></div>
+          <span class="progress-current" id="adventureProgressCurrent">0</span>
+          <span class="progress-goal" id="adventureProgressGoal">128</span>
+        </div>
         <button class="settings-button" id="settingsButton" type="button" aria-label="Open settings">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <path d="M13.3 3.7h5.4l.7 3.1c.8.3 1.5.7 2.2 1.3l3-.9 2.7 4.7-2.3 2.2c.1.8.1 1.7 0 2.5l2.3 2.2-2.7 4.7-3-.9c-.7.6-1.4 1-2.2 1.3l-.7 3.1h-5.4l-.7-3.1c-.8-.3-1.5-.7-2.2-1.3l-3 .9-2.7-4.7L7 16.6a10 10 0 0 1 0-2.5l-2.3-2.2 2.7-4.7 3 .9c.7-.6 1.4-1 2.2-1.3l.7-3.1Z" fill="currentColor"/>
@@ -123,8 +150,17 @@
         <button class="primary-button full-width result-button" id="playAgainButton" type="button">Play again</button>
         <button class="text-button full-width" id="closeResultButton" type="button">Back to board</button>
       </section>
+
+      <section class="modal-card adventure-win-card" id="adventureWinModal" role="dialog" aria-modal="true" aria-labelledby="adventureWinTitle" hidden>
+        <div class="adventure-win-confetti" aria-hidden="true">✦　◆　✦</div>
+        <p class="result-kicker">LEVEL 1 COMPLETE</p>
+        <h1 id="adventureWinTitle">Unbelievable!<br><em>Perfect!</em></h1>
+        <div class="adventure-win-score">128</div>
+        <button class="primary-button full-width result-button" id="adventureContinue" type="button">Continue</button>
+        <button class="text-button full-width" id="adventureExit" type="button">Back to Adventure</button>
+      </section>
     </div>
 
-    <script type="module" src="./game.js?v=4"></script>
+    <script type="module" src="./game.js?v=5"></script>
   </body>
 </html>

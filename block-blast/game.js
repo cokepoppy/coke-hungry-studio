@@ -1,6 +1,7 @@
 import { GameAudio } from './audio.js';
 
-const SIZE = 8;
+const CLASSIC_SIZE = 8;
+const ADVENTURE_SIZE = 10;
 const STORAGE_KEY = 'hungry-studio-block-blast-classic-v1';
 const PALETTE = [
   { name: 'cyan', light: '#9cf0ff', main: '#43c9f2', dark: '#1491cb' },
@@ -80,7 +81,13 @@ const state = {
   dpr: 1,
   effectDpr: 1,
   lastFrame: 0,
-  frameTime: 0
+  frameTime: 0,
+  mode: 'classic',
+  adventureLevel: 1,
+  adventureProgress: 0,
+  adventureGoal: 128,
+  adventureHandIndex: 0,
+  adventureUnlocked: 1
 };
 
 const ui = {
@@ -101,11 +108,21 @@ const ui = {
   toast: document.getElementById('toast'),
   musicToggle: document.getElementById('musicToggle'),
   soundToggle: document.getElementById('soundToggle'),
-  vibrationToggle: document.getElementById('vibrationToggle')
+  vibrationToggle: document.getElementById('vibrationToggle'),
+  adventureProgress: document.getElementById('adventureProgress'),
+  adventureProgressFill: document.getElementById('adventureProgressFill'),
+  adventureProgressCurrent: document.getElementById('adventureProgressCurrent'),
+  adventureProgressGoal: document.getElementById('adventureProgressGoal'),
+  adventureWinModal: document.getElementById('adventureWinModal')
 };
 
+function boardSize() {
+  return state.mode === 'adventure' ? ADVENTURE_SIZE : CLASSIC_SIZE;
+}
+
 function emptyBoard() {
-  return Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
+  const size = boardSize();
+  return Array.from({ length: size }, () => Array(size).fill(null));
 }
 
 function clamp(value, min, max) {
@@ -116,10 +133,18 @@ function cssColor(palette) {
   return '--light:' + palette.light + ';--main:' + palette.main + ';--dark:' + palette.dark;
 }
 
+function piecePalette(color) {
+  if (state.mode !== 'adventure') return PALETTE[color];
+  return color === 4
+    ? { name: 'gold', light: '#ffe578', main: '#ffb51d', dark: '#bd6813' }
+    : { name: 'red', light: '#ff7b73', main: '#e83d40', dark: '#b6222c' };
+}
+
 function loadSavedState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     state.best = Number.isFinite(saved.best) ? Math.max(0, saved.best) : 0;
+    state.adventureUnlocked = saved.adventureUnlocked === 2 ? 2 : 1;
     state.vibration = saved.vibration !== false;
     audio.setMusicEnabled(saved.music !== false);
     audio.setEffectsEnabled(saved.sound !== false);
@@ -128,6 +153,7 @@ function loadSavedState() {
     setToggle(ui.vibrationToggle, state.vibration);
   } catch (error) {
     state.best = 0;
+    state.adventureUnlocked = 1;
     state.vibration = true;
     audio.setMusicEnabled(true);
     audio.setEffectsEnabled(true);
@@ -142,6 +168,7 @@ function savePreferences() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       best: state.best,
+      adventureUnlocked: state.adventureUnlocked,
       music: audio.musicEnabled,
       sound: audio.effectsEnabled,
       vibration: state.vibration
@@ -157,11 +184,23 @@ function randomPiece() {
   const selectedShape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
   return {
     shape: selectedShape,
-    color: Math.floor(Math.random() * PALETTE.length)
+    color: state.mode === 'adventure' ? (state.adventureLevel === 2 ? 4 : 5) : Math.floor(Math.random() * PALETTE.length)
   };
 }
 
 function randomPieces() {
+  if (state.mode === 'adventure' && state.adventureLevel === 1 && state.adventureHandIndex === 0) {
+    state.pieces = [
+      { shape: shape('rectangle', [[0, 0], [0, 1], [1, 0], [1, 1], [2, 0], [2, 1]]), color: 5 },
+      { shape: SHAPES.find((item) => item.name === 'four line' && item.rows === 1), color: 5 },
+      { shape: SHAPES.find((item) => item.name === 'five line' && item.rows === 1), color: 5 }
+    ];
+    state.adventureHandIndex += 1;
+    state.selected = null;
+    renderTray();
+    return;
+  }
+  if (state.mode === 'adventure') state.adventureHandIndex += 1;
   state.pieces = [randomPiece(), randomPiece(), randomPiece()];
   state.selected = null;
   renderTray();
@@ -234,6 +273,54 @@ function drawCube(ctx, x, y, size, palette, alpha, scale) {
   ctx.restore();
 }
 
+function drawAdventureCube(ctx, x, y, size, palette, alpha, scale) {
+  const opacity = alpha === undefined ? 1 : alpha;
+  const shrink = scale === undefined ? 1 : scale;
+  const inset = (size * (1 - shrink)) / 2;
+  const px = x + inset;
+  const py = y + inset;
+  const side = size - inset * 2;
+  if (side < 1) return;
+  const bevel = side * .14;
+  ctx.save();
+  ctx.globalAlpha = opacity;
+  ctx.shadowColor = 'rgba(10, 16, 41, .38)';
+  ctx.shadowBlur = side * .045;
+  ctx.shadowOffsetY = side * .035;
+  ctx.fillStyle = palette.dark;
+  ctx.fillRect(px, py, side, side);
+  ctx.shadowColor = 'transparent';
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetY = 0;
+  ctx.fillStyle = palette.main;
+  ctx.fillRect(px + bevel * .55, py + bevel * .64, side - bevel * 1.1, side - bevel * 1.16);
+  ctx.beginPath();
+  ctx.moveTo(px, py);
+  ctx.lineTo(px + side, py);
+  ctx.lineTo(px + side - bevel, py + bevel);
+  ctx.lineTo(px + bevel, py + bevel);
+  ctx.closePath();
+  ctx.fillStyle = palette.light;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(px, py);
+  ctx.lineTo(px + bevel, py + bevel);
+  ctx.lineTo(px + bevel, py + side - bevel);
+  ctx.lineTo(px, py + side);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(255,255,255,.19)';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(px + bevel, py + side - bevel);
+  ctx.lineTo(px + side - bevel, py + side - bevel);
+  ctx.lineTo(px + side, py + side);
+  ctx.lineTo(px, py + side);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(67,17,31,.22)';
+  ctx.fill();
+  ctx.restore();
+}
+
 function isClearingCell(row, col) {
   return state.clearing && state.clearing.cells.has(row + ',' + col);
 }
@@ -242,7 +329,8 @@ function drawBoard(now) {
   const rect = boardCanvas.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
   state.boardRect = rect;
-  state.cellSize = rect.width / SIZE;
+  const size = boardSize();
+  state.cellSize = rect.width / size;
   const width = Math.round(rect.width * state.dpr);
   const height = Math.round(rect.height * state.dpr);
   if (boardCanvas.width !== width || boardCanvas.height !== height) {
@@ -256,10 +344,10 @@ function drawBoard(now) {
   const gap = Math.max(1.5, cell * .045);
   const clearingProgress = state.clearing ? clamp((now - state.clearing.start) / state.clearing.duration, 0, 1) : 0;
 
-  boardContext.fillStyle = '#192642';
+  boardContext.fillStyle = state.mode === 'adventure' ? '#202c56' : '#192642';
   boardContext.fillRect(0, 0, rect.width, rect.height);
   boardContext.beginPath();
-  for (let index = 1; index < SIZE; index += 1) {
+  for (let index = 1; index < size; index += 1) {
     const line = index * cell;
     boardContext.moveTo(line, 0);
     boardContext.lineTo(line, rect.height);
@@ -269,8 +357,8 @@ function drawBoard(now) {
   boardContext.strokeStyle = 'rgba(8, 17, 34, .42)';
   boardContext.lineWidth = Math.max(1, cell * .025);
   boardContext.stroke();
-  for (let row = 0; row < SIZE; row += 1) {
-    for (let col = 0; col < SIZE; col += 1) {
+  for (let row = 0; row < size; row += 1) {
+    for (let col = 0; col < size; col += 1) {
       const x = col * cell + gap / 2;
       const y = row * cell + gap / 2;
       const side = cell - gap;
@@ -280,7 +368,10 @@ function drawBoard(now) {
       const value = state.board[row][col];
 
       if (value) {
-        drawCube(boardContext, x, y, side, PALETTE[value.color], alpha, scale);
+        const palette = piecePalette(value.color);
+        if (state.mode === 'adventure') drawAdventureCube(boardContext, x, y, side, palette, alpha, scale);
+        else drawCube(boardContext, x, y, side, palette, alpha, scale);
+        if (value.gem && alpha > .25) drawGem(boardContext, x + side * .27, y + side * .2, side * .46, alpha);
       }
     }
   }
@@ -297,6 +388,31 @@ function drawBoard(now) {
   drawPlacementPreview();
 }
 
+function drawGem(ctx, x, y, size, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.beginPath();
+  ctx.moveTo(x + size * .5, y);
+  ctx.lineTo(x + size, y + size * .35);
+  ctx.lineTo(x + size * .5, y + size);
+  ctx.lineTo(x, y + size * .35);
+  ctx.closePath();
+  ctx.fillStyle = '#00e8ff';
+  ctx.shadowColor = '#00dfff';
+  ctx.shadowBlur = size * .25;
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.beginPath();
+  ctx.moveTo(x + size * .5, y + size * .12);
+  ctx.lineTo(x + size * .77, y + size * .36);
+  ctx.lineTo(x + size * .5, y + size * .82);
+  ctx.lineTo(x + size * .24, y + size * .36);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(255,255,255,.62)';
+  ctx.fill();
+  ctx.restore();
+}
+
 function drawPlacementPreview() {
   const drag = state.drag;
   if (!drag || !drag.moved || drag.hoverRow < 0 || drag.hoverCol < 0) return;
@@ -309,16 +425,18 @@ function drawPlacementPreview() {
   boardContext.save();
   if (valid) {
     boardContext.fillStyle = 'rgba(140, 232, 255, .14)';
-    lines.rows.forEach((row) => boardContext.fillRect(0, row * cell, cell * SIZE, cell));
-    lines.cols.forEach((col) => boardContext.fillRect(col * cell, 0, cell, cell * SIZE));
+    lines.rows.forEach((row) => boardContext.fillRect(0, row * cell, cell * boardSize(), cell));
+    lines.cols.forEach((col) => boardContext.fillRect(col * cell, 0, cell, cell * boardSize()));
   }
   piece.shape.cells.forEach((position) => {
     const row = drag.hoverRow + position[0];
     const col = drag.hoverCol + position[1];
-    if (row < 0 || row >= SIZE || col < 0 || col >= SIZE) return;
+    if (row < 0 || row >= boardSize() || col < 0 || col >= boardSize()) return;
     const x = col * cell + gap / 2;
     const y = row * cell + gap / 2;
-    drawCube(boardContext, x, y, cell - gap, PALETTE[piece.color], valid ? .56 : .24, valid ? .94 : .9);
+    const palette = piecePalette(piece.color);
+    if (state.mode === 'adventure') drawAdventureCube(boardContext, x, y, cell - gap, palette, valid ? .56 : .24, valid ? .94 : .9);
+    else drawCube(boardContext, x, y, cell - gap, palette, valid ? .56 : .24, valid ? .94 : .9);
     if (!valid) {
       boardContext.strokeStyle = 'rgba(255, 140, 125, .78)';
       boardContext.lineWidth = 1.5;
@@ -370,7 +488,7 @@ function buildMiniPiece(piece, slot) {
     cube.className = 'mini-cube';
     cube.style.gridRow = String(position[0] + 1);
     cube.style.gridColumn = String(position[1] + 1);
-    cube.style.cssText += ';' + cssColor(PALETTE[piece.color]);
+    cube.style.cssText += ';' + cssColor(piecePalette(piece.color));
     grid.appendChild(cube);
   });
   return grid;
@@ -397,15 +515,15 @@ function canPlace(candidateShape, row, col) {
   for (const position of candidateShape.cells) {
     const targetRow = row + position[0];
     const targetCol = col + position[1];
-    if (targetRow < 0 || targetRow >= SIZE || targetCol < 0 || targetCol >= SIZE) return false;
+    if (targetRow < 0 || targetRow >= boardSize() || targetCol < 0 || targetCol >= boardSize()) return false;
     if (state.board[targetRow][targetCol]) return false;
   }
   return true;
 }
 
 function canPlaceAnywhere(candidateShape) {
-  for (let row = 0; row < SIZE; row += 1) {
-    for (let col = 0; col < SIZE; col += 1) {
+  for (let row = 0; row < boardSize(); row += 1) {
+    for (let col = 0; col < boardSize(); col += 1) {
       if (canPlace(candidateShape, row, col)) return true;
     }
   }
@@ -416,9 +534,9 @@ function findLines(candidateShape, row, col) {
   const occupied = new Set(candidateShape.cells.map((position) => (row + position[0]) + ',' + (col + position[1])));
   const fullRows = [];
   const fullCols = [];
-  for (let boardRow = 0; boardRow < SIZE; boardRow += 1) {
+  for (let boardRow = 0; boardRow < boardSize(); boardRow += 1) {
     let full = true;
-    for (let boardCol = 0; boardCol < SIZE; boardCol += 1) {
+    for (let boardCol = 0; boardCol < boardSize(); boardCol += 1) {
       if (!state.board[boardRow][boardCol] && !occupied.has(boardRow + ',' + boardCol)) {
         full = false;
         break;
@@ -426,9 +544,9 @@ function findLines(candidateShape, row, col) {
     }
     if (full) fullRows.push(boardRow);
   }
-  for (let boardCol = 0; boardCol < SIZE; boardCol += 1) {
+  for (let boardCol = 0; boardCol < boardSize(); boardCol += 1) {
     let full = true;
-    for (let boardRow = 0; boardRow < SIZE; boardRow += 1) {
+    for (let boardRow = 0; boardRow < boardSize(); boardRow += 1) {
       if (!state.board[boardRow][boardCol] && !occupied.has(boardRow + ',' + boardCol)) {
         full = false;
         break;
@@ -446,11 +564,21 @@ function updateScore(delta) {
   void ui.score.offsetWidth;
   ui.score.classList.add('bump');
   window.setTimeout(() => ui.score.classList.remove('bump'), 150);
-  if (state.score > state.best) {
+  if (state.mode === 'adventure' && state.adventureLevel === 1) {
+    addAdventureProgress(delta);
+  }
+  if (state.mode === 'classic' && state.score > state.best) {
     state.best = state.score;
     ui.best.textContent = String(state.best);
     savePreferences();
   }
+}
+
+function addAdventureProgress(delta) {
+  state.adventureProgress = Math.min(state.adventureGoal, state.adventureProgress + Math.max(0, delta));
+  ui.adventureProgressCurrent.textContent = String(state.adventureProgress);
+  ui.adventureProgressGoal.textContent = String(state.adventureGoal);
+  ui.adventureProgressFill.style.width = Math.round(state.adventureProgress / state.adventureGoal * 100) + '%';
 }
 
 function updateComboDisplay() {
@@ -488,16 +616,22 @@ function finishPiece(slotIndex, row, col) {
   if (lineCount > 0) {
     state.combo += 1;
     updateComboDisplay();
-    const bonus = lineCount * SIZE * 10 + Math.max(0, state.combo - 1) * 10;
+    const bonus = state.mode === 'adventure'
+      ? lineCount * 10 + Math.max(0, state.combo - 1) * 10
+      : lineCount * CLASSIC_SIZE * 10 + Math.max(0, state.combo - 1) * 10;
     const clearCells = new Set();
     fullLines.rows.forEach((clearRow) => {
-      for (let clearCol = 0; clearCol < SIZE; clearCol += 1) clearCells.add(clearRow + ',' + clearCol);
+      for (let clearCol = 0; clearCol < boardSize(); clearCol += 1) clearCells.add(clearRow + ',' + clearCol);
     });
     fullLines.cols.forEach((clearCol) => {
-      for (let clearRow = 0; clearRow < SIZE; clearRow += 1) clearCells.add(clearRow + ',' + clearCol);
+      for (let clearRow = 0; clearRow < boardSize(); clearRow += 1) clearCells.add(clearRow + ',' + clearCol);
     });
     state.clearing = {
       cells: clearCells,
+      gems: Array.from(clearCells).reduce((count, key) => {
+        const parts = key.split(',');
+        return count + (state.board[Number(parts[0])][Number(parts[1])] && state.board[Number(parts[0])][Number(parts[1])].gem ? 1 : 0);
+      }, 0),
       rows: fullLines.rows,
       cols: fullLines.cols,
       duration: 250,
@@ -519,6 +653,11 @@ function finishPiece(slotIndex, row, col) {
     updateComboDisplay();
     state.locked = false;
     drawBoard(performance.now());
+    if (state.mode === 'adventure' && state.adventureProgress >= state.adventureGoal) {
+      finishAdventureLevel();
+      renderTray();
+      return;
+    }
     settleTrayAfterMove();
   }
   renderTray();
@@ -537,6 +676,11 @@ function completeClear() {
   });
   state.clearing = null;
   updateScore(completed.bonus);
+  if (state.mode === 'adventure' && state.adventureLevel === 2 && completed.gems > 0) {
+    state.adventureProgress = Math.min(state.adventureGoal, state.adventureProgress + completed.gems);
+    ui.adventureProgressCurrent.textContent = String(state.adventureProgress);
+    ui.adventureProgressFill.style.width = Math.round(state.adventureProgress / state.adventureGoal * 100) + '%';
+  }
   if (completed.streak >= 2) {
     showFeedback('COMBO ' + completed.streak, completed.lines >= 2 ? 'Good!' : '');
   } else if (completed.lines >= 2) {
@@ -545,6 +689,10 @@ function completeClear() {
   vibrate(completed.lines >= 2 ? [13, 24, 20] : 16);
   state.locked = false;
   drawBoard(performance.now());
+  if (state.mode === 'adventure' && state.adventureProgress >= state.adventureGoal) {
+    finishAdventureLevel();
+    return;
+  }
   settleTrayAfterMove();
 }
 
@@ -579,7 +727,19 @@ function endGame() {
 function startNewGame() {
   closeModal();
   state.board = emptyBoard();
+  if (state.mode === 'adventure' && state.adventureLevel === 1) {
+    [[2, 2], [2, 6], [4, 1], [4, 7], [7, 2], [7, 3], [7, 4], [7, 5]].forEach(([row, col]) => {
+      state.board[row][col] = { color: 5 };
+    });
+  }
+  if (state.mode === 'adventure' && state.adventureLevel === 2) {
+    [[2, 2], [2, 7], [5, 3], [5, 6], [8, 4], [8, 5]].forEach(([row, col]) => {
+      state.board[row][col] = { color: 4, gem: true };
+    });
+  }
   state.score = 0;
+  state.adventureProgress = 0;
+  state.adventureHandIndex = 0;
   state.combo = 0;
   state.selected = null;
   state.drag = null;
@@ -589,12 +749,64 @@ function startNewGame() {
   state.gameOver = false;
   state.hintShown = false;
   ui.score.textContent = '0';
+  boardCanvas.setAttribute('aria-label', boardSize() + ' by ' + boardSize() + ' block puzzle board');
+  ui.adventureProgress.hidden = state.mode !== 'adventure';
+  ui.adventureProgressCurrent.textContent = '0';
+  ui.adventureProgressGoal.textContent = String(state.adventureGoal);
+  ui.adventureProgressFill.style.width = '0%';
   ui.boardHint.classList.add('is-hidden');
   ui.bottomNote.textContent = 'Complete a row or column to clear blocks';
   updateComboDisplay();
   randomPieces();
   drawBoard(performance.now());
   effectContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+}
+
+function startClassic() {
+  state.mode = 'classic';
+  document.getElementById('landingScreen').classList.add('is-hidden');
+  document.getElementById('adventureIntro').classList.add('is-hidden');
+  document.getElementById('gameShell').classList.remove('is-hidden', 'is-adventure');
+  startNewGame();
+  resizeCanvases();
+}
+
+function openAdventureIntro() {
+  closeModal();
+  document.getElementById('startAdventure').textContent = 'Level ' + state.adventureUnlocked;
+  document.getElementById('landingScreen').classList.add('is-hidden');
+  document.getElementById('gameShell').classList.add('is-hidden');
+  document.getElementById('adventureIntro').classList.remove('is-hidden');
+}
+
+function startAdventureLevel(level) {
+  state.mode = 'adventure';
+  state.adventureLevel = level;
+  state.adventureGoal = level === 1 ? 128 : 6;
+  document.getElementById('startAdventure').textContent = 'Level ' + state.adventureUnlocked;
+  document.getElementById('landingScreen').classList.add('is-hidden');
+  document.getElementById('adventureIntro').classList.add('is-hidden');
+  document.getElementById('gameShell').classList.remove('is-hidden');
+  document.getElementById('gameShell').classList.add('is-adventure');
+  document.getElementById('adventureProgress').setAttribute('aria-label', level === 1 ? 'Blocks placed progress' : 'Gem collection progress');
+  startNewGame();
+  resizeCanvases();
+}
+
+function finishAdventureLevel() {
+  state.gameOver = true;
+  state.locked = false;
+  state.drag = null;
+  clearDragGhost();
+  renderTray();
+  if (state.adventureLevel === 1) state.adventureUnlocked = Math.max(state.adventureUnlocked, 2);
+  savePreferences();
+  document.getElementById('startAdventure').textContent = 'Level ' + state.adventureUnlocked;
+  document.querySelector('#adventureWinModal .result-kicker').textContent = 'LEVEL ' + state.adventureLevel + ' COMPLETE';
+  document.getElementById('adventureWinTitle').innerHTML = state.adventureLevel === 1 ? 'Unbelievable!<br><em>Perfect!</em>' : 'Well Done!<br><em>Perfect!</em>';
+  document.querySelector('.adventure-win-score').textContent = state.adventureLevel === 1 ? '128' : '6';
+  document.getElementById('adventureContinue').textContent = state.adventureLevel === 1 ? 'Continue' : 'Adventure home';
+  window.setTimeout(() => showModal('adventureWinModal'), 180);
 }
 
 function invalidMove() {
@@ -748,7 +960,7 @@ function prepareDragGhost(piece) {
     cube.className = 'drag-cube';
     cube.style.gridRow = String(position[0] + 1);
     cube.style.gridColumn = String(position[1] + 1);
-    cube.style.cssText += ';' + cssColor(PALETTE[piece.color]);
+    cube.style.cssText += ';' + cssColor(piecePalette(piece.color));
     grid.appendChild(cube);
   });
   dragPiece.replaceChildren(grid);
@@ -887,7 +1099,7 @@ function onBoardPointerDown(event) {
 }
 
 function showModal(id) {
-  [ui.settingsModal, ui.helpModal, ui.gameOverModal].forEach((modal) => {
+  [ui.settingsModal, ui.helpModal, ui.gameOverModal, ui.adventureWinModal].forEach((modal) => {
     modal.hidden = modal.id !== id;
   });
   ui.modalLayer.classList.add('open');
@@ -897,7 +1109,7 @@ function showModal(id) {
 function closeModal() {
   ui.modalLayer.classList.remove('open');
   ui.modalLayer.setAttribute('aria-hidden', 'true');
-  [ui.settingsModal, ui.helpModal, ui.gameOverModal].forEach((modal) => { modal.hidden = true; });
+  [ui.settingsModal, ui.helpModal, ui.gameOverModal, ui.adventureWinModal].forEach((modal) => { modal.hidden = true; });
 }
 
 function togglePreference(button, change) {
@@ -937,6 +1149,40 @@ function bindEvents() {
   document.getElementById('closeResultButton').addEventListener('click', () => {
     audio.playTap();
     closeModal();
+  });
+  document.getElementById('openClassic').addEventListener('click', () => {
+    audio.unlock();
+    audio.playTap();
+    startClassic();
+  });
+  document.getElementById('openAdventure').addEventListener('click', () => {
+    audio.unlock();
+    audio.playTap();
+    openAdventureIntro();
+  });
+  document.getElementById('introBack').addEventListener('click', () => {
+    audio.playTap();
+    document.getElementById('adventureIntro').classList.add('is-hidden');
+    document.getElementById('landingScreen').classList.remove('is-hidden');
+  });
+  document.getElementById('startAdventure').addEventListener('click', () => {
+    audio.unlock();
+    audio.playTap();
+    startAdventureLevel(state.adventureUnlocked);
+  });
+  document.getElementById('adventureBack').addEventListener('click', () => {
+    audio.playTap();
+    openAdventureIntro();
+  });
+  document.getElementById('adventureContinue').addEventListener('click', () => {
+    audio.unlock();
+    audio.playTap();
+    if (state.adventureLevel === 1) startAdventureLevel(2);
+    else openAdventureIntro();
+  });
+  document.getElementById('adventureExit').addEventListener('click', () => {
+    audio.playTap();
+    openAdventureIntro();
   });
   document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => {
     audio.playTap();

@@ -13,14 +13,13 @@ Implementation branch: codex/block-blast
 
 ## Video review record
 
-Temporary source copies are in /tmp/block-blast-research/ and are not tracked by Git.
+Temporary source copies were used for frame review and are not tracked by Git.
 
 - Video: v1fSYaYFghE, uploaded 2024-09-03, 60 seconds, 1080×1920, 30 fps.
 - Video-only MP4 SHA-256: 57d438a879d984f98e038bec6dcda1e32dfa03f3e8d98b12e944336e22b3b045.
 - Audio-only M4A SHA-256: e082a79027501f5ec67ee8274ffa4eb7ee16a0138de78dcecc96349412a3da72.
 - Decoded 44.1 kHz stereo WAV SHA-256: 8e431e812fc94ec5c50b0de4cc48fa06f3646ce358888d3f18c8ef81fec9097f.
-- A 0.5-second review pass extracted 121 frames. Its manifest and contact sheets remain in the temporary research folder.
-- Dense 30 fps passes cover 26.5–28.5 s and 29.5–31.5 s. The PNG hashes, actual media times, and PTS are in each temporary manifest.json.
+- A 0.5-second review pass extracted 121 frames; dense 30 fps passes cover 26.5–28.5 s and 29.5–31.5 s. Temporary PNGs/contact sheets were not committed; the source hash, important timestamps, and audio windows are retained above.
 
 ## Observations
 
@@ -42,3 +41,31 @@ The web version therefore schedules original short Web Audio cues at the observe
 Compared the mobile build with official source frames at 27.133 s and 29.5–30.5 s. The updated Classic surface uses a flatter royal-blue background, a flat dark 8×8 grid, harder beveled block faces, a pink-purple score glow, and an unboxed piece tray. The 60-second banner and timer remain excluded from Classic because the source recording labels them as a challenge event.
 
 At a 390×844 browser viewport, dragging a four-cell bar onto the board placed it and updated the score to 4. A separate 3×3 placement produced 9 points. These are interaction checks in browser emulation; the exact official score formula, block distribution, Adventure/Daily flows, and isolated source audio remain unverified. See the game README for the current limit.
+
+## Adventure walkthrough audit — 2026-12-01
+
+The official site/store listings establish that Adventure and daily puzzles exist, but the available official video is a 60-second Classic challenge. To observe the Adventure flow, this pass used the **third-party** walkthrough [Block Blast! – Adventure Mode Series Level 1–10](https://www.youtube.com/watch?v=xVpOH2LS8yM) by Nova’s Puzzle Den (uploaded 2026-03-06, 9:12). It is gameplay evidence, not an official source. The upload is 1920×1080 landscape with the portrait game screen in the center.
+
+The video-only MP4 SHA-256 is `d9dc229c8edd709cdc39789532a7177df177bf541cdde271f9a8e6b4a9c50b58`; the AAC audio SHA-256 is `9a22cd7402b12649bda5918e4f85ee9567336fdb92bb3ee38f1387a3b91ba049`. AVFoundation extracted 31 exact-tolerance frames from 0–60 seconds at 2-second intervals (track timescale 11,974). The CSV and source/frame hashes are in [`adventure-video-audit-2026-12-01`](adventure-video-audit-2026-12-01/). Media files and contact sheets are temporary and are not committed.
+
+| Video time | Observed state |
+|---:|---|
+| 4 s | Home screen with Block Blast logo and Adventure/Classic mode buttons. |
+| 6 s | Adventure intro text, a large block silhouette, and a green Level 1 button. |
+| 10 s | Level 1 starts on a 10×10 board with eight red cells already placed, a 0→128 progress bar, and a 2×3 block, four-cell bar, and five-cell bar in the tray. |
+| 12 s | The first 2×3 placement changes progress from 0 to 6. |
+| 20–22 s | A line-clear flash appears; progress moves from 20 to 53 across the observed clear sequence. This suggests a clear bonus, but does not reveal the full formula. |
+| 34 s | Progress reaches 128 and the game shows a confetti reward with “Unbelievable! Perfect!” |
+| 40–42 s | The next level shows a blue-gem target of 6 and gold blocks. The short capture does not fully establish how every gem is collected. |
+| 60 s | A “Well Done!” result appears after the second level sequence. |
+
+### Changes made from this evidence
+
+- Added a portrait mode-selection screen and Adventure intro with a level button.
+- Added the Level 1 10×10 starting pattern, observed opening hand, red beveled blocks, and a 128 progress target. The first hand placement was checked at 390×844: progress changed from 0 to 6 and the used piece left the tray.
+- Added the observed level-complete reward. Level 2 now has a six-gem objective and gold blocks as a **playable approximation**; gem positions and the exact collection rule are inferred from sparse frames.
+- These checks use browser viewport emulation, not a physical phone. The progress scoring formula, the remaining levels, the daily mode, and audio are still unverified. The video audio is a mixed AAC track, not isolated music/effect stems, so the existing procedural Web Audio remains an approximation and is not counted as a fidelity pass.
+
+### Frame review method
+
+On macOS, extract exact sampled frames with the reusable [`tools/extract_video_window.swift`](../../tools/extract_video_window.swift). Use a coarse step (for example 0.5–2 seconds) to map screens, then a dense step (1/30 or 1/60 second) around a move, clear, win, or sound cue. The extractor records requested/actual times, source PTS, and SHA-256 for the source and every PNG. Write a short action ledger beside the frames: source time, input, board change, HUD change, animation start/end, and audio transient. Treat an edited promo as evidence of only the screens and events it actually shows.

@@ -1,13 +1,13 @@
 {
-  "name": "Block Blast! — Classic Puzzle",
+  "name": "Block Blast! — Adventure & Classic",
   "short_name": "Block Blast",
-  "description": "A colorful endless block puzzle for mobile.",
+  "description": "A mobile block puzzle with Classic and Adventure modes.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#36599a",
-  "theme_color": "#36599a",
+  "background_color": "#1a4db7",
+  "theme_color": "#1a4db7",
   "icons": [
     {
       "src": "./assets/icon.svg",

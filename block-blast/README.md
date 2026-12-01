@@ -1,6 +1,6 @@
 # Block Blast!
 
-Mobile-first web recreation of Block Blast!'s classic endless block puzzle.
+Mobile-first web recreation of Block Blast!'s mode menu, Classic puzzle, and opening Adventure levels.
 
 ## Run
 
@@ -23,6 +23,6 @@ Open http://localhost:4173/block-blast/ in mobile Chrome. The page is designed t
 
 ## Current fidelity gaps
 
-**Not yet at the 80–90% target.** The first visual pass now follows the official clip's royal-blue field, flat dark grid, beveled cubes, glowing score, and unboxed piece tray. The reference clip is the official 60-second challenge, so its timer and neon challenge banner are kept out of the Classic screen.
+**Not yet at the 80–90% target.** The home menu and opening Adventure screens are now grounded in a sampled gameplay walkthrough; Level 1 reproduces its 10×10 starting pattern, initial hand, 128 target, placement progress, clear effect, and win card. Level 2's six-gem objective is playable but its starting positions and clear-to-collect rule are inferred from sparse frames.
 
-Still open: Adventure and daily-puzzle flows; the exact shape distribution and score formula; official level/event screens; and the original music and effect recordings. Current Web Audio is an approximation because the available video track mixes music, effects, and edit sound. The updated build was checked at a 390×844 mobile viewport and a drag successfully placed a 3×3 piece for 9 points; this is browser emulation, not a real-phone Chrome check or a measured visual-similarity score.
+Still open: later Adventure levels, daily-puzzle flow, exact block distribution and score/progress formulas, and clean original music/effect recordings. The available gameplay audio is mixed; current Web Audio is an approximation. The 390×844 browser emulation verified the Adventure entry/intro, 10×10 board, opening hand, and first 2×3 drag (progress 0→6). Physical Android Chrome and a measured whole-game visual-similarity score remain unverified. See the [frame ledger and source limits](research/REFERENCE_NOTES.md).

@@ -13,7 +13,7 @@ To close a game, record reference URLs and exact video timestamps, compare match
 
 | Game | Existing reference coverage | Main unresolved fidelity gaps | Status |
 |---|---|---|---|
-| [Block Blast](block-blast/) | Official site/store and an official 60-second challenge clip | Adventure and daily flows; exact block distribution and score formula; clean music/effects. A visual pass is pushed, but only two basic drag-and-placement cases have been checked in browser emulation. | Not passed |
+| [Block Blast](block-blast/) | Official site/store and 60-second challenge clip; third-party Adventure walkthrough sampled at 2-second intervals | Exact progress scoring; later Adventure levels and daily flow; clean music/effects. Home, Level 1 and part of Level 2 now exist; one Level 1 drag was checked at 390×844 in browser emulation. | Not passed |
 | [Block Blast Lite](block-blast-lite/) | Official Lite listing; shared Block Blast clip | No Lite-specific gameplay footage; exact Lite/Beta skin flow and screen differences remain unverified. | Not passed |
 | [Block Journey](block-journey/) | Official listing and Classic footage | Journey rules, level map, board seeds, illustrations, progression, and music are inferred or missing. | Not passed |
 | [Double Tile](double-tile/) | Store listing and tutorial/gameplay footage | Original level layouts and special-tile rules are not available; current boards are representative. | Not passed |
@@ -31,4 +31,4 @@ To close a game, record reference URLs and exact video timestamps, compare match
 
 ## First completed visual pass
 
-Block Blast is the first game re-opened for this audit. Its first pass aligns the main surface with frames from the official challenge clip: flatter blue background, dark flat grid, sharper beveled blocks, neon score glow, and an open piece tray. The timer/banner are event-specific and are not treated as part of Classic. See [its dated notes](block-blast/research/REFERENCE_NOTES.md) and [remaining gaps](block-blast/README.md). This pass does not make Block Blast pass the audit.
+Block Blast is the first game re-opened for this audit. Its Classic surface was adjusted against the official challenge clip; a second pass adds the observed mode menu and a playable first Adventure level, plus an explicitly approximate gem level. The timer/banner are event-specific and are not treated as part of Classic. See [the reference and frame notes](block-blast/research/REFERENCE_NOTES.md), [the Adventure frame ledger](block-blast/research/adventure-video-audit-2026-12-01/), and [remaining gaps](block-blast/README.md). These changes do not make Block Blast pass the audit.

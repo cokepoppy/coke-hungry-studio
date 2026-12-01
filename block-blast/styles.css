@@ -807,6 +807,221 @@ button {
   cursor: pointer;
 }
 
+/* Mode and Adventure screens are based on the observed mobile game flow. */
+.landing-screen.is-hidden,
+.adventure-intro.is-hidden,
+.app-shell.is-hidden {
+  display: none;
+}
+
+.landing-screen {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(180deg, #183aa0 0%, #1260bb 55%, #1689cb 100%);
+}
+
+.brand-lockup {
+  position: absolute;
+  top: 11.5vh;
+  left: 50%;
+  width: min(80vw, 330px);
+  text-align: center;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 5px 1px rgba(5, 29, 92, .5));
+}
+
+.brand-block {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  color: white;
+  font-size: clamp(52px, 16vw, 80px);
+  font-style: italic;
+  font-weight: 1000;
+  letter-spacing: -.09em;
+  line-height: .92;
+  -webkit-text-stroke: 1.2px rgba(255,255,255,.5);
+  text-shadow: 0 3px 0 #174294, 0 7px 0 rgba(16, 43, 119, .52);
+}
+
+.brand-block span { display: inline-block; }
+.brand-block span:nth-child(1) { color: #ffad16; transform: rotate(-4deg); }
+.brand-block span:nth-child(2) { color: #20c8ec; transform: rotate(3deg) translateY(-4px); }
+.brand-block span:nth-child(3) { color: #ff4257; transform: rotate(-3deg); }
+.brand-block span:nth-child(4) { color: #ffbf16; transform: rotate(3deg) translateY(2px); }
+.brand-block span:nth-child(5) { color: #b341ec; transform: rotate(-4deg); }
+
+.brand-o i {
+  position: absolute;
+  top: -23px;
+  left: 50%;
+  color: #ffd231;
+  font-size: 30px;
+  font-style: normal;
+  transform: translateX(-50%) rotate(4deg);
+  -webkit-text-stroke: 0;
+}
+
+.brand-blast {
+  margin-top: 1px;
+  color: #17d7f2;
+  font-size: clamp(42px, 12vw, 64px);
+  font-style: italic;
+  font-weight: 1000;
+  letter-spacing: -.06em;
+  line-height: .9;
+  text-shadow: 0 3px 0 #1469b4, 0 6px 0 rgba(16, 43, 119, .45);
+}
+
+.brand-subtitle {
+  margin-top: 7px;
+  color: rgba(164, 224, 255, .85);
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: .06em;
+  text-shadow: 0 2px 0 rgba(16, 43, 119, .55);
+}
+
+.mode-buttons {
+  position: absolute;
+  bottom: 15.5vh;
+  display: flex;
+  width: min(48vw, 290px);
+  flex-direction: column;
+  gap: 54px;
+}
+
+.mode-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 68px;
+  gap: 16px;
+  border: 2px solid rgba(255,255,255,.12);
+  border-radius: 10px;
+  color: white;
+  font-size: 23px;
+  font-style: italic;
+  font-weight: 900;
+  text-shadow: 0 2px 1px rgba(34, 61, 79, .24);
+  box-shadow: 0 5px 0 rgba(9, 36, 105, .43), inset 0 2px 0 rgba(255,255,255,.38);
+  cursor: pointer;
+  transition: transform .12s ease, filter .12s ease;
+}
+
+.mode-button:active { transform: translateY(3px) scale(.99); filter: brightness(.97); }
+.adventure-choice { background: linear-gradient(180deg, #ffb81f, #f59308); }
+.classic-choice { background: linear-gradient(180deg, #22d6b1, #08b895); }
+.mode-icon { font-size: 33px; font-style: normal; line-height: 1; }
+.mode-ribbon { position: absolute; top: -5px; left: -6px; padding: 2px 7px; background: #e94545; font-size: 9px; font-style: normal; transform: rotate(-34deg); }
+.mode-notice { position: absolute; top: -7px; right: -7px; width: 15px; height: 15px; border-radius: 50%; background: #ff3446; box-shadow: 0 1px 2px rgba(22, 37, 81, .45); }
+
+.adventure-intro {
+  position: fixed;
+  z-index: 41;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  overflow: hidden;
+  background: #3a538d;
+  color: #eef5ff;
+}
+
+.adventure-titlebar {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 64px;
+  flex: 0 0 64px;
+  place-items: center;
+  background: #4c6dcc;
+  box-shadow: 0 3px 4px rgba(18, 37, 75, .3);
+}
+
+.adventure-titlebar h1 { margin: 0; font-size: 22px; font-weight: 850; text-shadow: 0 2px 2px rgba(20,38,77,.3); }
+.nav-back { position: absolute; left: 17px; top: 7px; width: 44px; height: 48px; border: 0; background: transparent; color: #e6f4ff; font-size: 52px; font-weight: 300; line-height: 40px; cursor: pointer; }
+.adventure-pitch { margin: 17px 0 0; color: #dce9ff; font-size: 14px; font-weight: 850; line-height: 1.45; text-align: center; text-shadow: 0 1px 2px rgba(24,43,82,.2); }
+
+.adventure-silhouette {
+  position: absolute;
+  top: 19%;
+  left: 50%;
+  width: min(72vw, 330px);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  color: #2d416e;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: clamp(28px, 10vw, 50px);
+  font-weight: 900;
+  letter-spacing: .02em;
+  line-height: 1.05;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.adventure-silhouette i { display: block; min-height: 1.05em; font-style: normal; }
+.adventure-silhouette .r3,.adventure-silhouette .r4,.adventure-silhouette .r5,.adventure-silhouette .r6,.adventure-silhouette .r7 { margin-left: 21px; }
+.adventure-silhouette .r11,.adventure-silhouette .r12,.adventure-silhouette .r13 { margin-right: 24px; }
+.adventure-footer { position: absolute; right: 0; bottom: 0; left: 0; display: grid; height: 75px; place-items: center; border-top: 3px solid rgba(113, 150, 238, .45); background: #4a69c4; }
+.level-button { width: min(48vw, 290px); height: 58px; border: 2px solid rgba(255,255,255,.25); border-radius: 10px; background: linear-gradient(180deg, #45ea17, #28c30a); box-shadow: 0 4px 0 #169103, inset 0 2px 0 rgba(255,255,255,.32); color: white; font-size: 23px; font-weight: 1000; text-shadow: 0 2px 0 rgba(31,100,9,.46); cursor: pointer; }
+
+.app-shell.is-adventure {
+  grid-template-rows: 80px minmax(0, 1fr) 126px;
+  gap: 0;
+  background: #3a538d;
+}
+
+.app-shell.is-adventure .topbar { position: relative; grid-row: 1; align-items: flex-start; }
+.app-shell.is-adventure .best-score,
+.app-shell.is-adventure .topbar-spacer,
+.app-shell.is-adventure .score-panel { display: none; }
+.adventure-back { display: none; width: 40px; height: 48px; padding: 0; border: 0; background: transparent; color: #d9ebff; font-size: 52px; font-weight: 300; line-height: 36px; cursor: pointer; }
+.app-shell.is-adventure .adventure-back { display: block; }
+.app-shell.is-adventure .settings-button { position: absolute; top: 1px; right: 0; width: 37px; height: 37px; background: transparent; color: #e1edff; }
+.app-shell.is-adventure .adventure-progress { position: absolute; top: 43px; left: 50%; display: flex; align-items: center; width: min(68vw, 260px); height: 30px; gap: 7px; transform: translateX(-50%); }
+.adventure-progress[hidden] { display: none !important; }
+.adventure-progress-track { position: absolute; right: 21px; left: 21px; height: 14px; overflow: hidden; border-radius: 99px; background: #202c56; box-shadow: inset 0 2px 3px rgba(9,20,49,.52); }
+.adventure-progress-track i { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#17b6f3,#25d5ff); transition: width .22s ease; }
+.progress-current,.progress-goal { position: relative; z-index: 1; display: grid; width: 31px; height: 31px; flex: 0 0 31px; place-items: center; border: 2px solid rgba(255,255,255,.1); border-radius: 50%; background: #28aee8; color: white; font-size: 13px; font-weight: 950; text-shadow: 0 1px 2px rgba(9,50,97,.4); box-shadow: 0 2px 4px rgba(14,30,72,.35); }
+.progress-goal { margin-left: auto; background: #1d2c59; color: #ffad17; }
+.app-shell.is-adventure .board-stage { grid-row: 2; }
+.app-shell.is-adventure .board-frame { width: min(70vw, 40svh); padding: 0; border: 1px solid #657cbd; border-radius: 5px; background: #202c56; box-shadow: 0 3px 4px rgba(18,31,65,.3); }
+.app-shell.is-adventure #boardCanvas { border-radius: 4px; }
+.app-shell.is-adventure .tray-area { grid-row: 3; padding-top: 6px; }
+.app-shell.is-adventure .piece-tray { height: 112px; }
+.app-shell.is-adventure .piece-slot { height: 106px; }
+.app-shell.is-adventure .mini-piece { gap: 1px; }
+.app-shell.is-adventure .mini-cube { border-radius: 0; box-shadow: inset 0 2px 0 rgba(255,255,255,.37), inset 0 -3px 0 rgba(101,23,28,.24), 0 1px 2px rgba(27,31,59,.4); }
+.app-shell.is-adventure .bottom-note { display: none; }
+.app-shell.is-adventure .board-hint { display: none; }
+.app-shell.is-adventure .board-feedback { justify-content: center; align-items: center; }
+.app-shell.is-adventure .feedback-main { color: #ff4f50; font-size: clamp(27px, 8vw, 45px); -webkit-text-stroke: 2px #ffef66; text-shadow: 0 3px 0 #a3243e, 0 6px 12px rgba(23,27,54,.7); }
+
+.adventure-win-card { overflow: hidden; text-align: center; background: linear-gradient(180deg, #3b58a1, #253d7a); }
+.adventure-win-card .result-kicker { color: #ffc730; }
+.adventure-win-card h1 { margin: 2px 0 10px; color: #ff424e; font-size: 33px; font-style: italic; font-weight: 1000; line-height: .98; -webkit-text-stroke: 1.5px #fff; paint-order: stroke fill; text-shadow: 0 4px 0 #8f2b65, 0 7px 8px rgba(9,18,54,.42); }
+.adventure-win-card h1 em { color: #ffdf41; font-style: italic; }
+.adventure-win-confetti { margin: -11px 0 5px; color: #40ddff; font-size: 37px; text-shadow: 0 0 10px rgba(56,205,255,.7); animation: confetti-pop .8s ease-out both; }
+.adventure-win-score { margin: 0 auto 20px; color: #fff; font-size: 30px; font-weight: 1000; text-shadow: 0 0 13px #28bbf0; }
+@keyframes confetti-pop { from { opacity: 0; transform: translateY(10px) scale(.5) rotate(-10deg); } to { opacity: 1; transform: translateY(0) scale(1) rotate(0); } }
+
+@media (max-height: 700px) {
+  .brand-lockup { top: 8vh; }
+  .mode-buttons { bottom: 10vh; gap: 17px; }
+  .adventure-silhouette { top: 18%; font-size: min(7.4vw, 29px); }
+  .app-shell.is-adventure { grid-template-rows: 72px minmax(0, 1fr) 108px; }
+  .app-shell.is-adventure .board-frame { width: min(66vw, 34svh); }
+}
+
 @media (max-height: 700px) {
   .app-shell {
     grid-template-rows: 34px 82px minmax(110px, 1fr) 111px 18px;
