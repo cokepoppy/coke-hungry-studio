@@ -67,6 +67,8 @@ const state = {
   pieces: [],
   score: 0,
   scoreTween: 0,
+  scoreBumpTimer: 0,
+  scoreRingTimer: 0,
   best: 0,
   combo: 0,
   selected: null,
@@ -402,61 +404,42 @@ function drawBoard(now) {
     }
   }
 
-  if (state.clearing && clearingProgress < .76) {
-    const glow = Math.sin(clearingProgress * Math.PI / .76) * .24;
-    boardContext.save();
-    boardContext.fillStyle = 'rgba(182, 238, 255, ' + Math.max(0, glow) + ')';
-    state.clearing.rows.forEach((row) => boardContext.fillRect(0, row * cell, rect.width, cell));
-    state.clearing.cols.forEach((col) => boardContext.fillRect(col * cell, 0, cell, rect.height));
-    boardContext.restore();
-  }
-
   if (state.clearing && clearingProgress < 1) {
-    drawClearBeams(boardContext, state.clearing, clearingProgress, rect.width, rect.height, cell);
+    state.clearing.cols.forEach((col) => drawClassicClearBeam(boardContext, rect.width, rect.height, cell, 'column', col, clearingProgress, state.clearing.beam));
+    state.clearing.rows.forEach((row) => drawClassicClearBeam(boardContext, rect.width, rect.height, cell, 'row', row, clearingProgress, state.clearing.beam));
   }
 
   drawPlacementPreview();
 }
 
-function drawClearBeams(ctx, clearing, progress, width, height, cell) {
-  const phase = clamp((progress - .025) / .95, 0, 1);
-  const intensity = Math.sin(phase * Math.PI);
-  if (intensity < .015) return;
+function drawClassicClearBeam(ctx, width, height, cell, axis, line, progress, beam) {
+  const pulse = Math.sin(Math.PI * clamp(progress, 0, 1));
+  if (pulse < .015) return;
+  const center = (line + .5) * cell;
+  const vertical = axis === 'column';
+  const outer = vertical
+    ? ctx.createLinearGradient(center - cell * .48, 0, center + cell * .48, 0)
+    : ctx.createLinearGradient(0, center - cell * .48, 0, center + cell * .48);
+  outer.addColorStop(0, 'rgba(255,255,255,0)');
+  outer.addColorStop(.5, beam.main);
+  outer.addColorStop(1, 'rgba(255,255,255,0)');
+  const core = vertical
+    ? ctx.createLinearGradient(center - cell * .1, 0, center + cell * .1, 0)
+    : ctx.createLinearGradient(0, center - cell * .1, 0, center + cell * .1);
+  core.addColorStop(0, 'rgba(255,255,255,0)');
+  core.addColorStop(.5, '#fff');
+  core.addColorStop(1, 'rgba(255,255,255,0)');
 
   ctx.save();
-  ctx.globalCompositeOperation = 'lighter';
-  const drawBeam = (center, extent, vertical, index) => {
-    const half = Math.max(3, cell * .31);
-    const beam = vertical
-      ? ctx.createLinearGradient(center - half * 2, 0, center + half * 2, 0)
-      : ctx.createLinearGradient(0, center - half * 2, 0, center + half * 2);
-    beam.addColorStop(0, 'rgba(255, 167, 32, 0)');
-    beam.addColorStop(.25, 'rgba(255, 166, 28, ' + (.22 * intensity) + ')');
-    beam.addColorStop(.5, 'rgba(255, 231, 93, ' + (.58 * intensity) + ')');
-    beam.addColorStop(.72, 'rgba(255, 167, 28, ' + (.24 * intensity) + ')');
-    beam.addColorStop(1, 'rgba(255, 167, 32, 0)');
-    ctx.fillStyle = beam;
-    ctx.shadowColor = 'rgba(255, 190, 45, ' + (.72 * intensity) + ')';
-    ctx.shadowBlur = cell * .72;
-    if (vertical) ctx.fillRect(center - half * 2, 0, half * 4, extent);
-    else ctx.fillRect(0, center - half * 2, extent, half * 4);
-
-    ctx.shadowBlur = 0;
-    for (let spark = 0; spark < 11; spark += 1) {
-      const travel = (spark / 11 + progress * 1.18 + index * .173) % 1;
-      const wobble = Math.sin((spark + 1) * 12.9898 + index * 78.233) * cell * .2;
-      const size = cell * (.045 + ((spark * 7) % 5) * .012);
-      const twinkle = .28 + .72 * Math.abs(Math.sin(progress * 22 + spark * 3.1 + index));
-      ctx.globalAlpha = intensity * twinkle;
-      ctx.fillStyle = spark % 3 === 0 ? '#fff5ae' : '#ffd24d';
-      if (vertical) ctx.fillRect(center + wobble - size / 2, travel * height, size, size);
-      else ctx.fillRect(travel * width, center + wobble - size / 2, size, size);
-    }
-    ctx.globalAlpha = 1;
-  };
-
-  clearing.cols.forEach((col, index) => drawBeam((col + .5) * cell, height, true, index));
-  clearing.rows.forEach((row, index) => drawBeam((row + .5) * cell, width, false, index + clearing.cols.length));
+  ctx.globalCompositeOperation = 'screen';
+  ctx.fillStyle = outer;
+  ctx.globalAlpha = .44 * pulse;
+  ctx.fillRect(0, 0, width, height);
+  ctx.fillStyle = core;
+  ctx.globalAlpha = .7 * pulse;
+  ctx.shadowColor = beam.light;
+  ctx.shadowBlur = cell * .2;
+  ctx.fillRect(0, 0, width, height);
   ctx.restore();
 }
 
@@ -621,10 +604,13 @@ function updateScore(delta) {
     }
   };
   state.scoreTween = window.requestAnimationFrame(tick);
-  ui.score.classList.remove('bump');
+  ui.score.classList.remove('bump', 'ringing');
   void ui.score.offsetWidth;
-  ui.score.classList.add('bump');
-  window.setTimeout(() => ui.score.classList.remove('bump'), 150);
+  ui.score.classList.add('bump', 'ringing');
+  window.clearTimeout(state.scoreBumpTimer);
+  state.scoreBumpTimer = window.setTimeout(() => ui.score.classList.remove('bump'), 420);
+  window.clearTimeout(state.scoreRingTimer);
+  state.scoreRingTimer = window.setTimeout(() => ui.score.classList.remove('ringing'), 800);
   if (state.score > state.best) {
     state.best = state.score;
     ui.best.textContent = String(state.best);
@@ -635,7 +621,7 @@ function updateScore(delta) {
 function updateComboDisplay() {
   if (state.combo >= 2) {
     ui.comboPill.hidden = false;
-    ui.comboValue.textContent = 'Combo ' + state.combo;
+    ui.comboValue.textContent = String(state.combo);
     ui.comboPill.classList.remove('pop');
     void ui.comboPill.offsetWidth;
     ui.comboPill.classList.add('pop');
@@ -683,6 +669,7 @@ function finishPiece(slotIndex, row, col) {
       cells: clearCells,
       rows: fullLines.rows,
       cols: fullLines.cols,
+      beam: PALETTE[piece.color],
       duration: 250,
       start: performance.now(),
       bonus: bonus,
@@ -691,8 +678,6 @@ function finishPiece(slotIndex, row, col) {
     };
     spawnClearParticles(clearCells);
     floatScore(bonus);
-    boardFrame.classList.add('glow');
-    window.setTimeout(() => boardFrame.classList.remove('glow'), 310);
     if (lineCount >= 2) shakeBoard();
     audio.playClear(lineCount, state.combo);
     if (state.combo >= 2) window.setTimeout(() => audio.playCombo(state.combo), 130);
@@ -758,7 +743,11 @@ function endGame() {
 function startNewGame() {
   closeModal();
   if (state.scoreTween) window.cancelAnimationFrame(state.scoreTween);
+  window.clearTimeout(state.scoreBumpTimer);
+  window.clearTimeout(state.scoreRingTimer);
   state.scoreTween = 0;
+  state.scoreBumpTimer = 0;
+  state.scoreRingTimer = 0;
   state.board = emptyBoard();
   state.score = 0;
   state.combo = 0;
@@ -770,6 +759,7 @@ function startNewGame() {
   state.gameOver = false;
   state.hintShown = true;
   ui.score.textContent = '0';
+  ui.score.classList.remove('bump', 'ringing');
   ui.boardHint.classList.remove('is-hidden');
   ui.bottomNote.textContent = 'Complete a row or column to clear blocks';
   updateComboDisplay();

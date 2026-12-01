@@ -45,7 +45,8 @@ Temporary source copies are in /tmp/block-blast-research/ and are not tracked by
 - At 26.900 s the challenge footage shows a pink heart bloom behind the score; by 26.933 s the clear transition is visible as two bright gold vertical beams through the affected columns. Small square sparks move along the beams while the affected blocks contract/fade.
 - The beams and sparks remain visible through about 27.100 s and have mostly dissipated by 27.167 s. The clearing animation is therefore roughly 0.2–0.27 s in this clip. This is one recorded event, not a universal timing measurement.
 - The white “Combo 7” feedback is prominent directly under the score. The score counts upward across adjacent frames (451 → 454 → 456) around the piece placement; the promo banner covers part of the gameplay UI, so it does not establish the exact score formula.
-- The Lite recreation now uses a short score count-up, a pink score-heart pulse, a larger combo label, and column/row gold beams with square sparks. These are visual matches to the shared challenge clip; they are not evidence that Lite has been compared frame-for-frame to an installed Lite build.
+- The Lite recreation uses a short score count-up, a pink score-heart flare with delayed rings, a large lower-board combo overlay, and column/row clear beams. These are visual matches to the shared challenge clip; they are not evidence that Lite has been compared frame-for-frame to an installed Lite build.
+- The latest visual pass moves the combo overlay into the lower part of the board and separates the white italic “Combo” label from the yellow, blue-outlined count, matching the source-frame treatment. The clear beam now uses the newly placed piece's palette and a narrow white core; the greenish beam around 27.1 s and orange/gold beams around 30.6 s support this color mapping as an inference from the shared clip. Score updates now include the pink heart flare followed by the delayed outline rings visible around 26.9 s. No Lite-specific capture confirms these shared effects in the Lite app.
 - The clip is edited, has a 60-second challenge banner/timer, and its audio mixes music with effects. Exact Lite screen layout, scoring, original music/effects, and game-over behavior remain unverified.
 
 ## Lite listing and shared gameplay observations
@@ -62,4 +63,11 @@ Temporary source copies are in /tmp/block-blast-research/ and are not tracked by
 
 The clip contains a mixed 44.1 kHz stereo track. Strong RMS windows near 26.71 s, 27.25 s, 28.08 s, 30.24–30.36 s, and 31.07–31.16 s overlap the reviewed action windows, but the promo mix does not isolate game effects from music and edit sound design. The observed loudness alone cannot identify which cue belongs to placement, line clear, or combo.
 
-The web version schedules original short Web Audio cues and a quiet ambient loop. They are approximations only; the mixed promo track cannot establish the original music or effect timbre. A clean in-game audio source has not yet been found.
+The web version schedules original short Web Audio cues and a quiet ambient loop. They are approximations only; the mixed promo track cannot establish the original music or effect timbre. A clean in-game audio source has not yet been found. Spectrum inspection of the mixed source revealed strong recurring tonal bands near 233, 311, 350, 392, 466, 523, 622, 698, 784, and 932 Hz. The Lite melody now uses a subset of these observed bands with a quiet bass accent, borrowed from the sibling Block Blast recreation; this is frequency-informed sound design, not a transcription or confirmation of Lite's soundtrack.
+
+## Shared source fidelity pass — 2026-12-01
+
+- The combo readout is now a large white italic “Combo” with a yellow count and blue stroke, placed over the board at roughly 75% of board height. The source clip shows this treatment between 26.9 and 30.8 s. The earlier small readout below the score did not match the observed placement or typography.
+- The clear beam follows the palette of the just-placed piece, with a narrow white core and a colored outer band. The 27.1 s greenish beam and 30.6 s orange/gold beam support that as an inference from the shared clip; exact per-mode Lite behavior remains unconfirmed.
+- Score updates use a pink heart flare plus a delayed outline pulse based on the recorded score-heart sequence around 26.9 s.
+- The changed visual assets are in the Lite service-worker shell cache so offline installs receive them after the new worker activates.

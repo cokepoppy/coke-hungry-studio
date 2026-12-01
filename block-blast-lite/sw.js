@@ -1,4 +1,4 @@
-const CACHE = 'block-blast-lite-shell-v2';
+const CACHE = 'block-blast-lite-shell-v5';
 const SHELL = [
   './',
   './index.html',
@@ -6,7 +6,9 @@ const SHELL = [
   './game.js',
   './audio.js',
   './manifest.webmanifest',
-  './assets/icon.svg'
+  './assets/icon.svg',
+  './assets/score-heart-fill.svg',
+  './assets/score-heart-rings.svg'
 ];
 
 self.addEventListener('install', (event) => {

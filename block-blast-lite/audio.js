@@ -1,4 +1,5 @@
-const musicNotes = [392, 523.25, 587.33, 523.25, 440, 587.33, 659.25, 587.33, 392, 523.25, 698.46, 659.25, 587.33, 523.25, 440, 523.25];
+const musicNotes = [349.23, 466.16, 523.25, 466.16, 392, 349.23, 311.13, 349.23, 392, 466.16, 523.25, 466.16, 523.25, 466.16, 392, 349.23];
+const musicBassNotes = [233.08, 311.13, 293.66, 233.08];
 const pentatonic = [0, 2, 4, 7, 9];
 
 export class GameAudio {
@@ -76,7 +77,10 @@ export class GameAudio {
     const accent = this.musicIndex % 4 === 0;
     const at = ctx.currentTime + 0.012;
     this.tone(base, 0.36, accent ? 0.032 : 0.021, 'sine', this.musicGain, at);
-    if (accent) this.tone(base * 2, 0.2, 0.008, 'triangle', this.musicGain, at + 0.025);
+    if (accent) {
+      this.tone(musicBassNotes[Math.floor(this.musicIndex / 4) % musicBassNotes.length], 0.42, 0.012, 'triangle', this.musicGain, at + 0.018);
+      this.tone(base * 2, 0.2, 0.008, 'triangle', this.musicGain, at + 0.025);
+    }
     this.musicIndex += 1;
   }
 

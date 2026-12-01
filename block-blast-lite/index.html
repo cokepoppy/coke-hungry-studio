@@ -39,15 +39,15 @@
 
       <section class="score-panel" aria-label="Current score">
         <div class="score-value" id="scoreValue" aria-live="polite">0</div>
-        <div class="combo-pill" id="comboPill" aria-live="polite" hidden>
-          <span class="combo-spark" aria-hidden="true">✦</span>
-          <span id="comboValue">COMBO 2</span>
-        </div>
       </section>
 
       <section class="board-stage" aria-label="Puzzle board">
         <div class="board-frame" id="boardFrame">
           <canvas id="boardCanvas" role="grid" aria-label="8 by 8 block puzzle board"></canvas>
+          <div class="combo-pill" id="comboPill" aria-live="polite" hidden>
+            <span class="combo-label">Combo</span>
+            <span class="combo-number" id="comboValue">2</span>
+          </div>
           <div class="board-feedback" id="boardFeedback" aria-live="polite"></div>
           <div class="board-hint" id="boardHint">Drag a block onto the board</div>
         </div>
