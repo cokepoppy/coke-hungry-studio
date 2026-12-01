@@ -67,6 +67,7 @@ const state = {
   pieces: [],
   score: 0,
   scoreBumpTimer: 0,
+  scoreRingTimer: 0,
   best: 0,
   combo: 0,
   selected: null,
@@ -585,11 +586,13 @@ function findLines(candidateShape, row, col) {
 function updateScore(delta) {
   state.score += delta;
   ui.score.textContent = String(state.score);
-  ui.score.classList.remove('bump');
+  ui.score.classList.remove('bump', 'ringing');
   void ui.score.offsetWidth;
-  ui.score.classList.add('bump');
+  ui.score.classList.add('bump', 'ringing');
   window.clearTimeout(state.scoreBumpTimer);
   state.scoreBumpTimer = window.setTimeout(() => ui.score.classList.remove('bump'), 420);
+  window.clearTimeout(state.scoreRingTimer);
+  state.scoreRingTimer = window.setTimeout(() => ui.score.classList.remove('ringing'), 800);
   if (state.mode === 'adventure' && state.adventureObjectiveKind === 'score') {
     addAdventureProgress(delta);
   }

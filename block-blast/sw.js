@@ -1,12 +1,14 @@
-const CACHE = 'block-blast-shell-v18';
+const CACHE = 'block-blast-shell-v21';
 const SHELL = [
   './',
   './index.html',
-  './styles.css?v=18',
-  './game.js?v=18',
+  './styles.css?v=21',
+  './game.js?v=21',
   './audio.js',
   './manifest.webmanifest',
-  './assets/icon.svg'
+  './assets/icon.svg',
+  './assets/score-heart-fill.svg',
+  './assets/score-heart-rings.svg'
 ];
 
 self.addEventListener('install', (event) => {
