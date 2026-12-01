@@ -14,11 +14,12 @@
 - Observations:
   - Around 3–6s, a title splash shows `MATCH OUT!` over a mound of bright toys and food objects.
   - At 7s, Level 1 shows a 05:00 timer, three goal icons with a count of 3, and the tutorial “Collect 3 identical items to eliminate.” The easy board presents strawberry, avocado and robot groups.
+  - At the same opening, the three rows are spread across roughly 18%, 50%, and 82% of screen width; row centers sit near 49%, 64%, and 79% of screen height. The four locked boosters are labeled Lv.3, Lv.5, Lv.7, and Lv.9.
   - Around 12s, the tutorial says to collect every goal item before time runs out. Selected pieces lift/fly toward the goal area and their remaining counts change.
   - Around 20–21s, Level 1 resolves into a darkened “Well Done!” card with three stars, remaining time, and Continue.
   - Around 23s, a `Select Boosters` level dialog appears before play. At 25s, Level 2 has one teddy-bear goal with 18 pieces, a 05:00 timer, a horizontal seven-slot bar, and a dense mound of 3D objects.
   - In the 26–34s action window, tapping an exposed object sends it into the bar; matching sets clear with bright circular/sparkle feedback. The next level result appears after the target counter reaches zero, with objects still visible behind the dimmed result.
-  - At 49s, Level 3 has several fruit goals. A tutorial points to the Hint booster and says it can collect three goal items. Around 110s, a glove booster card says it knocks off the last item from the bar. The bottom row has four circular boosters, with locked boosters marked by level.
+  - At 49s, Level 3 has several fruit goals and the Hint booster is unlocked; its tutorial says it can collect three goal items. Around 110s, a glove booster card says it knocks off the last item from the bar. The bottom row has four circular boosters, with locked boosters marked by level.
   - The HUD keeps level and timer at the top, target icons immediately below, then the collection bar. The play field uses a muted lavender background. Settings show music, sound, and vibration toggles.
 - Selected frame hashes (SHA-256 of saved PNG bytes):
 
@@ -42,11 +43,24 @@
 ## Implementation choices and unknowns
 
 - Implemented: tap exposed items into a seven-slot bar; clear any three matching items; decrement a matching goal by three; win when all goal counts reach zero; fail when the bar fills or the timer expires.
-- The recording supports the seven-slot bar, timer, objectives and boosters, but it does not expose every blocker, all special-item rules, precise scoring, star thresholds, or booster unlock levels. The 5-minute timer and staged level goals mirror the sampled early levels; later goals and unlock points are representative approximations.
+- The recording supports the seven-slot bar, timer, objectives and boosters, but it does not expose every blocker, all special-item rules, precise scoring, or star thresholds. The 5-minute timer, the Lv.3/Lv.5/Lv.7/Lv.9 booster labels, and staged early goals mirror sampled footage; later goals and level-specific layouts remain representative approximations.
 - The object pile uses mobile emoji with CSS depth, layering and shadows instead of the original detailed 3D models. The public listing and video do not provide the original level layouts or asset/audio files.
 
 ## Tutorial fidelity correction — 2026-12-01
 
 - The sampled Level 1 footage is already interactive while its tutorial text is visible: “Collect 3 identical items to eliminate” is present around 7 s, and the instruction changes to collecting every goal before time runs out around 12 s after play has begun.
 - The previous web build paused behind a blocking “Got It” modal. It now uses a small non-blocking coach inside the object stage, advances to the goal reminder after the first triple, and dismisses after a short interval or level completion. This follows the observed tutorial sequence more closely while keeping the board tappable.
-- This adjustment closes one visible interaction mismatch only. It does not verify exact level object positions, source 3D models, later progression, win thresholds, or original audio, and Match Out is not marked passed.
+- This adjustment closes one visible interaction mismatch only. It did not verify source 3D models, later progression, win thresholds, or original audio; Match Out was not marked passed at this point in the research history.
+
+## Level 1 opening layout calibration — 2026-12-01
+
+- Compared the 7.0 s source frame with the local build at a 390×844 mobile viewport. The three Level 1 rows now use source-normalized horizontal centers of about 18%, 50%, and 82%, and vertical centers near 49%, 64%, and 79%. Item size scales to the source frame's roughly 12–13% of viewport width.
+- The tutorial coach now matches the source panel's wide white/lavender card proportions and vertical placement; the surrounding game view dims while the objects remain tappable. The local implementation keeps the coach non-blocking after comparing source interaction and tap behavior.
+- Booster circles were enlarged for phone width, locked icons now use a drawn lock, and the source-visible labels Lv.5 (glove) and Lv.7 (shuffle) replaced the incorrect Lv.4/Lv.6 values. Lv.3 Hint and Lv.9 Time were already consistent with the sampled footage.
+- The official App Store listing confirms the triple-identical 3D-item goal, timed levels, objectives, and booster use. The footage used for frame measurements is third-party, since no official Match Out gameplay upload was located. This calibration substantially narrows the opening-layout mismatch but does not validate the original 3D models, later layouts, or source audio. **Not passed.**
+
+## Level 1 completion card and interaction check — 2026-12-01
+
+- The source 21.0 s result frame shows a yellow “Well Done!” ribbon above a pale panel, three large stars, remaining time, and a wide green Continue button over a nearly black dim layer. The local win card was reshaped and positioned to match those proportions at 390×844; its stars, time, and button now align to that composition.
+- In the local mobile preview, I selected each of the three Strawberry, Avocado, and Robot triples. Each goal counter reached zero, the seven-slot bar emptied after each match, and the Level Complete card appeared. This verifies a complete Level 1 objective loop, but does not confirm original scoring or star thresholds. The final card screenshot used a temporary local preview state for 04:56 / three stars; the actual interaction run had 00:30 remaining because the automated preview consumed game time while I was verifying.
+- The temporary card preview was dismissed by reloading the local page; no saved game-state or remote page was changed by the preview. Result proportions are now visually calibrated, but the emoji objects, later levels, exact stars/scoring, and original source audio remain gaps. **Not passed.**

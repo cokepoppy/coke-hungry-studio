@@ -180,7 +180,7 @@ function updateHUD() {
 }
 
 function updateBoosters() {
-  const unlockedAt = { hint: 3, glove: 4, shuffle: 6, time: 9 };
+  const unlockedAt = { hint: 3, glove: 5, shuffle: 7, time: 9 };
   for (const button of ui.boosters.querySelectorAll('[data-booster]')) {
     const kind = button.dataset.booster;
     const locked = state.level < unlockedAt[kind];
@@ -218,14 +218,16 @@ function renderBoard() {
   const rect = ui.stage.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
   const maxLayer = Math.max(...state.shape.layers.map((layer) => layer.layer));
-  const tileWidth = Math.min(48, (rect.width - 30 - maxLayer * 5) / state.shape.cols, (rect.height - 28 - maxLayer * 6) / (state.shape.rows * .98));
-  const stepX = tileWidth * 1.03;
-  const stepY = tileWidth * .96;
+  const levelOneGrid = state.level === 1 && state.shape.rows === 3 && state.shape.cols === 3;
+  const tileWidth = Math.min(levelOneGrid ? 52 : 50, (rect.width - (levelOneGrid ? 60 : 30) - maxLayer * 5) / state.shape.cols, (rect.height - 28 - maxLayer * 6) / (state.shape.rows * .98));
+  const stepX = tileWidth * (levelOneGrid ? 2.4 : 1.03);
+  const stepY = tileWidth * (levelOneGrid ? 2.44 : .96);
   state.tileWidth = tileWidth;
   const width = (state.shape.cols - 1) * stepX + tileWidth + maxLayer * 5;
   const height = (state.shape.rows - 1) * stepY + tileWidth + maxLayer * 6;
   ui.pile.style.width = `${width}px`;
   ui.pile.style.height = `${height}px`;
+  ui.pile.classList.toggle('level-one-pile', levelOneGrid);
   ui.pile.replaceChildren();
   const shown = state.objects.filter((object) => !object.gone);
   for (const object of shown) {
@@ -378,7 +380,7 @@ function availableGroups() {
 
 function useBooster(kind) {
   if (state.processing || state.timePaused) return;
-  const unlockLevel = { hint: 3, glove: 4, shuffle: 6, time: 9 }[kind];
+  const unlockLevel = { hint: 3, glove: 5, shuffle: 7, time: 9 }[kind];
   if (state.level < unlockLevel) { showToast(`Unlocks at Level ${unlockLevel}`); audio.playBlocked(); return; }
   const countKey = { hint: 'hintCount', glove: 'gloveCount', shuffle: 'shuffleCount', time: 'timeCount' }[kind];
   if (state[countKey] <= 0) { showToast('No boosters left.'); return; }
@@ -460,6 +462,8 @@ function closeModal() {
 
 function showTutorialCoach(stage) {
   state.tutorialStage = stage;
+  ui.game.classList.add('has-tutorial');
+  ui.stage.classList.add('has-tutorial');
   window.clearTimeout(state.tutorialTimer);
   ui.tutorialCoach.textContent = stage === 1
     ? 'Collect 3 identical items to eliminate.'
@@ -476,6 +480,8 @@ function hideTutorialCoach(markSeen) {
   state.tutorialStage = 0;
   ui.tutorialCoach.hidden = true;
   ui.tutorialCoach.classList.remove('is-visible');
+  ui.game.classList.remove('has-tutorial');
+  ui.stage.classList.remove('has-tutorial');
   if (markSeen) {
     state.tutorialSeen = true;
     saveState();
