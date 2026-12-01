@@ -13,8 +13,8 @@ To close a game, record reference URLs and exact video timestamps, compare match
 
 | Game | Existing reference coverage | Main unresolved fidelity gaps | Status |
 |---|---|---|---|
-| [Block Blast](block-blast/) | Official site/store and 60-second challenge clip; third-party Adventure walkthrough sampled at 2-second intervals | Exact progress scoring; later Adventure levels and daily flow; clean music/effects. Home, Level 1 and part of Level 2 now exist; one Level 1 drag was checked at 390×844 in browser emulation. | Not passed |
-| [Block Blast Lite](block-blast-lite/) | Official Lite listing; shared Block Blast clip | No Lite-specific gameplay footage; exact Lite/Beta skin flow and screen differences remain unverified. | Not passed |
+| [Block Blast](block-blast/) | Official site/store and 60-second challenge clip; third-party Adventure walkthrough sampled at 2 seconds, plus a 30 fps Level 1 clear window | The initial screen and observed lower-left 2×3 move were rechecked at a 390×844 Chrome mobile viewport. Full clear sequence and progress rules, later levels, daily flow, physical Android Chrome, and clean music/effects remain open. | Not passed |
+| [Block Blast Lite](block-blast-lite/) | Official Google Play listing and screenshots; official Block Blast challenge clip for shared gameplay only | At 390×844, one 5-cell placement and the Beta photo picker work. Store screenshots could not be opened for direct visual comparison; Lite-specific video, full clear/game-over loop, exact audio, and physical Android check remain open. | Not passed |
 | [Block Journey](block-journey/) | Official listing and Classic footage | Journey rules, level map, board seeds, illustrations, progression, and music are inferred or missing. | Not passed |
 | [Double Tile](double-tile/) | Store listing and tutorial/gameplay footage | Original level layouts and special-tile rules are not available; current boards are representative. | Not passed |
 | [GOGO! Blast](gogo-blast/) | Store listing and third-party gameplay video | Exact puzzle layouts and progression are unknown; current levels rotate a small set of representative patterns. | Not passed |
