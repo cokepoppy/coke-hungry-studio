@@ -26,6 +26,28 @@ const THEMES = [
     { id: 'C', glyph: 'C', ink: '#267fa8', kind: 'letter' }, { id: 'D', glyph: 'D', ink: '#328e50', kind: 'letter' }
   ]
 ];
+const TILE_ART = {
+  snowman: '<svg viewBox="0 0 80 80" aria-hidden="true"><g stroke="#476d86" stroke-width="2.5" stroke-linejoin="round"><circle cx="40" cy="48" r="19" fill="#fffdf2"/><circle cx="40" cy="23" r="13" fill="#fffdf2"/><path d="M27 21h26l-3-11H31Z" fill="#c74345"/><path d="M29 17h22" fill="none" stroke="#f4d483" stroke-width="3"/><path d="M29 39c7 5 15 5 22 0l-2 7c-6 4-13 4-19 0Z" fill="#cf3d48"/><circle cx="36" cy="21" r="1.7" fill="#34495b" stroke="none"/><circle cx="45" cy="21" r="1.7" fill="#34495b" stroke="none"/><path d="m40 25 8 3-8 2Z" fill="#ed9c36"/><circle cx="40" cy="49" r="2" fill="#e0a53c" stroke="none"/><circle cx="40" cy="58" r="2" fill="#e0a53c" stroke="none"/><path d="M23 73h34" fill="none" stroke="#9dc5d8" stroke-width="3" stroke-linecap="round"/></g></svg>',
+  snowflake: '<svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#2889bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 10v60M14 25l52 30M14 55l52-30"/><path d="m31 18 9 9 9-9M31 62l9-9 9 9M15 36l12-2 3-12M65 44l-12 2-3 12M27 64l3-12-12-3M53 16l-3 12 12 3M15 44l12-2M65 36l-12 2"/></g><circle cx="40" cy="40" r="4" fill="#75c9e4"/></svg>',
+  tree: '<svg viewBox="0 0 80 80" aria-hidden="true"><g stroke="#286b48" stroke-width="2.5" stroke-linejoin="round"><path d="m40 7 6 10h-4l12 15h-7l15 17H18l15-17h-7l12-15h-4Z" fill="#38a15c"/><path d="M34 48h12v18H34Z" fill="#98613d"/><path d="m40 6 2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4Z" fill="#ffd34e"/></g><circle cx="31" cy="44" r="2.5" fill="#e64c58"/><circle cx="49" cy="37" r="2.5" fill="#f7d34c"/><circle cx="39" cy="31" r="2" fill="#f67b57"/><circle cx="52" cy="48" r="2.4" fill="#e94c59"/></svg>',
+  candy: '<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M25 66V31a16 16 0 1 1 30 8" fill="none" stroke="#b8313c" stroke-width="17" stroke-linecap="round"/><path d="M25 66V31a16 16 0 1 1 30 8" fill="none" stroke="#fffaf0" stroke-width="10" stroke-linecap="round"/><path d="m18 52 14 7M18 37l14 7M25 23l13 8m10-12 9 13" stroke="#cf3946" stroke-width="5" stroke-linecap="round"/><path d="m18 64 7 7 7-7" fill="#fffaf0" stroke="#b8313c" stroke-width="2" stroke-linejoin="round"/></svg>',
+  ornament: '<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="43" r="22" fill="none" stroke="#258652" stroke-width="10"/><path d="M34 16h12l3 9H31Z" fill="#d9ae39" stroke="#8d712f" stroke-width="2"/><path d="M40 16v-5h10v6" fill="none" stroke="#8d712f" stroke-width="2.5" stroke-linecap="round"/><path d="m39 13-8-5 1 9-8 5 10 1 5 8 3-9 9-3-9-3Z" fill="#e94f4d" stroke="#aa3038" stroke-width="1.5"/><circle cx="23" cy="39" r="3" fill="#dc464c"/><circle cx="54" cy="34" r="3" fill="#e4ba3c"/><circle cx="48" cy="58" r="3" fill="#dc464c"/><circle cx="28" cy="54" r="3" fill="#e4ba3c"/></svg>',
+  bell: '<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M20 55c6-7 5-14 6-23 2-13 8-19 14-19s12 6 14 19c1 9 0 16 6 23l5 6H15Z" fill="#f4c344" stroke="#9e7429" stroke-width="3" stroke-linejoin="round"/><path d="M31 14h18" stroke="#c89128" stroke-width="5" stroke-linecap="round"/><path d="M33 62a7 7 0 0 0 14 0" fill="#c1393f" stroke="#8f2c32" stroke-width="2"/><path d="M33 32c1-7 3-10 7-12" fill="none" stroke="#fff0a2" stroke-width="3" stroke-linecap="round"/></svg>',
+  gift: '<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M17 34h46v35H17Z" fill="#df414d" stroke="#9e2e3a" stroke-width="3"/><path d="M14 27h52v12H14Z" fill="#e84d58" stroke="#9e2e3a" stroke-width="3"/><path d="M35 28h10v41H35Z" fill="#55a863" stroke="#387248" stroke-width="2"/><path d="M40 26c-3-13-18-16-19-7-1 8 10 11 19 7Zm0 0c3-13 18-16 19-7 1 8-10 11-19 7Z" fill="#f2c54b" stroke="#9f7930" stroke-width="2"/><path d="M21 45h10m-10 8h10m18 5h10" stroke="#ff9d92" stroke-width="2" stroke-linecap="round"/></svg>',
+  reindeer: '<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M25 25 16 12l2 15-9-4 8 13M55 25l9-13-2 15 9-4-8 13" fill="none" stroke="#78502f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 32c0-12 32-12 32 0v23c0 12-9 17-16 17s-16-5-16-17Z" fill="#b87945" stroke="#734b30" stroke-width="3"/><ellipse cx="40" cy="52" rx="13" ry="10" fill="#e5b57b" stroke="#95623e" stroke-width="2"/><circle cx="32" cy="39" r="2.5" fill="#352d28"/><circle cx="48" cy="39" r="2.5" fill="#352d28"/><circle cx="40" cy="51" r="4" fill="#d74b50"/><path d="M35 60q5 4 10 0" fill="none" stroke="#684332" stroke-width="2" stroke-linecap="round"/></svg>',
+  apple: '<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 27c-5-10 1-18 8-21" fill="none" stroke="#745039" stroke-width="4" stroke-linecap="round"/><path d="M45 16c9-9 19-6 20 2-9 5-16 4-20-2Z" fill="#48a85c" stroke="#31784a" stroke-width="2"/><path d="M40 31c-17-13-29 1-25 19 4 16 14 25 25 22 11 3 21-6 25-22 4-18-8-32-25-19Z" fill="#df3b45" stroke="#a92b38" stroke-width="3"/><path d="M23 40c1-6 4-9 8-10" fill="none" stroke="#ff9a8c" stroke-width="3" stroke-linecap="round"/></svg>'
+};
+const TUTORIAL_TYPES = {
+  lotus: {
+    id: 'lotus', glyph: '', ink: '#19863e',
+    svg: '<svg viewBox="0 0 80 64" aria-hidden="true"><g fill="#17853d" stroke="#116c34" stroke-width="1.5"><path d="M40 55C20 48 11 34 13 20c12 4 22 13 27 28C43 34 52 23 67 19c2 17-8 31-27 36Z"/><path d="M40 54C31 37 32 20 40 9c9 12 10 29 0 45Z"/><path d="M25 55c-12-3-18-12-19-23 13 2 22 9 27 21m22 2c12-3 18-12 19-23-13 2-22 9-27 21"/></g><path d="M14 57h52" fill="none" stroke="#a6d75f" stroke-width="2" stroke-linecap="round"/></svg>'
+  },
+  butterfly: {
+    id: 'butterfly', glyph: '', ink: '#176c9e',
+    svg: '<svg viewBox="0 0 80 64" aria-hidden="true"><g fill="none" stroke="#176c9e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M39 28C31 8 14 5 8 14c-6 10 5 21 25 22-18 2-24 13-18 20 8 8 20-2 24-20 4 18 16 28 24 20 6-7 0-18-18-20 20-1 31-12 25-22-6-9-23-6-31 14Z"/><path d="M40 17c-2 12-2 27 0 37m-2-23L22 14m18 17 17-17M38 40 22 53m20-13 16 13"/><path d="M37 13c-2-5-5-7-8-8m14 8c2-5 5-7 8-8"/></g><circle cx="40" cy="33" r="3" fill="#176c9e"/></svg>'
+  },
+  letterT: { id: 'T', glyph: 'T', ink: '#146898', kind: 'letter' }
+};
 
 const ui = {
   home: document.getElementById('homeScreen'),
@@ -37,6 +59,7 @@ const ui = {
   matches: document.getElementById('matchesValue'),
   boardStage: document.getElementById('boardStage'),
   board: document.getElementById('board'),
+  tutorialHand: document.getElementById('tutorialHand'),
   instruction: document.getElementById('instructionBar'),
   instructionText: document.getElementById('instructionText'),
   combo: document.getElementById('comboBanner'),
@@ -135,7 +158,7 @@ function rectCells(rowStart, rowEnd, colStart, colEnd, layer) {
 
 function levelShape(level) {
   if (level === 1) {
-    return { cols: 4, rows: 4, theme: 0, layers: [rectCells(0, 4, 0, 4, 0), rectCells(1, 3, 1, 3, 1)] };
+    return { cols: 4, rows: 1, theme: 0, tutorial: true, layers: [] };
   }
   if (level === 2) {
     return { cols: 5, rows: 8, theme: 1, layers: [rectCells(0, 8, 0, 5, 0), rectCells(2, 6, 1, 4, 1), rectCells(3, 5, 2, 4, 2)] };
@@ -171,6 +194,19 @@ function pairedTypes(count, themeIndex) {
 function createTiles(level) {
   const shape = levelShape(level);
   state.themeIndex = shape.theme;
+  if (shape.tutorial) {
+    return {
+      shape,
+      tiles: [
+        { id: 0, row: 0, col: 0, layer: 0, type: TUTORIAL_TYPES.letterT, removed: false },
+        { id: 1, row: 0, col: 1, layer: 0, type: TUTORIAL_TYPES.butterfly, removed: false },
+        { id: 2, row: 0, col: 2, layer: 0, type: TUTORIAL_TYPES.butterfly, removed: false },
+        { id: 3, row: 0, col: 3, layer: 0, type: TUTORIAL_TYPES.letterT, removed: false },
+        { id: 4, row: 0, col: .34, layer: 1, type: TUTORIAL_TYPES.lotus, covers: [0, 1], tutorialFocus: true, removed: false },
+        { id: 5, row: 0, col: 2.35, layer: 1, type: TUTORIAL_TYPES.lotus, covers: [2, 3], removed: false }
+      ]
+    };
+  }
   let id = 0;
   const tiles = [];
   shape.layers.forEach((cells) => {
@@ -184,15 +220,23 @@ function createTiles(level) {
 }
 
 function availableTiles() {
-  return state.tiles.filter((tile) => !tile.removed && !state.tiles.some((other) =>
-    !other.removed && other.layer > tile.layer && other.row === tile.row && other.col === tile.col
-  ));
+  return state.tiles.filter((tile) => {
+    if (tile.removed) return false;
+    const covered = state.tiles.some((other) => !other.removed && other.layer > tile.layer &&
+      (other.covers?.includes(tile.id) || (other.row === tile.row && other.col === tile.col)));
+    if (covered) return false;
+    const hasLeft = state.tiles.some((other) => !other.removed && other.layer === tile.layer && other.row === tile.row &&
+      other.col < tile.col && tile.col - other.col < 1.01);
+    const hasRight = state.tiles.some((other) => !other.removed && other.layer === tile.layer && other.row === tile.row &&
+      other.col > tile.col && other.col - tile.col < 1.01);
+    return !(hasLeft && hasRight);
+  });
 }
 
 function updateHUD() {
   ui.level.textContent = String(state.level);
   ui.score.textContent = String(state.score);
-  ui.matches.textContent = String(state.matches);
+  ui.matches.textContent = String(state.level === 1 ? 1 : state.matches);
   ui.shuffleCount.textContent = String(state.shuffles);
   ui.hintCount.textContent = String(state.hints);
   document.getElementById('shuffleButton').disabled = state.shuffles <= 0;
@@ -206,12 +250,17 @@ function renderBoard() {
   const shape = levelShape(state.level);
   const rect = ui.boardStage.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
-  const tileSize = Math.min(64, (rect.width - 16) / (shape.cols * .84 + .2), (rect.height - 20) / (shape.rows * .82 + .2));
-  const stepX = tileSize * .84;
-  const stepY = tileSize * .82;
+  const tutorialClearedTop = Boolean(shape.tutorial && state.matches >= 1);
+  const tutorialFinalPair = Boolean(shape.tutorial && state.matches >= 2);
+  const tileSize = shape.tutorial
+    ? Math.min(78, (rect.width - 16) / (shape.cols * .94 + .12), (rect.height - 20) / 1.42)
+    : Math.min(48, (rect.width - 16) / (shape.cols * .88 + .2), (rect.height - 20) / (shape.rows * 1.125 + .2));
+  const stepX = tileSize * (shape.tutorial ? .94 : .875);
+  const stepY = tileSize * (shape.tutorial ? 1.125 : 1.24);
   state.tileSize = tileSize;
-  const boardWidth = (shape.cols - 1) * stepX + tileSize + 14;
-  const boardHeight = (shape.rows - 1) * stepY + tileSize + 14;
+  const maxLayer = Math.max(0, ...state.tiles.map((tile) => tile.layer));
+  const boardWidth = tutorialClearedTop ? rect.width : (shape.cols - 1) * stepX + tileSize + 14 + maxLayer * 8;
+  const boardHeight = tutorialClearedTop ? 126 : (shape.rows - 1) * stepY + tileSize * (shape.tutorial ? 1.22 : 1.2) + 14 + maxLayer * 10;
   ui.board.style.width = boardWidth + 'px';
   ui.board.style.height = boardHeight + 'px';
   ui.board.replaceChildren();
@@ -220,23 +269,43 @@ function renderBoard() {
   state.tiles.filter((tile) => !tile.removed).sort((a, b) => a.layer - b.layer || a.row - b.row || a.col - b.col).forEach((tile) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'tile' + (tile.id === state.selected ? ' is-selected' : '') + (open.has(tile.id) ? '' : ' is-covered');
+    button.className = 'tile' + (tile.id === state.selected ? ' is-selected' : '') + (open.has(tile.id) ? '' : ' is-covered') +
+      (shape.tutorial && tile.layer ? ' tutorial-upper' : '') + (tile.tutorialFocus ? ' tutorial-focus' : '');
     button.setAttribute('role', 'gridcell');
     button.setAttribute('aria-label', tile.type.id + ' tile' + (open.has(tile.id) ? ', available' : ', covered by an upper tile'));
     button.dataset.tileId = String(tile.id);
-    button.style.width = tileSize + 'px';
-    button.style.height = tileSize * 1.04 + 'px';
-    button.style.left = tile.col * stepX + tile.layer * 6 + 'px';
-    button.style.top = tile.row * stepY - tile.layer * 7 + 'px';
-    button.style.zIndex = String(tile.layer * 100 + tile.row * shape.cols + tile.col);
+    let tileWidth = tileSize;
+    let tileHeight = tileSize * (shape.tutorial ? 1.22 : 1.2);
+    let tileLeft = tile.col * stepX + tile.layer * 8;
+    let tileTop = tile.row * stepY - tile.layer * (shape.tutorial ? (tile.tutorialFocus ? 2 : 11) : 10);
+    let tileZ = Math.round(tile.layer * 100 + tile.row * shape.cols + tile.col);
+    if (tutorialClearedTop && !tutorialFinalPair) {
+      const unlockedPosition = {
+        0: [1, 0, 92, 112], 1: [92, 12, 68, 96], 2: [159, 12, 68, 96], 3: [226, 0, 96, 112]
+      }[tile.id];
+      [tileLeft, tileTop, tileWidth, tileHeight] = unlockedPosition;
+      tileZ = tile.type.kind === 'letter' ? 10 : 5;
+    } else if (tutorialFinalPair) {
+      const finalPosition = { 1: [0, 0, 92, 112], 2: [230, 0, 92, 112] }[tile.id];
+      [tileLeft, tileTop, tileWidth, tileHeight] = finalPosition;
+    }
+    button.style.width = tileWidth + 'px';
+    button.style.height = tileHeight + 'px';
+    button.style.left = tileLeft + 'px';
+    button.style.top = tileTop + 'px';
+    button.style.zIndex = String(tileZ);
     button.style.setProperty('--tile-ink', tile.type.ink);
     const glyph = document.createElement('span');
     glyph.className = 'tile-glyph' + (tile.type.kind === 'letter' ? ' letter' : '');
-    glyph.textContent = tile.type.glyph;
+    if (tile.type.svg || TILE_ART[tile.type.id]) glyph.innerHTML = tile.type.svg || TILE_ART[tile.type.id];
+    else glyph.textContent = tile.type.glyph;
     button.appendChild(glyph);
     button.addEventListener('click', () => selectTile(tile.id));
     ui.board.appendChild(button);
   });
+  ui.board.style.transform = shape.tutorial
+    ? (tutorialClearedTop ? 'translateY(26px)' : 'translate(8px, 34px)')
+    : 'translateY(' + Math.min(54, Math.max(36, rect.height * .076)) + 'px)';
 }
 
 function updateScore(points) {
@@ -251,6 +320,15 @@ function showCombo() {
   ui.combo.classList.remove('show');
   void ui.combo.offsetWidth;
   ui.combo.classList.add('show');
+}
+
+function setTutorialInstruction(lines) {
+  ui.instructionText.replaceChildren();
+  lines.forEach((line, index) => {
+    const element = document.createElement(lines.length === 1 || index === 1 ? 'strong' : 'span');
+    element.textContent = line;
+    ui.instructionText.appendChild(element);
+  });
 }
 
 function isPairAvailable() {
@@ -308,8 +386,17 @@ function matchPair(first, second) {
   state.matches += 1;
   first.removed = true;
   second.removed = true;
-  const points = 20 + Math.max(0, state.combo - 1) * 5;
+  const tutorialScores = [7, 158, 0];
+  const points = state.level === 1
+    ? tutorialScores[Math.min(state.matches - 1, tutorialScores.length - 1)]
+    : 24 + Math.max(0, state.combo - 1) * 5;
   updateScore(points);
+  if (state.level === 1) {
+    if (state.matches === 1) setTutorialInstruction(['To unlock blocked tiles,', 'match the ones along the sides!']);
+    else if (state.matches === 2) setTutorialInstruction(['Match Identical Tiles!']);
+    ui.game.classList.toggle('tutorial-hand-visible', state.matches < 2);
+    ui.game.classList.toggle('tutorial-hand-second', state.matches === 1);
+  }
   audio.playMatch(state.combo);
   vibrate(state.combo >= 3 ? [16, 25, 20] : 14);
   if (state.combo >= 3) showCombo();
@@ -319,12 +406,19 @@ function matchPair(first, second) {
   if (secondElement) secondElement.classList.add('is-clearing');
   updateHUD();
   window.setTimeout(() => {
-    state.locked = false;
     renderBoard();
     if (state.tiles.every((tile) => tile.removed)) {
-      completeLevel();
-    } else if (!isPairAvailable()) {
-      showToast('No open pair. Try Shuffle!');
+      window.setTimeout(completeLevel, state.level === 1 ? 820 : 0);
+    } else if (state.level === 1 && state.matches === 1) {
+      window.setTimeout(() => {
+        updateScore(233);
+        setTutorialInstruction(['Match Identical Tiles!']);
+        ui.game.classList.remove('tutorial-hand-visible', 'tutorial-hand-second');
+        state.locked = false;
+      }, 600);
+    } else {
+      state.locked = false;
+      if (!isPairAvailable()) showToast('No open pair. Try Shuffle!');
     }
   }, 280);
 }
@@ -332,6 +426,7 @@ function matchPair(first, second) {
 function completeLevel() {
   audio.playVictory();
   const completed = state.level;
+  updateScore(completed === 1 ? 322 : 255);
   state.coins += 10;
   state.level += 1;
   if (state.level % 3 === 1) {
@@ -343,9 +438,12 @@ function completeLevel() {
   ui.resultKicker.textContent = 'LEVEL ' + completed + ' COMPLETE';
   ui.resultTitle.textContent = 'Well Done';
   ui.resultScore.textContent = String(state.score);
-  ui.resultProgress.textContent = 'Level ' + state.level + ' unlocked';
+  ui.resultProgress.textContent = 'Finish Level 5';
   ui.resultCoins.textContent = '+10';
-  ui.resultPrimary.textContent = 'Next level';
+  ui.result.querySelectorAll('.reward-track i').forEach((segment, index) => {
+    segment.classList.toggle('is-filled', index < Math.min(completed, 5));
+  });
+  ui.resultPrimary.textContent = 'Level ' + state.level;
   ui.resultPrimary.onclick = () => {
     closeModal();
     startLevel(state.level);
@@ -439,8 +537,11 @@ function startLevel(level) {
   state.tiles = result.tiles;
   ui.home.hidden = true;
   ui.game.hidden = false;
+  ui.game.classList.toggle('is-tutorial', Boolean(result.shape.tutorial));
+  ui.game.classList.toggle('tutorial-hand-visible', Boolean(result.shape.tutorial));
+  ui.game.classList.remove('tutorial-hand-second');
   ui.instruction.hidden = state.level !== 1;
-  ui.instructionText.textContent = 'Match upper tiles to unlock the lower ones!';
+  setTutorialInstruction(['Match upper tiles to', 'unlock the lower ones!']);
   ui.combo.classList.remove('show');
   updateHUD();
   saveState();
@@ -457,11 +558,13 @@ function showHome() {
 function showModal(id) {
   [ui.settings, ui.help, ui.result].forEach((modal) => { modal.hidden = modal.id !== id; });
   ui.modalLayer.classList.add('open');
+  ui.modalLayer.classList.toggle('result-open', id === 'resultModal');
   ui.modalLayer.setAttribute('aria-hidden', 'false');
 }
 
 function closeModal() {
   ui.modalLayer.classList.remove('open');
+  ui.modalLayer.classList.remove('result-open');
   ui.modalLayer.setAttribute('aria-hidden', 'true');
   [ui.settings, ui.help, ui.result].forEach((modal) => { modal.hidden = true; });
 }
@@ -502,7 +605,10 @@ function bindEvents() {
   document.getElementById('settingsButton').addEventListener('click', () => { audio.playTap(); showModal('settingsModal'); });
   document.getElementById('shuffleButton').addEventListener('click', () => shuffleBoard(true));
   document.getElementById('hintButton').addEventListener('click', showHint);
-  document.getElementById('skipInstruction').addEventListener('click', () => { ui.instruction.hidden = true; });
+  document.getElementById('skipInstruction').addEventListener('click', () => {
+    ui.instruction.hidden = true;
+    ui.game.classList.remove('tutorial-hand-visible');
+  });
   document.getElementById('restartButton').addEventListener('click', () => { closeModal(); startLevel(state.level); });
   document.getElementById('howToButton').addEventListener('click', () => showModal('helpModal'));
   ui.musicToggle.addEventListener('click', () => toggleAudio(ui.musicToggle, true));

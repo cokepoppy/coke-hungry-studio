@@ -19,7 +19,9 @@ Open http://localhost:4173/double-tile/ in mobile Chrome. The page is designed t
 - Hint points to an available pair. Shuffle creates new pairs and guarantees an exposed match.
 - Pair clears use a short lift, flash, and burst animation with score, combo, vibration, and original synthesized audio feedback.
 
-The store listing confirms pair matching, level progression, and Hint/Shuffle boosters; the tutorial footage demonstrates that upper tiles unlock lower ones. Exact level data and special-tile logic are not published. This slice models the demonstrated layer rule with original representative layouts; it does not claim to reproduce the hundreds of original levels exactly.
+The store listing confirms pair matching, level progression, and Hint/Shuffle boosters; the tutorial footage demonstrates that upper tiles unlock lower ones. The first pass compared the home screen, three-pair tutorial, result screen, and Level 2 stack against sampled video frames. The first tutorial's stable score steps and instruction sequence, home/victory hierarchy, and Level 2 board footprint have been adjusted to the observed footage. Exact later level data and special-tile logic are not published.
+
+**Fidelity status: Not passed for the requested 80–90% target.** The first-level flow and key screen layouts now track sampled footage more closely. Holiday tile faces are original SVG approximations; later level data, exact tile positions, and source-matched audio remain incomplete.
 
 ## Research
 
