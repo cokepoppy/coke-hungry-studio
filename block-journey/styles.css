@@ -387,12 +387,6 @@ button {
   transform: translateZ(0);
 }
 
-.board-frame.glow {
-  box-shadow:
-    0 0 28px rgba(98, 207, 238, .38),
-    inset 0 0 0 2px rgba(206, 248, 255, .9);
-}
-
 .board-frame.shake {
   animation: board-shake .23s ease;
 }
@@ -466,22 +460,32 @@ button {
 .board-feedback.is-combo::before {
   position: absolute;
   z-index: 0;
-  inset: 36% -2% 36%;
-  background: linear-gradient(90deg, transparent, rgba(69, 199, 233, .7) 12%, rgba(69, 199, 233, .7) 88%, transparent);
+  top: var(--feedback-y, 50%);
+  left: -2%;
+  right: -2%;
+  height: var(--feedback-band-height, 13%);
+  background: linear-gradient(90deg, transparent, rgba(68, 158, 235, .79) 8%, rgba(88, 174, 241, .83) 50%, rgba(68, 158, 235, .79) 92%, transparent);
   content: "";
+  transform: translateY(-50%);
 }
 
 .board-feedback.is-combo .feedback-main,
 .board-feedback.is-combo .feedback-sub {
-  position: relative;
+  position: absolute;
+  top: var(--feedback-y, 50%);
+  left: 50%;
   z-index: 1;
+  transform: translate(-50%, -50%);
 }
 
 .board-feedback.is-combo .feedback-main {
   color: #48d7ed;
+  font-size: clamp(32px, 11vw, 46px);
   -webkit-text-stroke-color: #fff;
-  text-shadow: 0 2px 0 #279db5, 0 2px 4px rgba(25, 71, 91, .24);
+  text-shadow: 0 2px 0 #279db5, 0 3px 5px rgba(25, 71, 91, .34);
 }
+
+.board-feedback.is-combo .feedback-sub { display: none; }
 
 .feedback-sub {
   margin: 0 0 -2px;
@@ -627,32 +631,6 @@ button {
   height: 100%;
   overflow: hidden;
   pointer-events: none;
-}
-
-.effect-text-layer {
-  position: fixed;
-  z-index: 13;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.score-float {
-  position: absolute;
-  color: #ffe379;
-  font-size: clamp(19px, 6vw, 27px);
-  font-weight: 1000;
-  letter-spacing: -.035em;
-  text-shadow: 0 1px 0 #fff7e4, 0 3px 7px rgba(83, 59, 31, .2);
-  animation: score-float-up .85s cubic-bezier(.2, .75, .25, 1) forwards;
-  white-space: nowrap;
-}
-
-@keyframes score-float-up {
-  0% { opacity: 0; transform: translate(-50%, 9px) scale(.76); }
-  20% { opacity: 1; transform: translate(-50%, 0) scale(1.08); }
-  75% { opacity: 1; transform: translate(-50%, -28px) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -47px) scale(.96); }
 }
 
 .toast {

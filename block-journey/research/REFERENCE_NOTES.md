@@ -22,6 +22,13 @@ Fidelity status: **Not passed**. Classic has a source-matched visual revision; J
 
 - The recording contains game sounds mixed with music and possible edit audio. A WAV activity audit identifies candidate sound events but cannot separate placement, clear, combo, and music stems reliably. Current procedural Web Audio is original placeholder audio and is not a recreation of the original composition or exact samples.
 
+## Classic clear and combo frame pass — 2026-12-01
+
+- The 30 fps audit around 9.70–9.90 s shows two cleared rows and two cleared columns filling together with broad blue bands. By 9.90 s, pale square particles appear over the intersections as the cleared cells fade. The Classic effect now fills each affected row and column with a blue gradient band and pale center glint instead of sweeping a narrow beam diagonally across the board; the short-lived board-frame glow was removed because it is not visible in these frames.
+- Combo banners at 140 s, 440 s, and 560 s align to the cleared row: respectively a middle row, two lower-middle rows, and the bottom row. The banner band and label now use the center of the cleared rows, scaled for multiple rows. The 140 s and 440 s frames show “Combo” while 560 s shows “Combo 2”; the local count remains based on the implemented streak state.
+- The 36 s and 42 s screenshots show one `+60 Great!` and one `+120 Great!` message per clear. The recreation previously rendered both a floating score and the same score inside its feedback text; the duplicate floating score was removed. Combo clears show the combo label without an additional duplicate point string.
+- These are observations from a third-party screen recording of Classic. The official Google Play listing confirms Classic and Journey modes, row/column clears, and illustrated Journey levels, but does not specify the exact Journey rules or art. Journey remains an unverified four-level placeholder mode.
+
 ## Implementation decisions and limits
 
 - Classic follows the first-party row/column rules and sampled 8×8 board. Placement adds the number of cells in the piece; line-clear awards use the observed +60 and +120 examples. The exact score schedule and piece-generation sequence have not been recovered from the source.

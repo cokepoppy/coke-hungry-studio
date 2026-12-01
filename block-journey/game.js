@@ -59,7 +59,6 @@ const boardContext = boardCanvas.getContext('2d');
 const boardFrame = document.getElementById('boardFrame');
 const effectCanvas = document.getElementById('effectCanvas');
 const effectContext = effectCanvas.getContext('2d');
-const effectTextLayer = document.getElementById('effectTextLayer');
 const dragPiece = document.getElementById('dragPiece');
 const traySlots = Array.from(document.querySelectorAll('.piece-slot'));
 const audio = new GameAudio();
@@ -279,24 +278,43 @@ function drawBoard(now) {
   boardContext.strokeRect(.75, .75, rect.width - 1.5, rect.height - 1.5);
 
   if (state.clearing && clearingProgress < .76) {
-    const glow = Math.sin(clearingProgress * Math.PI / .76) * .24;
-    boardContext.save();
-    boardContext.fillStyle = 'rgba(98, 207, 238, ' + Math.max(0, glow * .38) + ')';
-    state.clearing.rows.forEach((row) => boardContext.fillRect(0, row * cell, rect.width, cell));
-    state.clearing.cols.forEach((col) => boardContext.fillRect(col * cell, 0, cell, rect.height));
-
-    const beamProgress = clamp(clearingProgress / .76, 0, 1);
-    const beamX = (rect.width + cell) * beamProgress - cell / 2;
-    const beamY = (rect.height + cell) * beamProgress - cell / 2;
-    boardContext.shadowColor = 'rgba(160, 238, 255, .95)';
-    boardContext.shadowBlur = Math.max(6, cell * .3);
-    boardContext.fillStyle = 'rgba(244, 253, 255, ' + (1 - beamProgress * .35) + ')';
-    state.clearing.rows.forEach((row) => boardContext.fillRect(beamX - 2, row * cell, 4, cell));
-    state.clearing.cols.forEach((col) => boardContext.fillRect(col * cell, beamY - 2, cell, 4));
-    boardContext.restore();
+    drawJourneyClearBands(boardContext, state.clearing, clearingProgress, rect.width, rect.height, cell);
   }
 
   drawPlacementPreview();
+}
+
+function drawJourneyClearBands(ctx, clearing, progress, width, height, cell) {
+  const phase = clamp(progress / .76, 0, 1);
+  const pulse = Math.sin(Math.PI * phase);
+  const opacity = .84 * pulse;
+  ctx.save();
+  ctx.globalCompositeOperation = 'source-over';
+  clearing.rows.forEach((row) => {
+    const top = row * cell;
+    const band = ctx.createLinearGradient(0, top, 0, top + cell);
+    band.addColorStop(0, 'rgba(135, 206, 255, ' + opacity + ')');
+    band.addColorStop(.16, 'rgba(88, 166, 242, ' + opacity + ')');
+    band.addColorStop(.84, 'rgba(76, 151, 234, ' + opacity + ')');
+    band.addColorStop(1, 'rgba(116, 194, 255, ' + opacity + ')');
+    ctx.fillStyle = band;
+    ctx.fillRect(0, top, width, cell);
+    ctx.fillStyle = 'rgba(230, 249, 255, ' + (pulse * .46) + ')';
+    ctx.fillRect(0, top + cell * .47, width, Math.max(1, cell * .055));
+  });
+  clearing.cols.forEach((col) => {
+    const left = col * cell;
+    const band = ctx.createLinearGradient(left, 0, left + cell, 0);
+    band.addColorStop(0, 'rgba(116, 194, 255, ' + opacity + ')');
+    band.addColorStop(.16, 'rgba(76, 151, 234, ' + opacity + ')');
+    band.addColorStop(.84, 'rgba(88, 166, 242, ' + opacity + ')');
+    band.addColorStop(1, 'rgba(135, 206, 255, ' + opacity + ')');
+    ctx.fillStyle = band;
+    ctx.fillRect(left, 0, cell, height);
+    ctx.fillStyle = 'rgba(230, 249, 255, ' + (pulse * .46) + ')';
+    ctx.fillRect(left + cell * .47, 0, Math.max(1, cell * .055), height);
+  });
+  ctx.restore();
 }
 
 function drawPlacementPreview() {
@@ -513,9 +531,6 @@ function finishPiece(slotIndex, row, col) {
       collected: collected
     };
     spawnClearParticles(clearCells);
-    floatScore(bonus);
-    boardFrame.classList.add('glow');
-    window.setTimeout(() => boardFrame.classList.remove('glow'), 310);
     if (lineCount >= 2) shakeBoard();
     audio.playClear(lineCount, state.combo);
     if (state.combo >= 2) window.setTimeout(() => audio.playCombo(state.combo), 130);
@@ -550,7 +565,8 @@ function completeClear() {
     renderJourneyTargets();
   }
   const label = completed.streak >= 2 ? 'Combo ' + completed.streak : 'Great!';
-  showFeedback(label, '+' + completed.bonus, completed.lines >= 2);
+  const points = completed.streak >= 2 ? '' : '+' + completed.bonus;
+  showFeedback(label, points, completed.lines >= 2, completed.rows);
   vibrate(completed.lines >= 2 ? [13, 24, 20] : 16);
   state.locked = false;
   drawBoard(performance.now());
@@ -708,10 +724,18 @@ function vibrate(pattern) {
   } catch (error) {}
 }
 
-function showFeedback(main, sub, multiLineClear) {
+function showFeedback(main, sub, multiLineClear, clearedRows) {
   ui.feedback.replaceChildren();
   ui.feedback.classList.toggle('is-combo', /^combo/i.test(main));
   ui.feedback.classList.toggle('is-multi', Boolean(multiLineClear));
+  if (clearedRows && clearedRows.length) {
+    const rowCenter = clearedRows.reduce((sum, row) => sum + row + .5, 0) / clearedRows.length;
+    ui.feedback.style.setProperty('--feedback-y', (rowCenter / SIZE * 100) + '%');
+    ui.feedback.style.setProperty('--feedback-band-height', (clearedRows.length / SIZE * 100) + '%');
+  } else {
+    ui.feedback.style.removeProperty('--feedback-y');
+    ui.feedback.style.removeProperty('--feedback-band-height');
+  }
   const mainText = document.createElement('span');
   mainText.className = 'feedback-main';
   mainText.textContent = main;
@@ -740,17 +764,6 @@ function shakeBoard() {
   boardFrame.classList.add('shake');
 }
 
-function floatScore(points) {
-  const rect = boardCanvas.getBoundingClientRect();
-  const item = document.createElement('span');
-  item.className = 'score-float';
-  item.textContent = '+' + points;
-  item.style.left = rect.left + rect.width * .72 + 'px';
-  item.style.top = rect.top + rect.height * .55 + 'px';
-  effectTextLayer.appendChild(item);
-  window.setTimeout(() => item.remove(), 950);
-}
-
 function spawnClearParticles(cells) {
   if (!state.boardRect) return;
   const rect = state.boardRect;
@@ -759,8 +772,7 @@ function spawnClearParticles(cells) {
     const parts = key.split(',');
     const row = Number(parts[0]);
     const col = Number(parts[1]);
-    const value = state.board[row][col];
-    const color = value ? PALETTE[value.color].light : '#fff';
+    const color = '#d7f2ff';
     const originX = rect.left + (col + .5) * cell;
     const originY = rect.top + (row + .5) * cell;
     for (let i = 0; i < 2; i += 1) {
