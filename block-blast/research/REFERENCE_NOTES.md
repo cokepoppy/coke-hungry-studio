@@ -34,7 +34,7 @@ Temporary source copies were used for frame review and are not tracked by Git.
 
 The clip contains a mixed 44.1 kHz stereo track. Strong RMS windows near 26.71 s, 27.25 s, 28.08 s, 30.24–30.36 s, and 31.07–31.16 s overlap the reviewed action windows, but the promo mix does not isolate game effects from music and edit sound design. The observed loudness alone cannot identify which cue belongs to placement, line clear, or combo.
 
-The web version therefore schedules original short Web Audio cues at the observed action points and provides a quiet original ambient loop. The procedural sounds match the broad bright/chiming character and short event timing without reusing the captured recording. A clean in-game audio source has not yet been found.
+The web version therefore schedules original short Web Audio cues at the observed action points and provides a quiet original ambient loop. A 44.1 kHz FFT view of the 5–19 s mixed track shows persistent tonal bands near 233, 311, 350, 392, 466, 523, 622, 698, 784, and 932 Hz alongside repeated broadband transients. These bands ground the current loop's D-sharp/F/G/B-flat/C-area pitch palette and light bass accents, but overlapping effects mean this is not a reliable note-by-note transcription. The procedural sounds remain an approximation, and a clean in-game audio source has not yet been found.
 
 ## Fidelity pass — 2026-12-01
 
