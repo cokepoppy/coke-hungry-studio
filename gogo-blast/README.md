@@ -14,14 +14,18 @@ Open http://localhost:4173/gogo-blast/ in mobile Chrome. The page is designed to
 
 ## Gameplay slice
 
-- Tap an arrow. Its whole path slides in the direction of its arrowhead and clears if no other path occupies the cells it must cross.
+- Tap an arrow. The arrowhead's outgoing ray must be clear; then its full polyline slides offscreen. A blocked ray shakes the path and reports the blocker.
 - Blocked arrows shake and explain that another arrow must be cleared first. Find a safe removal sequence until every path exits.
-- Three hand-authored early layouts use multi-segment arrows; later levels rotate those patterns. Hint highlights an arrow with a clear exit, Reset restarts the current level, and Color cycles the palette.
+- Level 1 recreates the three-arrow tutorial. Level 2 recreates the five-arrow outline puzzle. Later layouts are representative hand-authored patterns, not original level data. Hint highlights a clear exit, Reset restarts the current level, and Color cycles the palette.
 - Board progress, level, coins, hint count, palette, and audio settings persist locally. The screen uses a light dotted grid, colored path strokes, exit motion, combos, vibration, and original synthesized audio.
 
 The official Google Play listing calls GOGO! Blast an arrow puzzle and describes directional movement and blocked paths. The listing attributes the game to Nebula Studio, with HURELAX support, rather than HungryStudio. It is included under the user's repository game list; this branch does not assert a HungryStudio publisher relationship.
 
-The line-slide collision rule follows the listing and the third-party gameplay demonstration. Exact original puzzle data and progression logic are not published; the included levels are representative approximations, not a recreation of thousands of levels.
+The available first-party listing and third-party gameplay demonstration informed the movement rule. Exact original puzzle data and progression logic are not published; most included layouts are representative approximations.
+
+## Fidelity status
+
+The 290×640 gameplay frames for Level 1, its 33% / 67% / 100% progress sequence, Combo 2 / Combo 3 feedback, and the first victory screen were compared manually with the sampled video. Level 2 now has five arrows; clearing the upward arrow reproduces the observed 20% increment. These sampled frames are close visual matches. This branch does **not** claim 80–90% fidelity across the whole game: later original levels, the home screen, hint and collision behavior, and the source music/effects have not been verified to that standard. Music and effects remain procedural approximations.
 
 ## Research
 

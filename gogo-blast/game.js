@@ -11,7 +11,7 @@ const DIRECTIONS = {
   left: { row: 0, col: -1, glyph: '←' }
 };
 const COLOR_SETS = [
-  ['#4c91d6', '#f05e69', '#f5a13b', '#45bf91'],
+  ['#171a45', '#ed6177', '#f0a33b', '#f2c443'],
   ['#6a8ce0', '#f47c6c', '#e6b33b', '#48b49e'],
   ['#418ccc', '#e36383', '#e99e43', '#62bc79']
 ];
@@ -19,18 +19,16 @@ const COLOR_SETS = [
 function arrow(id, color, dir, cells) { return { id, color, dir, cells, cleared: false }; }
 const TEMPLATES = [
   [
-    arrow('a', 0, 'left', [[2, 4], [2, 3], [2, 2]]),
-    arrow('b', 1, 'right', [[5, 6], [5, 7], [5, 8]]),
-    arrow('c', 2, 'down', [[7, 2], [8, 2], [9, 2]]),
-    arrow('d', 3, 'up', [[5, 9], [4, 9], [3, 9]])
+    arrow('a', 1, 'up', [[9.25, 3.4], [8.25, 3.4], [7.25, 3.4], [6.25, 3.4], [5.25, 3.4], [4.25, 3.4], [3.25, 3.4], [2.9, 3.4]]),
+    arrow('b', 2, 'down', [[2.6, 6], [3.6, 6], [4.6, 6], [5.6, 6], [6.6, 6], [7.6, 6], [8.6, 6], [8.9, 6]]),
+    arrow('c', 3, 'up', [[9.25, 8.5], [8.25, 8.5], [7.25, 8.5], [6.25, 8.5], [5.25, 8.5], [4.25, 8.5], [3.25, 8.5], [2.9, 8.5]])
   ],
   [
-    arrow('a', 3, 'up', [[4, 2], [3, 2], [2, 2]]),
-    arrow('b', 0, 'left', [[4, 5], [4, 4], [4, 3]]),
-    arrow('c', 2, 'down', [[5, 7], [6, 7], [7, 7]]),
-    arrow('d', 1, 'right', [[7, 4], [7, 5], [7, 6]]),
-    arrow('e', 0, 'left', [[9, 3], [9, 2]]),
-    arrow('f', 2, 'right', [[1, 8], [1, 9]])
+    arrow('a', 1, 'left', [[11.5, 9.5], [11.5, 2.5], [2.5, 2.5], [2.5, 5.5], [3.5, 5.5], [3.5, 4.5], [3.5, 4]]),
+    arrow('b', 2, 'up', [[10.5, 8.5], [10.5, 5.5], [8.5, 5.5], [8.5, 4.5], [6.5, 4.5], [5.5, 4.5]]),
+    arrow('c', 2, 'up', [[9.5, 9.5], [9.5, 6.5], [2.5, 6.5]]),
+    arrow('d', 0, 'left', [[2.5, 7.5], [2.5, 9.5], [7.5, 9.5], [7.5, 8.5], [4.5, 8.5], [4.5, 8]]),
+    arrow('e', 2, 'left', [[6.5, 7.5], [6.5, 9.5], [8.5, 9.5], [8.5, 8]])
   ],
   [
     arrow('a', 0, 'up', [[5, 1], [4, 1], [3, 1], [2, 1]]),
@@ -63,9 +61,6 @@ const ui = {
   settings: document.getElementById('settingsModal'),
   help: document.getElementById('helpModal'),
   result: document.getElementById('resultModal'),
-  resultKicker: document.getElementById('resultKicker'),
-  resultScore: document.getElementById('resultScore'),
-  resultMeterFill: document.getElementById('resultMeterFill'),
   nextButton: document.getElementById('nextButton'),
   resultHome: document.getElementById('resultHome'),
   musicToggle: document.getElementById('musicToggle'),
@@ -163,33 +158,30 @@ function canExit(entry) {
   const direction = DIRECTIONS[entry.dir];
   const filled = occupancy(entry.id);
   for (let step = 1; step <= GRID + 2; step += 1) {
-    for (const [row, col] of entry.cells) {
-      const nextRow = row + direction.row * step;
-      const nextCol = col + direction.col * step;
-      if (nextRow < 0 || nextRow >= GRID || nextCol < 0 || nextCol >= GRID) continue;
-      const blocker = filled.get(nextRow + ',' + nextCol);
-      if (blocker) return { clear: false, blocker };
-    }
+    const [row, col] = entry.cells[entry.cells.length - 1];
+    const nextRow = row + direction.row * step;
+    const nextCol = col + direction.col * step;
+    if (nextRow < 0 || nextRow >= GRID || nextCol < 0 || nextCol >= GRID) continue;
+    const blocker = filled.get(nextRow + ',' + nextCol);
+    if (blocker) return { clear: false, blocker };
   }
   return { clear: true, blocker: null };
 }
 
 function updateHUD() {
   ui.level.textContent = String(state.level);
-  const remaining = activeArrows();
   const percent = state.total ? Math.round((state.cleared / state.total) * 100) : 0;
   ui.progressFill.style.width = percent + '%';
   ui.progressValue.textContent = percent + '%';
   ui.hintCount.textContent = String(state.hints);
   document.getElementById('hintButton').disabled = state.hints <= 0;
   ui.arrowMeter.replaceChildren();
-  remaining.slice(0, 3).forEach((entry) => {
+  [0, 1, 2].forEach((color) => {
     const glyph = document.createElement('span');
-    glyph.textContent = DIRECTIONS[entry.dir].glyph;
-    glyph.style.setProperty('--arrow', COLOR_SETS[state.palette][entry.color]);
+    glyph.textContent = '↑';
+    glyph.style.setProperty('--arrow', ['#f35f70', '#f69a36', '#ffc32e'][color]);
     ui.arrowMeter.appendChild(glyph);
   });
-  if (!remaining.length) ui.arrowMeter.textContent = '✓';
 }
 
 function svgElement(name, attributes) {
@@ -202,10 +194,29 @@ function renderBoard() {
   ui.board.replaceChildren();
   ui.board.setAttribute('viewBox', '0 0 ' + (GRID * CELL + ORIGIN * 2) + ' ' + (GRID * CELL + ORIGIN * 2));
   ui.board.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  const boardScale = state.level === 2 ? 0.78 : 1;
+  const center = (GRID * CELL + ORIGIN * 2) / 2;
   const dots = svgElement('g', { fill: '#d8e3f1', opacity: '.85', 'aria-hidden': 'true' });
-  for (let row = 0; row < GRID; row += 1) {
-    for (let col = 0; col < GRID; col += 1) {
-      dots.appendChild(svgElement('circle', { cx: ORIGIN + col * CELL, cy: ORIGIN + row * CELL, r: 1.35 }));
+  const allCells = activeArrows().flatMap((entry) => entry.cells);
+  const minRow = state.level === 1 ? 3 : (allCells.length ? Math.max(0, Math.floor(Math.min(...allCells.map(([row]) => row)))) : GRID);
+  const maxRow = state.level === 1 ? 9 : (allCells.length ? Math.min(GRID - 1, Math.ceil(Math.max(...allCells.map(([row]) => row)))) : -1);
+  const minCol = state.level === 1 ? 4 : (allCells.length ? Math.max(0, Math.floor(Math.min(...allCells.map(([, col]) => col)))) : GRID);
+  const maxCol = state.level === 1 ? 7 : (allCells.length ? Math.min(GRID - 1, Math.ceil(Math.max(...allCells.map(([, col]) => col)))) : -1);
+  if (state.total > 0 && state.cleared >= state.total) {
+    for (let row = 0; row < 6; row += 1) {
+      for (let col = 0; col < 5; col += 1) {
+        const cx = center + (col - 2) * 62;
+        const cy = center + (row - 2.5) * 62;
+        dots.appendChild(svgElement('circle', { cx, cy, r: 6 }));
+      }
+    }
+  } else {
+    for (let row = minRow; row <= maxRow; row += 1) {
+      for (let col = minCol; col <= maxCol; col += 1) {
+        const cx = center + (ORIGIN + col * CELL - center) * boardScale;
+        const cy = center + (ORIGIN + row * CELL - center) * boardScale;
+        dots.appendChild(svgElement('circle', { cx, cy, r: 1.35 * boardScale }));
+      }
     }
   }
   ui.board.appendChild(dots);
@@ -213,11 +224,15 @@ function renderBoard() {
   activeArrows().forEach((entry) => {
     const group = svgElement('g', { class: 'arrow-group', 'data-arrow-id': entry.id, role: 'button', tabindex: '0', 'aria-label': colorName(entry.color) + ' arrow pointing ' + entry.dir });
     if (entry.leaving) group.classList.add('leaving');
-    const points = entry.cells.map(([row, col]) => [ORIGIN + col * CELL, ORIGIN + row * CELL]);
+    const points = entry.cells.map(([row, col]) => [
+      center + (ORIGIN + col * CELL - center) * boardScale,
+      center + (ORIGIN + row * CELL - center) * boardScale
+    ]);
     const d = points.map(([x, y], index) => (index ? 'L' : 'M') + x + ' ' + y).join(' ');
-    const visiblePath = svgElement('path', { class: 'arrow-path', d, stroke: colorSet[entry.color] });
+    const sourceColor = state.level <= 2 ? '#171a45' : colorSet[entry.color];
+    const visiblePath = svgElement('path', { class: 'arrow-path', d, stroke: sourceColor });
     const hitPath = svgElement('path', { d, fill: 'none', stroke: 'transparent', 'stroke-width': 13, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: 'arrow-hit' });
-    const head = drawArrowHead(points[points.length - 1], entry.dir, colorSet[entry.color]);
+    const head = drawArrowHead(points[points.length - 1], entry.dir, sourceColor);
     group.appendChild(visiblePath);
     group.appendChild(hitPath);
     group.appendChild(head);
@@ -234,13 +249,14 @@ function colorName(index) { return ['blue', 'coral', 'amber', 'green'][index] ||
 
 function drawArrowHead([x, y], directionName, fill) {
   const direction = DIRECTIONS[directionName];
-  const size = 7.2;
-  const tipX = x + direction.col * 7.2;
-  const tipY = y + direction.row * 7.2;
+  const size = state.level <= 2 ? 12.5 : 7.2;
+  const tipX = x + direction.col * size;
+  const tipY = y + direction.row * size;
   const backX = x - direction.col * size * .65;
   const backY = y - direction.row * size * .65;
-  const sideX = -direction.row * size * .62;
-  const sideY = direction.col * size * .62;
+  const wing = state.level <= 2 ? 10.5 : size * .62;
+  const sideX = -direction.row * wing;
+  const sideY = direction.col * wing;
   const points = `${tipX},${tipY} ${backX + sideX},${backY + sideY} ${backX - sideX},${backY - sideY}`;
   return svgElement('polygon', { class: 'arrow-head', points, fill });
 }
@@ -253,7 +269,12 @@ function showToast(message) {
 }
 
 function showCombo() {
-  ui.combo.textContent = 'Combo ' + state.combo;
+  const word = document.createElement('span');
+  word.textContent = 'Combo';
+  const number = document.createElement('b');
+  number.className = 'combo-number';
+  number.textContent = String(state.combo);
+  ui.combo.replaceChildren(word, document.createTextNode(' '), number);
   ui.combo.classList.remove('show');
   void ui.combo.offsetWidth;
   ui.combo.classList.add('show');
@@ -280,10 +301,14 @@ function tapArrow(id) {
   entry.leaving = true;
   state.busy = true;
   const vector = DIRECTIONS[entry.dir];
-  const dx = vector.col * CELL * (GRID + 3);
-  const dy = vector.row * CELL * (GRID + 3);
+  const exitScale = state.level === 2 ? 0.78 : 1;
+  const dx = vector.col * CELL * (GRID + 3) * exitScale;
+  const dy = vector.row * CELL * (GRID + 3) * exitScale;
   const group = ui.board.querySelector('[data-arrow-id="' + id + '"]');
   if (group) {
+    const leavingColor = COLOR_SETS[state.palette][entry.color];
+    group.querySelector('.arrow-path')?.setAttribute('stroke', leavingColor);
+    group.querySelector('.arrow-head')?.setAttribute('fill', leavingColor);
     group.setAttribute('transform', 'translate(' + dx + ' ' + dy + ')');
     group.classList.add('leaving');
   }
@@ -292,7 +317,7 @@ function tapArrow(id) {
   state.coins += 1;
   audio.playExit(state.combo);
   vibrate(state.combo >= 3 ? [10, 18, 16] : 9);
-  if (state.combo >= 3) showCombo();
+  if (state.combo >= 2) showCombo();
   updateHUD();
   saveState();
   window.setTimeout(() => {
@@ -300,7 +325,7 @@ function tapArrow(id) {
     entry.leaving = false;
     state.busy = false;
     renderBoard();
-    if (state.cleared >= state.total) completeLevel();
+    if (state.cleared >= state.total) window.setTimeout(completeLevel, 620);
   }, 340);
 }
 
@@ -308,14 +333,14 @@ function completeLevel() {
   const finished = state.level;
   state.completed = Math.max(state.completed, finished);
   state.level = finished + 1;
-  state.hints = Math.min(7, state.hints + 1);
   state.coins += 5;
   saveState();
   updateHome();
   audio.playVictory();
-  ui.resultKicker.textContent = 'LEVEL ' + finished + ' COMPLETE';
-  ui.resultScore.textContent = state.cleared + ' / ' + state.total;
-  ui.resultMeterFill.style.width = '100%';
+  ui.nextButton.querySelector('strong').textContent = 'Level ' + state.level;
+  ui.nextButton.querySelector('small').textContent = 'Normal';
+  ui.resultHome.textContent = 'Back';
+  updateHUD();
   ui.nextButton.onclick = () => { closeModal(); startLevel(state.level); };
   ui.resultHome.onclick = () => { closeModal(); showHome(); };
   showModal('resultModal');
@@ -347,6 +372,8 @@ function makePuzzle(level) {
 
 function startLevel(level) {
   state.level = Math.max(1, level);
+  ui.game.classList.toggle('level-one', state.level === 1);
+  ui.game.classList.toggle('level-two', state.level === 2);
   state.arrows = makePuzzle(state.level);
   state.total = state.arrows.length;
   state.cleared = 0;
@@ -369,11 +396,13 @@ function showHome() {
 function showModal(id) {
   [ui.settings, ui.help, ui.result].forEach((modal) => { modal.hidden = modal.id !== id; });
   ui.modalLayer.classList.add('open');
+  ui.modalLayer.classList.toggle('result-open', id === 'resultModal');
   ui.modalLayer.setAttribute('aria-hidden', 'false');
 }
 
 function closeModal() {
   ui.modalLayer.classList.remove('open');
+  ui.modalLayer.classList.remove('result-open');
   ui.modalLayer.setAttribute('aria-hidden', 'true');
   [ui.settings, ui.help, ui.result].forEach((modal) => { modal.hidden = true; });
 }
