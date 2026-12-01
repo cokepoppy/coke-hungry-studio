@@ -9,13 +9,9 @@ const JOURNEY_LEVELS = [
   { title: 'Aurora Peak', art: 'A bright view from the summit', goals: [{ token: 'leaf', icon: '❧', count: 3 }, { token: 'star', icon: '✦', count: 3 }, { token: 'heart', icon: '♥', count: 2 }], seeds: [[0, 2, 'star'], [0, 5, 'heart'], [3, 1, 'leaf'], [3, 6, 'star'], [6, 2, 'heart'], [7, 5, 'leaf'], [5, 4, 'star'], [6, 6, 'leaf']] }
 ];
 const PALETTE = [
-  { name: 'cyan', light: '#9cf0ff', main: '#43c9f2', dark: '#1491cb' },
-  { name: 'blue', light: '#9db9ff', main: '#6288f8', dark: '#345bd1' },
-  { name: 'green', light: '#a4f6a1', main: '#59d66f', dark: '#2ca951' },
-  { name: 'orange', light: '#ffd198', main: '#ffad4d', dark: '#e47723' },
-  { name: 'yellow', light: '#fff3a5', main: '#ffd953', dark: '#dfa52c' },
-  { name: 'red', light: '#ffaaa0', main: '#ff665f', dark: '#d33c3e' },
-  { name: 'purple', light: '#e4b1ff', main: '#b674ed', dark: '#8349c9' }
+  { name: 'red', light: '#efa0a2', main: '#e85b66', dark: '#a7454d' },
+  { name: 'blue', light: '#a3c8ed', main: '#498fdd', dark: '#30639e' },
+  { name: 'yellow', light: '#f8dfa0', main: '#f2bf58', dark: '#ad843c' }
 ];
 const TOKEN_ICONS = { heart: '♥', leaf: '❧', star: '✦' };
 
@@ -217,36 +213,18 @@ function drawCube(ctx, x, y, size, palette, alpha, scale, token) {
   const py = y + inset;
   const side = size - inset * 2;
   if (side < 1) return;
-  const radius = Math.max(1, side * 0.025);
   ctx.save();
   ctx.globalAlpha = opacity;
-  ctx.shadowColor = 'rgba(77, 58, 34, .18)';
-  ctx.shadowBlur = Math.max(1, side * .035);
-  ctx.shadowOffsetY = Math.max(1, side * .02);
-  pathRoundRect(ctx, px + 1, py + 1, side - 2, side - 2, radius);
   ctx.fillStyle = palette.main;
-  ctx.fill();
-  ctx.shadowColor = 'transparent';
-  ctx.shadowBlur = 0;
-  ctx.shadowOffsetY = 0;
-  ctx.lineWidth = Math.max(.7, side * .018);
-  ctx.strokeStyle = 'rgba(91, 72, 46, .19)';
-  ctx.stroke();
-  ctx.fillStyle = 'rgba(255,255,255,.16)';
-  ctx.fillRect(px + 2, py + 2, Math.max(1, side - 4), Math.max(1.5, side * .08));
-  ctx.fillStyle = 'rgba(64,48,26,.12)';
-  ctx.fillRect(px + 2, py + side - Math.max(3, side * .09), Math.max(1, side - 4), Math.max(1, side * .06));
+  ctx.fillRect(px, py, side, side);
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = 'rgba(76, 66, 57, .8)';
+  ctx.strokeRect(px + .5, py + .5, Math.max(0, side - 1), Math.max(0, side - 1));
   if (token) {
-    ctx.lineWidth = Math.max(1, side * .045);
-    ctx.strokeStyle = 'rgba(255, 248, 203, .92)';
-    pathRoundRect(ctx, px + 2, py + 2, side - 4, side - 4, Math.max(1, side * .07));
-    ctx.stroke();
     ctx.fillStyle = 'rgba(255, 250, 231, .96)';
     ctx.font = '900 ' + Math.max(10, side * .45) + 'px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.shadowColor = 'rgba(93, 63, 30, .25)';
-    ctx.shadowBlur = 2;
     ctx.fillText(TOKEN_ICONS[token] || '✦', px + side / 2, py + side / 2 + .5);
   }
   ctx.restore();
@@ -271,40 +249,50 @@ function drawBoard(now) {
   boardContext.clearRect(0, 0, rect.width, rect.height);
 
   const cell = state.cellSize;
-  const gap = Math.max(2, cell * .067);
   const clearingProgress = state.clearing ? clamp((now - state.clearing.start) / state.clearing.duration, 0, 1) : 0;
 
-  boardContext.fillStyle = '#d8ccb6';
+  boardContext.fillStyle = '#e6ddd2';
   boardContext.fillRect(0, 0, rect.width, rect.height);
   for (let row = 0; row < SIZE; row += 1) {
     for (let col = 0; col < SIZE; col += 1) {
-      const x = col * cell + gap / 2;
-      const y = row * cell + gap / 2;
-      const side = cell - gap;
+      const x = col * cell;
+      const y = row * cell;
       const clearing = isClearingCell(row, col);
       const scale = clearing ? 1 - clearingProgress * .35 : 1;
       const alpha = clearing ? 1 - clearingProgress * .88 : 1;
       const value = state.board[row][col];
 
       if (value) {
-        drawCube(boardContext, x, y, side, PALETTE[value.color], alpha, scale, value.token);
+        drawCube(boardContext, x, y, cell, PALETTE[value.color], alpha, scale, value.token);
       } else {
-        pathRoundRect(boardContext, x + .5, y + .5, side - 1, side - 1, Math.max(2, side * .13));
-        boardContext.fillStyle = '#e9dfcd';
-        boardContext.fill();
+        boardContext.fillStyle = '#e6ddd2';
+        boardContext.fillRect(x, y, cell, cell);
         boardContext.lineWidth = 1;
-        boardContext.strokeStyle = 'rgba(105, 85, 58, .14)';
-        boardContext.stroke();
+        boardContext.strokeStyle = 'rgba(112, 101, 89, .28)';
+        boardContext.strokeRect(x + .5, y + .5, cell - 1, cell - 1);
       }
     }
   }
 
+  boardContext.lineWidth = 1.5;
+  boardContext.strokeStyle = '#5c554b';
+  boardContext.strokeRect(.75, .75, rect.width - 1.5, rect.height - 1.5);
+
   if (state.clearing && clearingProgress < .76) {
     const glow = Math.sin(clearingProgress * Math.PI / .76) * .24;
     boardContext.save();
-    boardContext.fillStyle = 'rgba(255, 246, 201, ' + Math.max(0, glow) + ')';
+    boardContext.fillStyle = 'rgba(98, 207, 238, ' + Math.max(0, glow * .38) + ')';
     state.clearing.rows.forEach((row) => boardContext.fillRect(0, row * cell, rect.width, cell));
     state.clearing.cols.forEach((col) => boardContext.fillRect(col * cell, 0, cell, rect.height));
+
+    const beamProgress = clamp(clearingProgress / .76, 0, 1);
+    const beamX = (rect.width + cell) * beamProgress - cell / 2;
+    const beamY = (rect.height + cell) * beamProgress - cell / 2;
+    boardContext.shadowColor = 'rgba(160, 238, 255, .95)';
+    boardContext.shadowBlur = Math.max(6, cell * .3);
+    boardContext.fillStyle = 'rgba(244, 253, 255, ' + (1 - beamProgress * .35) + ')';
+    state.clearing.rows.forEach((row) => boardContext.fillRect(beamX - 2, row * cell, 4, cell));
+    state.clearing.cols.forEach((col) => boardContext.fillRect(col * cell, beamY - 2, cell, 4));
     boardContext.restore();
   }
 
@@ -319,7 +307,6 @@ function drawPlacementPreview() {
   const valid = canPlace(piece.shape, drag.hoverRow, drag.hoverCol);
   const lines = valid ? findLines(piece.shape, drag.hoverRow, drag.hoverCol) : { rows: [], cols: [] };
   const cell = state.cellSize;
-  const gap = Math.max(2, cell * .067);
   boardContext.save();
   if (valid) {
     boardContext.fillStyle = 'rgba(140, 232, 255, .14)';
@@ -330,13 +317,13 @@ function drawPlacementPreview() {
     const row = drag.hoverRow + position[0];
     const col = drag.hoverCol + position[1];
     if (row < 0 || row >= SIZE || col < 0 || col >= SIZE) return;
-    const x = col * cell + gap / 2;
-    const y = row * cell + gap / 2;
-    drawCube(boardContext, x, y, cell - gap, PALETTE[piece.color], valid ? .56 : .24, valid ? .94 : .9);
+    const x = col * cell;
+    const y = row * cell;
+    drawCube(boardContext, x, y, cell, PALETTE[piece.color], valid ? .78 : .24, valid ? .98 : .9);
     if (!valid) {
       boardContext.strokeStyle = 'rgba(255, 140, 125, .78)';
       boardContext.lineWidth = 1.5;
-      boardContext.strokeRect(x + 2, y + 2, cell - gap - 4, cell - gap - 4);
+      boardContext.strokeRect(x + 2, y + 2, cell - 4, cell - 4);
     }
   });
   boardContext.restore();
@@ -369,7 +356,7 @@ function buildMiniPiece(piece, slot) {
   const grid = document.createElement('span');
   grid.className = 'mini-piece';
   const cell = Math.floor(Math.min(
-    25,
+    19,
     (slot.clientWidth - 28) / piece.shape.cols,
     (slot.clientHeight - 22) / piece.shape.rows
   ));
@@ -377,8 +364,8 @@ function buildMiniPiece(piece, slot) {
   grid.style.setProperty('--piece-cell', pieceCell + 'px');
   grid.style.gridTemplateColumns = 'repeat(' + piece.shape.cols + ', var(--piece-cell))';
   grid.style.gridTemplateRows = 'repeat(' + piece.shape.rows + ', var(--piece-cell))';
-  grid.style.width = piece.shape.cols * pieceCell + (piece.shape.cols - 1) * 3 + 'px';
-  grid.style.height = piece.shape.rows * pieceCell + (piece.shape.rows - 1) * 3 + 'px';
+  grid.style.width = piece.shape.cols * pieceCell + 'px';
+  grid.style.height = piece.shape.rows * pieceCell + 'px';
   piece.shape.cells.forEach((position) => {
     const cube = document.createElement('span');
     cube.className = 'mini-cube';
@@ -468,12 +455,8 @@ function updateScore(delta) {
 }
 
 function updateComboDisplay() {
-  if (state.combo >= 2) {
-    ui.comboPill.hidden = false;
-    ui.comboValue.textContent = 'COMBO ' + state.combo;
-  } else {
-    ui.comboPill.hidden = true;
-  }
+  ui.comboPill.hidden = true;
+  ui.comboValue.textContent = 'COMBO ' + state.combo;
 }
 
 function finishPiece(slotIndex, row, col) {
@@ -502,7 +485,7 @@ function finishPiece(slotIndex, row, col) {
   if (lineCount > 0) {
     state.combo += 1;
     updateComboDisplay();
-    const bonus = lineCount * SIZE * 10 + Math.max(0, state.combo - 1) * 10;
+    const bonus = lineCount * 60 + Math.max(0, state.combo - 1) * 10;
     const clearCells = new Set();
     fullLines.rows.forEach((clearRow) => {
       for (let clearCol = 0; clearCol < SIZE; clearCol += 1) clearCells.add(clearRow + ',' + clearCol);
@@ -522,7 +505,7 @@ function finishPiece(slotIndex, row, col) {
       cells: clearCells,
       rows: fullLines.rows,
       cols: fullLines.cols,
-      duration: 250,
+      duration: 300,
       start: performance.now(),
       bonus: bonus,
       streak: state.combo,
@@ -566,11 +549,8 @@ function completeClear() {
     });
     renderJourneyTargets();
   }
-  if (completed.streak >= 2) {
-    showFeedback('COMBO ' + completed.streak, completed.lines >= 2 ? 'Good!' : '');
-  } else if (completed.lines >= 2) {
-    showFeedback('NICE CLEAR', 'Good!');
-  }
+  const label = completed.streak >= 2 ? 'Combo ' + completed.streak : 'Great!';
+  showFeedback(label, '+' + completed.bonus, completed.lines >= 2);
   vibrate(completed.lines >= 2 ? [13, 24, 20] : 16);
   state.locked = false;
   drawBoard(performance.now());
@@ -728,8 +708,10 @@ function vibrate(pattern) {
   } catch (error) {}
 }
 
-function showFeedback(main, sub) {
+function showFeedback(main, sub, multiLineClear) {
   ui.feedback.replaceChildren();
+  ui.feedback.classList.toggle('is-combo', /^combo/i.test(main));
+  ui.feedback.classList.toggle('is-multi', Boolean(multiLineClear));
   const mainText = document.createElement('span');
   mainText.className = 'feedback-main';
   mainText.textContent = main;

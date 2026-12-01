@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-    <meta name="theme-color" content="#f6efd9">
+    <meta name="theme-color" content="#fff7e1">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Block Journey — Block Puzzle</title>
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./styles.css?v=6">
   </head>
   <body>
     <section class="home-screen" id="homeScreen" aria-label="Block Journey home">
@@ -21,7 +21,7 @@
       <h1 class="home-title">JOURNEY</h1>
       <div class="home-stats"><span>🏆 <b id="homeBestScore">0</b></span><i></i><span>Journey · Level <b id="homeJourneyLevel">1</b></span></div>
       <div class="home-actions">
-        <button class="home-play journey-play" id="startJourneyButton" type="button"><span class="home-play-icon">✦</span><span><b>Journey</b><small>Collect glowing blocks</small></span><span class="home-play-arrow">›</span></button>
+        <button class="home-play journey-play" id="startJourneyButton" type="button"><span class="home-play-icon">✦</span><span><b>Journey</b><small>Illustrated puzzle levels</small></span><span class="home-play-arrow">›</span></button>
         <button class="home-play classic-play" id="startClassicButton" type="button"><span class="home-play-icon">▦</span><span><b>Classic</b><small>Endless block puzzle</small></span><span class="home-play-arrow">›</span></button>
       </div>
       <p class="home-caption">A little block puzzle, a long way to go</p>
@@ -32,12 +32,9 @@
 
       <header class="topbar">
         <div class="best-score" aria-label="Best score">
-          <svg class="crown-icon" viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M4 11.5 10 16l6-10 6 10 6-4.5-2.2 12.1H6.2L4 11.5Z" fill="currentColor"/>
-            <path d="M7 26h18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
-            <circle cx="4" cy="10" r="2.2" fill="currentColor"/>
-            <circle cx="16" cy="5" r="2.2" fill="currentColor"/>
-            <circle cx="28" cy="12" r="2.2" fill="currentColor"/>
+        <svg class="crown-icon" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M8 5h16v7a8 8 0 0 1-16 0V5Z" fill="currentColor"/>
+          <path d="M8 8H4v3a7 7 0 0 0 7 7M24 8h4v3a7 7 0 0 1-7 7M13 20h6v4h5v3H8v-3h5v-4Z" fill="currentColor"/>
           </svg>
           <span id="bestScore">0</span>
         </div>
@@ -45,7 +42,7 @@
         <button class="settings-button" id="settingsButton" type="button" aria-label="Open settings">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <path d="M13.3 3.7h5.4l.7 3.1c.8.3 1.5.7 2.2 1.3l3-.9 2.7 4.7-2.3 2.2c.1.8.1 1.7 0 2.5l2.3 2.2-2.7 4.7-3-.9c-.7.6-1.4 1-2.2 1.3l-.7 3.1h-5.4l-.7-3.1c-.8-.3-1.5-.7-2.2-1.3l-3 .9-2.7-4.7L7 16.6a10 10 0 0 1 0-2.5l-2.3-2.2 2.7-4.7 3 .9c.7-.6 1.4-1 2.2-1.3l.7-3.1Z" fill="currentColor"/>
-            <circle cx="16" cy="15.4" r="4.1" fill="#f6efd9"/>
+            <circle cx="16" cy="15.4" r="4.1" fill="#fff7e1"/>
           </svg>
         </button>
       </header>
@@ -158,6 +155,6 @@
       </section>
     </div>
 
-    <script type="module" src="./game.js"></script>
+    <script type="module" src="./game.js?v=6"></script>
   </body>
 </html>
