@@ -1,0 +1,45 @@
+{
+  "reference": {
+    "title": "GOGO! Blast Gameplay | Line Up & Clear Arrows Effectively",
+    "creator": "Empty Fellow",
+    "url": "https://www.youtube.com/watch?v=FstZjKyfxXM",
+    "videoSha256": "04c7bf4294adb7f062194dfeed8e3479598693db728c9fc513946217bee719c7",
+    "width": 290,
+    "height": 640,
+    "nominalFps": 29.999998,
+    "sourceFramesCommitted": false
+  },
+  "extractedWindow": {
+    "startSeconds": 28,
+    "endSeconds": 39,
+    "sampleRateFps": 30,
+    "frames": 331
+  },
+  "anchors": [
+    {
+      "seconds": 31.0,
+      "pts": 475648,
+      "state": "Level 4, 0%, 23 arrows",
+      "sourcePngSha256": "5062c28eb196143a477116efb0fbb1896167acac1bb6605cfb6762e72e5c4e3b"
+    },
+    {
+      "seconds": 38.0,
+      "pts": 583168,
+      "state": "Level 4, 22%, Combo 5, 18 arrows",
+      "sourcePngSha256": "0ddb0afb45c7f42c70f253ef09a5e91b0f035d3d04a4f22e2e432594199e3267"
+    },
+    {
+      "seconds": 27.0,
+      "pts": 414208,
+      "state": "Level 3 victory card: Well done! / Level 4 / Normal / Back",
+      "sourcePngSha256": "c12e565d0fa1b5de15243fe660e9e756fcbd3cfc7accc66a9cc6da2dfa648326"
+    }
+  ],
+  "sourceObservedLevel4Exits": [
+    {"arrow": "l4-r7", "approxSeconds": 32.9, "localProgress": "4%"},
+    {"arrow": "l4-o7", "approxSeconds": 35.5, "localProgress": "9%"},
+    {"arrow": "l4-b7", "approxSeconds": 36.0, "localProgress": "13%"},
+    {"arrow": "l4-r3", "approxSeconds": 36.73, "localProgress": "17%"},
+    {"arrow": "l4-o4", "approxSeconds": 37.5, "localProgress": "22%"}
+  ]
+}

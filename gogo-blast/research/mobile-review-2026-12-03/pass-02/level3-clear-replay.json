@@ -1,0 +1,130 @@
+{
+  "initial": {
+    "url": "http://127.0.0.1:4246/",
+    "viewport": [
+      290,
+      640
+    ],
+    "level": "3",
+    "progress": "0%",
+    "arrows": 9
+  },
+  "checkpoints": [
+    {
+      "id": "a",
+      "pt": {
+        "x": 120.7796859741211,
+        "y": 363.9452209472656
+      },
+      "state": {
+        "progress": "11%",
+        "remaining": 8,
+        "resultOpen": false
+      }
+    },
+    {
+      "id": "b",
+      "pt": {
+        "x": 96.73538208007812,
+        "y": 315.85662841796875
+      },
+      "state": {
+        "progress": "22%",
+        "remaining": 7,
+        "resultOpen": false
+      }
+    },
+    {
+      "id": "c",
+      "pt": {
+        "x": 180.8904571533203,
+        "y": 303.83447265625
+      },
+      "state": {
+        "progress": "33%",
+        "remaining": 6,
+        "resultOpen": false
+      }
+    },
+    {
+      "id": "f",
+      "pt": {
+        "x": 192.91261291503906,
+        "y": 327.8787536621094
+      },
+      "state": {
+        "progress": "44%",
+        "remaining": 5,
+        "resultOpen": false
+      }
+    },
+    {
+      "id": "h",
+      "pt": {
+        "x": 114.76862335205078,
+        "y": 387.9895324707031
+      },
+      "state": {
+        "progress": "56%",
+        "remaining": 4,
+        "resultOpen": false
+      }
+    },
+    {
+      "id": "i",
+      "pt": {
+        "x": 168.86830139160156,
+        "y": 387.9895324707031
+      },
+      "state": {
+        "progress": "67%",
+        "remaining": 3,
+        "resultOpen": false
+      }
+    },
+    {
+      "id": "e",
+      "pt": {
+        "x": 144.82398986816406,
+        "y": 291.81231689453125
+      },
+      "state": {
+        "progress": "78%",
+        "remaining": 2,
+        "resultOpen": false
+      }
+    },
+    {
+      "id": "d",
+      "pt": {
+        "x": 120.7796859741211,
+        "y": 351.9230651855469
+      },
+      "state": {
+        "progress": "89%",
+        "remaining": 1,
+        "resultOpen": false
+      }
+    },
+    {
+      "id": "g",
+      "pt": {
+        "x": 156.84616088867188,
+        "y": 333.88983154296875
+      },
+      "state": {
+        "progress": "100%",
+        "remaining": 0,
+        "resultOpen": false
+      }
+    }
+  ],
+  "result": {
+    "resultOpen": true,
+    "next": "Level 4\nNormal",
+    "home": "Back",
+    "errors": [],
+    "resultBackground": "repeating-conic-gradient(from -18deg at 50% 52%, rgba(255, 255, 255, 0.07) 0deg, rgba(255, 255, 255, 0.07) 15deg, rgba(0, 0, 0, 0) 15deg, rgba(0, 0, 0, 0) 34deg), linear-gradient(rgb(201, 229, 249), rgb(194, 223, 247))"
+  },
+  "capture": "level3-victory-290x640.png"
+}

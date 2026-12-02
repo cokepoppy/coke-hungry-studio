@@ -1,5 +1,5 @@
 import { GameAudio } from './audio.js';
-import { SOURCE_LEVEL_FOUR } from './level-four.mjs?v=24';
+import { SOURCE_LEVEL_FOUR } from './level-four.mjs?v=27';
 
 const GRID = 12;
 const CELL = 24;

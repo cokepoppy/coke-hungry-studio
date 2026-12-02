@@ -1,0 +1,139 @@
+{
+  "initial": {
+    "viewport": [
+      290,
+      640
+    ],
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "styleAsset": "./styles.css?v=27",
+    "scriptAsset": "./game.js?v=27",
+    "level": "4",
+    "progress": "0%",
+    "arrows": 23,
+    "boardBounds": {
+      "x": 3,
+      "y": 105,
+      "width": 284,
+      "height": 460
+    },
+    "header": [
+      {
+        "tag": "backButton",
+        "x": 13,
+        "y": 67,
+        "w": 28,
+        "h": 28,
+        "text": "‹"
+      },
+      {
+        "tag": "level-badge",
+        "x": 48.5,
+        "y": 65,
+        "w": 52,
+        "h": 32,
+        "text": "LEVEL4"
+      },
+      {
+        "tag": "arrowMeter",
+        "x": 110,
+        "y": 72,
+        "w": 62,
+        "h": 18,
+        "text": "↑↑↑"
+      },
+      {
+        "tag": "progress-meter",
+        "x": 183.5,
+        "y": 67,
+        "w": 56,
+        "h": 28,
+        "text": "0%"
+      },
+      {
+        "tag": "settingsButton",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "text": "⚙"
+      },
+      {
+        "tag": "restartButton",
+        "x": 249,
+        "y": 67,
+        "w": 28,
+        "h": 28,
+        "text": "⟳"
+      }
+    ]
+  },
+  "checkpoints": [
+    {
+      "id": "l4-r7",
+      "progress": "4%",
+      "arrows": 22,
+      "combo": "",
+      "busy": false,
+      "point": {
+        "x": 264.635009765625,
+        "y": 419.0758361816406
+      }
+    },
+    {
+      "id": "l4-o7",
+      "progress": "9%",
+      "arrows": 21,
+      "combo": "Combo 2",
+      "busy": false,
+      "point": {
+        "x": 34.595001220703125,
+        "y": 436.1158447265625
+      }
+    },
+    {
+      "id": "l4-b7",
+      "progress": "13%",
+      "arrows": 20,
+      "combo": "Combo 3",
+      "busy": false,
+      "point": {
+        "x": 43.1150016784668,
+        "y": 376.475830078125
+      }
+    },
+    {
+      "id": "l4-r3",
+      "progress": "17%",
+      "arrows": 19,
+      "combo": "Combo 4",
+      "busy": false,
+      "point": {
+        "x": 60.154998779296875,
+        "y": 325.3558349609375
+      }
+    },
+    {
+      "id": "l4-o4",
+      "progress": "22%",
+      "arrows": 18,
+      "combo": "Combo 5",
+      "busy": false,
+      "point": {
+        "x": 162.39498901367188,
+        "y": 384.995849609375
+      }
+    }
+  ],
+  "afterFive": {
+    "level": "4",
+    "progress": "22%",
+    "arrows": 18,
+    "combo": "Combo 5",
+    "modal": false
+  },
+  "exceptions": [],
+  "captures": [
+    "level4-0-290x640.png",
+    "level4-22-combo5-290x640.png"
+  ]
+}
