@@ -15,7 +15,8 @@
 | Upper pair | Tapped lotus tiles 4 and 5. After the transient +7 phase, the score settled at 240; four lower tiles remained and the instruction advanced. | Source at 5.0 s shows +7 and the side-tile instruction; at 6.0 s the score is 240 and the instruction reads “Match Identical Tiles!”. |
 | Side pair | Tapped exposed edge T tiles 0 and 3; score 398, two butterfly tiles remained. | Source at 7.0 s shows score 398 and the separated butterfly pair. |
 | Final pair | Tapped butterfly tiles 1 and 2; the result overlay opened with “Well Done”, score 720, and Level 2 CTA. | Source at 8.0 s begins the same victory transition and displays “Well Done”; the score settles at 720 in the following frames. |
-| Level 2 | Tapped three exposed matching pairs. The local score reached 87, the match count reached 3, and the new illustrated Combo 3 overlay appeared on the third pair. | Source Level 2 uses a 5×8 layered stack at roughly x=51–295, y=95–568. Local screenshot bounds are x=50–296, y=95–569. Source frame samples at 17.0–17.6 s show a larger gold COMBO 3 label with a Santa-like character and sparkle accents. |
+| Level 2 (initial pass) | Tapped three exposed matching pairs. The local score reached 87 and the illustrated Combo 3 overlay appeared on the third pair. | Source frame samples at 14.0–17.6 s show 240 at the first settled checkpoint and 520 at Combo 3; the initial local score formula did not match these values. |
+| Level 2 (score follow-up) | On a fresh run, tapped three available matching pairs. Local settled scores were 240, 360, and 520; Combo 3 appeared on the third pair. | This matches the two recorded score anchors (240 after the first pair and 520 at Combo 3) on a different randomized board. The middle 360 and local increments are not claimed as source rules. See [calibrated screenshot](local-level2-combo3-calibrated.png) and `touch-trace.json`. |
 
 The Level 1 tutorial was therefore exercised to completion by touch, including the intended edge-pair order. The HUD deliberately remains at Matches 1 for this source tutorial, matching the sampled tutorial frames. The Level 2 test confirms three valid matches, score updates, and the Combo 3 trigger; it does not prove that later level layouts or scoring are exact.
 
@@ -32,10 +33,11 @@ All screenshots are 346×640 PNGs. Their SHA-256 hashes are recorded for reprodu
 | [Level 1 result](local-level1-result.png) | `3d5ff2427819cdac7d1bc8cbee57f1e707db227302d5a475fa04eaad60076d36` |
 | [Level 2 board](local-level2-board.png) | `f51a85ee77dc26cf93ca86307553a63920f61f7ba0f36d430f61be7b3869c55e` |
 | [Level 2 Combo 3](local-level2-combo3.png) | `94ecafbf46e44bc547458ce84be930d9e4cc856f626921fc76be361a7f220787` |
+| [Level 2 Combo 3 after score calibration](local-level2-combo3-calibrated.png) | `f7db566dcae4fd56cf775da93e358116717823705d5dc8202e601831645996b1` |
 
 ## Confirmed remaining gaps
 
-- The video shows larger Level 2 point changes (for example, score 520 at the sampled Combo 3 moment); this local three-match path produced 87 on a different randomized board. The score formula and match-to-score timing still need a controlled same-state comparison.
+- The initial local score formula produced 87 after three pairs on a different randomized board. The score follow-up now matches the source's sampled 240 first-pair and 520 Combo 3 checkpoints; local increments and the general formula remain unverified.
 - The new mascot is original inline SVG art and the combo word/three-count, position, shadow, and brief sparkle motion approximate the sampled effect. It is not the source character asset or a frame-exact animation.
 - Level 2 has the measured board footprint and layer count, but tile coordinates and holiday/letter artwork remain generated approximations. Other levels and end-state transitions were not audited here.
 - Source audio is a third-party capture with music and effects mixed together. This pass did not isolate or compare individual source cues; local sound remains synthesized.

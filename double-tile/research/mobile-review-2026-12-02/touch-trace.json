@@ -12,7 +12,7 @@
     {
       "step": "Home loaded",
       "state": {
-        "title": "Double Tile! — Mahjong Puzzle",
+        "title": "Double Tile! \u2014 Mahjong Puzzle",
         "viewport": [
           346,
           640
@@ -185,5 +185,49 @@
       }
     }
   ],
-  "uncaughtExceptions": []
+  "uncaughtExceptions": [],
+  "scoreCalibrationFollowUp": {
+    "date": "2026-12-02",
+    "setup": {
+      "browser": "Chrome 158 headless",
+      "userAgent": "Android 14 / Pixel 7a emulation",
+      "viewport": [
+        346,
+        640
+      ],
+      "deviceScaleFactor": 1,
+      "storage": "empty before run"
+    },
+    "input": "Chrome DevTools Protocol Input.dispatchTouchEvent start/end at live button centers; no DOM click calls",
+    "level1": {
+      "resultOpen": true,
+      "title": "Well Done",
+      "score": 720,
+      "next": "Level 2"
+    },
+    "level2": {
+      "boardTiles": 56,
+      "matchesAfterThreePairs": 3,
+      "scoresAfterPairs": [
+        240,
+        360,
+        520
+      ],
+      "combo3VisibleOnThirdPair": true
+    },
+    "referenceAnchors": {
+      "firstSettledPair": 240,
+      "combo3Score": 520,
+      "source": "https://www.youtube.com/watch?v=SMKgqPO_QaE",
+      "sourceTimesSeconds": [
+        14,
+        15,
+        17
+      ]
+    },
+    "interpretation": "The first and third source checkpoints match. The middle total and local per-pair increments are not source-backed; the source and local randomized boards are not an identical action sequence.",
+    "uncaughtExceptions": 0,
+    "screenshot": "local-level2-combo3-calibrated.png",
+    "screenshotSha256": "f7db566dcae4fd56cf775da93e358116717823705d5dc8202e601831645996b1"
+  }
 }

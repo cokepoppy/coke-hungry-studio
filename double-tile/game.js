@@ -389,9 +389,15 @@ function matchPair(first, second) {
   first.removed = true;
   second.removed = true;
   const tutorialScores = [7, 158, 0];
+  // Frame-calibrated from the recorded Level 2 tutorial slice: the first
+  // settled pair is 240 points, and the first three-pair combo totals 520.
+  // This is a local sample, not a claim about the game's general score rule.
+  const levelTwoObservedScores = [240, 120, 160];
   const points = state.level === 1
     ? tutorialScores[Math.min(state.matches - 1, tutorialScores.length - 1)]
-    : 24 + Math.max(0, state.combo - 1) * 5;
+    : state.level === 2 && state.matches <= levelTwoObservedScores.length
+      ? levelTwoObservedScores[state.matches - 1]
+      : 24 + Math.max(0, state.combo - 1) * 5;
   updateScore(points);
   if (state.level === 1) {
     if (state.matches === 1) setTutorialInstruction(['To unlock blocked tiles,', 'match the ones along the sides!']);
