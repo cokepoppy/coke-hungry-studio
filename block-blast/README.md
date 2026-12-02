@@ -17,7 +17,7 @@ Open http://localhost:4173/block-blast/ in mobile Chrome. The page is designed t
 - First-party sources, video timestamps, extracted-frame hashes, rule notes, and audio limits: [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md); current dimension-by-dimension status: [research/FIDELITY_SCORECARD.md](research/FIDELITY_SCORECARD.md)
 - Core loop: drag one of three pieces onto an 8×8 board, clear full rows and columns, build consecutive clear streaks, and continue until no current piece fits.
 - Adventure currently has a four-step route: the observed 128-point Level 1, a six-diamond Level 2, a 380-point Level 3, and a three-token Level 4. Levels 3–4 are playable interpretations of later footage; their opening seeds and exact objective rules are not verified.
-- Provisional local scoring approximation: 1 point per placed block, 80 per cleared row or column, and 10 bonus points for each consecutive clear after the first. The source recording shows `+90` and `+220` rewards in later combo states; the full score formula is still unverified.
+- Classic scoring: 1 point per placed block, plus an inferred clear reward of `10 × lines × current clear streak`. This reproduces the official challenge clip's sampled `+90` and `+220` popups if those events are one line at streak 9 and two lines at streak 11. The exact streak/line mapping and full score formula are still unverified.
 - Best score and audio preferences persist locally.
 - The 60-second challenge banner and timer seen in the official video are event-specific, so the base Classic board does not show them.
 - The mobile version uses original Canvas drawing and procedural Web Audio cues; it does not bundle video footage or captured game audio.

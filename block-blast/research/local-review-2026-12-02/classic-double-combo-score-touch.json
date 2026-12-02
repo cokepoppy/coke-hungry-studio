@@ -1,0 +1,52 @@
+{
+  "browser": "Chrome 159 mobile emulation via CDP",
+  "viewport_css_px": [
+    390,
+    844
+  ],
+  "device_scale_factor": 1,
+  "physical_device": false,
+  "seed": {
+    "mode": "classic",
+    "ready": true
+  },
+  "home_touch": {
+    "x": 195,
+    "y": 679.1875
+  },
+  "touch": {
+    "start": {
+      "x": 73.328125,
+      "y": 767.5
+    },
+    "end": {
+      "x": 343.8583984375,
+      "y": 582.8583984375
+    },
+    "rows": [
+      6,
+      7
+    ],
+    "column": 7
+  },
+  "during_clear": {
+    "score": "2",
+    "combo": "11",
+    "comboHidden": false,
+    "feedback": "",
+    "occupied": true
+  },
+  "after_clear": {
+    "score": "222",
+    "best": "222",
+    "combo": "11",
+    "comboHidden": false,
+    "tray0Disabled": false
+  },
+  "screenshots": [
+    "classic-double-combo-clear-390x844.png",
+    "classic-double-combo-clear-result-390x844.png"
+  ],
+  "seed_detail": "Classic board rows 6 and 7 columns 0–6 filled; tray slot 0 holds a vertical two-cell domino; current clear streak set to 10; remaining slots empty. Seed hook was temporary and removed.",
+  "observed_result": "Touch drag completes rows 6 and 7; during clear the board shows +220 and Combo 11. After the animation, score/best are 222 (2 placement points + 220 clear points)."
+}

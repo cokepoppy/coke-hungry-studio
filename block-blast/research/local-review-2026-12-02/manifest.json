@@ -2,7 +2,7 @@
   "captured_utc_date": "2026-12-02",
   "browser": "Google Chrome headless with mobile emulation",
   "capture_route": "http://127.0.0.1:4211/block-blast/",
-  "note": "Locally rendered screenshots only; no reference-video images or audio are included. First placement uses touch events and ends with 6 Adventure progress. Classic replay uses 390\u00d7844 DPR 1; a valid touch drag consumed one three-cell piece and increased score 0\u21923, then a touch tap opened settings.",
+  "note": "Locally rendered screenshots only; no reference-video images or audio are included. First placement uses touch events and ends with 6 Adventure progress. Classic replay uses 390×844 DPR 1; a valid touch drag consumed one three-cell piece and increased score 0→3, then a touch tap opened settings. Second pass adds seeded one-line and two-line Classic combo touch replays; inputs and results are documented in classic-combo-score-touch.json and classic-double-combo-score-touch.json.",
   "screenshots": [
     {
       "state": "home",
@@ -76,6 +76,65 @@
       ],
       "device_scale_factor": 1,
       "capture_route": "http://127.0.0.1:8766/block-blast/"
+    },
+    {
+      "state": "classic-combo-clear-animation",
+      "file": "classic-combo-clear-390x844.png",
+      "sha256": "0b1f82cb5be5b02449ca89d5dd2c36f06ba0291a92fb9750efb1ad9365d14e1d",
+      "viewport_css_px": [
+        390,
+        844
+      ],
+      "device_scale_factor": 1,
+      "note": "Seeded Classic line-clear touch replay; screenshot captures Combo 9 and +90 during the clear.",
+      "capture_route": "http://127.0.0.1:4219/block-blast/?seed-clear-review"
+    },
+    {
+      "state": "classic-combo-clear-result",
+      "file": "classic-combo-clear-result-390x844.png",
+      "sha256": "9af4b45d9b766c9d9b8c41ac8992b9dfc6a058c283da4dc8bf84333f678c1e3e",
+      "viewport_css_px": [
+        390,
+        844
+      ],
+      "device_scale_factor": 1,
+      "note": "After the line clear, score and best score read 91; seeded test state only.",
+      "capture_route": "http://127.0.0.1:4219/block-blast/?seed-clear-review"
+    },
+    {
+      "state": "classic-double-combo-clear-animation",
+      "file": "classic-double-combo-clear-390x844.png",
+      "sha256": "45927f3360cd39929b2a8493846276961e030246b11fb34530751dfe1e9fe478",
+      "viewport_css_px": [
+        390,
+        844
+      ],
+      "device_scale_factor": 1,
+      "note": "Seeded two-line Classic touch replay; screenshot captures Combo 11 and +220 during the clear.",
+      "capture_route": "http://127.0.0.1:4219/block-blast/?seed-double-clear-review"
+    },
+    {
+      "state": "classic-double-combo-clear-result",
+      "file": "classic-double-combo-clear-result-390x844.png",
+      "sha256": "d7770388b92238c43a82701fb2bdf91a8f8665e892a36f5162a3c9ca0b44ee6a",
+      "viewport_css_px": [
+        390,
+        844
+      ],
+      "device_scale_factor": 1,
+      "note": "After the two-line clear, score and best score read 222; seeded test state only.",
+      "capture_route": "http://127.0.0.1:4219/block-blast/?seed-double-clear-review"
     }
-  ]
+  ],
+  "second_pass": {
+    "browser": "Chrome headless 159 mobile emulation via CDP",
+    "viewport_css_px": [
+      390,
+      844
+    ],
+    "device_scale_factor": 1,
+    "physical_device": false,
+    "capture_server": "http://127.0.0.1:4219/block-blast/",
+    "note": "Temporary test-only seed hooks were removed after the captures. The routes and seeded conditions are documented in the per-replay JSON records."
+  }
 }

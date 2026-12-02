@@ -691,7 +691,7 @@ function finishPiece(slotIndex, row, col) {
     updateComboDisplay();
     const bonus = state.mode === 'adventure'
       ? lineCount * 30
-      : lineCount * CLASSIC_SIZE * 10 + Math.max(0, state.combo - 1) * 10;
+      : lineCount * 10 * state.combo;
     const clearCells = new Set();
     fullLines.rows.forEach((clearRow) => {
       for (let clearCol = 0; clearCol < boardSize(); clearCol += 1) clearCells.add(clearRow + ',' + clearCol);

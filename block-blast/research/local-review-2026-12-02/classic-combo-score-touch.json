@@ -1,0 +1,49 @@
+{
+  "browser": "Chrome 159 mobile emulation via CDP",
+  "viewport_css_px": [
+    390,
+    844
+  ],
+  "device_scale_factor": 1,
+  "physical_device": false,
+  "seed": {
+    "mode": "classic",
+    "ready": true
+  },
+  "home_touch": {
+    "x": 195,
+    "y": 679.1875
+  },
+  "touch": {
+    "start": {
+      "x": 73.328125,
+      "y": 767.5
+    },
+    "end": {
+      "x": 343.8583984375,
+      "y": 582.8583984375
+    },
+    "row": 7,
+    "column": 7
+  },
+  "during_clear": {
+    "score": "1",
+    "combo": "9",
+    "comboHidden": false,
+    "feedback": "",
+    "occupied": true
+  },
+  "after_clear": {
+    "score": "91",
+    "best": "91",
+    "combo": "9",
+    "comboHidden": false,
+    "tray0Disabled": false
+  },
+  "screenshots": [
+    "classic-combo-clear-390x844.png",
+    "classic-combo-clear-result-390x844.png"
+  ],
+  "seed_detail": "Classic board row 7 columns 0–6 filled; tray slot 0 holds one single cell; current clear streak set to 8; remaining slots empty. Seed hook was temporary and removed.",
+  "observed_result": "Touch drag completes row 7; during clear the board shows +90 and Combo 9. After the 250 ms animation, score/best are 91 (1 placement point + 90 clear points)."
+}
