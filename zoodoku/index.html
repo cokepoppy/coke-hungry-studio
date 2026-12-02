@@ -7,6 +7,7 @@
   <meta name="description" content="A cozy animal logic puzzle. Place one animal in each row, column and color, and give every pup some space.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/husky-face-v1.png" as="image">
   <link rel="stylesheet" href="styles.css">
   <title>Zoodoku</title>
 </head>
@@ -39,10 +40,10 @@
       <div class="gesture-tip" id="gestureTip">Double-tap to place · Swipe to mark X</div>
       <div class="tool-row">
         <button class="tool-button" id="hintButton" aria-label="Show a clue" title="Show a clue">
-          <span class="tool-emoji" aria-hidden="true">🔎</span><span class="tool-count" id="hintCount">3</span>
+          <svg class="tool-art" viewBox="0 0 64 64" aria-hidden="true"><path d="m39 39 15 15" fill="none" stroke="#8d5937" stroke-width="10" stroke-linecap="round"/><path d="m39 39 15 15" fill="none" stroke="#d9964f" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="26" r="18" fill="#f4bd43" stroke="#d98532" stroke-width="3"/><circle cx="26" cy="26" r="12.5" fill="#a8e0f3" stroke="#fff2c9" stroke-width="2.5"/><path d="M18 21q4-7 11-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="32" r="2" fill="#f8e28e"/></svg><span class="tool-count" id="hintCount">3</span>
         </button>
         <button class="tool-button" id="helpButton" aria-label="Place a helpful animal" title="Place a helpful animal">
-          <span class="tool-emoji" aria-hidden="true">💡</span><span class="tool-count" id="helpCount">3</span>
+          <svg class="tool-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 7c-11 0-19 8-19 19 0 7 4 12 9 16 2 2 3 4 3 7h14c0-3 1-5 3-7 5-4 9-9 9-16C51 15 43 7 32 7Z" fill="#ffd85e" stroke="#dc9035" stroke-width="3"/><path d="M24 46h16v5H24zm2 7h12v4H26z" fill="#d77c35" stroke="#b95e2b" stroke-width="1.5" stroke-linejoin="round"/><path d="M25 19q6-6 13 0" fill="none" stroke="#fff6bd" stroke-width="4" stroke-linecap="round"/><path d="M32 1v4M8 13l4 3m44-3-4 3M7 31h5m40 0h5" fill="none" stroke="#e6a343" stroke-width="2.5" stroke-linecap="round"/></svg><span class="tool-count" id="helpCount">3</span>
         </button>
       </div>
     </main>

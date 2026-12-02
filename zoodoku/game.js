@@ -8,7 +8,7 @@
     { size: 7, regions: [[0,1,1,1,2,2,2],[1,1,1,1,2,2,2],[1,1,2,2,2,2,2],[4,1,6,6,2,2,3],[4,4,4,6,6,6,3],[4,4,5,5,6,6,6],[4,4,4,4,6,6,6]], solution: [0,2,4,6,1,3,5], givenRows: [], pet: 'cow' },
     { size: 8, regions: [[0,0,0,0,0,2,2,2],[5,0,2,1,2,2,2,2],[5,2,2,2,2,2,2,2],[5,5,2,2,2,2,2,3],[4,5,2,2,2,2,2,3],[4,5,5,2,2,2,7,3],[4,4,5,6,6,2,7,7],[4,4,6,6,7,7,7,7]], solution: [1,3,5,7,0,2,4,6], givenRows: [], pet: 'fox' },
   ];
-  const REGION_COLORS = ['#aa754f','#b95a86','#67b9dc','#f2c932','#9580df','#4bb99d','#e78a58','#727dcc'];
+  const REGION_COLORS = ['#a1633f','#ba5a7f','#5db2e0','#e9b938','#9580df','#4bb99d','#e78a58','#727dcc'];
   const ANIMALS = ['husky','shiba','cat','cow','fox','husky','cat','shiba'];
   const SAVE_KEY = 'zoodoku-progress-v1';
   const $ = (id) => document.getElementById(id);
@@ -84,6 +84,7 @@
   }
 
   function animalSvg(type = 'husky') {
+    if (type === 'husky') return '<img class="animal-svg" src="assets/husky-face-v1.png" alt="" aria-hidden="true">';
     const face = type === 'cat' ? '#9b9b9b' : type === 'cow' ? '#fffdf6' : type === 'fox' || type === 'shiba' ? '#d98b43' : '#f6f4ec';
     const dark = type === 'cat' ? '#5d5b59' : type === 'cow' ? '#574238' : type === 'fox' || type === 'shiba' ? '#a95d29' : '#514d4a';
     const ears = type === 'cat'
@@ -141,8 +142,9 @@
   }
   function renderProgress(animateRow = -1) {
     const n = state.puzzle.size;
+    const placedCount = Object.keys(state.placed).length;
     $('petProgress').innerHTML = Array.from({ length: n }, (_, row) => {
-      const done = Object.hasOwn(state.placed, row);
+      const done = row < placedCount;
       const pet = state.puzzle.pet;
       return `<span class="pet-token ${done ? 'done' : ''} ${row === animateRow ? 'new' : ''}" aria-label="Animal ${row+1} ${done ? 'placed' : 'waiting'}">${animalSvg(pet)}</span>`;
     }).join('');
@@ -251,6 +253,21 @@
     render();
     const placedCell = board.querySelector(`[data-row="${row}"][data-col="${col}"]`);
     placedCell?.classList.add('animal-pop');
+    if (placedCell) {
+      const sparkles = document.createElement('span');
+      sparkles.className = 'placement-sparkles';
+      sparkles.setAttribute('aria-hidden', 'true');
+      for (let index = 0; index < 7; index += 1) {
+        const sparkle = document.createElement('i');
+        const spread = (index - 3) * 9;
+        sparkle.style.setProperty('--dx', `${spread}px`);
+        sparkle.style.setProperty('--dy', `${-16 - Math.abs(index - 3) * 2}px`);
+        sparkle.style.setProperty('--delay', `${index * 14}ms`);
+        sparkles.append(sparkle);
+      }
+      placedCell.append(sparkles);
+      setTimeout(() => sparkles.remove(), 380);
+    }
     ZooAudio.play('place');
     if (navigator.vibrate) navigator.vibrate(14);
     if (Object.keys(state.placed).length === state.puzzle.size) {
@@ -406,7 +423,7 @@
   }
   function openRules() {
     $('ruleCard').hidden = !($('ruleCard').hidden);
-    if (!$('ruleCard').hidden) showToast('Three rules, one happy solution.');
+    if (!$('ruleCard').hidden) ZooAudio.play('tap');
   }
   function openSettings() {
     const prefs = ZooAudio.prefs;

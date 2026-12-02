@@ -1,6 +1,6 @@
 # Fidelity retrofit audit
 
-Updated: 2026-12-01  
+Updated: 2026-12-02
 Scope: the 15 games in this repository. Solitaire Master is the existing reference project and is excluded.
 
 ## Audit rule
@@ -27,7 +27,7 @@ To close a game, record reference URLs and exact video timestamps, compare match
 | [Sudoku Blast!](sudoku-blast/) | Listings and a short store trailer | Trailer does not show a full round or clean audio; some mode rules and menu states are inferred, and listed modes remain omitted. | Not passed |
 | [Tap Tile!](tap-tile/) | Store listing and partial third-party capture | No official gameplay capture found; loss/booster behavior, level layouts, tile art, and audio remain unverified. | Not passed |
 | [Word Solitaire Go](word-solitaire-go/) | Store screenshots and listing | No verified YouTube gameplay source; card counts, move budgets, Joker behavior, level layouts, and sound remain inference. | Not passed |
-| [Zoodoku!](zoodoku/) | Listing and third-party tutorial/gameplay capture | Source audio was unavailable; current compact puzzle set and animal artwork do not reproduce the original catalog and art. | Not passed |
+| [Zoodoku!](zoodoku/) | Store listings and third-party gameplay, sampled frame by frame; same-size 392×854 screenshots and an emulated-touch first-board win are recorded | First-run loading/tutorial and first-medal sequence remain approximate; only a compact board set exists; the generated husky and vector species are not original art; source audio was unavailable. | Not passed |
 
 ## First completed visual pass
 

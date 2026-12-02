@@ -55,8 +55,21 @@ Official store text establishes the four placement constraints and says players 
 
 Video-only download succeeded for the IOSTouchplayHD capture. The separate audio fetch was stopped by YouTube's sign-in/bot gate; the second upload did not offer a directly retrievable audio stream through the available client. No music or SFX waveform from these videos was attributed to the game. The included original Web Audio loop is a soft, short-note pentatonic bed. Placement, mark, hint, error and win sounds are short synthesized tones with separate music/effects switches. This is a functional approximation, not an audio match claim.
 
+## Comparison pass — 2026-12-02
+
+The source was paused at 00:40 and 00:42 and compared with the local build at the same 392×854 viewport. This is an emulated Chrome mobile viewport, not a physical-phone check.
+
+- The 00:40 source screen has its 4×4 board from approximately x=9–383, y=256–632; the local board frame is x=11.8–380.2, y=259.3–627.7. Its first cell is x=18.8, y=266.3, 84.9×84.9 px. The calibrated cell geometry and gaps now align closely; the board remains a few pixels narrower and lower at its outer edge.
+- Sampled source cream, brown, pink, blue and yellow territory colors were carried into the local CSS palette: `#f5e5c9`, `#a1633f`, `#ba5a7f`, `#5db2e0`, and `#e9b938`. The local tool row begins around y=695, matching the source layout. Progress tokens now fill by placed-animal count, which matches the source's first filled token even though the given dog sits in the last row.
+- At 00:42 the source rule strip overlays the progress area. The local `!` control opens a 364×108 px card at x=14, y=114 without shifting the board. Hint and helper controls use inline colored artwork rather than system emoji.
+- Chrome CDP touch emulation at 392×854 opened and closed the rule strip; double-tapped the correct square at row 1, column 2; confirmed a seven-particle sparkle burst, two filled progress faces and all three hearts; dragged across row 2, columns 1–2 to mark both cells; then placed the remaining correct animals. The win dialog appeared with four progress faces and all hearts intact. This verifies the observed gesture and a complete first-board win sequence in emulated touch input.
+- Local screenshots from this pass: [opening Level 1](comparison-local-level1-392x854-2026-12-02.png), [rules](comparison-local-rules-392x854-2026-12-02.png), [animal placement](comparison-local-placement-392x854-2026-12-02.png), and [win](comparison-local-win-392x854-2026-12-02.png). They are dated local captures, not source-game images.
+- A generated transparent husky face now replaces the previous vector husky on the first board. It is an approximation informed by the visible reference, not an extracted original asset; other species also remain vector artwork.
+
+This pass does **not** establish 80–90% fidelity. The first-boot loading and tutorial sequence is skipped, the win/first-medal sequence is only approximate, the later puzzle catalog is much shorter than the source, animal artwork is not original, and the original music and effects could not be obtained for comparison. No overall percentage is claimed.
+
 ## Fidelity limits
 
 - No source game APK, clean first-party audio, or developer-published gameplay recording was available for this review.
-- The vector animal faces and sound are newly authored; they are not the game's original raster faces or original audio.
+- The husky face is generated artwork; the remaining vector animal faces and all sound are newly authored, not the game's original raster faces or original audio.
 - Five base boards (4×4 through 8×8) and reflected variations form a short playable slice, not the store's hundreds of levels.
