@@ -108,3 +108,9 @@ At Level 2 the local board measures 263.0×487.6 CSS pixels at 390×844. The bro
 ### Review decision
 
 The Level 1 tutorial and scoring sequence received closer source-frame alignment, and its full touch loop plus Level 2 entry are repeatable. Overall fidelity remains **not passed** at the requested 80–90% threshold. Remaining evidence-backed gaps include raised 3D tile geometry/art, the blue/green scene/version mismatch, Level 2 `Matches` states and exact deal, current home/settings/daily views against official frames, result-animation timing, later-level/daily data, and unisolated original music/effects. Do not treat the third-party Level 113–114 clip as proof of the exact early-level presentation.
+
+## Current first-party store media check — 2026-12-03
+
+- Opened the current [Google Play listing](https://play.google.com/store/apps/details?id=com.nebula.mahjongtile). It reports an update on Dec 1, 2026 and exposes 24 screenshot links. The listing explicitly promotes “polished 3D-style tiles,” daily layouts inspired by American Mahjong, hundreds of levels, and timer-free play. A limited-time “Mahjong Christmas Overdrive” event is listed through Dec 9.
+- The screenshot links resolved to Google Play image URLs in the page reader, but this review environment did not return image pixels and a direct image fetch stalled. No screenshot is claimed as compared or archived in this pass. The event title also provides no event-screen layout or rules, so neither its art nor flow was reconstructed.
+- This reinforces the existing gaps around the dimensional tile treatment, daily board catalog, and current event/home screens. The sampled 2025 third-party video remains the only timestamped source for the blue/castle early-game flow; later green-table footage remains a version-uncertain third-party cross-reference. No visual change is inferred from the current listing text alone. Overall status remains **not passed** for 80–90% fidelity.
