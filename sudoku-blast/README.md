@@ -9,9 +9,9 @@ Serve this directory as a static site, then open it in mobile Chrome. For local 
 ## Included
 
 - Quick, Easy, Medium, Hard, Expert, and Master puzzles, generated with a single-solution check.
-- Daily puzzle seed, saved progress, timer, three mistakes, three hints, undo, erase, candidate notes, and automatic peer-note cleanup.
+- Daily puzzle seed, saved progress, timer, three remaining lives, three hints, pause/resume, undo, erase, candidate notes, and automatic peer-note cleanup.
 - Classic Sudoku, Killer cages, and Super Sudoku hyper-regions.
-- Touch number pad, keyboard entry, selected-peer and same-number highlights, a completion flourish, and separate original Web Audio music/effects controls.
+- Touch number pad, keyboard entry, row/column and same-number highlights, a completion flourish, and separate original Web Audio music/effects controls.
 - Offline app shell after the first successful load.
 
 ## Reference notes
@@ -20,6 +20,6 @@ Read [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for the official
 
 ## Fidelity limits
 
-The short store trailer shows a basic grid and number pad but does not show a complete round, hints, difficulty selection, variant rules, or a clean in-game audio track. Hyper-regions are the chosen interpretation of the listing's unexplained “Super Sudoku” label. The mode names and puzzle rules are supported by the store listing; the exact menu flow, colors, and sound are recreated from limited promotional evidence and original UI/audio work. Arrow Master and One Line are mentioned by the iOS listing but are not reproduced in this 2-day slice.
+The short store trailer is an ad edit, but the current Google Play listing also exposes seven promotional screenshots of the game UI. Their first screenshots support the board, timer, pause/settings controls, remaining-life counter, hints, notes, and an on-board win flourish. These captures still do not establish the full home/menu flow, variant rules, or a clean in-game audio track. Hyper-regions are the chosen interpretation of the listing's unexplained “Super Sudoku” label. Arrow Master and One Line are mentioned by the iOS listing but are not reproduced in this 2-day slice.
 
-The 2026-12-02 comparison pass aligns the board width, grid weight, selection color, entry color, and number-pad position against the official trailer, and verifies the touch input, notes, undo, hint, and win loop. This remains below the requested fidelity threshold because the trailer does not show the rest of the app or a clean gameplay audio track. See [the measured comparison and screenshots](research/REFERENCE_NOTES.md#visual-and-touch-comparison--2026-12-02).
+The follow-up comparison pass aligns the visible game toolbar, remaining-life display, selected row/column, tool row, and text-only number pad against the official store screenshots. Touch replay verifies keypad entry, pause/resume, notes, undo, wrong-entry life loss, hint use, and puzzle completion. This remains below the requested 80–90% whole-game fidelity target because the source does not reveal complete menu and variant flows, the end-of-round sequence, or isolated gameplay audio. See [the comparison notes and replay evidence](research/REFERENCE_NOTES.md#official-store-screen-comparison-and-touch-replay--2026-12-02).

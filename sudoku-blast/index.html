@@ -65,14 +65,16 @@
       <section class="game-screen" id="gameScreen" hidden aria-label="Sudoku puzzle">
         <header class="game-header">
           <button class="back-button" id="backButton" type="button" aria-label="Back to home">‹</button>
-          <div class="game-title"><strong id="gameModeTitle">Classic Sudoku</strong><span id="gameLevelTitle">QUICK · PUZZLE 1</span></div>
-          <button class="icon-button game-settings" id="gameSettingsButton" type="button" aria-label="Game settings">⚙</button>
+          <div class="clock-display"><time id="timerValue">00:00</time></div>
+          <button class="header-icon pause-button" id="pauseButton" type="button" aria-label="Pause puzzle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M9 8v8M15 8v8"/></svg></button>
+          <button class="header-icon game-settings" id="gameSettingsButton" type="button" aria-label="Game settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 18.8 7v10L12 20.5 5.2 17V7L12 3.5Z"/><circle cx="12" cy="12" r="2.4"/></svg></button>
+          <div class="game-title" aria-live="polite"><strong id="gameModeTitle">Classic Sudoku</strong><span id="gameLevelTitle">QUICK · PUZZLE 1</span></div>
         </header>
 
         <div class="game-status-row">
           <div class="status-pill"><span class="status-sparkle">✦</span><span id="gameDifficultyLabel">Quick</span></div>
-          <div class="timer-pill"><span aria-hidden="true">◷</span><time id="timerValue">00:00</time></div>
-          <div class="mistakes-pill" aria-label="Mistakes"><span aria-hidden="true">♥</span><span id="mistakeValue">0</span><small>/ 3</small></div>
+          <div class="score-pill" aria-label="Puzzle stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.9-5.4 2.9 1-6-4.4-4.3 6.1-.9L12 3Z"/></svg><span id="scoreValue">0</span></div>
+          <div class="mistakes-pill" aria-label="Lives remaining"><span aria-hidden="true">♡</span><span id="mistakeValue">3</span><small>/3</small></div>
         </div>
 
         <div class="board-heading"><span id="boardHint">Tap a cell, then choose a number</span><span class="remaining-label"><b id="filledCount">0</b><i>/ 81</i></span></div>
@@ -80,14 +82,27 @@
           <div class="sudoku-board" id="sudokuBoard" role="grid" aria-label="Nine by nine Sudoku board"></div>
           <div class="board-flash" id="boardFlash" aria-hidden="true"></div>
         </section>
-
-        <div class="number-pad" id="numberPad" aria-label="Number pad"></div>
-        <div class="tool-row" aria-label="Puzzle tools">
-          <button class="tool-button" id="undoButton" type="button" aria-label="Undo last move"><span class="tool-icon">↶</span><small>Undo</small></button>
-          <button class="tool-button" id="eraseButton" type="button" aria-label="Erase selected cell"><span class="tool-icon erase-icon">⌫</span><small>Erase</small></button>
-          <button class="tool-button notes-button" id="notesButton" type="button" aria-pressed="false" aria-label="Toggle pencil notes"><span class="tool-icon">✎</span><small>Notes</small></button>
-          <button class="tool-button hint-button" id="hintButton" type="button" aria-label="Use a hint"><span class="tool-icon">✦</span><small>Hint <b id="hintCount">3</b></small></button>
+        <div class="win-flourish" id="winFlourish" aria-hidden="true" hidden>
+          <div class="win-rays"></div>
+          <svg class="win-thumb" viewBox="0 0 210 225" aria-hidden="true">
+            <path d="M68 84c17-17 27-38 30-60 1-12 13-17 22-8 10 10 14 30 8 52h29c16 0 26 14 22 29l-19 76c-4 13-13 20-26 20H68V84Z"/>
+            <path d="M23 84h45v109H23z"/>
+          </svg>
+          <i class="win-confetti yellow" style="left:8%;top:16%"></i><i class="win-confetti red" style="left:20%;top:30%"></i>
+          <i class="win-confetti cyan" style="left:12%;top:74%"></i><i class="win-confetti green" style="left:4%;top:62%"></i>
+          <i class="win-confetti orange" style="left:89%;top:28%"></i><i class="win-confetti pink" style="left:82%;top:76%"></i>
+          <i class="win-confetti yellow" style="left:91%;top:59%"></i><i class="win-confetti red" style="left:74%;top:17%"></i>
+          <i class="win-confetti cyan" style="left:29%;top:84%"></i><i class="win-confetti green" style="left:77%;top:90%"></i>
+          <i class="win-confetti orange" style="left:37%;top:10%"></i><i class="win-confetti pink" style="left:58%;top:87%"></i>
         </div>
+
+        <div class="tool-row" aria-label="Puzzle tools">
+          <button class="tool-button" id="undoButton" type="button" aria-label="Undo last move"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9H4l4-4"/><path d="M4 9a8 8 0 1 1 1.3 8.8"/></svg></span><small>Undo</small></button>
+          <button class="tool-button" id="eraseButton" type="button" aria-label="Erase selected cell"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 14 9-10h7l3 3-10 12H7l-4-5Z"/><path d="m8 9 7 7"/><path d="M12 19h8"/></svg></span><small>Eraser</small></button>
+          <button class="tool-button notes-button" id="notesButton" type="button" aria-pressed="false" aria-label="Toggle pencil notes"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4.2-.9L19 8.3 15.7 5 4.9 15.8 4 20Z"/><path d="m13.8 6.9 3.3 3.3"/><path d="M4 20h16"/></svg><b class="tool-badge notes-state" id="notesState">Off</b></span><small>Notes</small></button>
+          <button class="tool-button hint-button" id="hintButton" type="button" aria-label="Use a hint"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5h6M10 21h4M8.5 15.8a7 7 0 1 1 7 0c-.8.6-1.2 1.4-1.3 2.2H9.8c-.1-.8-.5-1.6-1.3-2.2Z"/><path d="M12 7v6m-2.5-3L12 7l2.5 3"/></svg><b class="tool-badge hint-count" id="hintCount">3</b></span><small>Hint</small></button>
+        </div>
+        <div class="number-pad" id="numberPad" aria-label="Number pad"></div>
         <p class="game-footnote" id="gameFootnote">Rows, columns and boxes each need 1–9.</p>
       </section>
 
@@ -101,6 +116,12 @@
           <button class="setting-row" id="autoNotesToggle" type="button" aria-pressed="true"><span><i>✎</i> Clear notes as you fill</span><b>ON</b></button>
           <button class="green-button full-width" type="button" data-close>Done</button>
           <p class="dialog-note">Original sounds composed for this web version.</p>
+        </section>
+
+        <section class="dialog-card pause-dialog" id="pauseDialog" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+          <div class="dialog-kicker">PUZZLE PAUSED</div><h2 id="pauseTitle">Take a little break</h2>
+          <p class="pause-copy">Your board is saved right where you left it.</p>
+          <button class="green-button full-width" id="resumeButton" type="button">Resume puzzle</button>
         </section>
 
         <section class="dialog-card stats-dialog" id="statsDialog" role="dialog" aria-modal="true" aria-labelledby="statsTitle" hidden>

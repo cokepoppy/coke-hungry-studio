@@ -269,6 +269,7 @@
       if (col === 2 || col === 5) button.classList.add('box-right');
       if (row === 2 || row === 5) button.classList.add('box-bottom');
       if (game.initial[cell]) button.classList.add('is-given');
+      if (selected >= 0 && (row === Math.floor(selected / 9) || col === selected % 9)) button.classList.add('is-axis-peer');
       if (selected >= 0 && arePeers(cell, selected)) button.classList.add('is-peer');
       if (selected === cell) button.classList.add('is-selected');
       if (selectedValue && value === selectedValue && selected !== cell) button.classList.add('is-same');
@@ -324,10 +325,11 @@
 
   function updateCounters() {
     el.filled.textContent = game.board.filter(Boolean).length;
-    el.mistakes.textContent = game.mistakes;
+    el.mistakes.textContent = Math.max(0, 3 - game.mistakes);
     el.timer.textContent = formatTime(game.seconds);
     $('#hintCount').textContent = game.hints;
     $('#notesButton').setAttribute('aria-pressed', String(game.notesMode));
+    $('#notesState').textContent = game.notesMode ? 'On' : 'Off';
     $('#gameModeTitle').textContent = MODE_LABELS[game.mode];
     $('#gameLevelTitle').textContent = game.isDaily ? 'DAILY CHALLENGE · ' + game.dailyKey : DIFFICULTIES[game.difficulty].name.toUpperCase() + ' · PUZZLE ' + game.puzzleNumber;
     $('#gameDifficultyLabel').textContent = DIFFICULTIES[game.difficulty].name;
@@ -408,10 +410,24 @@
   function startClock() {
     window.clearInterval(clockTimer);
     clockTimer = window.setInterval(() => {
-      if (!game || game.finished || document.visibilityState === 'hidden') return;
+      if (!game || game.finished || game.paused || document.visibilityState === 'hidden') return;
       game.seconds += 1; el.timer.textContent = formatTime(game.seconds);
       if (game.seconds % 10 === 0) saveGame();
     }, 1000);
+  }
+
+  function pausePuzzle() {
+    if (!game || game.finished) return;
+    game.paused = true;
+    audio && audio.stopMusic();
+    openModal('pauseDialog');
+  }
+
+  function resumePuzzle() {
+    if (!game || game.finished) return;
+    game.paused = false;
+    closeModal();
+    audio && audio.startMusic();
   }
 
   function startPuzzle(options = {}) {
@@ -459,6 +475,18 @@
     safeSet('sudokuBlastDailyV1', today);
   }
 
+  function showWinFlourish() {
+    const flourish = $('#winFlourish');
+    const board = $('.board-wrap').getBoundingClientRect();
+    flourish.style.setProperty('--board-center-x', (board.left + board.width / 2) + 'px');
+    flourish.style.setProperty('--board-center-y', (board.top + board.height / 2) + 'px');
+    flourish.hidden = false;
+    window.setTimeout(() => {
+      flourish.hidden = true;
+      if (game && game.finished && !el.game.hidden) openModal('resultDialog');
+    }, 1600);
+  }
+
   function finishPuzzle(won) {
     if (!game || game.finished) return;
     game.finished = true; window.clearInterval(clockTimer); audio && audio.stopMusic();
@@ -474,7 +502,7 @@
       if (!stats.bestSeconds || game.seconds < stats.bestSeconds) stats.bestSeconds = game.seconds;
       updateStreak(); safeSet(STATS_KEY, stats); localStorage.removeItem(SAVE_KEY); savedGame = null;
       audio && audio.playWin();
-      $('#boardFlash').classList.remove('is-complete'); void $('#boardFlash').offsetWidth; $('#boardFlash').classList.add('is-complete');
+      showWinFlourish();
     } else {
       kicker.textContent = 'THREE MISTAKES'; title.textContent = 'Let’s try that one again';
       copy.textContent = 'The puzzle is still here when you’re ready.'; $('#resultTime').textContent = formatTime(game.seconds);
@@ -482,7 +510,8 @@
       game.finished = true; savedGame = null; localStorage.removeItem(SAVE_KEY);
       audio && audio.playError();
     }
-    openModal('resultDialog'); updateHome();
+    if (!won) openModal('resultDialog');
+    updateHome();
   }
 
   function continueAfterResult() {
@@ -549,6 +578,8 @@
     startPuzzle({ daily: true });
   });
   $('#backButton').addEventListener('click', goHome);
+  $('#pauseButton').addEventListener('click', pausePuzzle);
+  $('#resumeButton').addEventListener('click', resumePuzzle);
   $('#gameSettingsButton').addEventListener('click', () => openModal('settingsDialog'));
   $('#settingsButton').addEventListener('click', () => openModal('settingsDialog'));
   $('#statsButton').addEventListener('click', () => { updateHome(); openModal('statsDialog'); });
@@ -560,12 +591,15 @@
   $('#nextPuzzleButton').addEventListener('click', continueAfterResult);
   $('#resultHomeButton').addEventListener('click', () => { game = null; closeModal(); goHome(); });
   $$('[data-close]').forEach((button) => button.addEventListener('click', closeModal));
-  el.modal.addEventListener('click', (event) => { if (event.target === el.modal) closeModal(); });
+  el.modal.addEventListener('click', (event) => {
+    if (event.target !== el.modal) return;
+    if (!$('#pauseDialog').hidden) resumePuzzle(); else closeModal();
+  });
   $('#musicToggle').addEventListener('click', (event) => setToggle(event.currentTarget, 'music'));
   $('#effectsToggle').addEventListener('click', (event) => setToggle(event.currentTarget, 'effects'));
   $('#autoNotesToggle').addEventListener('click', (event) => setToggle(event.currentTarget, 'autoNotes'));
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') { if (!el.modal.hidden) closeModal(); else if (!el.game.hidden) goHome(); return; }
+    if (event.key === 'Escape') { if (!$('#pauseDialog').hidden) resumePuzzle(); else if (!el.modal.hidden) closeModal(); else if (!el.game.hidden) goHome(); return; }
     if (!game || el.game.hidden || !el.modal.hidden) return;
     if (/^[1-9]$/.test(event.key)) enterNumber(Number(event.key));
     else if (event.key === 'Backspace' || event.key === 'Delete') eraseSelected();
@@ -576,7 +610,7 @@
       selectCell(nextRow * 9 + nextCol);
     }
   });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') audio && audio.stopMusic(); else if (game && !game.finished) audio && audio.startMusic(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') audio && audio.stopMusic(); else if (game && !game.finished && !game.paused) audio && audio.startMusic(); });
   document.addEventListener('pointerdown', () => { if (audio) audio.unlock(); }, { once: true, passive: true });
 
   applyPreferences(); updateHome();
