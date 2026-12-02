@@ -1177,6 +1177,7 @@ button {
 .journey-tile:active { transform: scale(.92); }
 .journey-tile.covered { filter: grayscale(.92) brightness(.79); pointer-events: none; box-shadow: 0 2px 0 #b9b1a2; }
 .journey-tile.arriving { animation: tile-arrive .42s cubic-bezier(.2,.8,.25,1.2); }
+.journey-tile-icon { display: block; width: 72%; height: 72%; object-fit: contain; pointer-events: none; user-select: none; }
 @keyframes tile-arrive { from { opacity: .25; transform: translateY(-16px) scale(.75); filter: blur(3px); } to { opacity: 1; transform: translateY(0) scale(1); filter: none; } }
 .journey-suitcase { position: relative; z-index: 5; display: grid; align-self: center; justify-self: center; width: 89%; height: 76%; place-items: center; border: 2px solid #fff0e6; border-radius: 8px 8px 10px 10px; background: linear-gradient(150deg,#fc6656,#d83639); color: white; box-shadow: 0 3px 0 #b82f34,0 4px 6px rgba(111,54,36,.17); font-size: clamp(13px,3.8vw,21px); }
 .journey-suitcase::after { position: absolute; right: 18%; bottom: -6px; left: 18%; height: 7px; border: 2px solid #fff0e6; border-top: 0; border-radius: 0 0 5px 5px; content: ''; }
@@ -1188,11 +1189,13 @@ button {
 .journey-tray-wrap { display: flex; align-items: center; }
 .journey-tray { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 4px; width: 100%; min-height: 57px; padding: 6px; border: 1px solid rgba(87,124,132,.32); border-radius: 13px; background: linear-gradient(180deg,#596f7a,#435963); box-shadow: inset 0 2px 4px rgba(27,45,49,.28),0 4px 0 #354b54; }
 .journey-tray-slot { display: grid; min-width: 0; aspect-ratio: 1; place-items: center; border-radius: 8px; background: rgba(27,43,47,.2); box-shadow: inset 0 1px 3px rgba(21,35,39,.26); }
-.tray-tile { display: grid; width: 100%; height: 100%; place-items: center; border: 1px solid rgba(255,255,255,.85); border-radius: 8px; background: linear-gradient(145deg,#fffdf2,#f7d7a8); font-size: clamp(17px,4.7vw,26px); animation: tray-land .2s cubic-bezier(.2,.8,.3,1.4); }
+.tray-tile { display: grid; width: 100%; height: 100%; place-items: center; border: 1px solid rgba(255,255,255,.85); border-radius: 8px; background: linear-gradient(145deg,#fffdf2,#f7d7a8); animation: tray-land .2s cubic-bezier(.2,.8,.3,1.4); }
+.tray-tile-icon { display: block; width: 78%; height: 78%; object-fit: contain; pointer-events: none; user-select: none; }
 .journey-tray.match-pulse { animation: tray-match .42s ease-out; }
 @keyframes tray-match { 0% { filter: brightness(1); box-shadow: none; } 35% { filter: brightness(1.34); box-shadow: 0 0 22px rgba(113,236,214,.88); transform: scale(1.025); } 100% { filter: brightness(1); transform: scale(1); } }
 @keyframes tray-land { from { opacity: .4; transform: translateY(-10px) scale(.75); } to { opacity: 1; transform: translateY(0) scale(1); } }
-.journey-flyer { position: fixed; z-index: 30; display: grid; place-items: center; border: 2px solid white; border-radius: 10px; background: #fff8e8; box-shadow: 0 5px 12px rgba(84,62,34,.28); font-size: 27px; pointer-events: none; }
+.journey-flyer { position: fixed; z-index: 30; display: grid; place-items: center; border: 2px solid white; border-radius: 10px; background: #fff8e8; box-shadow: 0 5px 12px rgba(84,62,34,.28); pointer-events: none; }
+.flight-tile-icon { display: block; width: 76%; height: 76%; object-fit: contain; pointer-events: none; }
 .journey-boosters { display: flex; justify-content: center; align-items: start; gap: 28px; padding-top: 4px; }
 .booster { position: relative; display: grid; width: 55px; height: 55px; place-items: center; padding: 0; border: 3px solid #b5eee2; border-radius: 50%; background: linear-gradient(145deg,#6bd3c2,#35aa9f); color: white; box-shadow: 0 4px 0 #24867f,0 6px 8px rgba(63,117,111,.16); font-size: 28px; }
 .booster.locked { background: linear-gradient(145deg,#8ed6cb,#59afa9); opacity: .82; }

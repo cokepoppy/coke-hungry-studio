@@ -1,9 +1,23 @@
 const TILE_SETS = [
-  ['🍎', '🍊', '🍌', '🌸'],
-  ['🍌', '🌸', '🍃'],
-  ['🍎', '🍊', '🍃', '🌰'],
-  ['🍎', '🍄', '🍌', '🌸', '🐚', '💎']
+  ['apple', 'orange', 'banana', 'flower'],
+  ['banana', 'flower', 'leaf'],
+  ['apple', 'orange', 'leaf', 'acorn'],
+  ['apple', 'mushroom', 'banana', 'flower', 'shell', 'gem']
 ];
+
+const TILE_LABELS = {
+  apple: 'apple', orange: 'orange', banana: 'banana', flower: 'flower',
+  leaf: 'leaf', acorn: 'acorn', mushroom: 'mushroom', shell: 'shell', gem: 'gem'
+};
+
+function makeTileIcon(kind, className) {
+  const icon = document.createElement('img');
+  icon.className = className;
+  icon.src = 'assets/journey/' + kind + '.svg';
+  icon.alt = TILE_LABELS[kind] || '';
+  icon.draggable = false;
+  return icon;
+}
 
 function rect(rows, columns, omit) {
   const skip = new Set((omit || []).map(([x, y]) => x + ',' + y));
@@ -83,7 +97,7 @@ function buildBoard(levelIndex, boardIndex) {
   });
   if (levelIndex === 0 && boardIndex === 0) {
     const center = cells.find((cell) => cell.x === 1 && cell.y === 1);
-    const orangeCell = cells.find((cell) => cell.stack[0] === '🍊');
+    const orangeCell = cells.find((cell) => cell.stack[0] === 'orange');
     if (center && orangeCell && center !== orangeCell) [center.stack[0], orangeCell.stack[0]] = [orangeCell.stack[0], center.stack[0]];
     if (center) center.coveredBy = [[1, 0], [0, 1], [2, 1], [1, 2]];
   }
@@ -226,8 +240,8 @@ export class JourneyMode {
         const unavailable = layer > 0 || (layer === 0 && this.isCovered(cell));
         tile.className = 'journey-tile' + (unavailable ? ' covered' : '') + (cell.arriving && layer === 0 ? ' arriving' : '');
         tile.style.setProperty('--tile-layer', layer);
-        tile.textContent = kind;
-        tile.setAttribute('aria-label', unavailable ? 'Covered ' + kind + ' tile' : 'Available ' + kind + ' tile');
+        tile.appendChild(makeTileIcon(kind, 'journey-tile-icon'));
+        tile.setAttribute('aria-label', unavailable ? 'Covered ' + TILE_LABELS[kind] + ' tile' : 'Available ' + TILE_LABELS[kind] + ' tile');
         tile.disabled = unavailable;
         if (!unavailable) tile.addEventListener('click', () => this.selectTile(cell, kind, tile));
         pile.appendChild(tile);
@@ -255,7 +269,7 @@ export class JourneyMode {
       if (tile) {
         const icon = document.createElement('span');
         icon.className = 'tray-tile';
-        icon.textContent = tile.kind;
+        icon.appendChild(makeTileIcon(tile.kind, 'tray-tile-icon'));
         icon.dataset.tileId = String(tile.id);
         slot.appendChild(icon);
       }
@@ -289,7 +303,7 @@ export class JourneyMode {
       void this.trayElement.offsetWidth;
       this.trayElement.classList.add('match-pulse');
       window.setTimeout(() => this.trayElement.classList.remove('match-pulse'), 420);
-      this.hintElement.textContent = 'Nice match! Three ' + kind + ' tiles cleared';
+      this.hintElement.textContent = 'Nice match! Three ' + TILE_LABELS[kind] + ' tiles cleared';
       this.renderTray();
     }
     if (this.tray.length >= 7) {
@@ -331,7 +345,7 @@ export class JourneyMode {
     const targetRect = destination.getBoundingClientRect();
     const flyer = document.createElement('span');
     flyer.className = 'journey-flyer';
-    flyer.textContent = kind;
+    flyer.appendChild(makeTileIcon(kind, 'flight-tile-icon'));
     flyer.style.left = sourceRect.left + 'px';
     flyer.style.top = sourceRect.top + 'px';
     flyer.style.width = sourceRect.width + 'px';

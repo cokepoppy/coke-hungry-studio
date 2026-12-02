@@ -41,7 +41,7 @@ Fidelity status: **Not passed**. Classic has a source-matched visual revision; J
 - Classic follows the first-party row/column rules and sampled 8×8 board. Placement adds the number of cells in the piece; line-clear awards use the observed +60 and +120 examples. The exact score schedule and piece-generation sequence have not been recovered from the source.
 - Journey now implements the PlayTruffle-observed tile loop: bottom-accessible tiles enter a seven-slot grouped tray, triples clear, two boards share one tray, cases release tiles below, and a win awards 10 coins. The Android package/version was not established from that review, so these mechanics remain a source identity assumption.
 - Journey's level maps, exact tile sequence, case release sequence, board art, tropical home art, lives behavior, booster effects, loss recovery, and progression beyond Level 4 are reconstructed. The “bag”, “ADS”, and locked tab are visual-only affordances; lives are displayed but not spent.
-- The Journey UI is a CSS/emoji approximation. No source-frame pixel comparison exists for its home, gameplay, board transition, case animation, reward, loss, settings, or boosters.
+- The Journey UI is a CSS and custom SVG approximation. The tile icons now render consistently across Android browsers, but they are not recovered source art. No source-frame pixel comparison exists for its home, gameplay, board transition, case animation, reward, loss, settings, or boosters.
 - Original music and effects remain open. The current Web Audio is synthesized placeholder audio; it is not a transcription of the game mix.
 - The initial mode screen and settings flow also need source comparison before this game can be marked 80–90% faithful.
 
@@ -67,3 +67,9 @@ Fidelity status: **Not passed**. Classic has a source-matched visual revision; J
 
 - The 30 fps frame audit now records the 139–141 s `Combo` pop and the 559–560 s `Combo 2` pop, including decoded PTS and PNG hashes: [classic combo frame audit](classic-combo-frame-audit-2026-12-02.md). The source is the same third-party Classic gameplay recording; it provides no Journey footage.
 - Classic's row banner now fills the exact board width with a vertical color ramp. `Combo` and `Combo 2` use separate horizontal anchors, then reveal `+20` and `+30` after the main word exits; at the 384×854 preview, manually staged text bounds are within about 1–2 px of the selected source frames. The source does not disclose the score formula, so the mapping is visual. This is a sampled animation improvement, not a full-screen fidelity pass.
+
+## Journey tile art consistency pass — 2026-12-02
+
+- Replaced Unicode emoji tile symbols with nine local SVG illustrations (apple, orange, banana, flower, leaf, acorn, mushroom, shell, and gem) for the board, tray, and tile-flight animation. This avoids OS and emoji-font changes on mobile Chrome and makes the art scale consistently with the tile size.
+- These vector icons are drawn approximations based on the travel/fruit theme described by the PlayTruffle article. The article does not confirm the HungryStudio package, and the official Google Play page describes Journey as a cube-block jigsaw instead. The SVGs are not source assets and do not resolve that identity conflict.
+- No Journey screenshot was pixel-aligned in this pass. Do not treat the visual improvement as evidence of 80–90% fidelity; the mode remains **not verified**.
