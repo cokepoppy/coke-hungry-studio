@@ -11,30 +11,22 @@
     <title>Match Out! — Triple 3D Puzzle</title>
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./styles.css?v=9">
+    <link rel="stylesheet" href="./styles.css?v=10">
   </head>
   <body>
     <main class="app-shell">
-      <section class="home-screen" id="homeScreen" aria-label="Match Out home">
+      <section class="home-screen" id="homeScreen" aria-label="Match Out title splash">
         <div class="home-stars" aria-hidden="true"></div>
-        <div class="home-topline">
-          <div class="life-pill"><span>♥</span><b id="lifeValue">5</b><i>Full</i></div>
-          <div class="coin-pill"><span>◉</span><b id="coinValue">100</b><button type="button" aria-label="Get coins">＋</button></div>
-          <button class="gear-button" id="homeSettingsButton" type="button" aria-label="Settings">⚙</button>
-        </div>
         <div class="home-title"><span>MATCH</span><b>OUT!</b><small>TRIPLE 3D PUZZLE</small></div>
-        <div class="level-chip"><small>YOUR PUZZLE</small><strong id="homeLevelValue">1</strong><span>LEVEL</span></div>
         <div class="home-pile" aria-hidden="true">
           <span class="home-object home-object-a"><img src="./assets/items/strawberry.svg" alt=""></span><span class="home-object home-object-b"><img src="./assets/items/bear.svg" alt=""></span>
-          <span class="home-object home-object-c"><img src="./assets/items/avocado.svg" alt=""></span><span class="home-object home-object-d"><img src="./assets/items/donut.svg" alt=""></span>
-          <span class="home-object home-object-e"><img src="./assets/items/pineapple.svg" alt=""></span><span class="home-object home-object-f"><img src="./assets/items/robot.svg" alt=""></span>
-          <span class="home-object home-object-g">🍊</span><span class="home-object home-object-h">🎁</span>
+          <span class="home-object home-object-c"><img src="./assets/items/bunny.svg" alt=""></span><span class="home-object home-object-d"><img src="./assets/items/avocado.svg" alt=""></span>
+          <span class="home-object home-object-e"><img src="./assets/items/donut.svg" alt=""></span><span class="home-object home-object-f"><img src="./assets/items/pineapple.svg" alt=""></span>
+          <span class="home-object home-object-g"><img src="./assets/items/robot.svg" alt=""></span><span class="home-object home-object-h">🍊</span>
+          <span class="home-object home-object-i"><img src="./assets/items/corn.svg" alt=""></span><span class="home-object home-object-j">🎁</span>
+          <span class="home-object home-object-k">🥕</span><span class="home-object home-object-l">🍇</span>
         </div>
-        <button class="play-button" id="playButton" type="button"><span>Play</span><i>›</i></button>
-        <nav class="bottom-nav" aria-label="Main menu">
-          <button type="button" aria-label="Shop">▰</button><button type="button" aria-label="Favorites">♥</button>
-          <button class="nav-active" type="button" aria-label="Home">⌂</button><button type="button" aria-label="Friends">♟</button><button type="button" aria-label="Trophies">♜</button>
-        </nav>
+        <button class="splash-start" id="playButton" type="button" aria-label="Tap to start Match Out">Tap to start</button>
       </section>
 
       <section class="game-screen" id="gameScreen" hidden aria-label="Match Out puzzle">
@@ -106,6 +98,6 @@
         </section>
       </div>
     </main>
-    <script type="module" src="./game.js?v=9"></script>
+    <script type="module" src="./game.js?v=10"></script>
   </body>
 </html>

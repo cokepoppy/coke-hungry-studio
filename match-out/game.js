@@ -21,8 +21,7 @@ const ART_ITEMS = new Set(['strawberry', 'avocado', 'robot', 'bear', 'bunny', 'c
 
 const ui = {
   home: document.getElementById('homeScreen'), game: document.getElementById('gameScreen'),
-  homeLevel: document.getElementById('homeLevelValue'), coins: document.getElementById('coinValue'),
-  play: document.getElementById('playButton'), homeSettings: document.getElementById('homeSettingsButton'), settingsButton: document.getElementById('settingsButton'),
+  play: document.getElementById('playButton'), settingsButton: document.getElementById('settingsButton'),
   level: document.getElementById('levelValue'), timer: document.getElementById('timerValue'), timerPill: document.getElementById('timerPill'),
   goals: document.getElementById('goalRow'), bar: document.getElementById('collectionBar'), stage: document.getElementById('boardStage'), pile: document.getElementById('objectPile'),
   combo: document.getElementById('comboBanner'), floatLayer: document.getElementById('floatLayer'), boosters: document.getElementById('boosters'), toast: document.getElementById('toast'),
@@ -38,7 +37,7 @@ const ui = {
 
 const audio = new MatchOutAudio();
 const state = {
-  level: 1, coins: 100, objects: [], goals: [], tray: [], matched: 0, combo: 0, lastMatchAt: 0,
+  level: 1, objects: [], goals: [], tray: [], matched: 0, combo: 0, lastMatchAt: 0,
   timeLeft: 300, timerId: 0, timePaused: false, processing: false, tileWidth: 0, shape: null,
   hintCount: 3, gloveCount: 3, shuffleCount: 3, timeCount: 3,
   music: true, sound: true, vibration: false, tutorialSeen: false, tutorialStage: 0, tutorialTimer: 0,
@@ -75,7 +74,6 @@ function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     state.level = Number.isFinite(saved.level) ? Math.max(1, Math.floor(saved.level)) : 1;
-    state.coins = Number.isFinite(saved.coins) ? Math.max(0, Math.floor(saved.coins)) : 100;
     for (const key of ['hintCount', 'gloveCount', 'shuffleCount', 'timeCount']) {
       if (Number.isFinite(saved[key])) state[key] = Math.max(0, Math.min(5, Math.floor(saved[key])));
     }
@@ -92,22 +90,16 @@ function loadState() {
   ui.musicToggle.classList.toggle('is-off', !state.music);
   ui.soundToggle.classList.toggle('is-off', !state.sound);
   ui.vibrationToggle.classList.toggle('is-off', !state.vibration);
-  updateHome();
 }
 
 function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      level: state.level, coins: state.coins, hintCount: state.hintCount, gloveCount: state.gloveCount,
+      level: state.level, hintCount: state.hintCount, gloveCount: state.gloveCount,
       shuffleCount: state.shuffleCount, timeCount: state.timeCount, music: state.music, sound: state.sound,
       vibration: state.vibration, tutorialSeen: state.tutorialSeen
     }));
   } catch (error) {}
-}
-
-function updateHome() {
-  ui.homeLevel.textContent = String(state.level);
-  ui.coins.textContent = String(state.coins);
 }
 
 function levelGoals(level) {
@@ -349,10 +341,8 @@ function completeTriple(triple) {
     state.goals.forEach((goal) => {
       if (goal.id === clearedType) goal.remaining = Math.max(0, goal.remaining - 3);
     });
-    state.coins += state.goals.some((goal) => goal.id === clearedType) ? 1 : 0;
     renderGoals();
     renderTray();
-    updateHome();
     saveState();
     state.processing = false;
     if (state.level === 1 && state.tutorialStage === 1) {
@@ -554,20 +544,21 @@ function returnHome() {
   ui.home.hidden = false;
   state.timePaused = false;
   state.processing = false;
-  updateHome();
   saveState();
 }
 
 function continueToNextLevel() {
   state.level += 1;
-  updateHome();
   saveState();
   ui.levelSelectTitle.textContent = `Level ${state.level}`;
   showModal(ui.levelSelect, true);
 }
 
-ui.play.addEventListener('click', beginLevel);
-ui.homeSettings.addEventListener('click', () => { audio.unlock(); showModal(ui.settings, false); });
+ui.home.addEventListener('click', (event) => {
+  if (event.target.closest('button') && event.target.closest('button') !== ui.play) return;
+  audio.unlock();
+  beginLevel();
+});
 ui.settingsButton.addEventListener('click', () => { audio.unlock(); showModal(ui.settings, true); });
 ui.resultContinue.addEventListener('click', continueToNextLevel);
 document.getElementById('levelSelectPlay').addEventListener('click', beginLevel);
