@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-03",
+  "browser": "Chrome/158.0.8127.91",
+  "cdpPort": 19252,
+  "appOrigin": "http://127.0.0.1:4244",
+  "input": "CDP Input.dispatchTouchEvent touchStart/touchEnd",
+  "viewport": {
+    "width": 392,
+    "height": 854,
+    "dpr": 1
+  },
+  "checks": {
+    "correctKeypadEntry": true,
+    "pauseAndResume": true,
+    "candidateNoteAndUndo": true,
+    "incorrectEntryAndUndo": true,
+    "hint": true,
+    "onBoardWinFlourish": true,
+    "completion": "Nicely solved!",
+    "correctEntriesToCompleteAfterHint": 30
+  },
+  "captures": [
+    "gameplay-392x854-dpr1-2026-12-03.png",
+    "entry-392x854-dpr1-2026-12-03.png",
+    "win-392x854-dpr1-2026-12-03.png"
+  ],
+  "captureHashes": {
+    "gameplay-392x854-dpr1-2026-12-03.png": "4c7747ed1336487ca6384f9010d2c1b9655e95f814fb960839ca0a5092cc0ee5",
+    "entry-392x854-dpr1-2026-12-03.png": "2696f50497dc1db8684f28d5b808849c8204cb1333b59b0a94d2df268d2f175b",
+    "win-392x854-dpr1-2026-12-03.png": "fbbe5108dc9e0d8b235c964e6f7f7285d3131dfca0293fbebdaeb21127e3abb2"
+  }
+}

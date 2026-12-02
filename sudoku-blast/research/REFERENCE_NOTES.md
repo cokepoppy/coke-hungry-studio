@@ -67,3 +67,12 @@ This follow-up still does **not** establish the requested 80–90% whole-game fi
 - The exact “Super Sudoku” constraint and the actual Killer cage-generation rules.
 - Whether background music is used during ordinary play, and the clean sound/timing of number entry, errors, and wins.
 - Arrow Master and One Line rules/screens.
+
+
+## Mobile regression and source recheck — 2026-12-03
+
+The [Google Play listing](https://play.google.com/store/apps/details?id=com.mathbrain.sudoku) and [App Store page](https://apps.apple.com/us/app/sudoku-blast/id1618041797) were rechecked. Play still lists the Classic 9×9 rules, six difficulty tiers, unique solutions and Killer/Super modes; the iOS description still documents daily challenges, notes, hints, and unlocking Arrow Master/One Line after the first Sudoku level. The seven Play screenshots remain the more useful visual evidence. The store-linked YouTube promo remains only six seconds long; it shows a phone mock-up filling a blue `9` at 5.96s but does not expose a full match or mode-selection sequence. No clean game-only audio is available.
+
+A fresh current-build Chrome 158 touch replay was run on 2026-12-03 with an isolated profile, 392×854 CSS viewport, DPR 1, and `Input.dispatchTouchEvent`. It repeated pause/resume, correct keypad entry, candidate note plus undo, wrong entry plus undo/life restoration, hint use, and a complete 81-cell solve. All checks passed; 30 correct entries after the hint completed the board and showed `Nicely solved!`. The run, new screenshots, hashes, and replay script are stored in [`mobile-review-2026-12-03/pass-02`](mobile-review-2026-12-03/pass-02/README.md). This is emulated mobile input, not a physical Android check.
+
+No gameplay code changed in this pass because the refreshed replay found no new touch/logic mismatch backed by source. We did not re-extract the video or redo a physical-device test. The previous source frame-level comparison remains the visual anchor. The short promo mix does not isolate game sounds; the original synthesized soundtrack and effects remain unverified against source. The full home/mode flow, exact variant rules, post-win progression, and the iOS-listed Arrow Master/One Line mini-games still lack source-level reproduction. Sudoku Blast remains **not passed** at 80–90%.
