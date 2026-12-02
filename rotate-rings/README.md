@@ -12,7 +12,7 @@ Serve this directory as a static site, then open it in mobile Chrome. For exampl
 - C rings and closed/near-closed loops, plus metal-coupled rods and later triangle, D, S, and U-shape variations.
 - Source-like level and score header, cream background, concise early tutorial card, settings panel, fireworks/trophy result, and next-level button.
 - Saved level/rotation progress; original synthesized ambient music and separate rotate, catch, release, and clear effects.
-- Opening layouts for Levels 1–4 are calibrated against the sampled 392×854 footage, including the lower tutorial-card position and the taller Level 3 diamond.
+- Opening layouts for Levels 1–4 are calibrated against sampled 392×854 footage. Ring openings, visible connector tabs, Level 4's full-height board, and the two-step clear/result timing follow the reviewed footage.
 
 ## References
 
@@ -24,4 +24,4 @@ Serve this directory as a static site, then open it in mobile Chrome. For exampl
 
 ## Fidelity limits
 
-The source video provides the starting levels, not the full level data. The first four layouts now use positions measured from sampled footage; later boards are deterministic designed layouts with similar piece families and dependency structure. Vector shapes approximate the original molded plastic and metal art. The recording's audio is mixed, so original Web Audio cues are composed to match the light, tactile feedback without copying audio. The coordinate pass still needs a same-size browser screenshot and full gesture/result-loop comparison before any 80–90% pass can be claimed.
+The source video provides the starting levels, not the full level data. Levels 1–4 now have 392×854 Chrome captures and an emulated touch replay through the first clear, delayed result reveal, and Level 2 transition. Later boards are deterministic designed layouts with similar piece families and dependency structure. SVG shading and connectors approximate the original molded plastic and metal art. The recording's audio is mixed, so original Web Audio cues are composed to match the light, tactile feedback without copying source recordings. The game is not yet marked as an 80–90% pass: full campaign data and isolated source audio stems remain unavailable, and the 3D material treatment is still approximated.

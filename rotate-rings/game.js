@@ -7,7 +7,7 @@ const CAPTURE_TOLERANCE = 16;
 const audio = new RotateRingsAudio();
 const ui = {
   level: $('#levelLabel'), score: $('#scoreValue'), scoreLabel: $('.score-label'),
-  board: $('#ringBoard'), pieces: $('#pieceLayer'), tutorial: $('#tutorialCard'), toast: $('#toast'),
+  board: $('#ringBoard'), pieces: $('#pieceLayer'), tutorial: $('#tutorialCard'), hand: $('#handPrompt'), toast: $('#toast'),
   modal: $('#modalLayer'), settings: $('#settingsDialog'), result: $('#resultDialog'),
   musicToggle: $('#musicToggle'), effectsToggle: $('#effectsToggle'), vibrationToggle: $('#vibrationToggle'),
 };
@@ -21,40 +21,40 @@ const COLORS = {
   purple: { label: 'purple', stroke: '#9657dc', dark: '#623d9f' },
 };
 
-function ring(id, x, y, radius, color, gap, angle, release, requires = [], clearIds = [id], shape = 'c') {
-  return { id, kind: 'ring', shape, x, y, radius, color, gap, angle, release, requires, clearIds };
+function ring(id, x, y, radius, color, gap, angle, release, requires = [], clearIds = [id], shape = 'c', attachments = [], z = 0, attachmentScale = 1) {
+  return { id, kind: 'ring', shape, x, y, radius, color, gap, angle, release, requires, clearIds, attachments, z, attachmentScale };
 }
-function rod(id, x, y, length, color, angle, release, requires = [], clearIds = [id], shape = 'rod') {
-  return { id, kind: 'rod', shape, x, y, length, color, angle, release, requires, clearIds };
+function rod(id, x, y, length, color, angle, release, requires = [], clearIds = [id], shape = 'rod', couplers = null) {
+  return { id, kind: 'rod', shape, x, y, length, color, angle, release, requires, clearIds, couplers };
 }
 
 const BLUEPRINTS = {
   1: [
-    ring('amber-loop', 92, 348, 83, 'orange', 0, 0, 0, ['leaf-loop']),
-    ring('leaf-loop', 287, 348, 83, 'green', 180, 0, 270, [], ['leaf-loop', 'amber-loop']),
+    ring('amber-loop', 92, 348, 83, 'orange', 180, 0, 0, ['leaf-loop'], ['amber-loop'], 'c', [0], 1),
+    ring('leaf-loop', 287, 348, 83, 'green', 0, 0, 270, [], ['leaf-loop', 'amber-loop'], 'c', [180]),
   ],
   2: [
-    ring('rose-loop', 124, 312, 66, 'red', 0, 0, 90, ['leaf-loop']),
-    ring('leaf-loop', 282, 312, 66, 'green', 180, 0, 270),
-    ring('amber-loop', 204, 452, 66, 'orange', 90, 0, 180, ['rose-loop']),
+    ring('rose-loop', 124, 312, 66, 'red', 180, 0, 90, ['leaf-loop'], ['rose-loop'], 'c', [0, { angle: 58, offset: -7 }], 1),
+    ring('leaf-loop', 282, 312, 66, 'green', 0, 0, 270, [], ['leaf-loop'], 'c', [180]),
+    ring('amber-loop', 204, 452, 66, 'orange', 270, 0, 180, ['rose-loop'], ['amber-loop'], 'c', [{ angle: 238, offset: 36 }]),
   ],
   3: [
-    ring('amber-loop', 201, 176, 85, 'orange', 270, 0, 90),
-    ring('rose-loop', 111, 348, 85, 'red', 180, 0, 270, ['amber-loop']),
-    ring('blue-loop', 305, 348, 85, 'blue', 0, 0, 90, ['amber-loop', 'rose-loop']),
-    ring('violet-loop', 197, 514, 85, 'purple', 90, 0, 180, ['blue-loop']),
+    ring('amber-loop', 201, 176, 85, 'orange', 270, 0, 90, [], ['amber-loop'], 'c', [{ angle: 53, offset: 30 }, { angle: 122, offset: 23 }], 1),
+    ring('rose-loop', 111, 348, 85, 'red', 180, 0, 270, ['amber-loop'], ['rose-loop'], 'c', [{ angle: 293, offset: 24 }, { angle: 56, offset: -16 }]),
+    ring('blue-loop', 305, 348, 85, 'blue', 0, 0, 90, ['amber-loop', 'rose-loop'], ['blue-loop'], 'c', [{ angle: 248, offset: 2 }]),
+    ring('violet-loop', 197, 514, 85, 'purple', 90, 0, 180, ['blue-loop'], ['violet-loop'], 'c', [{ angle: 246, offset: 35 }]),
   ],
   4: [
-    ring('amber-upper', 193, 165, 43, 'orange', 180, 0, 90),
-    ring('green-upper', 285, 124, 43, 'green', 270, 0, 0, ['amber-upper']),
-    rod('rose-hook', 218, 207, 86, 'red', -42, 48, ['green-upper'], ['rose-hook'], 'hook'),
-    ring('amber-west', 62, 239, 43, 'orange', 330, 0, 90, ['rose-hook']),
-    ring('blue-west', 119, 309, 43, 'blue', 190, 0, 0, ['amber-west']),
-    ring('cyan-center', 194, 332, 43, 'cyan', 35, 0, 90, ['blue-west']),
-    ring('violet-east', 291, 270, 43, 'purple', 0, 0, 180, ['cyan-center'], ['violet-east'], 'closed'),
-    ring('blue-east', 332, 335, 43, 'blue', 200, 0, 270, ['violet-east']),
-    ring('rose-lower', 103, 399, 43, 'red', 20, 0, 90, ['blue-east'], ['rose-lower'], 'closed'),
-    rod('green-stem', 207, 409, 82, 'green', -90, 90, ['rose-lower']),
+    ring('amber-upper', 188, 165, 43, 'orange', 0, 0, 90, [], ['amber-upper'], 'c', [{ angle: 195, offset: 22 }], 0, .68),
+    ring('green-upper', 286, 117, 43, 'green', 270, 0, 0, ['amber-upper'], ['green-upper'], 'c', [{ angle: 160, offset: 21 }], 0, .68),
+    rod('rose-hook', 211, 223, 86, 'red', 42, 48, ['green-upper'], ['rose-hook'], 'short-hook', [[10, -31]]),
+    ring('amber-west', 60, 230, 43, 'orange', 0, 0, 90, ['rose-hook'], ['amber-west'], 'c', [{ angle: 55, offset: 7 }], 0, .68),
+    ring('blue-west', 115, 323, 49, 'blue', 190, 0, 0, ['amber-west'], ['blue-west'], 'c', [{ angle: 325, offset: 7 }], 0, .68),
+    ring('cyan-center', 210, 356, 43, 'cyan', 135, 0, 90, ['blue-west'], ['cyan-center'], 'c', [{ angle: 192, offset: -1 }, { angle: 330, offset: -4 }], 0, .68),
+    ring('violet-east', 296, 292, 43, 'purple', 0, 0, 180, ['cyan-center'], ['violet-east'], 'closed', [{ angle: 70, offset: 16 }], 0, .68),
+    ring('blue-east', 334, 392, 43, 'blue', 200, 0, 270, ['violet-east'], ['blue-east'], 'c', [{ angle: 250, offset: 6 }], 0, .68),
+    ring('rose-lower', 109, 432, 39, 'red', 20, 0, 90, ['blue-east'], ['rose-lower'], 'closed', [{ angle: 270, offset: 23 }], 0, .68),
+    rod('green-stem', 210, 417, 102, 'green', -90, 90, ['rose-lower'], ['green-stem'], 'rod', [[-15, 0]]),
   ],
   5: [
     ring('blue-north', 129, 282, 45, 'blue', 325, 0, 90),
@@ -113,13 +113,20 @@ const BLUEPRINTS = {
 
 const state = {
   level: 1, score: 0, pieces: [], selectedId: null, hintedId: null, drag: null, won: false,
-  tutorialSeen: false, musicEnabled: true, effectsEnabled: true, vibrationEnabled: true,
-  toastTimer: 0, resultTimer: 0, saveRun: null,
+  tutorialSeen: false, handDismissed: false, musicEnabled: true, effectsEnabled: true, vibrationEnabled: true,
+  toastTimer: 0, resultTimer: 0, detailsTimer: 0, saveRun: null,
 };
 
 function normalize(angle) { return (angle % 360 + 360) % 360; }
 function angleDelta(from, to) { return ((from - to + 540) % 360) - 180; }
-function clonePiece(piece) { return { ...piece, requires: [...piece.requires], clearIds: [...piece.clearIds] }; }
+function clonePiece(piece) {
+  return {
+    ...piece,
+    requires: [...piece.requires],
+    clearIds: [...piece.clearIds],
+    attachments: (piece.attachments || []).map((attachment) => typeof attachment === 'number' ? attachment : { ...attachment }),
+  };
+}
 function svgEl(tag, attrs = {}) {
   const node = document.createElementNS(svgNS, tag);
   for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
@@ -210,11 +217,15 @@ function shapeGeometry(piece) {
       scale: 1, width: 14, endpoints: [[-length / 2, -68], [length / 2, -68]],
       couplers: [[-length / 2, -39], [length / 2, -39]],
     };
-    if (piece.shape === 'hook') return {
-      path: `M ${-length / 2} -22 L ${length / 2 - 23} -22 Q ${length / 2} -22 ${length / 2} 1 L ${length / 2} 35`,
-      scale: 1, width: 14, endpoints: [[-length / 2, -22], [length / 2, 35]],
-      couplers: [[-length / 2 + 30, -22], [length / 2, 5]],
-    };
+    if (piece.shape === 'hook' || piece.shape === 'short-hook') {
+      const endX = piece.shape === 'short-hook' ? length / 2 - 8 : length / 2;
+      const endY = piece.shape === 'short-hook' ? 18 : 35;
+      return {
+        path: `M ${-length / 2} -22 L ${length / 2 - 23} -22 Q ${length / 2} -22 ${length / 2} 1 L ${endX} ${endY}`,
+        scale: 1, width: 14, endpoints: [[-length / 2, -22], [endX, endY]],
+        couplers: piece.shape === 'short-hook' ? [[10, -31]] : [[-length / 2 + 30, -22], [length / 2, 5]],
+      };
+    }
     return { path: `M ${-length / 2} 0 L ${length / 2} 0`, scale: 1, width: 14, endpoints: [[-length / 2, 0], [length / 2, 0]], couplers: [[0, 0]] };
   }
   const gapSize = piece.shape === 'closed' ? 13 : piece.shape === 'u' ? 112 : piece.shape === 'd' ? 38 : 62;
@@ -237,13 +248,16 @@ function makeShapeMarkup(piece) {
   const isRod = piece.kind === 'rod';
   const shadowClass = isRod ? 'piece-rod-shadow' : 'piece-shadow';
   const bodyClass = isRod ? 'piece-rod-body' : 'piece-body';
-  const paths = `<path class="${shadowClass}" d="${geometry.path}"/><path class="${bodyClass}" d="${geometry.path}" stroke="url(#ring-${piece.color})"/><path class="piece-gloss" d="${geometry.path}"/>`;
-  const tabs = (geometry.endpoints || []).map(([x, y], index) => {
-    const angle = Math.atan2(y, x) * 180 / Math.PI;
-    return `<rect class="piece-tab" x="${x - 7}" y="${y - 6}" width="14" height="12" rx="3" fill="${color.stroke}" transform="rotate(${angle + 90} ${x} ${y})"/>`;
+  const paths = `<path class="${shadowClass}" d="${geometry.path}"/><path class="piece-rim" d="${geometry.path}" stroke="${color.dark}"/><path class="${bodyClass}" d="${geometry.path}" stroke="url(#ring-${piece.color})"/><path class="piece-gloss" d="${geometry.path}"/>`;
+  const anchors = (piece.attachments || []).map((attachment) => {
+    const spec = typeof attachment === 'number' ? { angle: attachment } : attachment;
+    const radius = (piece.radius || piece.length / 2) + (spec.offset || 18);
+    const point = pointAt(radius, spec.angle);
+    const scale = spec.scale || piece.attachmentScale || 1;
+    return `<g class="piece-anchor" transform="translate(${point.x.toFixed(2)} ${point.y.toFixed(2)}) rotate(${spec.angle}) scale(${scale})"><rect class="piece-anchor-shadow" x="-16" y="-22" width="32" height="44" rx="6"/><rect class="piece-anchor-edge" x="-15" y="-20" width="30" height="40" rx="6" fill="${color.stroke}"/><rect class="piece-anchor-body" x="-13" y="-18" width="26" height="36" rx="5" fill="url(#ring-${piece.color})"/><path class="piece-anchor-gloss" d="M -7 -13 H 7"/></g>`;
   }).join('');
-  const couplers = (geometry.couplers || []).map(([x, y]) => `<g transform="translate(${x} ${y})"><rect class="metal-coupler" x="-9" y="-12" width="18" height="24" rx="4"/><path class="metal-groove" d="M -6 -5 H 6 M -6 5 H 6"/></g>`).join('');
-  return `<g${transformScale}>${paths}${tabs}${couplers}</g>`;
+  const couplers = (piece.couplers || geometry.couplers || []).map(([x, y]) => `<g transform="translate(${x} ${y})"><rect class="metal-coupler" x="-11" y="-15" width="22" height="30" rx="5"/><path class="metal-groove" d="M -7 -6 H 7 M -7 6 H 7"/></g>`).join('');
+  return `<g${transformScale}>${paths}${anchors}${couplers}</g>`;
 }
 
 function pieceLabel(piece) {
@@ -276,7 +290,8 @@ function renderBoard() {
   for (const piece of active) ui.pieces.appendChild(drawPiece(piece));
   ui.level.textContent = `Level ${state.level}`;
   ui.score.textContent = String(state.score);
-  ui.tutorial.classList.toggle('is-hidden', state.level > 3);
+  ui.tutorial.classList.toggle('is-hidden', state.level > 3 || state.won);
+  ui.hand.classList.toggle('is-hidden', state.level > 3 || state.handDismissed || state.won);
   ui.board.setAttribute('aria-label', `Level ${state.level}; score ${state.score}; ${active.length} pieces remain. Drag a ring to rotate it.`);
   updateSettingsRows();
 }
@@ -312,11 +327,15 @@ function vibrate(pattern) {
 
 function openDialog(dialog) {
   ui.modal.hidden = false;
+  ui.modal.classList.toggle('is-celebrating', dialog === ui.result);
   document.querySelectorAll('.dialog').forEach((card) => { card.hidden = card !== dialog; });
 }
 
 function closeDialog() {
+  window.clearTimeout(state.resultTimer);
+  window.clearTimeout(state.detailsTimer);
   document.querySelectorAll('.dialog').forEach((card) => { card.hidden = true; });
+  ui.modal.classList.remove('is-celebrating');
   ui.modal.hidden = true;
 }
 
@@ -340,6 +359,8 @@ function onPointerDown(event) {
   if (!group || state.won) return;
   const piece = state.pieces.find((item) => item.id === group.dataset.pieceId);
   if (!piece || piece.removed || piece.clearing || piece.pendingClear) return;
+  state.handDismissed = true;
+  ui.hand.classList.add('is-hidden');
   audio.unlock();
   setSelected(piece);
   const point = svgPoint(event);
@@ -453,13 +474,20 @@ function rotateByKeyboard(piece, amount) {
 function completeLevel() {
   if (state.won) return;
   state.won = true;
+  ui.tutorial.classList.add('is-hidden');
+  ui.hand.classList.add('is-hidden');
   audio.playWin();
   vibrate([18, 22, 36]);
   $('#resultScore').textContent = String(state.score);
   $('#nextLevelButton').textContent = `Level ${state.level + 1}`;
+  $('#resultDetails').classList.add('is-hidden');
   saveState();
   window.clearTimeout(state.resultTimer);
-  state.resultTimer = window.setTimeout(() => openDialog(ui.result), 220);
+  window.clearTimeout(state.detailsTimer);
+  state.resultTimer = window.setTimeout(() => {
+    openDialog(ui.result);
+    state.detailsTimer = window.setTimeout(() => $('#resultDetails').classList.remove('is-hidden'), 900);
+  }, 920);
 }
 
 function nextLevel() {
@@ -471,6 +499,7 @@ function nextLevel() {
   state.selectedId = null;
   state.hintedId = null;
   state.tutorialSeen = state.level >= 4;
+  state.handDismissed = state.level > 3;
   renderBoard();
   saveState();
 }
@@ -481,6 +510,7 @@ function restartLevel() {
   state.won = false;
   state.selectedId = null;
   state.hintedId = null;
+  state.handDismissed = state.level > 3;
   state.pieces = blueprintFor(state.level).map((piece) => ({ ...piece, removed: false, clearing: false }));
   renderBoard();
   saveState();
@@ -548,6 +578,7 @@ renderBoard();
 if (state.won && state.pieces.every((piece) => piece.removed)) {
   $('#resultScore').textContent = String(state.score);
   $('#nextLevelButton').textContent = `Level ${state.level + 1}`;
+  $('#resultDetails').classList.remove('is-hidden');
   openDialog(ui.result);
 }
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('./sw.js').catch(() => {});

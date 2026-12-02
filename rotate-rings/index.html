@@ -17,23 +17,35 @@
     <main class="game-shell" id="gameShell">
       <header class="top-hud">
         <div class="level-label" id="levelLabel">Level 1</div>
-        <button class="settings-button" id="settingsButton" type="button" aria-label="Settings">⚙</button>
+        <button class="settings-button" id="settingsButton" type="button" aria-label="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.2 13.6a7.5 7.5 0 0 0 0-3.2l1.8-1.4-1.8-3.1-2.2.9a7.7 7.7 0 0 0-2.8-1.6L13.9 3h-3.8l-.4 2.2A7.7 7.7 0 0 0 7 6.8l-2.2-.9L3 9l1.8 1.4a7.5 7.5 0 0 0 0 3.2L3 15l1.8 3.1 2.2-.9a7.7 7.7 0 0 0 2.8 1.6l.4 2.2H14l.4-2.2a7.7 7.7 0 0 0 2.8-1.6l2.2.9 1.8-3.1z"/><circle cx="12" cy="12" r="3.1"/></svg>
+        </button>
         <div class="score-label">Score: <span id="scoreValue">0</span></div>
       </header>
 
       <section class="board-stage" aria-label="Interlocked ring puzzle">
         <svg id="ringBoard" viewBox="0 0 390 620" role="application" aria-label="Drag a ring to rotate it">
           <defs>
-            <linearGradient id="ring-orange" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffbd68"/><stop offset=".43" stop-color="#f29a42"/><stop offset="1" stop-color="#d76527"/></linearGradient>
-            <linearGradient id="ring-green" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#71e993"/><stop offset=".45" stop-color="#35cb70"/><stop offset="1" stop-color="#169b57"/></linearGradient>
-            <linearGradient id="ring-red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff8990"/><stop offset=".45" stop-color="#ee5966"/><stop offset="1" stop-color="#bf334d"/></linearGradient>
-            <linearGradient id="ring-blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#81b8ff"/><stop offset=".45" stop-color="#5089f3"/><stop offset="1" stop-color="#315fc7"/></linearGradient>
-            <linearGradient id="ring-cyan" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#70e8e9"/><stop offset=".45" stop-color="#34c7cf"/><stop offset="1" stop-color="#168eaa"/></linearGradient>
-            <linearGradient id="ring-purple" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c28aff"/><stop offset=".45" stop-color="#9a61e4"/><stop offset="1" stop-color="#7041ba"/></linearGradient>
+            <linearGradient id="ring-orange" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e2862d"/><stop offset=".2" stop-color="#d97a22"/><stop offset=".58" stop-color="#d17420"/><stop offset="1" stop-color="#d47a25"/></linearGradient>
+            <linearGradient id="ring-green" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2ab74f"/><stop offset=".22" stop-color="#25b34a"/><stop offset=".6" stop-color="#1fa648"/><stop offset="1" stop-color="#209848"/></linearGradient>
+            <linearGradient id="ring-red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#df3c52"/><stop offset=".22" stop-color="#d9364e"/><stop offset=".6" stop-color="#cc304a"/><stop offset="1" stop-color="#b72a43"/></linearGradient>
+            <linearGradient id="ring-blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#65a8f0"/><stop offset=".22" stop-color="#438bdf"/><stop offset=".6" stop-color="#3479cf"/><stop offset="1" stop-color="#285db2"/></linearGradient>
+            <linearGradient id="ring-cyan" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4bd1d9"/><stop offset=".22" stop-color="#29b7c9"/><stop offset=".6" stop-color="#1aa3be"/><stop offset="1" stop-color="#1486a2"/></linearGradient>
+            <linearGradient id="ring-purple" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9a51d5"/><stop offset=".22" stop-color="#9146ce"/><stop offset=".6" stop-color="#833bc1"/><stop offset="1" stop-color="#7334ad"/></linearGradient>
             <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".24" stop-color="#ced5dd"/><stop offset=".5" stop-color="#8b939e"/><stop offset=".74" stop-color="#e4e7eb"/><stop offset="1" stop-color="#9ba2ad"/></linearGradient>
             <radialGradient id="release-glow"><stop stop-color="#fff9c9" stop-opacity=".92"/><stop offset="1" stop-color="#ffd966" stop-opacity="0"/></radialGradient>
+            <linearGradient id="hand-skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe1c4"/><stop offset=".48" stop-color="#f6c19e"/><stop offset="1" stop-color="#e49b78"/></linearGradient>
+            <linearGradient id="hand-cuff" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#59c8fa"/><stop offset=".55" stop-color="#239ddb"/><stop offset="1" stop-color="#0878b9"/></linearGradient>
           </defs>
           <g id="pieceLayer"></g>
+          <g id="handPrompt" class="tutorial-hand" transform="translate(262 430) scale(1.15 1.1) rotate(-8 28 38)" aria-hidden="true">
+            <g class="hand-float">
+            <path class="hand-shadow" d="M 18 42 L 10 34 Q 6 30 9 27 Q 12 24 16 28 L 21 33 L 17 10 Q 16 4 20 2 Q 25 0 28 6 L 32 32 L 36 20 Q 38 15 42 17 Q 46 19 44 24 L 41 36 L 47 30 Q 51 27 54 31 Q 56 34 53 39 L 47 52 Q 43 60 35 62 L 30 66 L 18 60 L 15 51 L 7 43 Q 3 39 6 35 Q 10 31 14 35 Z"/>
+            <path class="hand-body" d="M 18 42 L 10 34 Q 6 30 9 27 Q 12 24 16 28 L 21 33 L 17 10 Q 16 4 20 2 Q 25 0 28 6 L 32 32 L 36 20 Q 38 15 42 17 Q 46 19 44 24 L 41 36 L 47 30 Q 51 27 54 31 Q 56 34 53 39 L 47 52 Q 43 60 35 62 L 30 66 L 18 60 L 15 51 L 7 43 Q 3 39 6 35 Q 10 31 14 35 Z"/>
+            <path class="hand-highlight" d="M 21 7 L 25 30 M 11 35 L 18 42 M 39 21 L 36 31"/>
+            <g transform="translate(23 57) rotate(12)"><rect class="hand-cuff-shadow" x="0" y="0" width="25" height="13" rx="3"/><rect class="hand-cuff" x="0" y="-2" width="24" height="12" rx="3"/><path class="hand-cuff-gloss" d="M 4 1 H 18"/></g>
+            </g>
+          </g>
           <g id="sparkleLayer" aria-hidden="true"></g>
         </svg>
       </section>
@@ -45,6 +57,11 @@
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
       <div class="modal-layer" id="modalLayer" hidden>
+        <div class="celebration-confetti" aria-hidden="true">
+          <i class="confetti-bit bit-one"></i><i class="confetti-bit bit-two"></i><i class="confetti-bit bit-three"></i><i class="confetti-bit bit-four"></i>
+          <i class="confetti-bit bit-five"></i><i class="confetti-bit bit-six"></i><i class="confetti-bit bit-seven"></i><i class="confetti-bit bit-eight"></i>
+          <i class="confetti-bit bit-nine"></i><i class="confetti-bit bit-ten"></i><i class="confetti-bit bit-eleven"></i><i class="confetti-bit bit-twelve"></i>
+        </div>
         <section class="dialog settings-dialog" id="settingsDialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
           <button class="modal-close" type="button" data-close aria-label="Close settings">×</button>
           <div class="dialog-kicker">PUZZLE SETTINGS</div>
@@ -61,11 +78,31 @@
         <section class="dialog result-dialog" id="resultDialog" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
           <div class="firework firework-one" aria-hidden="true"></div>
           <div class="firework firework-two" aria-hidden="true"></div>
-          <div class="trophy" aria-hidden="true">★</div>
+          <svg class="trophy" viewBox="0 0 260 130" aria-hidden="true">
+            <defs>
+              <linearGradient id="cup-gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe45e"/><stop offset=".32" stop-color="#ffbf19"/><stop offset=".68" stop-color="#f59b00"/><stop offset="1" stop-color="#d87800"/></linearGradient>
+              <linearGradient id="wing-cream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff7db"/><stop offset="1" stop-color="#efdcb4"/></linearGradient>
+            </defs>
+            <g class="trophy-wings" fill="url(#wing-cream)" stroke="#dec79a" stroke-width="1.2" stroke-linejoin="round">
+              <path d="M 91 88 C 70 78 41 77 11 83 C 23 91 28 97 30 104 C 20 102 9 105 3 111 C 25 119 56 117 84 108 C 89 102 91 95 91 88 Z"/>
+              <path d="M 169 88 C 190 78 219 77 249 83 C 237 91 232 97 230 104 C 240 102 251 105 257 111 C 235 119 204 117 176 108 C 171 102 169 95 169 88 Z"/>
+              <path d="M 16 87 Q 45 84 79 97 M 9 106 Q 39 102 76 108 M 244 87 Q 215 84 181 97 M 251 106 Q 221 102 184 108" fill="none" stroke="#fff9e7" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g class="trophy-cup" stroke="#bd6900" stroke-width="2" stroke-linejoin="round">
+              <path d="M 92 12 H 168 V 43 C 168 70 153 88 130 95 C 107 88 92 70 92 43 Z" fill="url(#cup-gold)"/>
+              <path d="M 94 25 H 78 C 77 48 87 61 107 65 M 166 25 H 182 C 183 48 173 61 153 65" fill="none" stroke="#f3a400" stroke-width="9" stroke-linecap="round"/>
+              <path d="M 94 25 H 80 C 80 45 89 56 105 61 M 166 25 H 180 C 180 45 171 56 155 61" fill="none" stroke="#ffdf3c" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M 118 93 H 142 L 138 107 H 122 Z" fill="url(#cup-gold)"/>
+              <path d="M 105 107 H 155 V 118 H 105 Z" fill="url(#cup-gold)"/>
+              <path d="M 130 29 L 136 42 L 150 43 L 139 52 L 142 66 L 130 59 L 118 66 L 121 52 L 110 43 L 124 42 Z" fill="#c76300" stroke="#ffe768" stroke-width="1.6"/>
+            </g>
+          </svg>
           <div class="result-ribbon"><span id="resultTitle">Level Complete</span></div>
-          <div class="result-score-label">SCORE</div>
-          <div class="result-score" id="resultScore">200</div>
-          <button class="primary-button next-button" id="nextLevelButton" type="button">Level 2</button>
+          <div class="result-details is-hidden" id="resultDetails">
+            <div class="result-score-label">SCORE</div>
+            <div class="result-score" id="resultScore">200</div>
+            <button class="primary-button next-button" id="nextLevelButton" type="button">Level 2</button>
+          </div>
         </section>
       </div>
     </main>
