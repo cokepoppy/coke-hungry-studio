@@ -21,3 +21,5 @@ Read [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for the official
 ## Fidelity limits
 
 The short store trailer shows a basic grid and number pad but does not show a complete round, hints, difficulty selection, variant rules, or a clean in-game audio track. Hyper-regions are the chosen interpretation of the listing's unexplained “Super Sudoku” label. The mode names and puzzle rules are supported by the store listing; the exact menu flow, colors, and sound are recreated from limited promotional evidence and original UI/audio work. Arrow Master and One Line are mentioned by the iOS listing but are not reproduced in this 2-day slice.
+
+The 2026-12-02 comparison pass aligns the board width, grid weight, selection color, entry color, and number-pad position against the official trailer, and verifies the touch input, notes, undo, hint, and win loop. This remains below the requested fidelity threshold because the trailer does not show the rest of the app or a clean gameplay audio track. See [the measured comparison and screenshots](research/REFERENCE_NOTES.md#visual-and-touch-comparison--2026-12-02).

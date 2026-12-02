@@ -315,9 +315,7 @@
     for (let number = 1; number <= 9; number += 1) {
       const button = document.createElement('button'); button.type = 'button'; button.className = 'number-key'; button.dataset.number = String(number);
       button.setAttribute('aria-label', 'Enter ' + number);
-      const count = game.board.filter((value) => value === number).length;
-      if (count === 9) button.classList.add('is-complete');
-      button.innerHTML = '<span>' + number + '</span><small>' + (9 - count) + '</small>';
+      button.innerHTML = '<span>' + number + '</span>';
       button.addEventListener('click', () => enterNumber(number));
       fragment.append(button);
     }

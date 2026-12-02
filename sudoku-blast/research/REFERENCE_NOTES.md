@@ -1,6 +1,6 @@
 # Sudoku Blast! reference notes
 
-Research date: 2026-11-30. This slice was started on branch `codex/sudoku-blast` under the project's maximum-two-day-per-game limit.
+Research date: 2026-11-30; comparison pass: 2026-12-02. This slice is on branch `codex/sudoku-blast` under the project's maximum-two-day-per-game limit.
 
 ## First-party sources
 
@@ -36,6 +36,16 @@ The broad UI cues from the visible phone mock-up are reflected in the grid: whit
 ## Audio
 
 The official listing provides a six-second audio-bearing promo, not a clean game capture. A separate AAC reference track was reviewed from the same video (YouTube format 140, 44.1 kHz stereo; temporary `/tmp/sudoku-blast-reference-audio.m4a`; SHA-256 `aee0f4e7ba0e0e3145c578dc574eb9c0375fd1686ce366877d10765a1f502605`). The short promo mix cannot isolate a number-entry sound from its music/ad design, and no repeated action/audio evidence establishes an original placement cue. The build therefore uses original synthesized sounds: quiet sustained notes for optional background music, soft selection/entry tones, a lower error cue, and a short ascending completion phrase. Music and effects have separate controls. These are approximations in duration and tone only, not copied source recordings.
+
+## Visual and touch comparison — 2026-12-02
+
+The official Google Play trailer was compared frame by frame at 3.8–5.96 seconds. Its phone mock-up shows the same 9×9 board treatment throughout this short action: white cells, thin dark cell rules, heavier 3×3 boundaries, black clue digits, blue entered digits, a pale-blue selected cell, and one horizontal row of 1–9 keys. At 5.5 seconds a finger is over the `9` key; the first clear frame with the new blue `9` is 5.96 seconds. The IQ faces and percentage bar are treated as promotional graphics, not game rules.
+
+The local game was captured at 392×854 CSS pixels with DPR 1 in Chrome mobile emulation. Its board frame is x=8, y=125, 376×376 px; the grid itself is 372×372 px, or about 41.3 px per cell. The source board is approximately 377 px wide inside a roughly 397 px phone screen, about 41.9 px per cell. The local keypad is 58 px high and starts 9 px below the board; the source keys begin about 12 px below the board. The local board is now similarly sized, with black 3 px box separators, white peers, blue entries, a pale-blue selection, and the keypad directly below it. The source keys show only the numerals, so the unverified local per-number remainder badges were removed. The undo/erase/notes/hint row follows the keypad to retain the store-described pencil and hint features.
+
+Local Chrome touch emulation verified: a correct keypad entry changed the board count from 49 to 50 and rendered the entered digit blue; candidate-note entry and undo added then removed a note; an incorrect entry raised the mistake count to one and undo restored it to zero; a hint filled a correct cell and reduced the badge from three to two; 30 subsequent correct entries completed the 81-cell board and opened “Nicely solved!”. All actions were touch events at 392×854; this was not a physical-device test. Captures: [opening game board](comparison-local-gameplay-392x854-2026-12-02.png), [blue entry state](comparison-local-entry-392x854-2026-12-02.png), and [win dialog](comparison-local-win-392x854-2026-12-02.png).
+
+This pass improves the visible board and entry loop but does **not** prove 80–90% whole-game fidelity. The source is a six-second promotional mock-up, not a full app recording. The local home screen, timer, mistake counter, tool strip, difficulty/mode menus, win flow, deeper modes and most animation states still lack directly comparable source frames. The official trailer mix cannot isolate a gameplay sound cue, so the local music and effects remain original approximations. No overall percentage is claimed.
 
 ## Still unknown
 
