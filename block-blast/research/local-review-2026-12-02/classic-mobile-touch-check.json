@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-02",
+  "browser": "Chrome 158 mobile emulation via Chrome DevTools Protocol",
+  "physical_device": false,
+  "viewport_css_px": [
+    390,
+    844
+  ],
+  "device_scale_factor": 1,
+  "reference": "Official Block Blast! 60-second challenge video v1fSYaYFghE; board boundary measured in its 1080\u00d71920 frame. Reference and local states are not identical, so this is geometry/input validation rather than a pixel-diff pass.",
+  "board_geometry_css_px": {
+    "outer_frame": {
+      "x": 20.859375,
+      "y": 259.859375,
+      "width": 348.265625,
+      "height": 348.265625
+    },
+    "canvas_interior": {
+      "x": 24.859375,
+      "y": 263.859375,
+      "width": 340.265625,
+      "height": 340.265625
+    },
+    "source_outer_frame_width_scaled_to_390": 350.277778,
+    "source_outer_frame_x_scaled_to_390": 19.861111
+  },
+  "touch_sequence": {
+    "events": [
+      "touchStart",
+      "touchMove",
+      "touchEnd"
+    ],
+    "piece": "vertical three-cell purple piece, tray slot 0",
+    "start_css_px": {
+      "x": 73.328125,
+      "y": 740.5
+    },
+    "end_css_px": {
+      "x": 46.125977,
+      "y": 285.125977
+    },
+    "placed_at": {
+      "row": 0,
+      "column": 0
+    },
+    "before": {
+      "score": 0,
+      "best_score": 0,
+      "occupied_cells": 0,
+      "filled_tray_slots": 3
+    },
+    "after": {
+      "score": 3,
+      "best_score": 3,
+      "occupied_cells": 3,
+      "filled_tray_slots": 2
+    },
+    "result": "Pass: placement accepted, score and best score increased by block count, used tray slot emptied."
+  },
+  "settings_touch": {
+    "result": "Pass: gear opens settings dialog; music and sound switches read aria-checked=true."
+  },
+  "not_checked": [
+    "line-clear/combo sequence",
+    "game-over sequence",
+    "physical Android Chrome",
+    "source audio matching",
+    "full-screen pixel diff"
+  ],
+  "screenshots": {
+    "classic-mobile-start-390x844.png": "5d817d5d758a0bce38fbdaa4379956958d0eb1264d24c720e34221002be9a84e",
+    "classic-mobile-placement-390x844.png": "1f5c636ab1682fda6ba7e4a2c414cae4b603c0f74d8efe961f4b38e79792c84e",
+    "classic-mobile-settings-390x844.png": "958cbe40fe77600ca2d475dd6509096e3e876e40dae2e3c3cc47d4d1fe8ac4d4"
+  },
+  "capture_route": "http://127.0.0.1:8766/block-blast/"
+}

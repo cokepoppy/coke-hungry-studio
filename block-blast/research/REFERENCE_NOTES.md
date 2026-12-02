@@ -15,8 +15,16 @@ Implementation branch: codex/block-blast
 
 - The official challenge source is 1080×1920 (9:16). Its empty-board outline is approximately x=55, y=495, w=970 px, which scales to x=19.6, y=176.1, w=344.9 at 384×683.
 - In the local browser at 384×683 CSS px and DPR 1, the updated Classic board frame measured x=20.55, y=178.55, w=342.91. The header began at y=38, the score glyph at y=100.85, and the bottom tray region at y=544. The board aligns within a few CSS pixels; no same-state pixel difference was computed.
-- A drag attempt started near the center of a five-cell piece and ended at x=42, y=200. The app rejected it because the pointer-relative anchor placed the piece's start column outside the board. This was an invalid test coordinate, not a valid placement or a demonstrated rules failure. The local-browser control then became unavailable, so a valid Classic drag replay remains pending.
+- A prior drag attempt started near the center of a five-cell piece and ended at x=42, y=200. The app rejected it because the pointer-relative anchor placed the piece's start column outside the board. This was an invalid test coordinate, not a valid placement or a demonstrated rules failure. That earlier attempt was at 384×683; a valid Classic touch replay at 390×844 is documented below, while a valid 384×683 drag has not been repeated.
 - A different mobile check on the Adventure opening remains documented above in the implementation notes: a 2×3 piece moved to the lower-left increased progress from 0 to 6. That confirms an Adventure placement only; it is not evidence of the short-portrait Classic gesture.
+
+## Classic touch replay — 2026-12-02
+
+The Classic round was replayed in Chrome 158 mobile emulation at 390×844 CSS px, DPR 1, with CDP touch events (`touchStart` → `touchMove` → `touchEnd`). The measured outer `#boardFrame` was x=20.86, y=259.86, 348.27×348.27 px; the canvas interior was x=24.86, y=263.86, 340.27×340.27 px. The official 1080×1920 challenge frame's board outline is about x=55, y=495, 970×970 px. Width-scaled to 390 CSS px, its outer width is 350.28 px and x=19.86 px; the local outer frame differs by about 2 px in width and 1 px horizontally. The video and local screenshots are not the same board state, so this is a geometry comparison only; no pixel similarity is claimed. The different viewport aspect ratio also changes the expected vertical placement.
+
+The test dragged the three-cell vertical purple piece from its tray center `(73.33, 740.50)` to the first board cell `(46.13, 285.13)`. The 8×8 board accepted it at row 0, column 0, score changed 0→3, best score changed 0→3, and only that tray slot emptied. A touch tap on the top-right gear opened the settings dialog; its sound and music switches were enabled. This validates one ordinary placement and settings access, not line-clear timing, a full combo sequence, game-over flow, audio fidelity, or physical-device behavior.
+
+Screenshots, measured rectangles, action points, and result fields are recorded in [`local-review-2026-12-02/`](local-review-2026-12-02/manifest.json). The captured screenshots are local web-build evidence; they do not contain or replace the official source frames.
 
 ## First-party references
 
