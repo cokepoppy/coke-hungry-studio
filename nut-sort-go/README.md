@@ -11,7 +11,7 @@ Serve this directory as a static site, then open its URL in mobile Chrome. For e
 - Seeded, solvable level generation with increasing colors, bolt counts, and puzzle length.
 - One-nut moves onto an empty bolt or a bolt topped by the same color; four matching nuts complete a stack.
 - Tutorial, tap and drag controls, undo, hint, extra-bolt booster, restart, and progress persistence.
-- Level-clear reward, screw wallet, and a three-step room-restoration loop.
+- Level-clear reward, screw wallet, and the observed one-hold, 12-screw room-restoration loop.
 - CSS/SVG bolt-and-nut artwork, a detailed isometric room render for the fully restored room, animated sorting feedback, a short clear banner before the reward screen, vibration, and original procedural Web Audio music/effects.
 
 ## References
@@ -25,4 +25,4 @@ Serve this directory as a static site, then open its URL in mobile Chrome. For e
 
 The source video exposes only a short tutorial, early levels, and one room loop. This recreation models the observed rules and progression shape with generated levels; it does not reproduce the original full level catalog, 3D assets, ads, purchases, or complete room catalog. The video audio is a mixed track, so the web music and effects are original synthesized cues with similar light, bright feedback rather than copied recordings.
 
-**Status:** mobile browser flow was checked at 390×844 through both observed tutorial boards, the 0→4→6→8→12 counter sequence, reward screen, room build, and sampled Level 3 board. The two opening boards, clear transition, reward layout, and fully restored room artwork are closer to the video. The generated room art has not yet been checked in a post-change browser capture; intermediate room states, later levels, and original audio still differ or remain unverified. This is still below the 80%–90% fidelity target; no acceptance score is claimed. See [reference notes](research/REFERENCE_NOTES.md) for the frame audit and remaining gaps.
+**Status:** the 390×844 Chrome flow was replayed for the revised room restoration. A 12-screw hold now transitions from the grey room to the furnished room and reaches the PLAY / LEVEL 3 home state. The generated room art and restored-room bounds are captured under [mobile review](research/mobile-review-2026-12-02/). Earlier checks cover both observed tutorial boards, the 0→4→6→8→12 counter sequence, reward screen, and sampled Level 3 board. The generated art, bolt/nut art, intermediate room designs, later levels, and original audio remain approximations or incomplete; this is still below the 80%–90% fidelity target and no acceptance score is claimed. See [reference notes](research/REFERENCE_NOTES.md) for frame timings, capture details, and remaining gaps.

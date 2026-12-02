@@ -3,7 +3,7 @@ import { NutSortAudio } from './audio.js';
 const $ = (selector) => document.querySelector(selector);
 const ui = {
   home: $('#homeScreen'), game: $('#gameScreen'), homeScrews: $('#homeScrews'), homeLevel: $('#homeLevel'), buildCloseButton: $('#buildCloseButton'),
-  room: $('#roomDiorama'), roomTitle: $('#roomTitle'), roomStageLabel: $('#roomStageLabel'), roomHint: $('#roomHint'),
+  room: $('#roomDiorama'), roomTitle: $('#roomTitle'), roomStageLabel: $('#roomStageLabel'), roomHint: $('#roomHint'), roomRestorePercent: $('#roomRestorePercent'), buildIcon: $('.build-icon'),
   roomDots: $('#roomDots'), buildButton: $('#buildButton'), buildLabel: $('#buildLabel'), buildCost: $('#buildCost'),
   buildProgress: $('#buildProgress'), levelTitle: $('#levelTitle'), progressCount: $('#progressCount'),
   boltField: $('#boltField'), callout: $('#moveCallout'), hand: $('#tutorialHand'), ghost: $('#nutGhost'), clearEffect: $('#clearEffect'), modal: $('#modalLayer'),
@@ -21,10 +21,10 @@ const COLORS = [
 ];
 const audio = new NutSortAudio();
 const state = {
-  level: 1, sublevel: 1, screws: 0, runScrews: 0, runSolvedCount: 0, buildStage: 0, roomBuildPrompt: false, tutorialSeen: false, musicEnabled: true, effectsEnabled: true,
+  level: 1, sublevel: 1, screws: 0, runScrews: 0, runSolvedCount: 0, buildStage: 0, roomBuildPrompt: false, buildPointerActive: false, buildProgress: 0, tutorialSeen: false, musicEnabled: true, effectsEnabled: true,
   vibrationEnabled: true, tubes: [], colors: [], capacity: CAPACITY, selectedBolt: null, solutionPath: [],
   undoStack: [], lastMovedTo: -1, hintMove: null, won: false, pendingWin: false, pendingReward: 0,
-  suppressClick: false, toastId: null, tutorialStep: 0, tutorialTimer: null, buildTimer: null, buildStartedAt: 0, draggingBolt: undefined,
+  suppressClick: false, suppressPlayClick: false, suppressPlayClickTimer: null, toastId: null, tutorialStep: 0, tutorialTimer: null, buildTimer: null, buildStartedAt: 0, draggingBolt: undefined,
   currentLevelKey: '', savedRun: null,
 };
 
@@ -122,7 +122,7 @@ function readSavedState() {
     state.screws = Number.isFinite(Number(saved.screws)) ? Math.max(0, Number(saved.screws)) : 0;
     state.runScrews = Number.isFinite(Number(saved.runScrews)) ? Math.max(0, Number(saved.runScrews)) : 0;
     state.runSolvedCount = Number.isFinite(Number(saved.runSolvedCount)) ? Math.max(0, Number(saved.runSolvedCount)) : 0;
-    state.buildStage = Math.max(0, Math.min(3, Number(saved.buildStage) || 0));
+    state.buildStage = Number(saved.buildStage) > 0 ? 3 : 0;
     state.roomBuildPrompt = Boolean(saved.roomBuildPrompt);
     state.tutorialSeen = Boolean(saved.tutorialSeen);
     state.musicEnabled = saved.musicEnabled !== false;
@@ -161,16 +161,19 @@ function updateHome() {
   ui.roomDots.querySelectorAll('i').forEach((dot, index) => dot.classList.toggle('is-done', index < state.buildStage));
   const cost = 12 + state.buildStage * 8;
   const canBuild = state.screws >= cost && state.buildStage < 3;
+  const showBuildButton = canBuild || state.buildPointerActive;
   ui.home.classList.toggle('is-build-mode', state.roomBuildPrompt && canBuild);
   ui.buildCloseButton.hidden = !(state.roomBuildPrompt && canBuild);
-  ui.buildButton.hidden = !canBuild;
-  $('.home-level-card').hidden = canBuild;
+  ui.buildButton.hidden = !showBuildButton;
+  $('.home-level-card').hidden = showBuildButton;
   ui.buildButton.classList.toggle('can-build', state.screws >= cost && state.buildStage < 3);
   ui.buildButton.classList.toggle('is-maxed', state.buildStage >= 3);
+  ui.buildButton.disabled = state.buildStage >= 3 && !state.buildPointerActive;
+  ui.buildIcon.dataset.value = String(cost);
   if (state.buildStage >= 3) {
     ui.buildLabel.textContent = 'ROOM COMPLETE';
     ui.buildCost.textContent = 'SUNLIT LOUNGE RESTORED';
-    ui.buildButton.disabled = true;
+    ui.buildButton.disabled = !state.buildPointerActive;
   } else if (state.screws >= cost) {
     ui.buildLabel.textContent = 'HOLD TO BUILD';
     ui.buildCost.textContent = cost + ' SCREWS';
@@ -703,17 +706,15 @@ function completeBuild() {
   const cost = buildCost();
   if (state.screws < cost || state.buildStage >= 3) return;
   state.screws -= cost;
-  state.buildStage += 1;
+  state.buildStage = 3;
   state.roomBuildPrompt = false;
+  state.buildProgress = 1;
+  ui.room.classList.remove('is-restoring');
+  ui.room.style.removeProperty('--room-build-progress');
   audio.playBuild();
   vibrate([12, 20, 12]);
   updateHome();
   saveState();
-  const float = $('#roomScrewFloat');
-  float.classList.remove('is-visible');
-  void float.offsetWidth;
-  float.classList.add('is-visible');
-  flashToast('Room piece restored!');
 }
 
 function beginBuild(event) {
@@ -722,16 +723,44 @@ function beginBuild(event) {
   if (state.buildStage >= 3) { flashToast('Sunlit Lounge is complete'); return; }
   if (state.screws < buildCost()) { flashToast('Finish a level to earn screws'); audio.playInvalid(); return; }
   if (state.buildTimer) return;
+  state.buildPointerActive = true;
+  state.buildProgress = 0;
   state.buildStartedAt = performance.now();
+  ui.room.classList.add('is-restoring');
+  ui.room.style.setProperty('--room-build-progress', '0');
+  ui.roomRestorePercent.textContent = '0%';
   ui.buildButton.classList.add('is-holding');
   state.buildTimer = window.setInterval(() => {
-    const progress = Math.min(100, ((performance.now() - state.buildStartedAt) / 900) * 100);
-    ui.buildProgress.style.width = progress + '%';
-    if (progress >= 100) completeBuild();
+    const elapsed = performance.now() - state.buildStartedAt;
+    const progress = elapsed < 1000 ? 0 : elapsed < 1500 ? (elapsed - 1000) / 500 * .43 : elapsed < 2000 ? .43 + (elapsed - 1500) / 500 * .5 : .93 + Math.min(1, (elapsed - 2000) / 500) * .07;
+    const spent = elapsed < 1500 ? 0 : elapsed < 2000 ? 4 : elapsed < 2500 ? 8 : 12;
+    state.buildProgress = progress;
+    ui.room.style.setProperty('--room-build-progress', String(progress));
+    ui.roomRestorePercent.textContent = Math.round(progress * 100) + '%';
+    ui.homeScrews.textContent = String(Math.max(0, state.screws - spent));
+    ui.buildIcon.dataset.value = String(Math.max(0, buildCost() - spent));
+    ui.buildProgress.style.width = progress * 100 + '%';
+    if (elapsed >= 2500) completeBuild();
   }, 24);
 }
 
-function endBuild() { cancelBuild(); }
+function endBuild() {
+  cancelBuild();
+  if (!state.buildPointerActive) return;
+  state.buildPointerActive = false;
+  if (state.buildStage >= 3) {
+    state.roomBuildPrompt = false;
+    state.suppressPlayClick = true;
+    window.clearTimeout(state.suppressPlayClickTimer);
+    state.suppressPlayClickTimer = window.setTimeout(() => { state.suppressPlayClick = false; }, 250);
+  } else {
+    state.buildProgress = 0;
+    ui.room.classList.remove('is-restoring');
+    ui.room.style.removeProperty('--room-build-progress');
+  }
+  updateHome();
+  saveState();
+}
 
 function dismissBuildPrompt() {
   state.roomBuildPrompt = false;
@@ -759,7 +788,14 @@ function toggleVibration() {
   saveState();
 }
 
-function startFromRoom() {
+function startFromRoom(event) {
+  if (state.suppressPlayClick) {
+    state.suppressPlayClick = false;
+    window.clearTimeout(state.suppressPlayClickTimer);
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    return;
+  }
   audio.unlock();
   beginLevel(true);
 }
@@ -795,6 +831,8 @@ ui.buildButton.addEventListener('pointerup', endBuild);
 ui.buildButton.addEventListener('pointerleave', endBuild);
 ui.buildButton.addEventListener('pointercancel', endBuild);
 ui.buildButton.addEventListener('click', (event) => { if (event.detail === 0) completeBuild(); });
+window.addEventListener('pointerup', () => { if (state.buildPointerActive) endBuild(); });
+window.addEventListener('pointercancel', () => { if (state.buildPointerActive) endBuild(); });
 document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', closeDialog));
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !ui.modal.hidden) closeDialog();
