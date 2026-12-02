@@ -248,7 +248,7 @@ function makeShapeMarkup(piece) {
   const isRod = piece.kind === 'rod';
   const shadowClass = isRod ? 'piece-rod-shadow' : 'piece-shadow';
   const bodyClass = isRod ? 'piece-rod-body' : 'piece-body';
-  const paths = `<path class="${shadowClass}" d="${geometry.path}"/><path class="piece-rim" d="${geometry.path}" stroke="${color.dark}"/><path class="${bodyClass}" d="${geometry.path}" stroke="url(#ring-${piece.color})"/><path class="piece-gloss" d="${geometry.path}"/>`;
+  const paths = `<path class="piece-underside" d="${geometry.path}" stroke="${color.dark}"/><path class="${shadowClass}" d="${geometry.path}"/><path class="piece-rim" d="${geometry.path}" stroke="${color.dark}"/><path class="${bodyClass}" d="${geometry.path}" stroke="url(#ring-${piece.color})"/><path class="piece-sheen" d="${geometry.path}"/><path class="piece-gloss" d="${geometry.path}"/>`;
   const anchors = (piece.attachments || []).map((attachment) => {
     const spec = typeof attachment === 'number' ? { angle: attachment } : attachment;
     const radius = (piece.radius || piece.length / 2) + (spec.offset || 18);

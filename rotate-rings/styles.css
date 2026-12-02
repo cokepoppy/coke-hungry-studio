@@ -20,11 +20,13 @@ body { color:var(--ink); } button { color:inherit;font:inherit;touch-action:mani
 .puzzle-piece.is-clearing { animation:piece-release .38s cubic-bezier(.2,.85,.2,1) forwards;pointer-events:none; }
 .puzzle-piece.is-aligned { filter:drop-shadow(0 0 12px rgba(255,217,113,.9)); }
 .puzzle-piece.is-hinted { filter:drop-shadow(0 0 8px rgba(255,190,70,.9)); }
-.piece-shadow,.piece-rim,.piece-body,.piece-gloss { fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:stroke; }
-.piece-shadow { stroke:rgba(104,70,43,.23);stroke-width:22; }
-.piece-rim { stroke-width:19;opacity:.56; }
-.piece-body { stroke-width:17.5;filter:drop-shadow(0 1.5px 1px rgba(113,70,43,.18)); }
-.piece-gloss { stroke:rgba(255,255,255,.45);stroke-width:1.5;stroke-dasharray:84 720;stroke-dashoffset:-18; }
+.piece-underside,.piece-shadow,.piece-rim,.piece-body,.piece-sheen,.piece-gloss { fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:stroke; }
+.piece-underside { stroke-width:21;opacity:.44;transform:translateY(2.6px);filter:blur(.7px); }
+.piece-shadow { stroke:rgba(104,70,43,.25);stroke-width:23; }
+.piece-rim { stroke-width:20;opacity:.7; }
+.piece-body { stroke-width:17.5;filter:drop-shadow(0 1.5px 1px rgba(113,70,43,.2)); }
+.piece-sheen { stroke:rgba(255,255,255,.2);stroke-width:7;stroke-dasharray:62 176 34 510;stroke-dashoffset:-24;filter:blur(1.4px); }
+.piece-gloss { stroke:rgba(255,255,255,.58);stroke-width:1.7;stroke-dasharray:84 720;stroke-dashoffset:-18; }
 .piece-anchor { pointer-events:none; }
 .piece-anchor-shadow { fill:rgba(88,57,35,.25); }
 .piece-anchor-edge { stroke:rgba(95,58,31,.18);stroke-width:1; }

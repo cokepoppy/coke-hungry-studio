@@ -13,6 +13,7 @@ Serve this directory as a static site, then open it in mobile Chrome. For exampl
 - Source-like level and score header, cream background, concise early tutorial card, settings panel, fireworks/trophy result, and next-level button.
 - Saved level/rotation progress; original synthesized ambient music and separate rotate, catch, release, and clear effects.
 - Opening layouts for Levels 1–4 are calibrated against sampled 392×854 footage. Ring openings, visible connector tabs, Level 4's full-height board, and the two-step clear/result timing follow the reviewed footage.
+- The tubes now use a deeper lower-edge shadow, dark outer rim, and layered specular sheen to better suggest the molded 3D plastic visible in the reference recording. New same-size Chrome captures and a touch replay are recorded in the reference notes.
 
 ## References
 
