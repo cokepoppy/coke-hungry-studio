@@ -1,0 +1,25 @@
+# Block Blast fidelity scorecard
+
+Updated: 2026-12-02 · Branch: `codex/block-blast`
+
+## Sources and scope
+
+- First-party rules and modes: [Apple App Store listing](https://apps.apple.com/us/app/block-blast/id1617391485) and [Google Play listing](https://play.google.com/store/apps/details?id=com.block.juggle&hl=en_US). Apple showed version 7.6.7 on this review date; Google Play confirms the 8×8 board, row and column clears, combos, and current Classic/Adventure descriptions.
+- First-party gameplay: [official Block Blast YouTube channel](https://www.youtube.com/@BlockBlastOfficial), clip “Challenging the highest score in 60s” (video `v1fSYaYFghE`). It is a timed challenge promo, so its banner and countdown are event UI and do not establish the ordinary Classic opening screen.
+- Adventure details: [third-party Adventure walkthrough](https://www.youtube.com/watch?v=xVpOH2LS8yM), with exact timestamps and extracted-frame hashes in [the Adventure frame ledger](adventure-video-audit-2026-12-01/README.md). This is useful for observed board rules but is not first-party evidence.
+
+## Current checks
+
+| Dimension | Evidence | Status |
+|---|---|---|
+| Classic screen geometry | The official video is 1080×1920. In its empty-board opening frame, the visible board boundary is about x=55, y=495, w=970 px. Scaled to 384×683, that is about x=19.6, y=176.1, w=344.9. The local mobile browser measured x=20.55, y=178.55, w=342.91 CSS px (DPR 1). | Board bounds align within about 3 CSS px; this is geometry only, not pixel similarity. |
+| Classic UI pixels | The reference frame is from a challenge promo; its title, timer, and later gameplay state differ from the ordinary screen. No valid full-screen or per-region pixel comparison has been run with matching states. | Not verified |
+| Core Classic rules | Store listings confirm drag placement on 8×8, row/column clears, combos, and high-score play. The mobile UI opens Classic; the latest short-portrait drag attempt used an invalid pointer coordinate and did not verify a placement. Exact score schedule and piece generation are not published. | Main loop exists; short-portrait touch replay pending; score rules partly inferred |
+| Score awards | The official clip visibly shows `+90` around 30.3 s and `+220` around 30.8 s. Current local formula awards 80 per line plus 10 per combo after the first; it has not been reconciled with those states. | Mismatch risk; not verified |
+| Classic clear animation | A 30 fps sample covers 26.5–28.5 s. The source uses a line-tinted flash/beam, then shrinking/fading blocks and particles; visible change lasts roughly 0.2–0.3 s. Local clear duration is 250 ms and uses a beam, but no same-state frame diff/timing capture exists yet. | Partially aligned; not verified |
+| Adventure gameplay | Third-party video shows an 8×8 Level 1 board, eight red seed blocks, a 128-point goal, and an opening hand. Current code models this and later levels, but Levels 3–4 seeds/objectives are partly inferred. | Partial; progression beyond observed footage unverified |
+| Music and effects | Reviewed footage has mixed audio. The current Web Audio cues and ambient loop are synthesized; clean source stems are unavailable. | Not verified |
+
+## Decision
+
+**Overall: Not passed for 80–90% fidelity.** The measured Classic board bounds are now close to the official clip, but screen pixels, ordinary Classic presentation, score behavior, Adventure progression, animation matching, and source audio still lack sufficient evidence. Keep the user-facing acceptance status below the requested range until those gaps are closed or explicitly capped with the two-day limit.

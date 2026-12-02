@@ -258,7 +258,7 @@ button {
 
 .board-frame {
   position: relative;
-  width: min(89.3vw, 424px, 49svh);
+  width: min(89.3vw, 424px, 52svh);
   aspect-ratio: 1;
   padding: 3px;
   border: 1px solid rgba(109, 139, 191, .34);
@@ -1115,7 +1115,7 @@ button {
   }
 
   .app-shell:not(.is-adventure) {
-    padding-top: max(7px, env(safe-area-inset-top));
+    padding-top: max(38px, env(safe-area-inset-top));
   }
 
   .app-shell:not(.is-adventure) .board-stage {
@@ -1123,11 +1123,11 @@ button {
   }
 
   .app-shell:not(.is-adventure) .tray-area {
-    padding-top: 12px;
+    padding-top: 32px;
   }
 
   .board-frame {
-    width: min(89.3vw, 424px, 47svh);
+    width: min(89.3vw, 424px, 52svh);
   }
 
   .piece-tray {

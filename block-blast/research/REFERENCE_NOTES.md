@@ -3,6 +3,21 @@
 Research date: 2026-11-30
 Implementation branch: codex/block-blast
 
+## Current store listing recheck — 2026-12-02
+
+- The [Apple App Store listing](https://apps.apple.com/us/app/block-blast/id1617391485) now shows version 7.6.7 and describes an 8×8 board, drag-to-place controls, line clears, combos, daily puzzles, and Adventure Mode with progressive levels and jigsaw designs.
+- The [Google Play listing](https://play.google.com/store/apps/details?id=com.block.juggle&hl=en_US) confirms 8×8 placement, row/column clears, combo play, and offline Classic-style rounds. Its update date currently reads Sep 10, 2026.
+- The official channel remains [@BlockBlastOfficial](https://www.youtube.com/@BlockBlastOfficial). The reviewed first-party gameplay clip is still the 60-second challenge edit; it does not verify the ordinary Classic opening or a complete Adventure route.
+- A Dec 2 search also returned several live streams surfaced on the channel page with unrelated creator text in their descriptions. These were not treated as verified HungryStudio footage; the 60-second challenge clip remains the only source whose uploader/video identity was checked for this pass.
+- The current official-listing and evidence status is summarized in [FIDELITY_SCORECARD.md](FIDELITY_SCORECARD.md).
+
+## Short-portrait layout check — 2026-12-02
+
+- The official challenge source is 1080×1920 (9:16). Its empty-board outline is approximately x=55, y=495, w=970 px, which scales to x=19.6, y=176.1, w=344.9 at 384×683.
+- In the local browser at 384×683 CSS px and DPR 1, the updated Classic board frame measured x=20.55, y=178.55, w=342.91. The header began at y=38, the score glyph at y=100.85, and the bottom tray region at y=544. The board aligns within a few CSS pixels; no same-state pixel difference was computed.
+- A drag attempt started near the center of a five-cell piece and ended at x=42, y=200. The app rejected it because the pointer-relative anchor placed the piece's start column outside the board. This was an invalid test coordinate, not a valid placement or a demonstrated rules failure. The local-browser control then became unavailable, so a valid Classic drag replay remains pending.
+- A different mobile check on the Adventure opening remains documented above in the implementation notes: a 2×3 piece moved to the lower-left increased progress from 0 to 6. That confirms an Adventure placement only; it is not evidence of the short-portrait Classic gesture.
+
 ## First-party references
 
 - [Official Block Blast! site](https://www.blockblast.com/) describes drag-and-drop block play, a relaxing puzzle loop, and multiple experiences including classic-style and adventure-driven play.
