@@ -1,0 +1,293 @@
+{
+  "capture_date_local": "2026-12-03T01:43:03+08:00",
+  "browser": "Chrome 158 headless; Android Pixel 8 user-agent, 390\u00d7844 mobile/touch emulation via CDP",
+  "physical_device": false,
+  "viewport_css_px": [
+    390,
+    844
+  ],
+  "device_scale_factor": 1,
+  "touch_action": {
+    "start_css_px": [
+      101.6875,
+      761.5
+    ],
+    "end_css_px": [
+      276.6474609375,
+      480.1474609375
+    ],
+    "piece_shape": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "destination_row": 6,
+    "destination_col": 6,
+    "source_rows_completed": [
+      6,
+      7
+    ],
+    "verified_effect": "two horizontal rows clear; three placed cells plus one +30 event reward"
+  },
+  "source_reference": {
+    "url": "https://www.youtube.com/watch?v=xVpOH2LS8yM",
+    "source_video_sha256": "d9dc229c8edd709cdc39789532a7177df177bf541cdde271f9a8e6b4a9c50b58",
+    "source_frame_size_px": [
+      1920,
+      1080
+    ],
+    "source_time_scale": 11974,
+    "pre_clear_frame": {
+      "requested_seconds": 20.799994,
+      "actual_seconds": 20.778353098,
+      "source_pts": 248800,
+      "png_sha256": "8b7fe31683e4d7059d6116cf0086bbebb805c95262d5e536d3ccc9f390f03fe2"
+    },
+    "clear_frame": {
+      "requested_seconds": 20.833327,
+      "actual_seconds": 20.811758811,
+      "source_pts": 249200,
+      "png_sha256": "a242c56588e77354701af60ff3e2bb10ff21896961c3aa70c1e513f33493b8de"
+    },
+    "reward_frame": {
+      "requested_seconds": 21.19999,
+      "actual_seconds": 21.179221647,
+      "source_pts": 253600,
+      "png_sha256": "ac140810fd7e442fb14b6784f30ab0c13984b3dba423e10d4d6bf0e31ed09795"
+    }
+  },
+  "states": [
+    {
+      "label": "seeded-before-touch",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "progress": "20",
+      "target": "128",
+      "reward": "",
+      "slot0": "Block 1: three-cell corner, red",
+      "levelResultVisible": false,
+      "gameOverVisible": false,
+      "board": {
+        "x": 64.34375,
+        "y": 267.84375,
+        "width": 261.296875,
+        "height": 261.296875
+      },
+      "firstCell": {
+        "x": 94.6875,
+        "y": 754.5,
+        "width": 14,
+        "height": 14
+      }
+    },
+    {
+      "label": "clear-plus-120ms",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "progress": "29",
+      "target": "128",
+      "reward": "",
+      "slot0": "Block 1 used",
+      "levelResultVisible": false,
+      "gameOverVisible": false,
+      "board": {
+        "x": 67.85216522216797,
+        "y": 267.84375,
+        "width": 261.296875,
+        "height": 261.296875
+      },
+      "firstCell": {
+        "x": 187.984375,
+        "y": 762,
+        "width": 14,
+        "height": 14
+      }
+    },
+    {
+      "label": "clear-plus-240ms",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "progress": "53",
+      "target": "128",
+      "reward": "30",
+      "slot0": "Block 1 used",
+      "levelResultVisible": false,
+      "gameOverVisible": false,
+      "board": {
+        "x": 64.34375,
+        "y": 267.84375,
+        "width": 261.296875,
+        "height": 261.296875
+      },
+      "firstCell": {
+        "x": 187.984375,
+        "y": 762,
+        "width": 14,
+        "height": 14
+      }
+    },
+    {
+      "label": "clear-result-plus-380ms",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "progress": "53",
+      "target": "128",
+      "reward": "30 Good!",
+      "slot0": "Block 1 used",
+      "levelResultVisible": false,
+      "gameOverVisible": false,
+      "board": {
+        "x": 64.34375,
+        "y": 267.84375,
+        "width": 261.296875,
+        "height": 261.296875
+      },
+      "firstCell": {
+        "x": 187.984375,
+        "y": 762,
+        "width": 14,
+        "height": 14
+      }
+    },
+    {
+      "label": "clear-result-plus-500ms",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "progress": "53",
+      "target": "128",
+      "reward": "30 Good!",
+      "slot0": "Block 1 used",
+      "levelResultVisible": false,
+      "gameOverVisible": false,
+      "board": {
+        "x": 64.34375,
+        "y": 267.84375,
+        "width": 261.296875,
+        "height": 261.296875
+      },
+      "firstCell": {
+        "x": 187.984375,
+        "y": 762,
+        "width": 14,
+        "height": 14
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "sample": "before-touch",
+      "file": "adventure-double-clear-fixed-before-touch-390x844.png",
+      "sha256": "ad613bb0bf4f81ee41622d35548bae49b525bcd98307884c2632dfedf05a666b"
+    },
+    {
+      "sample": "clear-plus-120ms",
+      "delay_after_touch_end_ms": 120,
+      "file": "adventure-double-clear-fixed-120ms-390x844.png",
+      "sha256": "8cb9c7993f254dc9f81228dcaba84efa149e2d95679c7c637526507015c76fdd"
+    },
+    {
+      "sample": "clear-plus-240ms",
+      "delay_after_touch_end_ms": 240,
+      "file": "adventure-double-clear-fixed-240ms-390x844.png",
+      "sha256": "ac4b012c475492d6176c9615a7f8e88473253b8b6a8c946b5e0f72bd157ec2d5"
+    },
+    {
+      "sample": "clear-result-plus-380ms",
+      "delay_after_touch_end_ms": 380,
+      "file": "adventure-double-clear-fixed-result-380ms-390x844.png",
+      "sha256": "cc4e89af872e45b900e60f841fbbe5e7cad847b48e3a82c2583cb4933674decf"
+    },
+    {
+      "sample": "clear-result-plus-500ms",
+      "delay_after_touch_end_ms": 500,
+      "file": "adventure-double-clear-fixed-result-500ms-390x844.png",
+      "sha256": "5d4053fb2211d03c9e6fc907e9fddc885e9793dedb4e750a1998beefa51cc37f"
+    }
+  ],
+  "next_touch": {
+    "delay_after_touch_end_ms": 500,
+    "touch": {
+      "start_css_px": [
+        194.984375,
+        769
+      ],
+      "end_css_px": [
+        80.6748046875,
+        284.1748046875
+      ],
+      "destination_row": 0,
+      "destination_col": 0,
+      "piece": "single cell"
+    },
+    "before": {
+      "progress": "53",
+      "slot": "Block 2: single, green",
+      "source": {
+        "x": 194.984375,
+        "y": 769
+      },
+      "board": {
+        "x": 64.34375,
+        "y": 267.84375,
+        "width": 261.296875,
+        "height": 261.296875
+      },
+      "levelResultVisible": false,
+      "gameOverVisible": false
+    },
+    "after": {
+      "label": "next-single-placement-plus-500ms",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "progress": "54",
+      "target": "128",
+      "reward": "30 Good!",
+      "slot0": "Block 1 used",
+      "levelResultVisible": false,
+      "gameOverVisible": false,
+      "board": {
+        "x": 64.34375,
+        "y": 267.84375,
+        "width": 261.296875,
+        "height": 261.296875
+      },
+      "firstCell": {
+        "x": 273.78125,
+        "y": 762,
+        "width": 14,
+        "height": 14
+      }
+    },
+    "screenshot": {
+      "file": "adventure-double-clear-next-placement-390x844.png",
+      "sha256": "2ee35f64a9119655f37c36e1caecffc05f053ead459a5c46b605d02f83239932"
+    }
+  }
+}

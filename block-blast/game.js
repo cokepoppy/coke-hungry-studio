@@ -593,7 +593,7 @@ function findLines(candidateShape, row, col) {
   return { rows: fullRows, cols: fullCols };
 }
 
-function updateScore(delta) {
+function updateScore(delta, progressDuration) {
   state.score += delta;
   ui.score.textContent = String(state.score);
   ui.score.classList.remove('bump', 'ringing');
@@ -604,7 +604,7 @@ function updateScore(delta) {
   window.clearTimeout(state.scoreRingTimer);
   state.scoreRingTimer = window.setTimeout(() => ui.score.classList.remove('ringing'), 800);
   if (state.mode === 'adventure' && state.adventureObjectiveKind === 'score') {
-    addAdventureProgress(delta);
+    addAdventureProgress(delta, progressDuration);
   }
   if (state.mode === 'classic' && state.score > state.best) {
     state.best = state.score;
@@ -613,11 +613,32 @@ function updateScore(delta) {
   }
 }
 
-function addAdventureProgress(delta) {
-  state.adventureProgress = Math.min(state.adventureGoal, state.adventureProgress + Math.max(0, delta));
-  ui.adventureProgressCurrent.textContent = String(state.adventureProgress);
+function addAdventureProgress(delta, duration) {
+  const from = Number(ui.adventureProgressCurrent.textContent) || 0;
+  const target = Math.min(state.adventureGoal, state.adventureProgress + Math.max(0, delta));
+  state.adventureProgress = target;
   ui.adventureProgressGoal.textContent = String(state.adventureGoal);
-  ui.adventureProgressFill.style.width = Math.round(state.adventureProgress / state.adventureGoal * 100) + '%';
+  if (!duration) {
+    ui.adventureProgressCurrent.textContent = String(target);
+    ui.adventureProgressFill.style.width = Math.round(target / state.adventureGoal * 100) + '%';
+    return;
+  }
+
+  const started = performance.now();
+  ui.adventureProgressFill.style.transition = 'none';
+  const animateProgress = (now) => {
+    const t = clamp((now - started) / duration, 0, 1);
+    const eased = t * t;
+    const shown = Math.round(from + (target - from) * eased);
+    ui.adventureProgressCurrent.textContent = String(shown);
+    ui.adventureProgressFill.style.width = Math.round(shown / state.adventureGoal * 100) + '%';
+    if (t < 1) {
+      window.requestAnimationFrame(animateProgress);
+    } else {
+      ui.adventureProgressFill.style.transition = '';
+    }
+  };
+  window.requestAnimationFrame(animateProgress);
 }
 
 const ADVENTURE_TOKEN_UI = {
@@ -682,7 +703,6 @@ function finishPiece(slotIndex, row, col) {
   audio.unlock();
   audio.playPlace();
   vibrate(9);
-  updateScore(piece.shape.cells.length);
 
   const fullLines = findLines(emptyShape(), 0, 0);
   const lineCount = fullLines.rows.length + fullLines.cols.length;
@@ -690,8 +710,9 @@ function finishPiece(slotIndex, row, col) {
     state.combo += 1;
     updateComboDisplay();
     const bonus = state.mode === 'adventure'
-      ? lineCount * 30
+      ? 30
       : lineCount * 10 * state.combo;
+    if (state.mode === 'classic') updateScore(piece.shape.cells.length);
     const clearCells = new Set();
     fullLines.rows.forEach((clearRow) => {
       for (let clearCol = 0; clearCol < boardSize(); clearCol += 1) clearCells.add(clearRow + ',' + clearCol);
@@ -718,9 +739,12 @@ function finishPiece(slotIndex, row, col) {
       lines: lineCount
     };
     if (state.mode === 'adventure') {
-      updateScore(bonus);
+      updateScore(piece.shape.cells.length + bonus, 210);
       state.clearing.scoreAwarded = true;
-      showAdventureReward(bonus, lineCount, false);
+      const clearing = state.clearing;
+      window.setTimeout(() => {
+        if (state.clearing === clearing) showAdventureReward(bonus, lineCount, false);
+      }, 190);
     }
     spawnClearParticles(clearCells);
     if (state.mode === 'classic') floatScore(bonus);
@@ -733,6 +757,7 @@ function finishPiece(slotIndex, row, col) {
     if (state.combo >= 2) window.setTimeout(() => audio.playCombo(state.combo), 130);
     startAnimationLoop();
   } else {
+    updateScore(piece.shape.cells.length);
     state.combo = 0;
     updateComboDisplay();
     state.locked = false;
@@ -948,14 +973,14 @@ function showAdventureReward(points, lines, complete) {
   if (complete) {
     const label = document.createElement('span');
     label.className = 'feedback-sub';
-    label.textContent = lines >= 2 ? 'Great!' : 'Good!';
+    label.textContent = lines >= 3 ? 'Great!' : 'Good!';
     ui.feedback.appendChild(label);
   }
 
   const thumbs = document.createElement('span');
   thumbs.className = 'feedback-thumbs';
   thumbs.setAttribute('aria-hidden', 'true');
-  for (let index = 0; index < (complete ? 1 : Math.min(3, lines + 2)); index += 1) {
+  for (let index = 0; index < Math.min(3, lines + 2); index += 1) {
     const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     icon.setAttribute('viewBox', '0 0 24 24');
     icon.innerHTML = '<path d="M7.5 10.2 12 3.5c.5-.7 1.7-.4 1.7.5v4.3h4.1c1.4 0 2.4 1.3 2.1 2.6l-1.5 7.1a2.3 2.3 0 0 1-2.2 1.8H8.6a2.2 2.2 0 0 1-2.2-2.2v-5.6c0-.8.4-1.5 1.1-1.8ZM3.5 10.4h2v9.2h-2a1 1 0 0 1-1-1v-7.2a1 1 0 0 1 1-1Z"/>';

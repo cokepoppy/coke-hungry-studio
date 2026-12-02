@@ -7,9 +7,10 @@ The extractor sampled 43 frames from requested 20.200–21.600 seconds at 1/30-s
 ## Evidence
 
 - At 20.0 seconds the progress HUD shows 20.
-- At 20.83–21.2 seconds, a red line-clear flash and blocks dissolving are visible; the effect lasts roughly 0.38 seconds.
-- The reward animation shows `30`, `Good!`, and thumbs-up icons. By about 21.5 seconds the progress HUD reads 53.
-- A three-cell piece was placed during that sequence. `20 + 3 + 30 = 53` matches the observed HUD. The implementation adopts a 30-point bonus for this one-line event, while multiple lines, combo streaks, and other progress rules remain unverified.
+- At requested 20.799994 s (actual 20.778353 s, source PTS 248800; frame PNG SHA-256 `8b7fe31683e4d7059d6116cf0086bbebb805c95262d5e536d3ccc9f390f03fe2`), both bottom rows are full.
+- At requested 20.833327 s (actual 20.811759 s, source PTS 249200; frame PNG SHA-256 `a242c56588e77354701af60ff3e2bb10ff21896961c3aa70c1e513f33493b8de`), both rows are clearing. The red clear effect lasts roughly 0.38 seconds.
+- At requested 21.199990 s (actual 21.179222 s, source PTS 253600; frame PNG SHA-256 `ac140810fd7e442fb14b6784f30ab0c13984b3dba423e10d4d6bf0e31ed09795`), the reward shows `30` and `Good!` with three thumbs-up icons. By about 21.5 seconds the progress HUD reads 53.
+- A three-cell piece was placed during the sequence. `20 + 3 + 30 = 53` matches the HUD, even though **two rows** clear. This refutes the earlier single-row interpretation and the 30-points-per-line model for this observed move. The local build now applies one 30-point reward per Adventure clear action for this sampled path; rewards for other Adventure events remain unverified.
 - Comparing the 10.0-second frame at full resolution shows eight columns and eight rows. Earlier notes and the first implementation mistakenly called this board 10×10.
 
 For recreation, keep the source video locally and run:
