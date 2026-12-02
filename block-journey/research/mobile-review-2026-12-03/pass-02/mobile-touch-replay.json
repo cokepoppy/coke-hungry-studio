@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-03",
+  "browser": "Google Chrome 158 headless",
+  "viewportCssPx": [390, 844],
+  "deviceScaleFactor": 1,
+  "input": "CDP Input.dispatchTouchEvent; pointerType touch",
+  "profile": "localStorage and sessionStorage cleared",
+  "modeEntry": "Classic started by test harness DOM click",
+  "before": {
+    "score": 0,
+    "piece": "yellow four-cell L block",
+    "traySlot": 0,
+    "board": "empty 8x8"
+  },
+  "gesture": {
+    "action": "touch-drag L block to upper-left board cell",
+    "sourceCenterCssPx": [58.65625, 605.5],
+    "targetCellCenterCssPx": [43.625, 211.625]
+  },
+  "after": {
+    "score": 4,
+    "pieceConsumed": true,
+    "boardHintHidden": true
+  },
+  "screenshot": {
+    "file": "classic-touch-390x844-dpr1.png",
+    "sha256": "769b087d6498416c21bba7166c7d46251cae0898a12f6e4966d278d781056318"
+  },
+  "limitations": [
+    "no line-clear or game-over sequence replayed in this pass",
+    "no fresh source-video decode; checked-in frame ledger and previous matched-frame metrics reused",
+    "no fresh acoustic comparison; original video mix has no separable game-audio stem",
+    "Journey gameplay identity remains unresolved"
+  ]
+}
