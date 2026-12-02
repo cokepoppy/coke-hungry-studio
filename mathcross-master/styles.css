@@ -110,6 +110,7 @@ button:focus-visible { outline: 3px solid #fffbac; outline-offset: 2px; }
 .number-tray { display: flex; min-height: 45px; flex: 1; align-items: flex-start; justify-content: center; gap: 5px; overflow-x: auto; padding: 1px 0 4px; scrollbar-width: none; }
 .number-tray::-webkit-scrollbar { display: none; }
 .number-tile { display:grid;min-width:clamp(39px,12.7vw,50px);height:clamp(39px,12.7vw,50px);flex:0 0 clamp(39px,12.7vw,50px);place-items:center;border:1px solid #49821d;border-radius:1px;background:linear-gradient(145deg,#b1ec58,#76c635);box-shadow:inset 1px 1px rgba(255,255,255,.6),inset -2px -2px rgba(74,128,31,.25),0 2px 0 rgba(97,62,31,.24);color:#276018;font-family:Georgia,"Times New Roman",serif;font-size:clamp(17px,5vw,21px);font-weight:1000;cursor:grab;touch-action:none; }
+.number-tray[data-shape="irregular"] .number-tile { min-width:clamp(37px,10.8vw,43px);height:clamp(37px,10.8vw,43px);flex-basis:clamp(37px,10.8vw,43px);font-size:clamp(16px,4.5vw,19px); }
 .number-tile.is-selected { border-color: #f5df81; background: linear-gradient(#fff29b, #e5c34c); box-shadow: 0 0 0 2px #fff4bf, 0 3px 6px rgba(77,45,18,.24); transform: translateY(-2px); color: #704820; }
 .number-tile:active { cursor: grabbing; }
 .empty-tray-message { align-self: center; color: rgba(104,61,30,.62); font-family: Georgia, serif; font-size: 14px; font-style: italic; }

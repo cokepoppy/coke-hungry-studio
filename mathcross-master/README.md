@@ -4,7 +4,7 @@ Mobile-first cross-math recreation for portrait Chrome. The home screen, first E
 
 ## Run
 
-From the repository root, run `python3 -m http.server 4173`, then open `http://localhost:4173/mathcross-master/`. The page is installable and caches its small local asset set for offline play after the first load.
+From the repository root, run `python3 -m http.server 4234`, then open `http://localhost:4234/mathcross-master/`. The page is installable and caches its small local asset set for offline play after the first load.
 
 ## Play
 
@@ -14,4 +14,4 @@ From the repository root, run `python3 -m http.server 4173`, then open `http://l
 - Daily and Endless modes, undo, candidate notes, coin hints, a count-up clock, pause/retry, tutorial, flower progress, and separate music/effects settings are included.
 - Visuals use local CSS, HTML, SVG, and emoji. The original melody and sound effects are synthesized through Web Audio; source audio was not reused.
 
-See [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for source links, frame sampling, observed interactions, audio measurements, and fidelity gaps. The latest mobile touch replay, screenshots, and source-to-build gap notes are in [research/mobile-review-2026-12-02/pass-02/REVIEW.md](research/mobile-review-2026-12-02/pass-02/REVIEW.md). The home and win garden now share a generated transparent 3D rose-pot illustration guided by the source reward frame. MathCross remains below the 80–90% target: original game art, some home/quest assets, complete level data, and clean source music/effects are unavailable; later boards and audio are approximations.
+See [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for source links, frame sampling, observed interactions, audio measurements, and fidelity gaps. The mobile reviews, screenshots, and touch replay scripts are in [pass-02](research/mobile-review-2026-12-02/pass-02/REVIEW.md) and [pass-03](research/mobile-review-2026-12-02/pass-03/REVIEW.md). The home and win garden share a generated transparent rose-pot illustration guided by the source reward frame. MathCross remains below the 80–90% target: original game art, some home/quest assets, complete level data, and clean source music/effects are unavailable; later boards and audio are approximations.

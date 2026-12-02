@@ -1,0 +1,65 @@
+{
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "deviceScaleFactor": 2,
+  "input": "CDP Input.dispatchTouchEvent",
+  "serviceWorkerBypass": false,
+  "serviceWorker": {
+    "controller": "http://127.0.0.1:4234/mathcross-master/sw.js",
+    "caches": [
+      "mathcross-master-v8"
+    ]
+  },
+  "level5": {
+    "creationWallMs": 100,
+    "boardRows": 9,
+    "boardCols": 9,
+    "visibleTileValues": [
+      1,
+      5,
+      8,
+      12,
+      13,
+      16,
+      21
+    ],
+    "solution": {
+      "t": 13,
+      "u": 5,
+      "x": 16,
+      "f": 21,
+      "p": 8,
+      "v": 12,
+      "r": 1
+    },
+    "uniqueValueSolutionsCappedAtTwo": 1,
+    "equationCount": 8,
+    "completed": true
+  },
+  "win": {
+    "title": "Congratulations!",
+    "continue": "LEVEL 6",
+    "coins": "35",
+    "flowers": "49 / 60"
+  },
+  "runtimeExceptions": [],
+  "screenshots": [
+    {
+      "file": "home-390x844-dpr2.png",
+      "sha256": "b3c475925946b1c32f50568304116e4bf6cb6fc75aedce10ceadb8fafe1224e9",
+      "bytes": 677545
+    },
+    {
+      "file": "level-5-390x844-dpr2.png",
+      "sha256": "955224b1dbc47c75cb94be30c2d4498d077e3a9d6f698f12652124dae1f406b7",
+      "bytes": 592014
+    },
+    {
+      "file": "level-5-win-390x844-dpr2.png",
+      "sha256": "452d59711f3023b23f54ccb73339f2b4b9544babde377004f835ab015b00431f",
+      "bytes": 672373
+    }
+  ]
+}

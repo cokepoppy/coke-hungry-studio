@@ -164,6 +164,48 @@ function solutionForAdvanced(random, allowed) {
   return { values: { a: 3, b: 4, c: 2, t: 11, x: 3, d: 7, e: 5, y: 7, f: 8, z: 14, q: 2, r: 9 }, ops: ['+', '×', '+', '+', '+', '+', '+'] };
 }
 
+function solutionForIrregular(random, allowed) {
+  const values = {
+    a: randomInt(7, 10, random), b: randomInt(2, 5, random), c: randomInt(2, 5, random),
+    e: randomInt(2, 4, random), q: randomInt(1, 4, random), u: randomInt(2, 4, random),
+  };
+  const ops = Array(9).fill('+');
+  if (allowed.includes('−') && values.a > values.b && random() < 0.35) ops[0] = '−';
+  if (ops[0] === '+' && allowed.includes('×') && random() < 0.55) ops[1] = '×';
+  values.t = evaluateExpression([values.a, values.b, values.c], [ops[0], ops[1]]);
+
+  if (allowed.includes('−') && values.a > values.u && random() < 0.35) ops[7] = '−';
+  values.v = binary(values.a, ops[7], values.u);
+  if (allowed.includes('÷') && random() < 0.2) {
+    ops[8] = '÷';
+    values.d = values.b + 1;
+    values.p = values.v * values.d;
+  } else if (allowed.includes('×') && random() < 0.35) {
+    ops[8] = '×';
+    values.p = 2;
+    values.d = values.p * values.v;
+  } else if (allowed.includes('−') && random() < 0.35) {
+    ops[8] = '−';
+    values.d = values.b + 1;
+    values.p = values.v + values.d;
+  } else {
+    values.p = values.b + 2;
+    values.d = values.p + values.v;
+  }
+  values.x = values.d - values.b;
+  if (allowed.includes('×') && random() < 0.45) ops[3] = '×';
+  values.y = binary(values.c, ops[3], values.e);
+  if (allowed.includes('×') && values.x * values.e <= 99 && random() < 0.35) ops[4] = '×';
+  values.f = binary(values.x, ops[4], values.e);
+  if (allowed.includes('×') && values.d * values.y <= 99 && random() < 0.25) ops[5] = '×';
+  else if (allowed.includes('−') && values.d > values.y && random() < 0.3) ops[5] = '−';
+  values.z = binary(values.d, ops[5], values.y);
+  if (allowed.includes('÷') && values.y % values.q === 0 && random() < 0.4) ops[6] = '÷';
+  else if (allowed.includes('−') && values.y > values.q && random() < 0.3) ops[6] = '−';
+  values.r = binary(values.y, ops[6], values.q);
+  return { values, ops };
+}
+
 function createPuzzle(level, difficulty, mode) {
   const runDay = mode === 'daily' ? todayKey() : '';
   const key = [mode, difficulty, level, runDay].join(':');
@@ -172,9 +214,10 @@ function createPuzzle(level, difficulty, mode) {
   }
   const random = seededRandom(textSeed(key));
   const allowed = operatorsFor(level, difficulty);
-  const advanced = level >= 5 || difficulty === 'Expert';
-  const answer = advanced ? solutionForAdvanced(random, allowed) : solutionForSimple(random, allowed);
-  return buildPuzzle(key, advanced ? 'advanced' : 'simple', answer);
+  const irregular = level >= 5 && mode === 'level';
+  const advanced = irregular || difficulty === 'Expert';
+  const answer = irregular ? solutionForIrregular(random, allowed) : advanced ? solutionForAdvanced(random, allowed) : solutionForSimple(random, allowed);
+  return buildPuzzle(key, irregular ? 'irregular' : advanced ? 'advanced' : 'simple', answer);
 }
 
 function variable(name) { return { kind: 'number', variable: name }; }
@@ -185,9 +228,9 @@ function buildPuzzle(key, shape, answer) {
   const { values, ops } = answer;
   const cells = {};
   const equations = [];
-  const hiddenNames = shape === 'advanced' ? ['t', 'x', 'y', 'f', 'r'] : ['c', 'x', 'f', 'y', 'r'];
+  const hiddenNames = shape === 'irregular' ? ['t', 'u', 'v', 'x', 'f', 'r', 'p'] : shape === 'advanced' ? ['t', 'x', 'y', 'f', 'r'] : ['c', 'x', 'f', 'y', 'r'];
   const hidden = new Set(hiddenNames);
-  const size = { rows: 9, cols: 7 };
+  const size = shape === 'irregular' ? { rows: 9, cols: 9 } : { rows: 9, cols: 7 };
 
   function addLine(name, tokens, row, col, dx, dy) {
     const lineCells = [];
@@ -219,6 +262,15 @@ function buildPuzzle(key, shape, answer) {
     addLine('middle', [variable('x'), operator(ops[2]), variable('e'), equals, variable('f')], 2, 2, 1, 0);
     addLine('lower', [variable('d'), operator(ops[3]), variable('y'), equals, variable('z')], 4, 2, 1, 0);
     addLine('cross-two', [variable('y'), operator(ops[4]), variable('q'), equals, variable('r')], 4, 4, 0, 1);
+  } else if (shape === 'irregular') {
+    addLine('top', [variable('a'), operator(ops[0]), variable('b'), operator(ops[1]), variable('c'), equals, variable('t')], 0, 2, 1, 0);
+    addLine('left-branch', [variable('a'), operator(ops[7]), variable('u'), equals, variable('v')], 0, 2, 0, 1);
+    addLine('cross-one', [variable('b'), operator(ops[2]), variable('x'), equals, variable('d')], 0, 4, 0, 1);
+    addLine('cross-two', [variable('c'), operator(ops[3]), variable('e'), equals, variable('y')], 0, 6, 0, 1);
+    addLine('middle', [variable('x'), operator(ops[4]), variable('e'), equals, variable('f')], 2, 4, 1, 0);
+    addLine('left-join', [variable('p'), operator(ops[8]), variable('v'), equals, variable('d')], 4, 0, 1, 0);
+    addLine('lower', [variable('d'), operator(ops[5]), variable('y'), equals, variable('z')], 4, 4, 1, 0);
+    addLine('cross-three', [variable('y'), operator(ops[6]), variable('q'), equals, variable('r')], 4, 6, 0, 1);
   } else {
     addLine('top', [variable('a'), operator(ops[0]), variable('b'), operator(ops[1]), variable('c'), equals, variable('t')], 0, 0, 1, 0);
     addLine('cross-one', [variable('b'), operator(ops[2]), variable('x'), equals, variable('d')], 0, 2, 0, 1);
@@ -414,6 +466,7 @@ function renderBoard() {
 function renderTray() {
   ui.tray.replaceChildren();
   const free = state.tileList.filter((tile) => !Object.values(state.placed).some((id) => Number(id) === tile.id)).sort((left, right) => left.value - right.value);
+  ui.tray.dataset.shape = state.puzzle?.shape || '';
   if (!free.length) {
     const message = document.createElement('div');
     message.className = 'empty-tray-message';
