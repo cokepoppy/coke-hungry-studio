@@ -86,3 +86,14 @@ No new soundtrack/SFX comparison was possible. The source video's audio stream r
 - The husky face is generated artwork; the remaining vector animal faces and all sound are newly authored, not the game's original raster faces or original audio.
 - Five base boards (4×4 through 8×8) and reflected variations form a short playable slice, not the store's hundreds of levels.
 - The first-run tutorial now covers the observed double-tap placement and swipe-mark gestures with original web artwork and copy, but omits the loading screen, staged overlays and complete tutorial sequence.
+
+
+## Comparison pass — first-run result handoff — 2026-12-02
+
+The frame review at 00:35–00:39.5 shows a dim board, a dog celebration, the orange `Unbelievable!` ribbon, success copy, and a single yellow `Level 1` button. At 00:40 the next screen is a distinct 4×4 Level 1 board with one given dog, three hearts and four progress faces. Around 00:52–00:54, after the player solves that board, another win leads into the first-win medal. The reference and source attribution remain the third-party IOSTouchplayHD recording linked above.
+
+The local first-run handoff now has its own persisted `introRoundDone` flag. Completing the tutorial round presents the observed single `Level 1` action; tapping it reloads the 4×4 seed as a fresh board with the given animal and no tutorial prompt. The subsequent Level 1 win presents one `Continue` action and opens the distinct medal modal. The level-complete dialog no longer includes a second level-picker button. Opening a dialog also removes stale toast text; celebration overlays hide the gesture tip and tool row. `zoodoku/sw.js` now uses shell cache v5. Reusing the observed Level 1 seed for the tutorial-to-Level-1 handoff is an implementation inference because the source tutorial board data was not fully transcribed.
+
+A Chrome 158.0.8127.91 CDP mobile touch replay at 392×854 CSS px, DPR 2, with fresh storage completed both 4×4 rounds by double-tapping solution cells row/column `[1,2]`, `[2,4]`, `[3,1]` (one-based). It verified the single-button handoff, 16-cell Level 1 board, one given animal, three hearts, persistence across a reload without replaying the tutorial, four completed progress tokens after the Level 1 solve, then the separate medal view. During the first celebration, the toast was empty and both tutorial text and tools computed to `visibility:hidden`. The replay trace and four local captures with hashes are recorded in [`pass-02`](mobile-review-2026-12-02/pass-02/README.md). This is emulated touch, not a physical-phone test.
+
+This improves sequence fidelity, but the celebration artwork/animation remains newly authored and approximate; source audio is still unavailable; loading, full tutorial staging, original animal art, and the long puzzle catalog remain open. Zoodoku remains **not passed** at the requested 80–90% threshold.

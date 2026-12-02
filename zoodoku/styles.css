@@ -110,6 +110,7 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .dialog.win-dialog .dialog-hero .animal-svg { position: relative; width: 145px; height: 145px; filter: drop-shadow(0 5px 3px rgba(23,18,15,.38)); }
 .dialog.win-dialog .primary-button, .dialog.win-dialog .secondary-button { display: block; width: min(100%, 225px); margin: 18px auto 0; }
 .dialog.win-dialog .secondary-button { color: #fff8eb; background: rgba(255,250,239,.19); box-shadow: none; }
+body.win-dialog-open .gesture-tip, body.win-dialog-open .tool-row { visibility: hidden; }
 @keyframes win-glow { from { opacity: .55; transform: scale(.88); } to { opacity: 1; transform: scale(1.1); } }
 @keyframes card-in { from { opacity: 0; transform: translateY(14px) scale(.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .dialog h1, .dialog h2 { margin: 0 0 8px; font-size: 24px; line-height: 1.12; font-weight: 900; color: #674931; }

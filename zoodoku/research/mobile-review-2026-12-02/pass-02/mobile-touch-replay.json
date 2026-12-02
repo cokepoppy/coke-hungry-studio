@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-02",
+  "browser": "Google Chrome 158.0.8127.91",
+  "viewportCssPx": [
+    392,
+    854
+  ],
+  "deviceScaleFactor": 2,
+  "input": "CDP Input.dispatchTouchEvent; double taps",
+  "localStorage": "cleared before replay",
+  "sequence": [
+    "Solve first-run tutorial at rows/columns [1,2], [2,4], [3,1]; source board also has a given animal in row 4.",
+    "Assert celebration heading Unbelievable!, one Level 1 button, empty toast, hidden tutorial tip and hidden tools.",
+    "Touch Level 1 and assert a fresh 4x4 Level 1 board, one given animal and three hearts.",
+    "Solve Level 1 using the same three cells.",
+    "Reload after entering Level 1; assert tutorial remains hidden, board returns to 4x4 Level 1 with one given and three hearts, and introRoundDone remains persisted.",
+    "Assert celebration with four completed progress tokens, three hearts, and one Continue button.",
+    "Touch Continue and assert Your first win! medal screen with one Level 2 button."
+  ],
+  "result": "passed all recorded DOM/state assertions",
+  "screenshots": {
+    "zoodoku-intro-mobile.png": "449d59670d74060db302981ccb316e2b1e18b3115a405a5272176fde73f1aa3f",
+    "zoodoku-level1-mobile.png": "11dc3b613eebcc3d8425b8b1f55319e39b3303e21f552ce034d64381f0caee61",
+    "zoodoku-level1-win-mobile.png": "38d42106d0ae6c99734d5b8ad92101ca92fa65d29b59911750866d988767f683",
+    "zoodoku-medal-mobile.png": "b8f73329970071b6fb3e681ec1e8bed6913c714d07a76e3456f5b2af7802dd23"
+  },
+  "notTested": [
+    "physical Android Chrome",
+    "acoustic source comparison",
+    "exact animation timing"
+  ]
+}

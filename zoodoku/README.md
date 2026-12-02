@@ -18,7 +18,7 @@ Open `http://localhost:8000` in a browser, or serve the folder from any static h
 - Drag across empty squares to mark them with an X. Long-press toggles one X.
 - Place exactly one animal in every row, column and colored territory. Animals also need one square of space, including diagonally.
 - Use the magnifying glass for a temporary clue and the light bulb to place a correct animal. Incorrect placements cost a heart; three lost hearts restart the board.
-- The first puzzle mirrors the observed 4×4 tutorial board, with larger puzzles, a daily puzzle, progress, sound settings and a level picker after that.
+- The first-run tutorial board hands off to a fresh 4×4 Level 1 board after its completion screen. Larger puzzles, a daily puzzle, progress, sound settings and a level picker follow.
 
 The original app has hundreds of handcrafted puzzles. This recreation includes a compact set of unique 4×4 to 8×8 boards and reflected variants for continued play. Save data, audio preferences and unlocked progress stay on the device.
 
@@ -26,4 +26,4 @@ The original app has hundreds of handcrafted puzzles. This recreation includes a
 
 See [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for source links, observed controls, frame timestamps, hashes and audio confidence. The review video is third-party gameplay. Its video stream was available, but YouTube's audio stream required a sign-in check during this review, so the in-game music and sound effects could not be identified from it. The included gentle loop and short effects are original Web Audio cues, not copied recordings.
 
-The 2026-12-02 visual and emulated-touch comparison passes are documented there with same-size screenshots and measured board alignment. The new first-run cue is a short reconstruction of the observed placement and swipe-mark prompts; it does not reproduce the original full tutorial sequence. Zoodoku remains below the requested fidelity threshold: the full puzzle catalog, original animal artwork and original audio are not reproduced.
+The 2026-12-02 visual and emulated-touch comparison passes are documented there with same-size screenshots and measured board alignment. The first-run result handoff was also aligned to the observed Level 1 and first-medal sequence; the full original tutorial staging remains incomplete. Zoodoku remains below the requested fidelity threshold: the full puzzle catalog, original animal artwork and original audio are not reproduced.

@@ -28,6 +28,7 @@
     unlocked: Number.isInteger(saved.unlocked) ? Math.max(0, saved.unlocked) : 0,
     firstWin: Boolean(saved.firstWin),
     tutorialDone: Boolean(saved.tutorialDone),
+    introRoundDone: saved.introRoundDone === true || (saved.introRoundDone === undefined && (Boolean(saved.tutorialDone) || Boolean(saved.firstWin))),
     tutorialActive: false,
     tutorialStep: 2,
     dailyCompletedKey: saved.dailyCompletedKey || '',
@@ -44,7 +45,7 @@
   dailyCompletedKey = state.dailyCompletedKey;
 
   function persist() {
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ levelIndex: state.levelIndex, unlocked: state.unlocked, firstWin: state.firstWin, tutorialDone: state.tutorialDone, dailyCompletedKey })); } catch { /* private browsing */ }
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ levelIndex: state.levelIndex, unlocked: state.unlocked, firstWin: state.firstWin, tutorialDone: state.tutorialDone, introRoundDone: state.introRoundDone, dailyCompletedKey })); } catch { /* private browsing */ }
   }
   function clonePuzzle(puzzle) {
     return { size: puzzle.size, regions: puzzle.regions.map(row => row.slice()), solution: puzzle.solution.slice(), givenRows: puzzle.givenRows.slice(), pet: puzzle.pet };
@@ -397,6 +398,22 @@
       $('continueButton').addEventListener('click', openLevelSelect);
       return;
     }
+    if (!state.introRoundDone && state.levelIndex === 0) {
+      state.tutorialActive = false;
+      state.tutorialDone = true;
+      updateTutorialTip();
+      persist();
+      openDialog(`<div class="dialog-hero">${animalSvg(state.puzzle.pet)}</div><h1 id="dialogTitle">Unbelievable!</h1><div class="win-ribbon">Level complete!</div><p>Well done! You learned how to find the perfect space for every animal.</p><button class="primary-button" id="startLevelOneButton">Level 1</button>`, 'win-dialog');
+      $('startLevelOneButton').addEventListener('click', () => {
+        state.introRoundDone = true;
+        state.tutorialDone = true;
+        persist();
+        closeDialog();
+        loadPuzzle(0);
+      });
+      return;
+    }
+    state.introRoundDone = true;
     state.unlocked = Math.max(state.unlocked, state.levelIndex + 1);
     state.tutorialDone = true;
     state.tutorialActive = false;
@@ -405,7 +422,7 @@
     persist();
     const completeTitle = first ? 'Unbelievable!' : 'Paw-some work!';
     const text = first ? 'Well done! You learned how to find the perfect space for every animal.' : 'Every pup found a cozy spot. Ready for the next puzzle?';
-    openDialog(`<div class="dialog-hero">${animalSvg(state.puzzle.pet)}</div><h1 id="dialogTitle">${completeTitle}</h1><div class="win-ribbon">Level complete!</div><p>${text}</p><button class="primary-button" id="continueButton">Continue</button><button class="secondary-button" id="levelsButton">Choose level</button>`, 'win-dialog');
+    openDialog(`<div class="dialog-hero">${animalSvg(state.puzzle.pet)}</div><h1 id="dialogTitle">${completeTitle}</h1><div class="win-ribbon">Level complete!</div><p>${text}</p><button class="primary-button" id="continueButton">${first ? 'Continue' : `Level ${state.levelIndex + 2}`}</button>`, 'win-dialog');
     $('continueButton').addEventListener('click', () => {
       if (first) {
         openDialog(`<h2 id="dialogTitle">Your first win!</h2><div class="medal">1</div><div class="medal-label">Brilliant deduction</div><p>Every animal has its own color, row, column and space.</p><button class="primary-button" id="nextLevelButton">Level ${state.levelIndex + 2}</button>`);
@@ -415,7 +432,6 @@
         loadPuzzle(state.levelIndex + 1);
       }
     });
-    $('levelsButton').addEventListener('click', openLevelSelect);
   }
   function fireConfetti() {
     const colors = ['#f4c736','#e98054','#b75483','#5eb7d7','#76b579','#fff7d8'];
@@ -433,12 +449,17 @@
     }
   }
   function openDialog(markup, kind = '') {
+    clearTimeout(toastTimer);
+    const toast = $('toast');
+    toast.classList.remove('show');
+    toast.textContent = '';
+    document.body.classList.toggle('win-dialog-open', kind === 'win-dialog');
     dialog.innerHTML = markup;
     dialog.className = `dialog ${kind}`.trim();
     overlay.hidden = false;
     $('dialogTitle')?.focus?.();
   }
-  function closeDialog() { overlay.hidden = true; }
+  function closeDialog() { overlay.hidden = true; document.body.classList.remove('win-dialog-open'); }
   function openLevelSelect() {
     const tiles = Array.from({ length: 12 }, (_, index) => {
       const available = index <= state.unlocked;
