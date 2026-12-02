@@ -63,6 +63,7 @@ const ui = {
   instruction: document.getElementById('instructionBar'),
   instructionText: document.getElementById('instructionText'),
   combo: document.getElementById('comboBanner'),
+  comboValue: document.getElementById('comboValue'),
   shuffleCount: document.getElementById('shuffleCount'),
   hintCount: document.getElementById('hintCount'),
   coinCount: document.getElementById('coinCount'),
@@ -316,7 +317,8 @@ function updateScore(points) {
 }
 
 function showCombo() {
-  ui.combo.textContent = 'COMBO ' + state.combo;
+  ui.comboValue.textContent = String(state.combo);
+  ui.combo.setAttribute('aria-label', 'Combo ' + state.combo);
   ui.combo.classList.remove('show');
   void ui.combo.offsetWidth;
   ui.combo.classList.add('show');

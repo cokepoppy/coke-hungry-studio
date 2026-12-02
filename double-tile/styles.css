@@ -100,8 +100,16 @@ button { color: inherit; font: inherit; }
 .tile-glyph { z-index: 1; display: grid; width: 82%; height: 82%; place-items: center; color: var(--tile-ink, #31834e); font-family: Georgia, "Times New Roman", serif; font-size: clamp(20px, 6vw, 32px); font-weight: 900; line-height: 1; text-shadow: 0 1px 0 rgba(255, 255, 255, .86); }
 .tile-glyph svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .tile-glyph.letter { width: 80%; height: 68%; border-radius: 50%; background: var(--tile-ink, #257eaa); color: #fff; font-family: "Avenir Next", Arial, sans-serif; font-size: clamp(21px, 6vw, 31px); font-style: italic; text-shadow: 0 2px 1px rgba(0, 0, 0, .16); box-shadow: inset 0 1px 2px rgba(255, 255, 255, .34); }
-.combo-banner { position: absolute; z-index: 12000; top: 19%; left: 50%; color: #ffe45f; font-size: clamp(25px, 8vw, 40px); font-style: italic; font-weight: 1000; letter-spacing: -.04em; -webkit-text-stroke: 1.5px #8c4b20; paint-order: stroke fill; text-shadow: 0 3px 0 #81401e, 0 5px 9px rgba(66, 33, 17, .4); opacity: 0; pointer-events: none; transform: translate(-50%, 10px) scale(.72); white-space: nowrap; }
-.combo-banner.show { animation: combo-pop .85s cubic-bezier(.2, .85, .25, 1) forwards; }
+.combo-banner { position: absolute; z-index: 12000; top: 6.8%; left: 50%; width: 190px; height: 76px; opacity: 0; pointer-events: none; transform: translate(-50%, 10px) scale(.72); white-space: nowrap; }
+.combo-banner.show { animation: combo-pop .68s cubic-bezier(.2, .85, .25, 1) forwards; }
+.combo-label { position: absolute; z-index: 3; top: 17px; left: 0; display: flex; align-items: baseline; justify-content: center; gap: 6px; width: 100%; color: #fff1a0; font-size: 29px; font-style: italic; font-weight: 1000; letter-spacing: -.06em; -webkit-text-stroke: 1.5px #8c4b20; paint-order: stroke fill; text-shadow: 0 2px 0 #81401e, 0 4px 7px rgba(66, 33, 17, .5); }
+.combo-label strong { color: #ffdc39; font-size: 36px; font-style: italic; font-weight: 1000; -webkit-text-stroke: 1.5px #8c4b20; }
+.combo-mascot { position: absolute; z-index: 2; top: -5px; left: 22px; width: 53px; height: 64px; overflow: visible; filter: drop-shadow(0 2px 2px rgba(60, 29, 15, .46)); transform-origin: 50% 90%; }
+.combo-banner.show .combo-mascot { animation: mascot-hop .68s cubic-bezier(.2, .85, .25, 1) both; }
+.combo-spark { position: absolute; z-index: 3; color: #fff4a0; font-style: normal; font-size: 17px; line-height: 1; text-shadow: 0 1px 4px rgba(255, 202, 42, .7); }
+.combo-spark-a { top: 3px; right: 24px; animation: spark-flicker .4s ease-out both; }
+.combo-spark-b { top: 37px; right: 1px; animation: spark-flicker .48s ease-out .08s both; }
+.combo-spark-c { top: 5px; left: 4px; font-size: 23px; animation: spark-flicker .42s ease-out .05s both; }
 .game-screen.is-tutorial .powerups { visibility: hidden; }
 .tutorial-hand { position: absolute; z-index: 13000; top: 54%; left: 51%; display: none; font-size: 86px; line-height: 1; filter: drop-shadow(0 3px 2px rgba(67, 37, 20, .28)); pointer-events: none; transform: rotate(18deg); }
 .game-screen.tutorial-hand-second .tutorial-hand { top: 54%; left: 22%; }
@@ -176,7 +184,9 @@ button { color: inherit; font: inherit; }
 
 @keyframes hint-pulse { 0%, 100% { box-shadow: inset 0 1px 0 #fff, 0 3px 0 #a87b4d, 0 5px 7px rgba(65, 37, 19, .32); } 50% { box-shadow: inset 0 1px 0 #fff, 0 0 0 4px rgba(255, 218, 86, .54), 0 0 18px 8px rgba(255, 221, 96, .58); } }
 @keyframes tile-match { 0% { opacity: 1; transform: scale(1); } 42% { opacity: 1; transform: scale(1.13) rotate(3deg); filter: brightness(1.18); } 100% { opacity: 0; transform: scale(.38) translateY(-12px); } }
-@keyframes combo-pop { 0% { opacity: 0; transform: translate(-50%, 10px) scale(.72); } 20%, 72% { opacity: 1; transform: translate(-50%, -3px) scale(1.08); } 100% { opacity: 0; transform: translate(-50%, -26px) scale(.96); } }
+@keyframes combo-pop { 0% { opacity: 0; transform: translate(-50%, 10px) scale(.72); } 18%, 83% { opacity: 1; transform: translate(-50%, -3px) scale(1.08); } 100% { opacity: 0; transform: translate(-50%, -22px) scale(.96); } }
+@keyframes mascot-hop { 0% { transform: translateY(8px) rotate(-10deg) scale(.72); } 38% { transform: translateY(-6px) rotate(7deg) scale(1.12); } 64% { transform: translateY(0) rotate(-3deg) scale(1); } 100% { transform: translateY(-3px) rotate(0) scale(1); } }
+@keyframes spark-flicker { 0% { opacity: 0; transform: scale(.1) rotate(-35deg); } 42% { opacity: 1; transform: scale(1.25) rotate(10deg); } 100% { opacity: .45; transform: scale(.8) rotate(0); } }
 @keyframes card-in { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes result-in { from { opacity: .6; filter: brightness(.7); } to { opacity: 1; filter: brightness(1); } }
 

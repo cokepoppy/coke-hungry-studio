@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-02",
+  "source": "https://www.youtube.com/watch?v=SMKgqPO_QaE",
+  "viewport": {
+    "width": 346,
+    "height": 640,
+    "deviceScaleFactor": 1,
+    "mobileEmulation": true
+  },
+  "input": "Chrome DevTools Protocol Input.dispatchTouchEvent touchStart/touchEnd; coordinates taken from rendered DOM bounds",
+  "steps": [
+    {
+      "step": "Home loaded",
+      "state": {
+        "title": "Double Tile! — Mahjong Puzzle",
+        "viewport": [
+          346,
+          640
+        ],
+        "home": true,
+        "level": "Level 1"
+      }
+    },
+    {
+      "step": "Tutorial top pair",
+      "tileTargets": [
+        {
+          "x": 92.9375,
+          "y": 325.5,
+          "id": "4",
+          "aria": "lotus tile, available"
+        },
+        {
+          "x": 240.3125,
+          "y": 320.5,
+          "id": "5",
+          "aria": "lotus tile, available"
+        }
+      ],
+      "state": {
+        "instruction": "Match Identical Tiles!",
+        "score": "240",
+        "matches": "1",
+        "tiles": 4,
+        "available": [
+          "0",
+          "3"
+        ]
+      }
+    },
+    {
+      "step": "Tutorial side pair",
+      "targets": [
+        {
+          "id": "0",
+          "x": 59,
+          "y": 328.5,
+          "aria": "T tile, available"
+        },
+        {
+          "id": "3",
+          "x": 286,
+          "y": 328.5,
+          "aria": "T tile, available"
+        }
+      ],
+      "state": {
+        "instruction": "Match Identical Tiles!",
+        "score": "398",
+        "matches": "1",
+        "tiles": 2
+      }
+    },
+    {
+      "step": "Tutorial clear and result",
+      "targets": [
+        {
+          "id": "1",
+          "x": 58,
+          "y": 328.5,
+          "aria": "butterfly tile, available"
+        },
+        {
+          "id": "2",
+          "x": 288,
+          "y": 328.5,
+          "aria": "butterfly tile, available"
+        }
+      ],
+      "state": {
+        "resultOpen": true,
+        "title": "Well Done",
+        "score": "720",
+        "next": "Level 2"
+      }
+    },
+    {
+      "step": "Level 2 loaded",
+      "state": {
+        "level": "2",
+        "tiles": 56,
+        "available": 26,
+        "score": "0",
+        "boardRect": [
+          50,
+          94.81900024414062,
+          246,
+          508.2343444824219
+        ]
+      }
+    },
+    {
+      "step": "Level 2 pair 1",
+      "targets": [
+        {
+          "id": "0",
+          "x": 74,
+          "y": 123.61587524414062,
+          "aria": "reindeer tile, available"
+        },
+        {
+          "id": "14",
+          "x": 242,
+          "y": 242.64712524414062,
+          "aria": "reindeer tile, available"
+        }
+      ],
+      "state": {
+        "level": "2",
+        "score": "24",
+        "matches": "1",
+        "comboVisible": false,
+        "combo": "3",
+        "remaining": 54
+      }
+    },
+    {
+      "step": "Level 2 pair 2",
+      "targets": [
+        {
+          "id": "1",
+          "x": 116,
+          "y": 123.61587524414062,
+          "aria": "snowflake tile, available"
+        },
+        {
+          "id": "30",
+          "x": 74,
+          "y": 480.7252502441406,
+          "aria": "snowflake tile, available"
+        }
+      ],
+      "state": {
+        "level": "2",
+        "score": "53",
+        "matches": "2",
+        "comboVisible": false,
+        "combo": "3",
+        "remaining": 52
+      }
+    },
+    {
+      "step": "Level 2 pair 3",
+      "targets": [
+        {
+          "id": "2",
+          "x": 158,
+          "y": 123.61587524414062,
+          "aria": "tree tile, available"
+        },
+        {
+          "id": "4",
+          "x": 242,
+          "y": 123.61587524414062,
+          "aria": "tree tile, available"
+        }
+      ],
+      "state": {
+        "level": "2",
+        "score": "87",
+        "matches": "3",
+        "comboVisible": true,
+        "combo": "3",
+        "remaining": 50
+      }
+    }
+  ],
+  "uncaughtExceptions": []
+}
