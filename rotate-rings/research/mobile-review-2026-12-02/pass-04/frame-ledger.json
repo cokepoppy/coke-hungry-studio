@@ -1,0 +1,114 @@
+{
+  "source": {
+    "url": "https://www.youtube.com/watch?v=tJ0kVDFUmQU",
+    "attribution": "IOSTouchplayHD third-party gameplay capture",
+    "video_format": "yt-dlp format 298, 588x1280, 60fps",
+    "video_sha256": "41a79e76cda16a56d5d2769e6802c125de112719aae725408c82ac7c5a8e2dd8",
+    "audio_format": "yt-dlp format 140 M4A",
+    "audio_sha256": "6ae3c17ac455347fc2d514f5c58d583839f85f1f6770402d43da6deb667f38ac",
+    "audio_note": "same mixed soundtrack/effects track as first pass; not clean game stems",
+    "frame_hash_type": "SHA-256 of PNG bytes",
+    "time_scale": 15360
+  },
+  "source_frames": [
+    {
+      "time": 5.566666667,
+      "pts": 85504,
+      "sha256": "788e9ecc9594eb9031bc14b583eb4dad213dedf498e4bf692d85181e19da7f3b",
+      "observation": "score 200; tutorial card visible"
+    },
+    {
+      "time": 6.5,
+      "pts": 99840,
+      "sha256": "ff664294ffca1886a54674011c1d3885bf28c9036bedc7351319ba36c5edf293",
+      "observation": "board cleared; score 200; tutorial card visible"
+    },
+    {
+      "time": 6.55,
+      "pts": 100608,
+      "sha256": "43e0429c92c7fac3780d32cb66044fd24c56f91cfb1d03c9f8417066614e1e6e",
+      "observation": "tutorial card still visible"
+    },
+    {
+      "time": 6.6,
+      "pts": 101376,
+      "sha256": "4cd80b667cf26a91cc2cbe50d4418ca1bf18903591c4e7cc9085de2d46753d14",
+      "observation": "tutorial card hidden"
+    },
+    {
+      "time": 6.65,
+      "pts": 102144,
+      "sha256": "86d89dc218df96376b903a18e9adebc40b42c3783e44ec5989779fa7111aa0eb",
+      "observation": "tutorial card remains hidden"
+    },
+    {
+      "time": 6.9,
+      "pts": 105984,
+      "sha256": "b4937e4d0eadce13dc4ff6cd069bae8b3159709b10bc4dc7cc34c37fdb1e4d6e",
+      "observation": "trophy enters over dimmed board"
+    },
+    {
+      "time": 7.0,
+      "pts": 107520,
+      "sha256": "1c3b916f71a949c5430be41444421e155d9bf69bbbce36edb17270bf0e0f88ad",
+      "observation": "Level Complete ribbon visible"
+    }
+  ],
+  "local_replay": {
+    "date": "2026-12-02",
+    "browser": "Google Chrome 158.0.8127.91",
+    "viewport_css_px": [
+      392,
+      854
+    ],
+    "device_scale_factor": 2,
+    "input": "CDP Input.dispatchTouchEvent, 34 interpolated touch moves",
+    "drag_duration_ms": 1550,
+    "path": "Level 1 green loop from top to left, approximately 270 degrees",
+    "release_relative_states": [
+      {
+        "ms": 200,
+        "score": 200,
+        "tutorial_card": "visible",
+        "pieces_clearing": 2
+      },
+      {
+        "ms": 600,
+        "score": 200,
+        "tutorial_card": "visible",
+        "pieces_remaining": 0
+      },
+      {
+        "ms": 1000,
+        "score": 200,
+        "tutorial_card": "visible",
+        "pieces_remaining": 0
+      },
+      {
+        "ms": 1100,
+        "score": 200,
+        "tutorial_card": "hidden",
+        "result_modal": "not open"
+      },
+      {
+        "ms": 1600,
+        "score": 200,
+        "tutorial_card": "hidden",
+        "result_modal": "open"
+      }
+    ],
+    "runtime_errors": 0,
+    "screenshots": {
+      "rotate-rings-local-plus-200ms.png": "902b9beed39eb1a4a808a04878bab4c887e3b24951c6f91b949551884f448760",
+      "rotate-rings-local-plus-600ms.png": "6d204d0bcfbcb4b1825e43bf2f2df47f474b79c4d93c1490a6e98fd10832594c",
+      "rotate-rings-local-plus-1000ms.png": "6d204d0bcfbcb4b1825e43bf2f2df47f474b79c4d93c1490a6e98fd10832594c",
+      "rotate-rings-local-plus-1100ms.png": "64edc7f21aa39c5103751589f6306620a0a36cb0cd14e2d49102f937b55c7e4c",
+      "rotate-rings-local-plus-1600ms.png": "a5b697a3e01cfe66849e578dbfd395377ca369fbda2e50c011753e0f145a7583"
+    },
+    "service_worker_update": {
+      "active_script": "http://127.0.0.1:4238/sw.js",
+      "active_cache": "rotate-rings-v4",
+      "verification": "called registration.update(), waited for activation, checked CacheStorage keys"
+    }
+  }
+}

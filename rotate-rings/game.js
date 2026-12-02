@@ -474,8 +474,6 @@ function rotateByKeyboard(piece, amount) {
 function completeLevel() {
   if (state.won) return;
   state.won = true;
-  ui.tutorial.classList.add('is-hidden');
-  ui.hand.classList.add('is-hidden');
   audio.playWin();
   vibrate([18, 22, 36]);
   $('#resultScore').textContent = String(state.score);
@@ -484,6 +482,10 @@ function completeLevel() {
   saveState();
   window.clearTimeout(state.resultTimer);
   window.clearTimeout(state.detailsTimer);
+  window.setTimeout(() => {
+    ui.tutorial.classList.add('is-hidden');
+    ui.hand.classList.add('is-hidden');
+  }, 550);
   state.resultTimer = window.setTimeout(() => {
     openDialog(ui.result);
     state.detailsTimer = window.setTimeout(() => $('#resultDetails').classList.remove('is-hidden'), 1500);
