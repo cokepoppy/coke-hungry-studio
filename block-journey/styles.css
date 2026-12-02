@@ -424,6 +424,27 @@ button {
   animation: feedback-pop .95s cubic-bezier(.2, .85, .2, 1) forwards;
 }
 
+.board-feedback.is-combo.show {
+  animation: combo-banner-pop 1.2s linear forwards;
+}
+
+.board-feedback.is-combo.show .feedback-main {
+  animation: combo-label-pop 1.2s cubic-bezier(.2, .85, .2, 1) forwards;
+}
+
+.board-feedback.is-combo-two.show::before {
+  animation: combo-two-banner-pop .82s linear forwards;
+}
+
+.board-feedback.is-combo-two.show .feedback-main {
+  animation: combo-two-label-pop .82s cubic-bezier(.2, .85, .2, 1) forwards;
+}
+
+.board-feedback.is-combo:not(.is-combo-two).show .feedback-main {
+  top: calc(var(--feedback-y, 50%) + 1px);
+  animation-name: combo-one-label-pop;
+}
+
 .feedback-main {
   color: #43cfe4;
   font-size: clamp(24px, 6vw, 32px);
@@ -444,10 +465,10 @@ button {
   position: absolute;
   z-index: 0;
   top: var(--feedback-y, 50%);
-  left: -2%;
-  right: -2%;
+  left: 0;
+  right: 0;
   height: var(--feedback-band-height, 13%);
-  background: linear-gradient(90deg, transparent, rgba(68, 158, 235, .79) 8%, rgba(88, 174, 241, .83) 50%, rgba(68, 158, 235, .79) 92%, transparent);
+  background: linear-gradient(180deg, #45abf7 0%, #3799e9 28%, #3799e9 72%, #45abf7 100%);
   content: "";
   transform: translateY(-50%);
 }
@@ -463,12 +484,39 @@ button {
 
 .board-feedback.is-combo .feedback-main {
   color: #48d7ed;
-  font-size: clamp(32px, 11vw, 46px);
+  font-size: clamp(32px, 13.25vw, 52px);
   -webkit-text-stroke-color: #fff;
   text-shadow: 0 2px 0 #279db5, 0 3px 5px rgba(25, 71, 91, .34);
+  white-space: nowrap;
+  left: 29%;
 }
 
 .board-feedback.is-combo .feedback-sub { display: none; }
+
+.board-feedback.is-combo .feedback-bonus {
+  position: absolute;
+  top: var(--feedback-y, 50%);
+  left: 22%;
+  z-index: 1;
+  color: #766e57;
+  font-size: clamp(12px, 4.4vw, 18px);
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.72);
+  animation: combo-bonus-pop .4s cubic-bezier(.2, .85, .2, 1) .82s forwards;
+}
+
+.board-feedback.is-combo-two .feedback-bonus {
+  left: 66.5%;
+}
+
+.board-feedback.is-combo-two .feedback-main {
+  font-size: clamp(32px, 13.1vw, 50px);
+  left: 63.7%;
+  top: calc(var(--feedback-y, 50%) - 1px);
+}
 
 .feedback-sub {
   margin: 0 0 -2px;
@@ -486,6 +534,53 @@ button {
   38% { opacity: 1; transform: translateY(0) scale(1); }
   76% { opacity: 1; transform: translateY(-4px) scale(1); }
   100% { opacity: 0; transform: translateY(-25px) scale(.94); }
+}
+
+@keyframes combo-banner-pop {
+  0%, 24% { opacity: 0; }
+  25% { opacity: 1; }
+  91% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes combo-two-banner-pop {
+  0%, 18% { opacity: 0; }
+  19% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes combo-label-pop {
+  0%, 24% { opacity: 0; transform: translate(-50%, -50%) scale(.56); }
+  25% { opacity: 1; transform: translate(calc(-50% + 1px), -50%) scale(.73); }
+  33% { opacity: 1; transform: translate(calc(-50% - 2px), -50%) scale(1.5); }
+  42% { opacity: 1; transform: translate(-50%, -50%) scale(1.13); }
+  50%, 91% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(.94); }
+}
+
+@keyframes combo-two-label-pop {
+  0%, 18% { opacity: 0; transform: translate(-50%, -50%) scale(.56); }
+  19% { opacity: 1; transform: translate(calc(-50% + 1px), -50%) scale(.73); }
+  29% { opacity: 1; transform: translate(calc(-50% - 2px), -50%) scale(1.5); }
+  40% { opacity: 1; transform: translate(-50%, -50%) scale(1.13); }
+  50%, 70% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(.94); }
+}
+
+@keyframes combo-one-label-pop {
+  0%, 24% { opacity: 0; transform: translate(-50%, -50%) scale(.56, .437); }
+  25% { opacity: 1; transform: translate(calc(-50% + 1px), -50%) scale(.73, .569); }
+  33% { opacity: 1; transform: translate(calc(-50% - 2px), -50%) scale(1.5, 1.17); }
+  42% { opacity: 1; transform: translate(-50%, -50%) scale(1.13, .881); }
+  50%, 91% { opacity: 1; transform: translate(-50%, -50%) scale(1, .78); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(.94, .733); }
+}
+
+@keyframes combo-bonus-pop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.72); }
+  38% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+  62%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
 .tray-area {

@@ -21,7 +21,7 @@ Open `http://localhost:4173/block-journey/` in mobile Chrome. The service worker
 
 ## Reference status and limits
 
-- [Research notes](research/REFERENCE_NOTES.md) and the [fidelity scorecard](research/FIDELITY_SCORECARD.md) separate first-party claims, third-party observation, tests, and reconstruction decisions.
+- [Research notes](research/REFERENCE_NOTES.md), the [fidelity scorecard](research/FIDELITY_SCORECARD.md), and the [Classic combo frame audit](research/classic-combo-frame-audit-2026-12-02.md) separate first-party claims, third-party observation, mobile checks, and reconstruction decisions.
 - The current Google Play listing confirms Classic and Journey but describes Journey as a cube-block jigsaw mode. A Nov 2026 independent review describes a seven-slot tile matcher for a game titled Block Journey, but does not identify the Android package. That identity/version difference is unresolved; the implementation follows the newer tile-matcher observation as a working assumption.
 - The Classic static benchmark reaches 97.4% of the whole frame and 81.7%–97.1% in measured regions at a max per-channel RGB difference of 16. It is one manually seeded 384×854 screen, not evidence for Journey or the full game.
 - Journey home art uses CSS shapes and emoji tiles. No source screenshot comparison has been made for its home, puzzle, suitcase animation, board transition, win/loss, or boosters.

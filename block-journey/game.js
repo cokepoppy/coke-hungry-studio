@@ -531,9 +531,10 @@ function completeClear() {
   });
   state.clearing = null;
   updateScore(completed.bonus);
-  const label = completed.streak >= 2 ? 'Combo ' + completed.streak : 'Great!';
-  const points = completed.streak >= 2 ? '' : '+' + completed.bonus;
-  showFeedback(label, points, completed.lines >= 2, completed.rows);
+  const label = completed.streak >= 3 ? 'Combo ' + (completed.streak - 1) : completed.streak === 2 ? 'Combo' : 'Great!';
+  const points = '+' + completed.bonus;
+  const comboPoints = completed.streak >= 2 ? '+' + (completed.streak * 10) : '';
+  showFeedback(label, completed.streak >= 2 ? '' : points, completed.lines >= 2, completed.rows, comboPoints);
   vibrate(completed.lines >= 2 ? [13, 24, 20] : 16);
   state.locked = false;
   drawBoard(performance.now());
@@ -617,9 +618,11 @@ function vibrate(pattern) {
   } catch (error) {}
 }
 
-function showFeedback(main, sub, multiLineClear, clearedRows) {
+function showFeedback(main, sub, multiLineClear, clearedRows, comboPoints) {
   ui.feedback.replaceChildren();
-  ui.feedback.classList.toggle('is-combo', /^combo/i.test(main));
+  const isCombo = /^combo/i.test(main);
+  ui.feedback.classList.toggle('is-combo', isCombo);
+  ui.feedback.classList.toggle('is-combo-two', /^combo\s+2$/i.test(main));
   ui.feedback.classList.toggle('is-multi', Boolean(multiLineClear));
   if (clearedRows && clearedRows.length) {
     const rowCenter = clearedRows.reduce((sum, row) => sum + row + .5, 0) / clearedRows.length;
@@ -638,6 +641,12 @@ function showFeedback(main, sub, multiLineClear, clearedRows) {
     subText.className = 'feedback-sub';
     subText.textContent = sub;
     ui.feedback.appendChild(subText);
+  }
+  if (isCombo && comboPoints) {
+    const pointsText = document.createElement('span');
+    pointsText.className = 'feedback-bonus';
+    pointsText.textContent = comboPoints;
+    ui.feedback.appendChild(pointsText);
   }
   ui.feedback.classList.remove('show');
   void ui.feedback.offsetWidth;
