@@ -1,5 +1,5 @@
 import { GameAudio } from './audio.js';
-import { SOURCE_LEVEL_FOUR } from './level-four.mjs?v=20';
+import { SOURCE_LEVEL_FOUR } from './level-four.mjs?v=23';
 
 const GRID = 12;
 const CELL = 24;
@@ -85,6 +85,10 @@ const state = {
   combo: 0,
   busy: false
 };
+const boardView = { scale: 1, x: 0, y: 0 };
+const boardPointers = new Map();
+let boardGesture = null;
+let boardClickBlockedUntil = 0;
 
 function cloneArrow(source) {
   return { id: source.id, color: source.color, dir: source.dir, cells: source.cells.map(([row, col]) => [row, col]), cleared: false, leaving: false };
@@ -293,6 +297,7 @@ function showCombo() {
 }
 
 function tapArrow(id) {
+  if (performance.now() < boardClickBlockedUntil) { boardClickBlockedUntil = 0; return; }
   if (state.busy || ui.modalLayer.classList.contains('open')) return;
   const entry = state.arrows.find((item) => item.id === id && !item.cleared && !item.leaving);
   if (!entry) return;
@@ -398,6 +403,7 @@ function startLevel(level) {
   state.cleared = 0;
   state.combo = 0;
   state.busy = false;
+  resetBoardView();
   ui.home.hidden = true;
   ui.game.hidden = false;
   ui.combo.classList.remove('show');
@@ -464,8 +470,140 @@ function bindEvents() {
   document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', closeModal));
   ui.modalLayer.addEventListener('click', (event) => { if (event.target === ui.modalLayer && ui.result.hidden) closeModal(); });
   window.addEventListener('keydown', (event) => { if (event.key === 'Escape' && ui.modalLayer.classList.contains('open')) closeModal(); });
-  window.addEventListener('resize', renderBoard);
-  if (window.visualViewport) window.visualViewport.addEventListener('resize', renderBoard);
+  const resizeBoard = () => { renderBoard(); applyBoardView(); };
+  window.addEventListener('resize', resizeBoard);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', resizeBoard);
+  bindBoardGestures();
+}
+
+function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
+
+function constrainBoardView() {
+  const boardStyle = getComputedStyle(ui.board);
+  const boardWidth = parseFloat(boardStyle.width) || 0;
+  const boardHeight = parseFloat(boardStyle.height) || 0;
+  const maxX = Math.max(0, (boardWidth * boardView.scale - ui.stage.clientWidth) / 2);
+  const maxY = Math.max(0, (boardHeight * boardView.scale - ui.stage.clientHeight) / 2);
+  boardView.x = clamp(boardView.x, -maxX, maxX);
+  boardView.y = clamp(boardView.y, -maxY, maxY);
+}
+
+function applyBoardView() {
+  constrainBoardView();
+  ui.board.style.setProperty('--board-zoom', String(boardView.scale));
+  ui.board.style.setProperty('--board-pan-x', boardView.x + 'px');
+  ui.board.style.setProperty('--board-pan-y', boardView.y + 'px');
+  ui.board.classList.toggle('zoomed', boardView.scale > 1.01);
+}
+
+function resetBoardView() {
+  boardView.scale = 1;
+  boardView.x = 0;
+  boardView.y = 0;
+  boardPointers.clear();
+  boardGesture = null;
+  boardClickBlockedUntil = 0;
+  applyBoardView();
+}
+
+function pointerMidpoint() {
+  const points = [...boardPointers.values()];
+  return {
+    x: points.reduce((sum, point) => sum + point.x, 0) / points.length,
+    y: points.reduce((sum, point) => sum + point.y, 0) / points.length
+  };
+}
+
+function pointerDistance() {
+  const points = [...boardPointers.values()];
+  return Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
+}
+
+function beginPinch() {
+  if (boardPointers.size < 2) return;
+  const rect = ui.stage.getBoundingClientRect();
+  const midpoint = pointerMidpoint();
+  boardGesture = {
+    type: 'pinch',
+    scale: boardView.scale,
+    x: boardView.x,
+    y: boardView.y,
+    distance: Math.max(1, pointerDistance()),
+    midpointX: midpoint.x - rect.left,
+    midpointY: midpoint.y - rect.top
+  };
+  boardClickBlockedUntil = performance.now() + 350;
+}
+
+function bindBoardGestures() {
+  ui.stage.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+    boardClickBlockedUntil = 0;
+    boardPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (boardPointers.size >= 2) beginPinch();
+    else if (boardView.scale > 1.01) {
+      boardGesture = {
+        type: 'pan',
+        x: boardView.x,
+        y: boardView.y,
+        startX: event.clientX,
+        startY: event.clientY,
+        moved: false
+      };
+    }
+  });
+
+  ui.stage.addEventListener('pointermove', (event) => {
+    if (!boardPointers.has(event.pointerId)) return;
+    boardPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (!boardGesture) return;
+    if (boardGesture.type === 'pinch' && boardPointers.size >= 2) {
+      const rect = ui.stage.getBoundingClientRect();
+      const midpoint = pointerMidpoint();
+      const midpointX = midpoint.x - rect.left;
+      const midpointY = midpoint.y - rect.top;
+      const scale = clamp(boardGesture.scale * pointerDistance() / boardGesture.distance, 1, 2.6);
+      const contentX = (boardGesture.midpointX - rect.width / 2 - boardGesture.x) / boardGesture.scale;
+      const contentY = (boardGesture.midpointY - rect.height / 2 - boardGesture.y) / boardGesture.scale;
+      boardView.scale = scale;
+      boardView.x = midpointX - rect.width / 2 - contentX * scale;
+      boardView.y = midpointY - rect.height / 2 - contentY * scale;
+      applyBoardView();
+      boardClickBlockedUntil = performance.now() + 350;
+      return;
+    }
+    if (boardGesture.type === 'pan') {
+      const dx = event.clientX - boardGesture.startX;
+      const dy = event.clientY - boardGesture.startY;
+      if (!boardGesture.moved && Math.hypot(dx, dy) < 5) return;
+      boardGesture.moved = true;
+      boardClickBlockedUntil = performance.now() + 350;
+      boardView.x = boardGesture.x + dx;
+      boardView.y = boardGesture.y + dy;
+      applyBoardView();
+    }
+  });
+
+  const finishPointer = (event) => {
+    const finishedGesture = boardGesture;
+    boardPointers.delete(event.pointerId);
+    if (finishedGesture?.type === 'pinch') {
+      boardClickBlockedUntil = performance.now() + 350;
+      if (boardPointers.size === 1) {
+        const remaining = [...boardPointers.values()][0];
+        boardGesture = { type: 'pan', x: boardView.x, y: boardView.y, startX: remaining.x, startY: remaining.y, moved: true };
+      } else boardGesture = null;
+    } else {
+      if (finishedGesture?.type === 'pan' && finishedGesture.moved) boardClickBlockedUntil = performance.now() + 350;
+      boardGesture = null;
+    }
+  };
+  ui.stage.addEventListener('pointerup', finishPointer);
+  ui.stage.addEventListener('pointercancel', (event) => {
+    boardPointers.delete(event.pointerId);
+    boardGesture = null;
+    boardClickBlockedUntil = performance.now() + 350;
+  });
 }
 
 loadState();

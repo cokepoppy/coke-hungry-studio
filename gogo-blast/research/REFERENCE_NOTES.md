@@ -1,13 +1,16 @@
 # GOGO! Blast reference notes
 
-Research date: 2026-11-30; frame audits: 2026-12-01 and 2026-12-02
+Research date: 2026-12-02; frame audits: 2026-12-01 and 2026-12-02
 Implementation branch: `codex/gogo-blast`
 
 ## Publisher and first-party reference
 
-- [Google Play: GOGO! Blast](https://play.google.com/store/apps/details?gl=us&hl=en&id=com.nebula.arrows) lists Nebula Studio as the developer; support is HURELAX. It says players tap arrows in the correct order, each arrow moves only in its direction, blocked paths must be avoided, and all arrows must be cleared. It describes thousands of levels, offline play, and no time pressure. The page was updated 2026-11-26.
-- The repository lists GOGO! Blast among its 16 titles, but the source examined here does not attribute it to HungryStudio. This implementation records the listing's publisher accurately.
-- No readable GOGO! Blast documentation was found on [Hungry Studio's games page](https://www.hungrystudio.com/en/games) in this pass.
+- [Nebula Studio / HURELAX official site](https://www.hurelax.com/) lists GOGO! Blast in its games catalogue and describes guiding arrows and clearing the board. The site is linked from Google Play's developer support section.
+- [Google Play: GOGO! Blast](https://play.google.com/store/apps/details?gl=US&id=com.nebula.arrows) lists Nebula Studio as developer and HURELAX PTE. LTD. as the support/developer company. Its current copy says levels have changing layouts and gradually increasing challenge, with no time pressure and offline play. The page showed an update date of 2026-11-27 when checked on 2026-12-02.
+- [Apple App Store: GOGO! Blast](https://apps.apple.com/us/app/gogo-blast/id6776522053) independently lists Nebula Studio as developer and HURELAX PTE. LTD. as seller. It describes directional arrows, sequencing, blocked paths, thousands of changing levels, and play without time pressure.
+- No first-party GOGO! Blast YouTube upload appeared in the YouTube searches for this pass. The two recorded gameplay videos are third-party references: [Empty Fellow's early-level gameplay](https://www.youtube.com/watch?v=FstZjKyfxXM) and [KHG's Levels 21–30 video](https://www.youtube.com/watch?v=5Bcgq7L_YKI). The frame-by-frame comparison remains based on the former; no usable later-level frame extraction was available for the latter.
+- A Google Play player review dated 2026-11-15 reports that zoom and pan are available on a later level. This is player feedback rather than official documentation, but it agrees with the large boards visible in the gameplay capture. The mobile web build now supports pinch zoom and drag-to-pan; zoom resets for each new level.
+- An Apple App Store player review dated 2026-09-02 also describes special animal-head arrows that can be tapped while blocked and leave automatically when their path opens. This behavior is not visible in the sampled early-level video or described in official listing text, so it remains an unverified campaign feature and a known gap.
 
 ## Video review record
 
@@ -27,6 +30,7 @@ Implementation branch: `codex/gogo-blast`
 - Confirmed by the listing: tap arrows in a sequence; arrows move in their indicated direction; blocked routes must be cleared in the correct order; finish by clearing all arrows.
 - Inferred from the listing and on-screen movement: a bent arrow keeps its shape while translating along its head direction. The local build tests the arrowhead's outward ray for blockers. The listing does not define the collision model formally; this rule still needs more source interactions to confirm.
 - Scoring details beyond observed percentage steps, hint behavior, and the full level catalog are unverified. Level 1, the Level 2 opening, the Level 3 puzzle and clear order, and the Level 4 opening have source comparisons; later levels still use representative patterns and rotations.
+- Pinch zoom and drag-to-pan were added after the Google Play review indicated the shipped app exposes these controls on later boards. In Chrome mobile emulation at 290×640, a two-finger pinch expanded the local Level 4 board to 1.95×, one-finger drag shifted it by 20×18 CSS px, and tapping the source-compatible first Level 4 exit still advanced to 4% / 22 remaining arrows after the board was reset. The viewport, saved captures, and input values are in [the mobile review folder](mobile-review-2026-12-02/README.md).
 
 ## Audio limits
 

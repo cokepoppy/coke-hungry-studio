@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-02",
+  "browser": "Chrome/158.0.8127.91",
+  "viewport": {
+    "width": 290,
+    "height": 640,
+    "deviceScaleFactor": 1,
+    "mobile": true,
+    "maxTouchPoints": 2
+  },
+  "starting_state": {
+    "level": 4,
+    "arrows": 23,
+    "progress": "0%",
+    "stage": { "x": 13, "y": 105, "width": 264, "height": 460 }
+  },
+  "gestures": [
+    {
+      "type": "pinch",
+      "touchStart": [
+        { "id": 1, "x": 123.88, "y": 335 },
+        { "id": 2, "x": 166.12, "y": 335 }
+      ],
+      "touchMove": [
+        { "id": 1, "x": 103.88, "y": 335 },
+        { "id": 2, "x": 186.12, "y": 335 }
+      ],
+      "separation": { "from": 42.24, "to": 82.24 },
+      "resultScale": 1.94697
+    },
+    {
+      "type": "pan",
+      "touchStart": { "id": 3, "x": 145, "y": 335 },
+      "touchMove": { "id": 3, "x": 165, "y": 353 },
+      "resultOffsetCssPixels": { "x": 20, "y": 18 }
+    },
+    {
+      "type": "restart",
+      "resultScale": 1,
+      "resultOffsetCssPixels": { "x": 0, "y": 0 }
+    },
+    {
+      "type": "touchArrow",
+      "arrowId": "l4-r7",
+      "pointCssPixels": { "x": 264.635, "y": 419.076 },
+      "resultProgress": "4%",
+      "remainingArrows": 22
+    }
+  ],
+  "zoomedBoardTapCheck": {
+    "pinchScale": 1.94697,
+    "sourceOpeningArrow": "l4-r7",
+    "arrowPointBeforePanCssPixels": { "x": 377.926, "y": 498.693 },
+    "panTouchStart": { "x": 211, "y": 335 },
+    "panTouchMove": { "x": 66, "y": 171.307 },
+    "resultOffsetCssPixels": { "x": -144.47, "y": -163.693 },
+    "arrowPointAfterPanCssPixels": { "x": 233.456, "y": 335 },
+    "touchAtZoomedArrow": true,
+    "resultProgress": "4%",
+    "remainingArrows": 22,
+    "capture": {
+      "file": "level4-zoomed-r7-290x640.png",
+      "sha256": "ba277e7c862e2ca2fe20d0ea9799d17bef1f54eb13294ca08da3c8eab1788e9c"
+    }
+  },
+  "captures": [
+    {
+      "file": "level4-zoomed-290x640.png",
+      "sha256": "3c1dcb3765347381d06386e2c9e0ea3358af745d85650e6ce32f290477ff15f5"
+    },
+    {
+      "file": "level4-first-exit-290x640.png",
+      "sha256": "f53e9c71a290720e2bb3ee1ba2f0ebeea1a112e9c5e15397450c003826db9046"
+    }
+  ]
+}

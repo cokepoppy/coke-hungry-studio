@@ -29,15 +29,15 @@ button { color:inherit;font:inherit; }
 .game-screen::before { position:absolute;z-index:-1;inset:48px 0 71px;background-image:radial-gradient(#d7e3f1 1px,transparent 1.5px);background-size:24px 24px;content:"";pointer-events:none;opacity:.18;mask-image:linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent); }
 .game-screen.level-one::before { opacity:0; }
 .game-screen.level-two::before { opacity:0; }
-.game-screen.level-two .puzzle-board { transform:translateY(-14px); }
+.game-screen.level-two .puzzle-board { transform:translateY(calc(-14px + var(--board-pan-y,0px))) translateX(var(--board-pan-x,0px)) scale(var(--board-zoom,1)); }
 .game-header { z-index:2;display:grid;grid-template-columns:28px 52px 62px 56px 28px;align-items:center;justify-content:space-between;gap:0; }
 .game-header .icon-button { width:28px;height:28px;border:0;background:rgba(255,255,255,.92);color:#91a1b5;font-size:20px;box-shadow:0 2px 6px rgba(142,160,186,.12); }
 .back-button { font-size:29px!important; }.restart-icon { font-size:25px!important; }.in-game-settings { display:none!important; }
 .level-badge { display:flex;height:32px;flex-direction:column;align-items:center;justify-content:center;border:1px solid #edf2f8;border-radius:9px;background:#fff;box-shadow:0 2px 7px rgba(126,151,184,.08);line-height:1.05;transform:translateX(-2px); }.level-badge span { color:#aab6c5;font-size:8px;font-weight:850;letter-spacing:.06em; }.level-badge b { color:#697d94;font-size:14px;font-weight:900; }
 .arrow-meter { display:flex;align-items:center;justify-content:space-between;overflow:hidden;transform:translateX(-2px); }.arrow-meter span { color:var(--arrow);font-size:18px;font-weight:1000;line-height:1;text-shadow:0 1px 0 white; }
 .progress-meter { display:grid;height:28px;grid-template-columns:1fr 23px;align-items:center;gap:3px;padding:0 5px;border:1px solid #eff3f9;border-radius:9px;background:#fff;box-shadow:0 2px 7px rgba(126,151,184,.08); }.progress-meter b { color:#77899f;font-size:9px;font-weight:900;text-align:right; }
-.puzzle-stage { position:relative;display:grid;min-height:0;place-items:center;overflow:hidden;touch-action:manipulation; }
-.puzzle-board { display:block;width:min(100%,390px);height:100%;overflow:visible; }
+.puzzle-stage { position:relative;display:grid;min-height:0;place-items:center;overflow:hidden;touch-action:none; }
+.puzzle-board { display:block;width:min(100%,390px);height:100%;overflow:visible;transform:translate(var(--board-pan-x,0px),var(--board-pan-y,0px)) scale(var(--board-zoom,1));transform-origin:center;transition:none; }
 .game-screen.level-four .puzzle-board { width:min(calc(100% + 20px),390px); }
 .puzzle-board .arrow-path { fill:none;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;cursor:pointer;pointer-events:stroke;transition:opacity .16s ease,filter .12s ease; }
 .game-screen.level-one .puzzle-board .arrow-path { stroke-width:5.5; }
