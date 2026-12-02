@@ -4,7 +4,9 @@ const STORAGE_KEY = 'coke-hungry-match-out-v1';
 const ITEM_TYPES = [
   { id: 'strawberry', label: 'Strawberry', emoji: '🍓' }, { id: 'avocado', label: 'Avocado', emoji: '🥑' },
   { id: 'robot', label: 'Robot', emoji: '🤖' }, { id: 'bear', label: 'Teddy Bear', emoji: '🧸' },
+  { id: 'bunny', label: 'Bunny', emoji: '🐰' },
   { id: 'corn', label: 'Corn', emoji: '🌽' }, { id: 'carrot', label: 'Carrot', emoji: '🥕' },
+  { id: 'egg', label: 'Egg', emoji: '🥚' },
   { id: 'pineapple', label: 'Pineapple', emoji: '🍍' }, { id: 'banana', label: 'Banana', emoji: '🍌' },
   { id: 'grape', label: 'Grapes', emoji: '🍇' }, { id: 'apple', label: 'Apple', emoji: '🍎' },
   { id: 'orange', label: 'Orange', emoji: '🍊' }, { id: 'pear', label: 'Pear', emoji: '🍐' },
@@ -15,7 +17,7 @@ const ITEM_TYPES = [
   { id: 'cupcake', label: 'Cupcake', emoji: '🧁' }, { id: 'cookie', label: 'Cookie', emoji: '🍪' }
 ];
 const TYPE_BY_ID = Object.fromEntries(ITEM_TYPES.map((type) => [type.id, type]));
-const ART_ITEMS = new Set(['strawberry', 'avocado', 'robot', 'bear', 'donut', 'pineapple', 'apple']);
+const ART_ITEMS = new Set(['strawberry', 'avocado', 'robot', 'bear', 'bunny', 'corn', 'carrot', 'egg', 'donut', 'pineapple', 'apple']);
 
 const ui = {
   home: document.getElementById('homeScreen'), game: document.getElementById('gameScreen'),
@@ -26,6 +28,7 @@ const ui = {
   combo: document.getElementById('comboBanner'), floatLayer: document.getElementById('floatLayer'), boosters: document.getElementById('boosters'), toast: document.getElementById('toast'),
   tutorialCoach: document.getElementById('tutorialCoach'), modalLayer: document.getElementById('modalLayer'),
   settings: document.getElementById('settingsModal'), result: document.getElementById('resultModal'), fail: document.getElementById('failModal'),
+  levelSelect: document.getElementById('levelSelectModal'), levelSelectTitle: document.getElementById('levelSelectTitle'),
   musicToggle: document.getElementById('musicToggle'), soundToggle: document.getElementById('soundToggle'), vibrationToggle: document.getElementById('vibrationToggle'),
   homeFromSettings: document.getElementById('homeFromSettings'), resultTime: document.getElementById('resultTime'), stars: document.getElementById('starRow'),
   resultContinue: document.getElementById('resultContinue'), retry: document.getElementById('retryButton'), failHome: document.getElementById('failHomeButton'),
@@ -109,7 +112,7 @@ function updateHome() {
 
 function levelGoals(level) {
   if (level === 1) return [{ id: 'strawberry', remaining: 3 }, { id: 'avocado', remaining: 3 }, { id: 'robot', remaining: 3 }];
-  if (level === 2) return [{ id: 'bear', remaining: 18 }];
+  if (level === 2) return [{ id: 'bunny', remaining: 18 }];
   if (level === 3) return [{ id: 'grape', remaining: 12 }, { id: 'banana', remaining: 12 }, { id: 'duck', remaining: 6 }];
   if (level === 4) return [{ id: 'donut', remaining: 12 }, { id: 'pineapple', remaining: 9 }, { id: 'apple', remaining: 6 }];
   const candidates = shuffle(ITEM_TYPES.map((item) => item.id));
@@ -133,13 +136,14 @@ function createCells(shape) {
   return cells;
 }
 
-function createPieces(goals, total) {
+function createPieces(goals, total, level) {
   const goalIds = new Set(goals.map((goal) => goal.id));
   const groups = [];
   for (const goal of goals) {
     for (let count = 0; count < goal.remaining; count += 3) groups.push([goal.id, goal.id, goal.id]);
   }
-  const fillers = ITEM_TYPES.map((item) => item.id).filter((id) => !goalIds.has(id));
+  const levelTwoSet = ['carrot', 'corn', 'egg', 'orange', 'avocado', 'pear'];
+  const fillers = (level === 2 ? levelTwoSet : ITEM_TYPES.map((item) => item.id)).filter((id) => !goalIds.has(id));
   const fillerGroups = (total - groups.length * 3) / 3;
   for (let index = 0; index < fillerGroups; index += 1) {
     const id = fillers[index % fillers.length];
@@ -168,10 +172,12 @@ function beginLevel() {
     const surface = shuffle(cells.filter((cell) => cell.layer === 1));
     cells = [...surface, ...cells.filter((cell) => cell.layer !== 1)];
   }
-  const pieces = createPieces(state.goals, cells.length);
+  const pieces = createPieces(state.goals, cells.length, state.level);
   state.objects = cells.map((cell, index) => ({
     id: index, ...cell, typeId: pieces[index], taken: false, gone: false,
-    tilt: Math.round((Math.random() - .5) * 14)
+    tilt: Math.round((Math.random() - .5) * 14),
+    jitterX: state.level > 1 ? (Math.random() - .5) * .14 : 0,
+    jitterY: state.level > 1 ? (Math.random() - .5) * .12 : 0
   }));
   ui.home.hidden = true;
   ui.game.hidden = false;
@@ -241,9 +247,13 @@ function renderBoard() {
   if (!rect.width || !rect.height) return;
   const maxLayer = Math.max(...state.shape.layers.map((layer) => layer.layer));
   const levelOneGrid = state.level === 1 && state.shape.rows === 3 && state.shape.cols === 3;
-  const tileWidth = Math.min(levelOneGrid ? 52 : 50, (rect.width - (levelOneGrid ? 60 : 30) - maxLayer * 5) / state.shape.cols, (rect.height - 28 - maxLayer * 6) / (state.shape.rows * .98));
-  const stepX = tileWidth * (levelOneGrid ? 2.4 : 1.03);
-  const stepY = tileWidth * (levelOneGrid ? 2.44 : .96);
+  const spacingX = levelOneGrid ? 2.4 : .86;
+  const spacingY = levelOneGrid ? 2.44 : 1;
+  const widthLimit = (rect.width - (levelOneGrid ? 60 : 30) - maxLayer * 5) / ((state.shape.cols - 1) * spacingX + 1);
+  const heightLimit = (rect.height - 28 - maxLayer * 6) / ((state.shape.rows - 1) * spacingY + 1);
+  const tileWidth = Math.min(levelOneGrid ? 52 : 64, widthLimit, heightLimit);
+  const stepX = tileWidth * spacingX;
+  const stepY = tileWidth * spacingY;
   state.tileWidth = tileWidth;
   const width = (state.shape.cols - 1) * stepX + tileWidth + maxLayer * 5;
   const height = (state.shape.rows - 1) * stepY + tileWidth + maxLayer * 6;
@@ -261,8 +271,8 @@ function renderBoard() {
     button.dataset.objectId = String(object.id);
     button.style.width = `${tileWidth}px`;
     button.style.height = `${tileWidth}px`;
-    button.style.left = `${object.col * stepX + object.layer * 5}px`;
-    button.style.top = `${object.row * stepY - object.layer * 6}px`;
+    button.style.left = `${object.col * stepX + object.layer * 5 + object.jitterX * tileWidth}px`;
+    button.style.top = `${object.row * stepY - object.layer * 6 + object.jitterY * tileWidth}px`;
     button.style.zIndex = String(object.layer * 1000 + object.row * 20 + object.col);
     button.style.setProperty('--tilt', `${object.tilt}deg`);
     button.appendChild(itemVisual(object.typeId, 'object-emoji'));
@@ -467,14 +477,16 @@ function updateTimerText() {
 }
 
 function showModal(target, pause = true) {
-  for (const modal of [ui.settings, ui.result, ui.fail]) modal.hidden = modal !== target;
+  for (const modal of [ui.settings, ui.result, ui.fail, ui.levelSelect]) modal.hidden = modal !== target;
   ui.modalLayer.setAttribute('aria-hidden', 'false');
+  ui.modalLayer.classList.toggle('is-level-select', target === ui.levelSelect);
   state.timePaused = pause;
 }
 
 function closeModal() {
   ui.modalLayer.setAttribute('aria-hidden', 'true');
-  for (const modal of [ui.settings, ui.result, ui.fail]) modal.hidden = true;
+  ui.modalLayer.classList.remove('is-level-select');
+  for (const modal of [ui.settings, ui.result, ui.fail, ui.levelSelect]) modal.hidden = true;
   state.timePaused = false;
 }
 
@@ -484,8 +496,8 @@ function showTutorialCoach(stage) {
   ui.stage.classList.add('has-tutorial');
   window.clearTimeout(state.tutorialTimer);
   ui.tutorialCoach.textContent = stage === 1
-    ? 'Collect 3 identical items to eliminate.'
-    : 'Collect every goal item before time runs out.';
+    ? 'Collect 3 identical items\nto eliminate.'
+    : 'Collect every goal item before\ntime runs out.';
   ui.tutorialCoach.hidden = false;
   ui.tutorialCoach.classList.remove('is-visible');
   void ui.tutorialCoach.offsetWidth;
@@ -550,13 +562,16 @@ function continueToNextLevel() {
   state.level += 1;
   updateHome();
   saveState();
-  returnHome();
+  ui.levelSelectTitle.textContent = `Level ${state.level}`;
+  showModal(ui.levelSelect, true);
 }
 
 ui.play.addEventListener('click', beginLevel);
 ui.homeSettings.addEventListener('click', () => { audio.unlock(); showModal(ui.settings, false); });
 ui.settingsButton.addEventListener('click', () => { audio.unlock(); showModal(ui.settings, true); });
 ui.resultContinue.addEventListener('click', continueToNextLevel);
+document.getElementById('levelSelectPlay').addEventListener('click', beginLevel);
+document.getElementById('levelSelectClose').addEventListener('click', returnHome);
 ui.retry.addEventListener('click', beginLevel);
 ui.failHome.addEventListener('click', returnHome);
 ui.homeFromSettings.addEventListener('click', returnHome);
@@ -585,7 +600,7 @@ ui.boosters.addEventListener('click', (event) => {
   if (button) useBooster(button.dataset.booster);
 });
 for (const button of document.querySelectorAll('[data-close]')) button.addEventListener('click', closeModal);
-ui.modalLayer.addEventListener('click', (event) => { if (event.target === ui.modalLayer) closeModal(); });
+ui.modalLayer.addEventListener('click', (event) => { if (event.target === ui.modalLayer) { if (!ui.levelSelect.hidden) returnHome(); else closeModal(); } });
 window.addEventListener('resize', renderBoard, { passive: true });
 window.addEventListener('orientationchange', () => window.setTimeout(renderBoard, 120), { passive: true });
 

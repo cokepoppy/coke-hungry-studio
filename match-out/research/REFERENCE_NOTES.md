@@ -17,7 +17,7 @@
   - At the same opening, the three rows are spread across roughly 18%, 50%, and 82% of screen width; row centers sit near 49%, 64%, and 79% of screen height. The four locked boosters are labeled Lv.3, Lv.5, Lv.7, and Lv.9.
   - Around 12s, the tutorial says to collect every goal item before time runs out. Selected pieces lift/fly toward the goal area and their remaining counts change.
   - Around 20–21s, Level 1 resolves into a darkened “Well Done!” card with three stars, remaining time, and Continue.
-  - Around 23s, a `Select Boosters` level dialog appears before play. At 25s, Level 2 has one teddy-bear goal with 18 pieces, a 05:00 timer, a horizontal seven-slot bar, and a dense mound of 3D objects.
+  - Around 23s, a `Select Boosters` level dialog appears before play. At 25s, Level 2 has one white rabbit goal with 18 pieces, a 05:00 timer, a horizontal seven-slot bar, and a dense mound of 3D objects. The rabbit has long orange-tipped ears and a blue outfit; earlier notes misidentified it as a teddy bear.
   - In the 26–34s action window, tapping an exposed object sends it into the bar; matching sets clear with bright circular/sparkle feedback. The next level result appears after the target counter reaches zero, with objects still visible behind the dimmed result.
   - At 49s, Level 3 has several fruit goals and the Hint booster is unlocked; its tutorial says it can collect three goal items. Around 110s, a glove booster card says it knocks off the last item from the bar. The bottom row has four circular boosters, with locked boosters marked by level.
   - The HUD keeps level and timer at the top, target icons immediately below, then the collection bar. The play field uses a muted lavender background. Settings show music, sound, and vibration toggles.
@@ -29,7 +29,7 @@
 | 12.0s | 11.9906s | Collect-goal tutorial | `90c2b5bcfe2a126ae66c0a4700389f2ec5a59fd3496985a9b95c10e394974cb6` |
 | 14.0s | 13.9947s | Level 1 board after tutorial | `c602eaa289d676d569b491d725f4db4ce9f82c95ed1e8e35e8a5b7cd133c6331` |
 | 20.0s | 19.9733s | Three-star level result | `8957fee2022e00a16fd246adb9415f741e6f1301e5d098763065a8b9eae41b5e` |
-| 26.0s | 25.9853s | Level 2 mound and bear goal | `6c29c2e9bba430f4e3f96c2363fb2309ecd79e98ad6b114fc0f4b982f856f04c` |
+| 26.0s | 25.9853s | Level 2 mound and rabbit goal | `6c29c2e9bba430f4e3f96c2363fb2309ecd79e98ad6b114fc0f4b982f856f04c` |
 | 28.1s | 28.0895s | Clear feedback around the collection bar | `d9183072338e1bfb34d0bb282ff792081d93427a5df306e66bf438821d379342` |
 | 32.7s | 32.6987s | Level 2 goal almost complete | `b5864a5bd01904c6772f05bf0e2f1ae5ad3289c7da77e140d3e853a891c0d369` |
 | 33.8s | 33.7675s | Level 2 result entrance | `b7cd7e751a33ec0f105cb8977843b0ed47d50cae494c941cdcacbcdf5660f666` |
@@ -48,16 +48,23 @@
 
 ## Object art refinement — 2026-12-02
 
-- Added local glossy SVG illustrations for strawberry, avocado, robot, teddy bear, donut, pineapple, and apple. These cover the Level 1 goal trio, the Level 2 bear objective, and known Level 4 goal types; goal chips, board pieces, the collection bar, and title splash reuse the same art. The remaining item types still use platform emoji.
-- These are original vector approximations with controlled colors and shading. They are not extracted from the game and do not reproduce its detailed 3D models. The source recording and official listings confirm a 3D item presentation, but do not provide clean object assets.
-- The service worker cache was advanced to v5 and now precaches the seven local SVGs for offline use.
-- No post-change Chrome screenshot or touch replay was captured for these illustrations because desktop browser control was unavailable in this session. SVG XML parsing, JavaScript syntax checks, and `git diff --check` passed; rendered size, appearance, and actual-device behavior remain unverified for this change.
-- **Fidelity remains Not passed.** This edit reduces emoji/platform variation on common items; it does not provide a whole-screen comparison, replace all item art, verify additional campaign layouts, or isolate the original music and effect cues from the third-party recording.
+- Added original glossy SVG illustrations for strawberry, avocado, robot, bear, bunny, corn, carrot, egg, donut, pineapple, and apple. These cover the Level 1 goal trio, the Level 2 rabbit objective and its main vegetables, and several later goal types. They are reused by goal chips, board pieces, the collection bar, and title splash; remaining types still use platform emoji.
+- Corrected the Level 2 target from teddy bear to white rabbit after rechecking the 25s source frame. The rabbit has long orange-tipped ears and a blue outfit. Level 2's filler pool now uses carrot, corn, egg, orange, avocado, and pear, matching the smaller produce/toy set visible in the recording more closely than the previous all-types pool.
+- These SVGs are original vector approximations with controlled colors and shading. They are not extracted from the game and do not reproduce its detailed 3D models. The public footage and official listings confirm a 3D item presentation but do not provide clean source assets.
+- The service worker cache is now v9 and precaches all 11 local SVGs for offline use.
+
+## Mobile screenshot and touch recheck — 2026-12-02
+
+- Compared the 6.98s Level 1 source frame (294×640) with fresh 390×844 Chrome mobile-emulation captures. The HUD occupies 105px plus a 79px target row; the seven-slot bar is at y≈251px, matching the source-normalized bar position. The tutorial is a full-width, square-cornered lavender-bordered strip, and its scrim darkens the playfield while leaving the source-bright objects visible. At corresponding empty-field sample points, the source pixel was RGB(32,33,50) and local was RGB(44,47,83); the field remains somewhat brighter and bluer than the source. The three row centers remain near x=18/50/82% and y=49/64/79%.
+- Replaced the Level 1 robot art with a blue, double-eyed toy bot. Level 2's object layout uses larger, slightly staggered pieces and its source-observed rabbit goal. The post-win Level 2 dialog matches the sampled header, locked booster tiles, and large green Play button composition.
+- Local screenshots: [Level 1 opening](comparison-local-level1-390x844-2026-12-02.png), [after strawberry triple](comparison-local-after-strawberry-390x844-2026-12-02.png), [after avocado triple](comparison-local-after-avocado-390x844-2026-12-02.png), [Level 1 result](comparison-local-win-390x844-2026-12-02.png), [Level 2 selection](comparison-local-level-select-390x844-2026-12-02.png), and [Level 2 board](comparison-local-level2-390x844-2026-12-02.png).
+- Touch replay selected three strawberries, then three avocados, then three robots. The goal counters advanced `3/3/3 → 0/3/3 → 0/0/3 → 0/0/0`; each triple cleared the seven-slot bar. The 04:56 result card appeared, Continue opened `Level 2 / Select Boosters`, and Play entered Level 2 with a Bunny goal at 18 and a 05:00 timer. The viewport remained 390×844 with no page overflow. In the Level 2 screen, all 51 rendered SVG item instances loaded, the v9 service-worker cache was active, and Chrome reported no uncaught runtime exceptions. This verifies the early progression loop, not the original scoring thresholds or later campaign data.
+- **Fidelity remains Not passed.** The reference items are still detailed 3D models while local art is vector; Level 2 is still a simplified pile approximation, most later levels are representative rather than original layouts, and platform emoji remain on unillustrated items. The recording's mixed audio does not expose clean original music/effect stems, so source-audio matching is unverified.
 
 ## Tutorial fidelity correction — 2026-12-01
 
 - The sampled Level 1 footage is already interactive while its tutorial text is visible: “Collect 3 identical items to eliminate” is present around 7 s, and the instruction changes to collecting every goal before time runs out around 12 s after play has begun.
-- The previous web build paused behind a blocking “Got It” modal. It now uses a small non-blocking coach inside the object stage, advances to the goal reminder after the first triple, and dismisses after a short interval or level completion. This follows the observed tutorial sequence more closely while keeping the board tappable.
+- The previous web build paused behind a blocking “Got It” modal. It now uses a full-width, non-blocking coach strip inside the object stage, advances to the goal reminder after the first triple, and dismisses after a short interval or level completion. This follows the observed tutorial sequence more closely while keeping the board tappable.
 - This adjustment closes one visible interaction mismatch only. It did not verify source 3D models, later progression, win thresholds, or original audio; Match Out was not marked passed at this point in the research history.
 
 ## Level 1 opening layout calibration — 2026-12-01

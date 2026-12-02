@@ -11,7 +11,7 @@
     <title>Match Out! — Triple 3D Puzzle</title>
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./styles.css?v=5">
+    <link rel="stylesheet" href="./styles.css?v=9">
   </head>
   <body>
     <main class="app-shell">
@@ -44,12 +44,12 @@
           <button class="gear-button small-gear" id="settingsButton" type="button" aria-label="Settings">⚙</button>
         </header>
         <section class="goal-row" id="goalRow" aria-label="Level goals"></section>
-        <section class="collection-area" aria-label="Collection bar">
-          <div class="collection-label">COLLECT 3 TO CLEAR</div>
-          <div class="collection-bar" id="collectionBar" role="list" aria-label="Collected objects"></div>
-        </section>
         <section class="board-stage" id="boardStage" aria-label="3D objects">
           <div class="object-pile" id="objectPile"></div>
+          <section class="collection-area" aria-label="Collection bar">
+            <div class="collection-label">COLLECT 3 TO CLEAR</div>
+            <div class="collection-bar" id="collectionBar" role="list" aria-label="Collected objects"></div>
+          </section>
           <div class="combo-banner" id="comboBanner" aria-live="polite"></div>
           <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
           <div class="tutorial-coach" id="tutorialCoach" aria-live="polite" hidden></div>
@@ -89,6 +89,15 @@
           <h1 id="resultTitle">Level Complete</h1><p class="result-time">⏱ <b id="resultTime">04:56</b></p>
           <button class="green-button full-width" id="resultContinue" type="button">Continue</button>
         </section>
+        <section class="level-select-card" id="levelSelectModal" role="dialog" aria-modal="true" aria-labelledby="levelSelectTitle" hidden>
+          <header class="level-select-header"><h1 id="levelSelectTitle">Level 2</h1><button id="levelSelectClose" class="level-select-close" type="button" aria-label="Close">×</button></header>
+          <h2>Select Boosters</h2>
+          <div class="locked-booster-options" aria-label="More boosters unlock at later levels">
+            <div class="locked-booster-option"><span class="mini-lock" aria-hidden="true"></span><small>LVL 10</small></div>
+            <div class="locked-booster-option"><span class="mini-lock" aria-hidden="true"></span><small>LVL 14</small></div>
+          </div>
+          <button class="green-button level-select-play" id="levelSelectPlay" type="button">Play</button>
+        </section>
         <section class="result-card fail-card" id="failModal" role="dialog" aria-modal="true" aria-labelledby="failTitle" hidden>
           <div class="fail-mark">!</div><span class="result-ribbon">TRY AGAIN</span>
           <h1 id="failTitle">The bar is full</h1><p class="fail-copy">Make triples faster to keep your collection clear.</p>
@@ -97,6 +106,6 @@
         </section>
       </div>
     </main>
-    <script type="module" src="./game.js?v=5"></script>
+    <script type="module" src="./game.js?v=9"></script>
   </body>
 </html>

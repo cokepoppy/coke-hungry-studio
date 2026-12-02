@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="husk" x1="0" y1=".1" x2="1" y2=".9"><stop stop-color="#a2e94c"/><stop offset=".48" stop-color="#57b942"/><stop offset="1" stop-color="#258249"/></linearGradient>
+    <linearGradient id="cob" x1=".16" y1=".1" x2=".86" y2=".92"><stop stop-color="#fff184"/><stop offset=".48" stop-color="#ffd43e"/><stop offset="1" stop-color="#efa923"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-25%" width="160%" height="175%"><feGaussianBlur in="SourceAlpha" stdDeviation="3.5"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".23"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <ellipse cx="64" cy="113" rx="33" ry="6" fill="#30284a" opacity=".19"/>
+  <g filter="url(#shadow)" stroke-linejoin="round">
+    <path d="M46 106C26 91 18 60 29 37c7 15 16 22 29 29-16-18-18-34-7-48 11 20 18 35 17 55 8-24 19-35 34-39 0 22-11 42-34 59l-3 14Z" fill="url(#husk)" stroke="#418b46" stroke-width="3"/>
+    <path d="M45 39c7-12 30-17 43-7 12 9 15 34 9 55-5 18-15 28-27 28-13 0-23-12-29-30-7-21-5-37 4-46Z" fill="url(#cob)" stroke="#d59b31" stroke-width="3"/>
+    <g fill="#fff39b" stroke="#e3ad38" stroke-width="1.5">
+      <ellipse cx="50" cy="50" rx="5" ry="6"/><ellipse cx="64" cy="47" rx="5" ry="6"/><ellipse cx="78" cy="49" rx="5" ry="6"/><ellipse cx="89" cy="55" rx="5" ry="6"/>
+      <ellipse cx="48" cy="66" rx="5" ry="6"/><ellipse cx="62" cy="63" rx="5" ry="6"/><ellipse cx="76" cy="64" rx="5" ry="6"/><ellipse cx="89" cy="70" rx="5" ry="6"/>
+      <ellipse cx="51" cy="82" rx="5" ry="6"/><ellipse cx="65" cy="80" rx="5" ry="6"/><ellipse cx="79" cy="81" rx="5" ry="6"/><ellipse cx="86" cy="88" rx="5" ry="6"/>
+      <ellipse cx="57" cy="97" rx="5" ry="6"/><ellipse cx="71" cy="96" rx="5" ry="6"/><ellipse cx="81" cy="101" rx="5" ry="5"/>
+    </g>
+    <path d="M44 47q6-8 11-9" fill="none" stroke="#fffbd0" stroke-width="4" stroke-linecap="round" opacity=".72"/>
+  </g>
+</svg>

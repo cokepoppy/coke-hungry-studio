@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="root" x1=".17" y1=".05" x2=".85" y2=".92"><stop stop-color="#ffbc45"/><stop offset=".4" stop-color="#ff8424"/><stop offset="1" stop-color="#e74b21"/></linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9ed53"/><stop offset="1" stop-color="#248b48"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-25%" width="160%" height="175%"><feGaussianBlur in="SourceAlpha" stdDeviation="3.5"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".23"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <ellipse cx="65" cy="113" rx="31" ry="6" fill="#30284a" opacity=".2"/>
+  <g filter="url(#shadow)" stroke-linejoin="round">
+    <path d="M63 35c-3-13-1-23 8-30 2 13 2 22-1 29 5-12 12-17 22-18-4 11-11 19-23 24 10-7 20-8 30-3-8 9-20 12-35 10 7 1 14 5 19 12-11 2-22-2-31-13" fill="url(#leaf)" stroke="#42884a" stroke-width="2.5"/>
+    <path d="m39 37 50 4c7 1 11 7 7 14L69 105c-4 7-10 7-14 0L30 56c-4-8 1-20 9-19Z" fill="url(#root)" stroke="#d45b2a" stroke-width="3"/>
+    <path d="M42 52q7 4 13 2m1 14q7 4 13 2m1 14q7 4 13 2" fill="none" stroke="#d95b24" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <path d="M39 43q11-7 22-4" fill="none" stroke="#fff5be" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+  </g>
+</svg>
