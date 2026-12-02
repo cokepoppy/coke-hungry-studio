@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-03",
+  "browser": "Headless Chrome 158.0.8127.91",
+  "viewportCssPx": [390, 844],
+  "deviceScaleFactor": 2,
+  "input": "CDP Input.dispatchTouchEvent",
+  "localStorage": "cleared before replay",
+  "serviceWorker": {
+    "script": "http://127.0.0.1:4241/sw.js",
+    "cache": ["match-out-v10"]
+  },
+  "steps": [
+    {
+      "action": "fresh load",
+      "assertions": {
+        "titleSplashVisible": true,
+        "gameScreenHidden": true,
+        "title": "MATCH\nOUT!\nTRIPLE 3D PUZZLE",
+        "prompt": "Tap to start"
+      }
+    },
+    {
+      "action": "touch splash start",
+      "assertions": {
+        "level": "1",
+        "timer": "05:00",
+        "goals": ["Strawberry: 3 left", "Avocado: 3 left", "Robot: 3 left"],
+        "availableItems": 9,
+        "tutorial": "Collect 3 identical items\nto eliminate.",
+        "viewportOverflow": false
+      }
+    },
+    {
+      "action": "touch object IDs 0, 1, 2",
+      "assertions": {
+        "strawberryGoal": "0 left",
+        "avocadoGoal": "3 left",
+        "robotGoal": "3 left",
+        "filledSlots": 0,
+        "remainingObjects": 6,
+        "tutorial": "Collect every goal item before\ntime runs out."
+      }
+    }
+  ],
+  "scope": "Targeted startup and first-triple regression only; complete level loop is documented in the 2026-12-02 first-pass trace and was not repeated.",
+  "newSourceFramesExtracted": false,
+  "freshAudioComparison": false,
+  "screenshots": {
+    "match-out-splash-390x844.png": "7181cdc0993281ae942f5548be039e7be6027294f1ec804e47da3ca6bff1a2c8",
+    "match-out-level1-start-390x844.png": "e047361d097298c47f9117714673abdff0253514053556d158db865ef3d6d44b",
+    "match-out-after-triple-390x844.png": "adeb33a5d2696a19e65b45465a1e6d65f822d2978b9c83a8a018cac9fa94eddf"
+  },
+  "result": "all recorded assertions passed",
+  "fidelityStatus": "not passed"
+}
