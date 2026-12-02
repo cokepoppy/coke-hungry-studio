@@ -1,7 +1,9 @@
 # Fidelity retrofit audit
 
-Updated: 2026-12-02
+Updated: 2026-12-03
 Scope: the 15 games in this repository. Solitaire Master is the existing reference project and is excluded.
+
+This cross-game roll-up is tracked on `codex/zoodoku`; each game implementation remains on its own branch.
 
 ## Audit rule
 
@@ -32,3 +34,28 @@ To close a game, record reference URLs and exact video timestamps, compare match
 ## First completed visual pass
 
 Block Blast is the first game re-opened for this audit. Its Classic surface was adjusted against the official challenge clip; a second pass adds the observed mode menu and a playable first Adventure level, plus an explicitly approximate gem level. The timer/banner are event-specific and are not treated as part of Classic. See [the reference and frame notes](block-blast/research/REFERENCE_NOTES.md), [the Adventure frame ledger](block-blast/research/adventure-video-audit-2026-12-01/), and [remaining gaps](block-blast/README.md). These changes do not make Block Blast pass the audit.
+
+
+## Second-pass evidence ledger — 2026-12-03
+
+All 15 games now have a second-pass commit on their own `codex/` branch. This records what was actually rechecked; it does **not** certify any game at 80–90%. A source screen or a working round alone is insufficient.
+
+| Game | Branch commit | Evidence captured in this pass | Still not passed because |
+|---|---|---|---|
+| Block Blast | [`959c973`](https://github.com/cokepoppy/coke-hungry-studio/commit/959c973) | 390×844 mobile touch scoring: single clear +90, double clear +220; formula is inferred from official challenge footage. | Full level/mode progression, daily/loss behavior, exact sound and physical device remain unverified. |
+| Block Blast Lite | [`a5b60cb`](https://github.com/cokepoppy/coke-hungry-studio/commit/a5b60cb) | 390×844: one-/two-line Combo 9/11 replay gives +90/+220; ordinary drag/drop smoke also passed. Scoring is cross-version inference. | No Lite-specific recording or full screenshot comparison; exact audio and device check are missing. |
+| Block Journey | [`059df43`](https://github.com/cokepoppy/coke-hungry-studio/commit/059df43) | 390×844 L-block touch moved score 0→4; prior Classic static comparison and source frame hashes are linked in its evidence. | Official Journey rules conflict with an unverified same-title third-party match-3 video; variants, progression, sound remain uncertain. |
+| Double Tile | [`45c707d`](https://github.com/cokepoppy/coke-hungry-studio/commit/45c707d) | Level 2 three touch groups scored 0→240→360→520, including Combo 3; source audio had mixed high-energy events but no separable cue. | Original sound, full level layouts, special tiles and later progression are unverified. |
+| GOGO! Blast | [`085fbd3`](https://github.com/cokepoppy/coke-hungry-studio/commit/085fbd3) | 290×640 touch replay verified one `Excellent` speech API call and no call with SFX disabled. | No audible source match was established; voices unavailable in headless Chrome and board/catalog remain representative. |
+| Mahjong Blast — Wonders Solitaire | [`8b0b979`](https://github.com/cokepoppy/coke-hungry-studio/commit/8b0b979) | 390×844 touch cleared Level 1 to 393 points, entered Level 2, and cleared its first pair. | Level 2 Matches counter differs from source; current store art/build differs from old video; original 3D tiles and isolated audio are absent. |
+| Match Out! | [`b48a6c9`](https://github.com/cokepoppy/coke-hungry-studio/commit/b48a6c9) | 390×844 startup→Level 1→first strawberry triple; target count 3→0 and tray cleared. | This was not a full level recheck; 3D objects, later layouts and original audio remain open. |
+| MathCross Master! | [`07c60f3`](https://github.com/cokepoppy/coke-hungry-studio/commit/07c60f3) | 390×844 Level 5: irregular 9×9 board, 8 equations, unique numeric solution, complete touch solve in about 5 s. | Level geometry is an approximation of a third-party frame; later data and original sound are missing. |
+| Nut Sort GO! | [`14d9964`](https://github.com/cokepoppy/coke-hungry-studio/commit/14d9964) | Source audit only in this pass; earlier recorded mobile room/level touch flow was not rerun. No new evidence justified a code change. | 3D nuts/bolts, room and level catalogs, exact economy and isolated audio remain incomplete. |
+| Rotate Rings | [`aff4797`](https://github.com/cokepoppy/coke-hungry-studio/commit/aff4797) | 392×854 touch score 200 and 60fps tutorial timing: visible at +1000 ms, hidden +1100 ms, result +1600 ms. | 3D materials, full level set, source audio and physical-device behavior remain open. |
+| Splash Buster | [`2bdca66`](https://github.com/cokepoppy/coke-hungry-studio/commit/2bdca66) | 390×844 two-shot replay: targets 8→3→0; pass-result scene tuned against recorded frames. | 3D collision/physics, campaign breadth, source tower art and sound are absent or unverified. |
+| Sudoku Blast! | [`f499d49`](https://github.com/cokepoppy/coke-hungry-studio/commit/f499d49) | 392×854 touch replay covered number entry, pause/resume, notes, undo, error heart loss, hint and full solve. | Reference clip is only six seconds; modes, win flow, listed mini-games and original audio are missing. |
+| Tap Tile! | [`3595ee5`](https://github.com/cokepoppy/coke-hungry-studio/commit/3595ee5) | 406×720 Level 3 touch replay cleared 48 tiles in 16 triples; 3-wave burst sampled at 220/470/720 ms and result layout at 34 s. | Emoji koala, board/harbor art, boosters/fail/economy, physical-device performance and original audio differ or remain unknown. |
+| Word Solitaire Go | [`915af3e`](https://github.com/cokepoppy/coke-hungry-studio/commit/915af3e) | 390×844 mobile touch confirmed two placements, stock draw, waste behavior and idle hint. | No verified gameplay recording; card art/catalog, detailed rules and original sound remain unverified. |
+| Zoodoku! | [`6f40701`](https://github.com/cokepoppy/coke-hungry-studio/commit/6f40701) | 392×854 fresh-save touch flow: tutorial result→Level 1→first win→medal; reload preserved tutorial completion. | Original tutorial staging, character/celebration art, long puzzle catalog, clean audio and physical phone remain absent. |
+
+The second-pass result is therefore **15/15 branches reviewed, 0/15 verified at 80–90%**. Audio was unseparable or unavailable for most recordings; that limitation is documented per game rather than counted as a match. Further work must target the largest remaining evidence-backed visual/gameplay gaps, within the two-day cap for each game.
