@@ -1,0 +1,46 @@
+{
+  "review_date": "2026-12-02",
+  "branch": "codex/mathcross-master",
+  "url": "http://localhost:4173/mathcross-master/",
+  "browser": "Google Chrome via DevTools Protocol mobile emulation",
+  "viewport_css_px": [390, 844],
+  "device_scale_factor": 2,
+  "capture_px_before_normalization": [780, 1688],
+  "capture_px_after_normalization": [390, 844],
+  "input": "CDP touch dispatch",
+  "runtime_exceptions": 0,
+  "replay": [
+    "Clear local storage; open Home.",
+    "Tap gear; switch Music off and on; close Settings.",
+    "Tap New Game; dismiss tutorial with Got It.",
+    "Drag tray value 9 to first blank; place 2, 10, 5, 6 by tapping blank then tray value.",
+    "Verify reward: coins 10 to 35, flower progress 0/60 to 35/60.",
+    "Tap Continue; verify Level 2 and tray values 4, 7, 13, 13, 15."
+  ],
+  "captures": [
+    {
+      "file": "home.jpg",
+      "sha256": "a6db2a0ffe656451e7944dab44adc2ab123ae6b2ec62b254cba5ade684279679"
+    },
+    {
+      "file": "settings.jpg",
+      "sha256": "1c3766f469cfe538a3c6467e1c5103248bfc26b137807a51f707b2f4ff65da3c"
+    },
+    {
+      "file": "tutorial.jpg",
+      "sha256": "f57213694a569fe0ce18f2da9384b35ca18743b170e83df47aca9379bbee723a"
+    },
+    {
+      "file": "level-1.jpg",
+      "sha256": "d6012339a4dd06504ee63ee29bf1fb6d2e71c07244822555e53bb8ef0519398e"
+    },
+    {
+      "file": "level-1-win.jpg",
+      "sha256": "bb4935d70575283c7ec2ad4c73fbdcacaaa8ff576d1d621b13abd41d70e8eef8"
+    },
+    {
+      "file": "level-2.jpg",
+      "sha256": "cd9e146c17e067262b6e9d237c151fa0d475bf97d9a671d90c57901e2a198c04"
+    }
+  ]
+}
