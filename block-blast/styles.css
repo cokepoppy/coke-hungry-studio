@@ -1030,25 +1030,33 @@ button {
 
 .adventure-silhouette {
   position: absolute;
-  top: 19%;
+  top: 31%;
   left: 50%;
-  width: min(72vw, 330px);
+  width: min(69vw, 330px);
   display: flex;
   align-items: center;
   flex-direction: column;
   color: #2d416e;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-  font-size: clamp(28px, 10vw, 50px);
-  font-weight: 900;
-  letter-spacing: .02em;
-  line-height: 1.05;
+  gap: 0;
   white-space: nowrap;
   transform: translateX(-50%);
 }
 
-.adventure-silhouette i { display: block; min-height: 1.05em; font-style: normal; }
-.adventure-silhouette .r3,.adventure-silhouette .r4,.adventure-silhouette .r5,.adventure-silhouette .r6,.adventure-silhouette .r7 { margin-left: 21px; }
-.adventure-silhouette .r11,.adventure-silhouette .r12,.adventure-silhouette .r13 { margin-right: 24px; }
+.adventure-silhouette i {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  aspect-ratio: 11 / 1;
+  font-size: 0;
+}
+.adventure-silhouette b {
+  min-width: 0;
+  background: #2d416e;
+  border: 1px solid rgba(24, 41, 75, .68);
+}
+.adventure-silhouette b.empty {
+  visibility: hidden;
+}
 .adventure-footer { position: absolute; right: 0; bottom: 0; left: 0; display: grid; height: 75px; place-items: center; border-top: 3px solid rgba(113, 150, 238, .45); background: #4a69c4; }
 .level-button { width: min(48vw, 290px); height: 58px; border: 2px solid rgba(255,255,255,.25); border-radius: 10px; background: linear-gradient(180deg, #45ea17, #28c30a); box-shadow: 0 4px 0 #169103, inset 0 2px 0 rgba(255,255,255,.32); color: white; font-size: 23px; font-weight: 1000; text-shadow: 0 2px 0 rgba(31,100,9,.46); cursor: pointer; }
 
@@ -1077,10 +1085,10 @@ button {
 .adventure-target { display: grid; min-width: 24px; justify-items: center; gap: 0; color: #fff; font-size: 12px; font-weight: 900; line-height: 1; text-shadow: 0 1px 2px rgba(12,22,53,.7); }
 .adventure-target svg { display: block; width: 27px; height: 27px; filter: drop-shadow(0 2px 2px rgba(13,24,57,.38)); }
 .app-shell.is-adventure .board-stage { grid-row: 2; }
-.app-shell.is-adventure .board-frame { width: min(70vw, 40svh); padding: 0; border: 1px solid #657cbd; border-radius: 5px; background: #202c56; box-shadow: 0 3px 4px rgba(18,31,65,.3); }
+.app-shell.is-adventure .board-frame { width: min(67vw, 40svh); padding: 0; border: 1px solid #657cbd; border-radius: 5px; background: #202c56; box-shadow: 0 3px 4px rgba(18,31,65,.3); }
 .app-shell.is-adventure #boardCanvas { border-radius: 4px; }
 .app-shell.is-adventure .tray-area { grid-row: 3; padding-top: 6px; }
-.app-shell.is-adventure .piece-tray { height: 112px; }
+.app-shell.is-adventure .piece-tray { width: min(66vw, 285px); height: 112px; align-self: center; gap: 0; }
 .app-shell.is-adventure .piece-slot { height: 106px; }
 .app-shell.is-adventure .mini-piece { gap: 1px; }
 .app-shell.is-adventure .mini-cube { border-radius: 0; box-shadow: inset 0 2px 0 rgba(255,255,255,.37), inset 0 -3px 0 rgba(101,23,28,.24), 0 1px 2px rgba(27,31,59,.4); }
@@ -1103,7 +1111,7 @@ button {
 @media (max-height: 700px) {
   .brand-lockup { top: 8vh; }
   .mode-buttons { bottom: 10vh; gap: 17px; }
-  .adventure-silhouette { top: 18%; font-size: min(7.4vw, 29px); }
+  .adventure-silhouette { top: 31%; }
   .app-shell.is-adventure { grid-template-rows: 72px minmax(0, 1fr) 108px; }
   .app-shell.is-adventure .board-frame { width: min(66vw, 34svh); }
 }

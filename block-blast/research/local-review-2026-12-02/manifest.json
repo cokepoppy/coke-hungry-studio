@@ -1,0 +1,48 @@
+{
+  "captured_utc_date": "2026-12-02",
+  "browser": "Google Chrome headless with mobile emulation",
+  "capture_route": "http://127.0.0.1:4211/block-blast/",
+  "note": "Locally rendered screenshots only; no reference-video images or audio are included. First placement uses touch events and ends with 6 Adventure progress.",
+  "screenshots": [
+    {
+      "state": "home",
+      "file": "home.png",
+      "sha256": "d4b60d0997ebd1564bef8f4fd9ced6d3dab4111a031ab2e7cdd0f7ff51ef35b8",
+      "viewport_css_px": [
+        390,
+        844
+      ],
+      "device_scale_factor": 1
+    },
+    {
+      "state": "adventure-intro",
+      "file": "adventure-intro.png",
+      "sha256": "e03184607fbfd79e8a03baea5f079284cbaab8a5a38cd5e6e37d5d1ccf4d51ab",
+      "viewport_css_px": [
+        390,
+        844
+      ],
+      "device_scale_factor": 1
+    },
+    {
+      "state": "adventure-level-one",
+      "file": "adventure-level-one.png",
+      "sha256": "663c53eb47d35ebbdd653c17f42df3e4db4fc668a7a8d0d2f816075f445b5ce7",
+      "viewport_css_px": [
+        390,
+        844
+      ],
+      "device_scale_factor": 1
+    },
+    {
+      "state": "adventure-first-placement",
+      "file": "adventure-first-placement.png",
+      "sha256": "669aedf1683beab11f4cf202ee4e749a6bd7b3e186f4f77fc6d0c83511a88d6b",
+      "viewport_css_px": [
+        390,
+        844
+      ],
+      "device_scale_factor": 1
+    }
+  ]
+}

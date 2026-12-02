@@ -119,3 +119,30 @@ In a temporary local visual fixture, six cells were seeded in a column and a gre
 The final v21 mobile build also accepted two ordinary Classic drags in sequence (0→3, then 3→7). Browser screenshots showed the solid heart flare on the first score update and the expanding outline rings on the next captured update; the saved best score remained 9. This validates the two visual phases during play, not an exact millisecond match to the source clip.
 
 This is a scoped Classic visual calibration, not an 80–90% pass. The source remains an edited challenge clip, and exact normal Classic opening screens, block RNG weighting, scoring, and isolated audio are still not established. A physical Android Chrome comparison and full interaction/animation/audio pass are still required before assigning a similarity percentage.
+
+## Adventure menu and opening tray calibration — 2026-12-02
+
+First-party sources remain the [official Block Blast site](https://www.blockblast.com/), [Apple App Store listing](https://apps.apple.com/us/app/block-blast/id1617391485), [Google Play listing](https://play.google.com/store/apps/details?id=com.block.juggle&hl=en_US), and [official YouTube channel](https://www.youtube.com/@BlockBlastOfficial). The official channel clip reviewed for Classic is a challenge edit and does not show an Adventure route. The Adventure menu and level evidence below comes from the explicitly third-party [Nova's Puzzle Den walkthrough](https://www.youtube.com/watch?v=xVpOH2LS8yM), uploaded 2026-03-06; it is gameplay evidence, not a first-party fidelity source.
+
+The Adventure source is video `xVpOH2LS8yM`, 1920×1080, 9:12. The local MP4 SHA-256 is `d9dc229c8edd709cdc39789532a7177df177bf541cdde271f9a8e6b4a9c50b58`; the walkthrough AAC SHA-256 is `9a22cd7402b12649bda5918e4f85ee9567336fdb92bb3ee38f1387a3b91ba049`. The MP4/audio remain outside Git. The tracked coarse audit manifest gives actual decode times, source PTS, and PNG hashes; the dense clear manifest covers 20.200–21.600 s in 1/30 s steps.
+
+| Requested time | Actual time / PTS | Source state | Source-frame PNG SHA-256 |
+|---:|---:|---|---|
+| 4.000 s | 3.975279 s / 47,600 | Home menu with logo, Adventure and Classic buttons | `832110fecfd00ebd919d8ab40ef90835caf665db98405b34eb2c43e66a3c155c` |
+| 6.000 s | 5.979622 s / 71,600 | Adventure intro, trophy copy, 11-column × 14-row tiled silhouette, Level 1 button | `e66d609c3f75a7743b96f466bab86d58dfdc37ccf2786a1b5f768ebf4bf2dd3d` |
+| 10.000 s | 9.988308 s / 119,600 | Level 1: 8×8 board, eight red seed cells, progress 0/128, opening 2×3 / 4-bar / 5-bar hand | `c2c5911fb61c609df297eba6dc7ee4cf08dee3aed28b63479cafe573edaf2928` |
+| 12.000 s | 11.992651 s / 143,600 | First 2×3 placement; progress reads 6 and the used piece is removed | `2d2a3cc4725af5a66e25d2b714e41b0494b33fd4fead31ed533d2c0685a117f9` |
+| 20.999992 s | 20.978787 s / 251,200 | Dense clear-transition sample: red flash and dissolving blocks | `f04769823b45d4a0300b4f5d0ab2a986a10bf2c8e5ab50b98dfdddabe7dcb1e7` |
+| 21.199990 s | 21.179222 s / 253,600 | `30`, `Good!`, thumbs-up reward visible | `ac140810fd7e442fb14b6784f30ab0c13984b3dba423e10d4d6bf0e31ed09795` |
+| 34.000 s | 33.973609 s / 406,800 | Level 1 reaches 128 and shows “Unbelievable! Perfect!” | `94d39308f2df6b84846bb4638fac0c7dc44465e85843738f93ad7c2b00ee5446` |
+| 60.000 s | 59.996659 s / 718,400 | “Well Done!” result after the next level segment | `7d68ddb432e345032304ec854bcef97eae5b2c5bdf5bbd46924697f8a82cc906` |
+
+### Local mobile comparison
+
+The walkthrough’s central game view is about 810 px wide (x≈555–1365 in its 1920×1080 upload). At a 390×844 CSS viewport, scaling this view by 390/810 gives an Adventure board width of about 262 px. The local Chrome mobile emulation measured 261.3 px (outer frame x=64.34 px), within about 1.2 px of that width target. The opening 2×3 tray piece was previously drawn at up to 25 px per cell and spread across three full-width slots. The first source frame shows tray tiles at about 14 px after the same width scaling. The tray now uses a 14 px cap and a centered 66vw layout; the measured first preview is 30×46 px at x=94.19 px, versus roughly 29×43 px and x≈95 px in the scaled source. The three tray centers now match the source’s tighter central group.
+
+The intro silhouette was previously rendered as Unicode square text with incorrect row lengths and cell gaps. Its current static 11-column row map reproduces the 14-row outline and cutouts visible at 5.98 s; at 390 px viewport width it renders 269 px wide, matching the source’s approximately 559 px silhouette scaled by 390/810. Its vertical gaps are redistributed for the taller 390×844 phone viewport, so that full-screen intro is not a direct pixel diff against the shorter 810×1025 recorded app view.
+
+A manual Chrome touch-emulation replay started on the opening 2×3 piece’s upper-left cell and placed it at board row 5, column 0. The local progress changed 0→6, the seeded board gained the same six red cells shown at 11.99 s, and the tray removed the used piece. This is one exact opening interaction check, not a full-level verification. The source’s 20.2–21.6 s clear and result frames are preserved in the tracked manifest/ledger, but the current patch did not replay those later states locally.
+
+Locally rendered 390×844 PNGs and their hashes are in [`local-review-2026-12-02`](local-review-2026-12-02/manifest.json). No reference-video images or captured audio are committed. This pass improves Adventure intro/board/tray matching but does not establish 80–90% whole-game fidelity; remaining gaps include the route beyond the sampled interactions, full Classic/Adventure state comparison, score formula, audio, and physical Android Chrome.

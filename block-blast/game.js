@@ -62,6 +62,15 @@ const dragPiece = document.getElementById('dragPiece');
 const traySlots = Array.from(document.querySelectorAll('.piece-slot'));
 const audio = new GameAudio();
 
+document.querySelectorAll('.adventure-silhouette i').forEach((row) => {
+  const cells = row.textContent.trim();
+  row.replaceChildren(...Array.from(cells, (cell) => {
+    const tile = document.createElement('b');
+    if (cell === '.') tile.className = 'empty';
+    return tile;
+  }));
+});
+
 const state = {
   board: [],
   pieces: [],
@@ -498,8 +507,9 @@ function resizeEffectCanvas() {
 function buildMiniPiece(piece, slot) {
   const grid = document.createElement('span');
   grid.className = 'mini-piece';
+  const maxCellSize = state.mode === 'adventure' ? 14 : 25;
   const cell = Math.floor(Math.min(
-    25,
+    maxCellSize,
     (slot.clientWidth - 28) / piece.shape.cols,
     (slot.clientHeight - 22) / piece.shape.rows
   ));
