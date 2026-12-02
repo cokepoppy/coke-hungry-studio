@@ -52,7 +52,13 @@
       </section>
 
       <section class="game-screen" id="gameScreen" hidden aria-label="Mahjong Blast game">
-        <div class="crest-watermark" aria-hidden="true"><span>✦</span><i>MB</i><span>✦</span></div>
+        <div class="crest-watermark" aria-hidden="true">
+          <svg viewBox="0 0 120 130" focusable="false">
+            <path d="M21 82c-14-16-11-39 2-51m76 51c14-16 11-39-2-51M25 91c16 20 54 20 70 0M28 24l8 9 3-14 9 13 7-17 9 17 9-13 3 14 8-9v30H28z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M39 61h42v24H39zM50 61V48h20v13M56 85v-8h8v8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M18 54l9 3-6 8 12-2m69-9-9 3 6 8-12-2M31 99l9-6 2 11 7-9m40 4-9-6-2 11-7-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
         <header class="game-hud">
           <button class="round-button hud-back" id="backButton" type="button" aria-label="Back to home">‹</button>
           <div class="hud-metric"><span>Level</span><strong id="levelValue">1</strong></div>
@@ -60,21 +66,22 @@
           <div class="hud-metric"><span>Matches</span><strong id="matchesValue">0</strong></div>
           <button class="round-button hud-settings" id="settingsButton" type="button" aria-label="Settings">⚙</button>
         </header>
+        <button class="tutorial-skip" id="skipInstruction" type="button" aria-label="Dismiss tutorial" hidden>Skip</button>
         <div class="instruction-bar" id="instructionBar" hidden>
           <p id="instructionText">Tap two identical tiles to match and remove them.</p>
-          <button id="skipInstruction" type="button" aria-label="Dismiss tutorial">Skip</button>
         </div>
         <section class="board-stage" id="boardStage" aria-label="Mahjong tile board">
           <div class="board" id="board" role="grid" aria-label="Layered mahjong tiles"></div>
           <div class="combo-banner" id="comboBanner" aria-live="polite"></div>
           <div class="score-pop-layer" id="scorePopLayer" aria-hidden="true"></div>
         </section>
+        <div class="tutorial-demo" id="tutorialDemo" aria-hidden="true" hidden></div>
         <footer class="powerups" aria-label="Game tools">
           <button class="tool-button" id="shuffleButton" type="button" aria-label="Shuffle tiles">
-            <span class="tool-icon shuffle-icon" aria-hidden="true">⤨</span><span class="tool-count" id="shuffleCount">3</span><span class="tool-label">Shuffle</span>
+            <span class="tool-icon shuffle-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7h-3a7 7 0 0 0-12 2M4 5v4h4M4 17h3a7 7 0 0 0 12-2m1 4v-4h-4"/></svg></span><span class="tool-count" id="shuffleCount">3</span><span class="tool-label">Shuffle</span>
           </button>
           <button class="tool-button" id="hintButton" type="button" aria-label="Show a matching pair">
-            <span class="tool-icon hint-icon" aria-hidden="true">♧</span><span class="tool-count" id="hintCount">3</span><span class="tool-label">Hint</span>
+            <span class="tool-icon hint-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4m-5-6a6 6 0 1 1 6 0c-.8.7-1 1.4-1 3h-4c0-1.6-.2-2.3-1-3z"/></svg></span><span class="tool-count" id="hintCount">3</span><span class="tool-label">Hint</span>
           </button>
         </footer>
       </section>
@@ -115,10 +122,11 @@
         </section>
 
         <section class="result-card" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
-          <div class="result-glow" aria-hidden="true"></div><div class="result-trophy" aria-hidden="true">♛</div>
+          <div class="result-glow" aria-hidden="true"></div><div class="result-ornament" aria-hidden="true"><svg viewBox="0 0 300 110"><path d="M80 94C43 82 34 53 55 19c5 29 21 48 45 54M220 94c37-12 46-41 25-75-5 29-21 48-45 54M94 80 67 70m42 10-23-23m16 31-13-29m117 21 27-10m-42 10 23-23m-16 31 13-29" fill="none" stroke="#e9aa3d" stroke-width="8" stroke-linecap="round"/><path d="M45 54 7 44l8 18-10 13 48-6m202-15 38-10-8 18 10 13-48-6" fill="#e5a640" stroke="#a96820" stroke-width="3" stroke-linejoin="round"/></svg></div><div class="result-trophy" aria-hidden="true">♛</div>
           <p class="result-kicker" id="resultKicker">LEVEL COMPLETE</p><h1 id="resultTitle">Unbelievable!</h1>
           <p class="result-label">Score</p><strong class="result-score" id="resultScore">0</strong>
-          <div class="result-progress"><span id="resultProgress">Level 1 complete</span><b>✦ <span id="resultCoins">+10</span></b></div>
+          <p class="result-tagline" id="resultProgress">You were absolutely perfect!</p>
+          <div class="result-unlock"><div class="result-unlock-bar"><i></i></div><span>Unlock at Level 10</span><b aria-label="Treasure chest">♜</b></div>
           <button class="primary-button full-width result-primary" id="resultPrimary" type="button">Next Level</button>
           <button class="result-secondary" id="resultSecondary" type="button">Back to Home</button>
         </section>

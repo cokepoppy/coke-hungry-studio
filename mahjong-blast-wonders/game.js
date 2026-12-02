@@ -30,13 +30,13 @@ const ui = {
   back: document.getElementById('backButton'), settingsButton: document.getElementById('settingsButton'),
   level: document.getElementById('levelValue'), score: document.getElementById('scoreValue'), matches: document.getElementById('matchesValue'),
   stage: document.getElementById('boardStage'), board: document.getElementById('board'), combo: document.getElementById('comboBanner'), scorePopLayer: document.getElementById('scorePopLayer'),
-  tutorial: document.getElementById('instructionBar'), tutorialText: document.getElementById('instructionText'), skipTutorial: document.getElementById('skipInstruction'),
+  tutorial: document.getElementById('instructionBar'), tutorialText: document.getElementById('instructionText'), skipTutorial: document.getElementById('skipInstruction'), tutorialDemo: document.getElementById('tutorialDemo'), powerups: document.querySelector('.powerups'),
   shuffle: document.getElementById('shuffleButton'), hint: document.getElementById('hintButton'), shuffleCount: document.getElementById('shuffleCount'), hintCount: document.getElementById('hintCount'),
   toast: document.getElementById('toast'), modalLayer: document.getElementById('modalLayer'), settings: document.getElementById('settingsModal'), help: document.getElementById('helpModal'), stuck: document.getElementById('stuckModal'), result: document.getElementById('resultModal'),
   musicToggle: document.getElementById('musicToggle'), soundToggle: document.getElementById('soundToggle'), highlightToggle: document.getElementById('highlightToggle'),
   quickMusic: document.getElementById('quickMusicToggle'), quickSound: document.getElementById('quickSoundToggle'), vibrationTile: document.getElementById('vibrationTile'), restart: document.getElementById('restartButton'), howTo: document.getElementById('howToButton'),
   stuckShuffle: document.getElementById('stuckShuffleButton'), stuckRestart: document.getElementById('stuckRestartButton'),
-  resultTitle: document.getElementById('resultTitle'), resultKicker: document.getElementById('resultKicker'), resultScore: document.getElementById('resultScore'), resultProgress: document.getElementById('resultProgress'), resultCoins: document.getElementById('resultCoins'), resultPrimary: document.getElementById('resultPrimary'), resultSecondary: document.getElementById('resultSecondary')
+  resultTitle: document.getElementById('resultTitle'), resultKicker: document.getElementById('resultKicker'), resultScore: document.getElementById('resultScore'), resultProgress: document.getElementById('resultProgress'), resultPrimary: document.getElementById('resultPrimary'), resultSecondary: document.getElementById('resultSecondary')
 };
 
 const audio = new MahjongAudio();
@@ -48,8 +48,8 @@ const state = {
 };
 
 function levelShape(level) {
-  if (level <= 1) return { rows: 3, cols: 4, layers: [{ rows: 3, cols: 4 }, { rows: 1, cols: 2 }] };
-  if (level === 2) return { rows: 4, cols: 6, layers: [{ rows: 4, cols: 6 }, { rows: 2, cols: 4 }, { rows: 1, cols: 2 }] };
+  if (level <= 1) return { rows: 4, cols: 4, layers: [{ rows: 4, cols: 4 }, { rows: 1, cols: 2 }], starterBoard: true };
+  if (level === 2) return { rows: 9, cols: 8, layers: [{ rows: 9, cols: 8 }, { rows: 5, cols: 4 }, { rows: 2, cols: 2 }] };
   if (level === 3) return { rows: 4, cols: 8, layers: [{ rows: 4, cols: 8 }, { rows: 2, cols: 6 }, { rows: 1, cols: 2 }] };
   return { rows: 6, cols: 8, layers: [{ rows: 6, cols: 8 }, { rows: 4, cols: 6 }, { rows: 2, cols: 2 }] };
 }
@@ -131,6 +131,32 @@ function createTiles(level, daily = false) {
   const shape = levelShape(daily ? 2 : level);
   const tiles = [];
   const random = daily ? seededRandom(todayKey()) : Math.random;
+  if (shape.starterBoard && !daily) {
+    const crown = { id: 'starter-crown', category: 'starter-crown', label: 'Crown emblem' };
+    const center = { id: 'starter-center', category: 'starter-center', glyph: '中', label: 'Red dragon' };
+    const side = { id: 'starter-side', category: 'starter-side', label: 'Blue and red crest' };
+    const west = { id: 'starter-west', category: 'starter-west', glyph: '西', label: 'West wind' };
+    const place = (row, col, layer, face, tutorialStep = -1) => {
+      tiles.push({ id: tiles.length, row, col, layer, face, pair: face.id, tutorialStep, removed: false });
+    };
+    // The visible deal is a 2–4–4–2 diamond. Two covered center tiles sit under the crown pair.
+    place(0, 1, 0, center, 2);
+    place(0, 2, 0, center, 2);
+    place(1, 0, 0, side, 4);
+    place(1, 1, 0, west);
+    place(1, 2, 0, west);
+    place(1, 3, 0, side, 4);
+    place(2, 0, 0, side);
+    place(2, 1, 0, west);
+    place(2, 2, 0, west);
+    place(2, 3, 0, side);
+    place(3, 1, 0, crown);
+    place(3, 2, 0, crown);
+    place(0, 1, 1, crown, 0);
+    place(0, 2, 1, crown, 0);
+    return { shape, tiles };
+  }
+
   const shuffledFaces = shuffle([...TILE_FACES], random);
   let pairIndex = 0;
   for (let layerIndex = shape.layers.length - 1; layerIndex >= 0; layerIndex -= 1) {
@@ -169,7 +195,16 @@ function freeTiles() { return state.tiles.filter((tile) => isFree(tile)); }
 function renderFace(face) {
   const holder = document.createElement('span');
   holder.className = 'tile-face';
-  if (face.category === 'dots') {
+  if (face.category === 'starter-crown') {
+    holder.innerHTML = '<span class="starter-emblem"><i>♛</i></span>';
+  } else if (face.category === 'starter-center' || face.category === 'starter-west') {
+    const honor = document.createElement('b');
+    honor.className = `face-honor ${face.category === 'starter-center' ? 'starter-red' : 'starter-blue'}`;
+    honor.textContent = face.glyph;
+    holder.appendChild(honor);
+  } else if (face.category === 'starter-side') {
+    holder.innerHTML = '<svg class="starter-side-art" viewBox="0 0 40 48" aria-hidden="true"><path d="M7 32h27l-4 6c-6 5-14 5-20 0z" fill="#d94c55" stroke="#526f9b" stroke-width="2" stroke-linejoin="round"/><path d="M20 10v22" fill="none" stroke="#345b85" stroke-width="2.2" stroke-linecap="round"/><path d="m18 13-10 16h10z" fill="#e7f3eb" stroke="#536d8a" stroke-width="1.7" stroke-linejoin="round"/><path d="m22 13 10 16H22z" fill="#3475a8" stroke="#536d8a" stroke-width="1.7" stroke-linejoin="round"/><path d="M20 8 27 11l-7 3z" fill="#df4e55" stroke="#a34345" stroke-width="1"/><path d="M8 34h25" stroke="#f7dc78" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  } else if (face.category === 'dots') {
     const grid = document.createElement('span');
     grid.className = 'face-dot-grid';
     for (const position of DOT_POSITIONS[face.rank]) {
@@ -214,7 +249,11 @@ function renderFace(face) {
 function updateHUD() {
   ui.level.textContent = state.daily ? 'Daily' : String(state.level);
   ui.score.textContent = String(state.score);
-  ui.matches.textContent = String(state.matches);
+  const guidedMatches = [3, 2, 3, 3, 3, 2, 0, 0];
+  const matchesValue = !state.daily && state.level === 1
+    ? guidedMatches[Math.min(guidedMatches.length - 1, Math.floor(state.matches / 2))]
+    : state.matches;
+  ui.matches.textContent = String(matchesValue);
   ui.shuffleCount.textContent = String(state.shuffles);
   ui.hintCount.textContent = String(state.hints);
   ui.shuffle.disabled = state.shuffles <= 0;
@@ -227,32 +266,39 @@ function renderBoard() {
   const rect = ui.stage.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
   const maxLayer = state.shape.layers.length - 1;
-  let tileWidth = Math.min(47, (rect.width - 30 - maxLayer * 4) / state.shape.cols, (rect.height - 28 - maxLayer * 5) / (state.shape.rows * 1.2));
-  tileWidth = Math.max(25, tileWidth);
-  const tileHeight = tileWidth * 1.17;
-  const stepX = tileWidth + Math.max(1.1, tileWidth * .025);
-  const stepY = tileHeight + Math.max(1.5, tileWidth * .035);
+  const denseBoard = state.level > 1 || state.daily;
+  const aspect = denseBoard ? 1.58 : 1.26;
+  const maxWidth = denseBoard ? 26 : 53;
+  let tileWidth = Math.min(maxWidth, (rect.width - 30 - maxLayer * 4) / state.shape.cols, (rect.height - 28 - maxLayer * 5) / (state.shape.rows * aspect));
+  tileWidth = Math.max(denseBoard ? 23 : 25, tileWidth);
+  const tileHeight = tileWidth * aspect;
+  const stepX = tileWidth + (denseBoard ? -.25 : .4);
+  const stepY = tileHeight + (denseBoard ? -2.2 : 0);
   state.tileWidth = tileWidth;
   const boardWidth = (state.shape.cols - 1) * stepX + tileWidth + maxLayer * 4;
-  const boardHeight = (state.shape.rows - 1) * stepY + tileHeight + maxLayer * 5;
+  const boardHeight = (state.shape.rows - 1) * stepY + tileHeight + (state.shape.starterBoard ? 0 : maxLayer * 5);
   ui.board.style.width = `${boardWidth}px`;
   ui.board.style.height = `${boardHeight}px`;
   ui.board.replaceChildren();
   const free = new Set(freeTiles().map((tile) => tile.id));
+  const tutorialTargets = new Set(tutorialTargetPair().map((tile) => tile.id));
   const ordered = state.tiles.filter((tile) => !tile.removed).sort((a, b) => a.layer - b.layer || a.row - b.row || a.col - b.col);
   for (const tile of ordered) {
     const button = document.createElement('button');
     const open = free.has(tile.id);
     const isHinted = state.hintPair.includes(tile.id);
     button.type = 'button';
-    button.className = `tile${open ? ' is-open' : ' is-covered'}${tile.id === state.selected ? ' is-selected' : ''}${isHinted ? ' is-highlighted' : ''}${state.matching.includes(tile.id) ? ' is-matching' : ''}`;
+    button.className = `tile${open ? ' is-open' : ' is-covered'}${tile.id === state.selected ? ' is-selected' : ''}${isHinted ? ' is-highlighted' : ''}${tutorialTargets.has(tile.id) ? ' is-tutorial-target' : ''}${state.matching.includes(tile.id) ? ' is-matching' : ''}`;
+    if (denseBoard) button.classList.add('is-compact');
     button.setAttribute('role', 'gridcell');
     button.setAttribute('aria-label', `${tile.face.label}${open ? ', free to match' : ', blocked'}`);
     button.dataset.tileId = String(tile.id);
     button.style.width = `${tileWidth}px`;
     button.style.height = `${tileHeight}px`;
-    button.style.left = `${tile.col * stepX + tile.layer * 4}px`;
-    button.style.top = `${tile.row * stepY - tile.layer * 5}px`;
+    const rowNudge = denseBoard ? (((tile.row * 3 + tile.col * 5 + tile.layer) % 5) - 2) * .65 : 0;
+    const colNudge = denseBoard ? (((tile.row * 7 + tile.col * 2 + tile.layer * 3) % 5) - 2) * .7 : 0;
+    button.style.left = `${tile.col * stepX + tile.layer * 4 + colNudge}px`;
+    button.style.top = `${tile.row * stepY - tile.layer * (state.shape.starterBoard ? 0 : 5) + rowNudge}px`;
     button.style.zIndex = String(tile.layer * 1000 + tile.row * 10 + tile.col);
     if (open && state.highlightFree) button.classList.add('is-highlighted');
     button.appendChild(renderFace(tile.face));
@@ -270,22 +316,64 @@ function showToast(message) {
 
 function showModal(target) {
   for (const modal of [ui.settings, ui.help, ui.stuck, ui.result]) modal.hidden = modal !== target;
+  ui.game.classList.toggle('has-result', target === ui.result);
   ui.modalLayer.setAttribute('aria-hidden', 'false');
 }
 
 function closeModal() {
   ui.modalLayer.setAttribute('aria-hidden', 'true');
+  ui.game.classList.remove('has-result');
+  ui.modalLayer.querySelectorAll('.result-confetti').forEach((piece) => piece.remove());
   for (const modal of [ui.settings, ui.help, ui.stuck, ui.result]) modal.hidden = true;
 }
 
 function setTutorial() {
-  const shouldShow = !state.daily && state.level === 1 && !state.tutorialDone && state.matches < 4;
+  const shouldShow = !state.daily && state.level === 1 && !state.tutorialDone && state.matches <= 6;
   ui.tutorial.hidden = !shouldShow;
+  ui.skipTutorial.hidden = !shouldShow;
+  ui.tutorialDemo.hidden = !shouldShow || state.matches >= 6;
+  ui.powerups.hidden = shouldShow;
+  ui.game.classList.toggle('is-tutorial-level', shouldShow);
   if (!shouldShow) return;
   if (state.matches === 0) ui.tutorialText.textContent = 'Tap two identical tiles to match and remove them.';
-  else if (state.matches === 1) ui.tutorialText.textContent = 'Match tiles on top to unlock the tiles below.';
-  else if (state.matches === 2) ui.tutorialText.textContent = 'Match the outer tiles to unlock the inner ones.';
+  else if (state.matches === 2) ui.tutorialText.textContent = 'Match tiles on top to unlock the tiles below.';
+  else if (state.matches === 4) ui.tutorialText.textContent = 'Match the outer tiles to unlock the inner ones.';
   else ui.tutorialText.textContent = 'Remove all the tiles to win!';
+  if (ui.tutorialDemo.hidden) return;
+  ui.tutorialDemo.replaceChildren();
+  if (state.matches < 4) {
+    const demoTargets = tutorialTargetPair();
+    for (let index = 0; index < 2; index += 1) {
+      const demoTile = document.createElement('div');
+      demoTile.className = 'tutorial-demo-tile';
+      demoTile.setAttribute('role', 'button');
+      demoTile.setAttribute('aria-label', 'Match this pair');
+      demoTile.tabIndex = 0;
+      demoTile.addEventListener('click', () => {
+        if (demoTargets[index]) handleTileTap(demoTargets[index].id);
+      });
+      demoTile.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          if (demoTargets[index]) handleTileTap(demoTargets[index].id);
+        }
+      });
+      demoTile.appendChild(renderFace({ category: 'starter-center', glyph: '中', label: 'Red Dragon' }));
+      ui.tutorialDemo.appendChild(demoTile);
+    }
+  }
+  const pointer = document.createElement('span');
+  pointer.className = `tutorial-demo-hand${state.matches >= 4 ? ' is-outer' : ''}`;
+  pointer.setAttribute('aria-hidden', 'true');
+  pointer.innerHTML = '<svg viewBox="0 0 48 68"><path d="M5 44 12 33c2-3 6-2 6 2V17c0-6 8-6 8 0v16l3-7c1-3 6-2 6 2l-1 8 3-3c3-2 6 0 5 4l-3 13c-2 9-8 14-17 13-8-1-14-5-18-12-2-3-1-6 1-7Z" fill="#fff0cf" stroke="#d89b55" stroke-width="2.5" stroke-linejoin="round"/><path d="m8 53 14 10 12-9 7 7-15 6-17-8Z" fill="#e6ad39" stroke="#bd7827" stroke-width="2" stroke-linejoin="round"/><path d="M20 19v15m8-3-2 8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+  ui.tutorialDemo.appendChild(pointer);
+}
+
+function tutorialTargetPair() {
+  if (state.daily || state.level !== 1 || state.tutorialDone) return [];
+  const step = state.matches <= 0 ? 0 : state.matches <= 2 ? 2 : state.matches <= 4 ? 4 : -1;
+  if (step < 0) return [];
+  return state.tiles.filter((tile) => !tile.removed && tile.tutorialStep === step && isFree(tile));
 }
 
 function beginLevel(daily = false) {
@@ -334,8 +422,9 @@ function handleTileTap(id) {
     if (state.vibration && navigator.vibrate) navigator.vibrate(16);
     return;
   }
-  if (!state.daily && state.level === 1 && !state.tutorialDone && state.matches === 0 && tile.layer < state.shape.layers.length - 1) {
-    showToast('Start with the top tiles.');
+  const requiredPair = tutorialTargetPair();
+  if (requiredPair.length && !requiredPair.some((candidate) => candidate.id === id)) {
+    showToast(state.matches === 0 ? 'Start with the top tiles.' : 'Follow the highlighted pair.');
     audio.playBlocked();
     return;
   }
@@ -369,28 +458,28 @@ function startMatch(first, second) {
   const now = performance.now();
   state.combo = now - state.lastMatchAt < 2600 ? state.combo + 1 : 1;
   state.lastMatchAt = now;
-  const points = 30 + (state.combo >= 3 ? (state.combo - 2) * 15 : 0);
+  const guidedLevel = state.level === 1 && !state.daily;
+  const points = guidedLevel ? 30 : 30 + (state.combo >= 3 ? (state.combo - 2) * 15 : 0);
   audio.playMatch(state.combo);
   if (state.vibration && navigator.vibrate) navigator.vibrate(state.combo >= 3 ? [12,20,12] : 12);
   renderBoard();
-  if (state.combo >= 3) showCombo();
-  showScorePop(points);
-  if (state.combo >= 3) burstConfetti();
+  if (state.combo >= 3 && !guidedLevel) showCombo();
+  showScorePop(points, first, second);
+  if (state.combo >= 3 && !guidedLevel) burstConfetti();
   window.setTimeout(() => {
     for (const tile of [first, second]) tile.removed = true;
     state.matching = [];
     state.score += points;
-    state.matches += 1;
+    state.matches += 2;
+    const levelComplete = state.tiles.every((tile) => tile.removed);
+    if (levelComplete && guidedLevel) state.score += 183;
     state.best = Math.max(state.best, state.score);
     state.locked = false;
-    if (!state.daily && state.level === 1 && state.matches >= 4) {
-      state.tutorialDone = true;
-      ui.tutorial.hidden = true;
-    } else setTutorial();
+    setTutorial();
     updateHUD();
     renderBoard();
     saveState();
-    if (state.tiles.every((tile) => tile.removed)) {
+    if (levelComplete) {
       window.setTimeout(showWin, 500);
     } else if (!hasFreePair()) {
       window.setTimeout(() => showModal(ui.stuck), 220);
@@ -406,12 +495,20 @@ function showCombo() {
   window.setTimeout(() => ui.combo.classList.remove('show'), 950);
 }
 
-function showScorePop(points) {
+function showScorePop(points, first, second) {
   const pop = document.createElement('span');
   pop.className = 'score-pop';
   pop.textContent = `+${points}`;
-  pop.style.left = `${38 + Math.random() * 24}%`;
-  pop.style.top = `${39 + Math.random() * 10}%`;
+  const stageRect = ui.stage.getBoundingClientRect();
+  const firstRect = ui.board.querySelector(`[data-tile-id="${first.id}"]`)?.getBoundingClientRect();
+  const secondRect = ui.board.querySelector(`[data-tile-id="${second.id}"]`)?.getBoundingClientRect();
+  if (firstRect && secondRect) {
+    pop.style.left = `${((firstRect.left + firstRect.width / 2 + secondRect.left + secondRect.width / 2) / 2) - stageRect.left}px`;
+    pop.style.top = `${Math.min(firstRect.top, secondRect.top) - stageRect.top}px`;
+  } else {
+    pop.style.left = '50%';
+    pop.style.top = '38%';
+  }
   ui.scorePopLayer.appendChild(pop);
   window.setTimeout(() => pop.remove(), 750);
 }
@@ -478,18 +575,36 @@ function restartLevel() { beginLevel(state.daily); }
 function showWin() {
   state.locked = true;
   state.tutorialDone = true;
+  setTutorial();
   const reward = state.daily ? 0 : 10;
   if (state.daily) state.dailyDate = todayKey();
   else state.coins += reward;
   ui.resultKicker.textContent = state.daily ? 'DAILY PUZZLE COMPLETE' : 'LEVEL COMPLETE';
-  ui.resultTitle.textContent = state.combo >= 8 ? 'Unbelievable!' : state.combo >= 4 ? 'Amazing!' : 'Well Done!';
+  ui.resultTitle.textContent = state.level === 1 && !state.daily ? 'Unbelievable!' : state.combo >= 6 ? 'Unbelievable!' : state.combo >= 4 ? 'Amazing!' : 'Well Done!';
   ui.resultScore.textContent = String(state.score);
-  ui.resultProgress.textContent = state.daily ? 'Come back for another board tomorrow' : `Level ${state.level} complete`;
-  ui.resultCoins.textContent = state.daily ? 'DONE' : `+${reward}`;
-  ui.resultPrimary.textContent = state.daily ? 'Back to Home' : 'Next Level';
+  ui.resultProgress.textContent = state.level === 1 && !state.daily || state.combo >= 6 ? 'You were absolutely perfect!' : 'Great work clearing the board!';
+  ui.resultPrimary.textContent = state.daily ? 'Back to Home' : `Level ${state.level + 1}`;
   audio.playVictory();
   saveState();
   showModal(ui.result);
+  burstResultConfetti();
+}
+
+function burstResultConfetti() {
+  ui.modalLayer.querySelectorAll('.result-confetti').forEach((piece) => piece.remove());
+  const colors = ['#ffdf57', '#f75b68', '#6ce0c2', '#83d6ff', '#b896ff', '#fff3df'];
+  for (let index = 0; index < 44; index += 1) {
+    const piece = document.createElement('i');
+    piece.className = 'result-confetti';
+    piece.style.left = `${Math.round(Math.random() * 100)}%`;
+    piece.style.top = `${-4 - Math.round(Math.random() * 18)}px`;
+    piece.style.setProperty('--confetti', colors[index % colors.length]);
+    piece.style.setProperty('--fall', `${190 + Math.round(Math.random() * 390)}px`);
+    piece.style.setProperty('--drift', `${Math.round((Math.random() - .5) * 110)}px`);
+    piece.style.animationDelay = `${Math.random() * .65}s`;
+    ui.modalLayer.appendChild(piece);
+    window.setTimeout(() => piece.remove(), 2800);
+  }
 }
 
 function continueFromResult() {
@@ -539,7 +654,7 @@ ui.homeSettings.addEventListener('click', () => { audio.unlock(); showModal(ui.s
 ui.settingsButton.addEventListener('click', () => { audio.unlock(); showModal(ui.settings); });
 ui.shuffle.addEventListener('click', useShuffle);
 ui.hint.addEventListener('click', useHint);
-ui.skipTutorial.addEventListener('click', () => { state.tutorialDone = true; ui.tutorial.hidden = true; saveState(); });
+ui.skipTutorial.addEventListener('click', () => { state.tutorialDone = true; setTutorial(); saveState(); renderBoard(); });
 ui.resultPrimary.addEventListener('click', continueFromResult);
 ui.resultSecondary.addEventListener('click', backHome);
 ui.restart.addEventListener('click', restartLevel);

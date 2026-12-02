@@ -16,12 +16,18 @@ Open `http://localhost:4173/mahjong-blast-wonders/`. The app is touch-friendly a
 
 - Match two identical free tiles. A tile is free when no tile covers it and at least one horizontal side is open.
 - Clear the upper layer, then work from the outer edges inward. Clear the whole board to finish a level.
-- The score counts each pair, with extra points for a quick combo. Levels grow from a small tutorial board into larger layered layouts.
+- The first board has a guided 14-tile layout. Its reference sequence awards 30 points per pair and reaches 393 on a perfect clear. Later boards add quick-combo scoring and denser layers.
 - Hint, Shuffle, settings, restart, daily puzzle, sound and music toggles, vibration, score persistence, and level progression are included.
 - The blue gameplay screen, pale raised Mahjong tiles, gold selection feedback, combo message, confetti, home castle, and result screen are original CSS/SVG/HTML recreations. Audio uses an original Web Audio loop and synthesized effects.
+
+## Mobile review, 2026-12-02
+
+Level 1 was played through with Chrome's 294×640 mobile viewport and touch events. The opening board, first match, perfect-clear result, Level 2 board, and a Level 2 Combo 3 state are saved in [the review folder](research/mobile-review-2026-12-02/).
+
+This is a partial fidelity pass, not an 80–90% certification. The Level 2 layout still looks more regular than the recorded board, original tile art and audio are unavailable, and later levels, home, and settings have not been calibrated frame by frame. The final 183 points of the Level 1 score are inferred from the reference score trace and remain unverified as a general scoring rule.
 
 ## Reference and limits
 
 The project keeps the directory title `Mahjong Blast — Wonders Solitaire`. The current Google Play listing is `Mahjong Blast` by Nebula Studio (package `com.nebula.mahjongtile`); the iOS-era title and sampled gameplay video use `Mahjong Wonders`. The Hungry Studio collection name remains the user's catalogue label; these publisher names are not represented as the same studio.
 
-See [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for official source links, sampled video timing, frame and audio hashes, observed rules, and fidelity gaps. The authored layouts are representative small boards, not the original level data. The video is a third-party 2025 capture and its audio mixes game cues with a soundtrack, so the original recording and full music track were not extracted or reused.
+See [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for official source links, sampled video timing, frame and audio hashes, observed rules, and fidelity gaps. The layouts are representative boards, not the original level data. The video is a third-party 2025 capture and its audio mixes game cues with a soundtrack, so the original recording and full music track were not extracted or reused.

@@ -2,18 +2,18 @@
 
 This repository holds the 15 mobile web games being recreated from the Hungry Studio 16-game collection. The existing Solitaire Master work is a separate reference project and is not counted here.
 
-Each game lives in its own directory and is developed on its own branch. The target is a touch-friendly game that opens and plays in mobile Chrome. Each game has a two-day time cap; the implementation focuses on its core rules, progression where the original has it, distinctive screen layout, feedback animation, and sound.
+Each game lives in its own directory and is developed on its own branch. The target is a touch-friendly game that opens and plays in mobile Chrome. Each game has a two-day time cap; the implementation focuses on its core rules, progression where the original has it, distinctive screen layout, feedback animation, and sound. A game is marked at the 80–90% fidelity target only after the relevant screens and play loop have been compared against reviewable source frames and touch interactions.
 
 ## Games
 
 | # | Game | Directory | Status |
 |---|---|---|---|
-| 1 | Block Blast! | [block-blast/](block-blast/) | Classic first playable slice |
+| 1 | Block Blast! | [block-blast/](block-blast/) | First Adventure visual calibration; not 80–90% |
 | 2 | Block Blast Lite | [block-blast-lite/](block-blast-lite/) | Classic with Beta skin; first playable slice |
-| 3 | Block Journey! | [block-journey/](block-journey/) | Classic and inferred Journey; first playable slice |
+| 3 | Block Journey! | [block-journey/](block-journey/) | Classic combo feedback pass; Journey mode not verified; not 80–90% |
 | 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | First playable layered-pair slice |
 | 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | First playable arrow-path slice; Play publisher is Nebula Studio |
-| 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | First playable layered Mahjong solitaire slice; current Play publisher is Nebula Studio |
+| 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | Level 1–2 mobile touch review; Level 2 layout/audio gaps remain; not 80–90% |
 | 7 | Match Out! — Triple 3D Puzzle | match-out/ | Queued |
 | 8 | MathCross Master! | mathcross-master/ | Queued |
 | 9 | Nut Sort GO! | nut-sort-go/ | Queued |
