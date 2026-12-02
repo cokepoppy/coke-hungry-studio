@@ -1,19 +1,20 @@
 # Fidelity retrofit audit
 
-Updated: 2026-12-01  
+Updated: 2026-12-02
 Scope: the 15 games in this repository. Solitaire Master is the existing reference project and is excluded.
 
 ## Audit rule
 
-None of the 15 games is currently verified at the requested 80–90% similarity. A playable loop, a polished single screen, or a short promotional clip is not sufficient evidence. The current entries below are triage notes from the existing project READMEs and research files; each game still needs a same-size visual comparison and a tested gameplay sequence before it can pass.
+None of the 15 games is currently verified at the requested 80–90% similarity. A playable loop, a polished single screen, or a short promotional clip is not sufficient evidence. The entries below are triage notes from the existing project READMEs and research files; each game still needs a same-state visual comparison and a tested gameplay sequence before it can pass.
 
-To close a game, record reference URLs and exact video timestamps, compare matching screens at a 390×844 viewport, verify the main touch actions and one complete win/loss or level loop, and compare available sound cues by timing and character. Keep unknown rules and unavailable source audio explicit. Timebox each game to two days. Do not report a percentage until the comparison evidence exists.
+Keep **evidence coverage** separate from **similarity**. A title may only receive a similarity percentage when its scorecard lists observable source behaviors/states, local counterparts, and reproducible comparisons. Score UI/art, gameplay/progression, touch interaction, animation/effects, and audio separately; each category must reach at least 80% of its observed checklist to claim the requested range. Do not let a strong screenshot score hide missing game rules or sound. If a source category cannot be observed (for example, a promo video with mixed music and effects), mark it unverified and keep the title Not passed rather than inventing a percentage.
+
+To close a game, record official listing/video links and exact timestamps, compare the same states at a 390×844 viewport, verify the main touch actions and a complete win/loss or level loop, and compare available sound cues by timing and character. For visual regions, keep the existing gate of at least 80% of pixels within a per-channel RGB difference of 16 or less. Keep unknown rules and unavailable source audio explicit. Timebox each game to two days.
 
 ## Current gap ledger
 
 | Game | Existing reference coverage | Main unresolved fidelity gaps | Status |
 |---|---|---|---|
-| [Block Blast](block-blast/) | Official site/store and 60-second challenge clip; third-party Adventure walkthrough sampled at 2 seconds, plus 30 fps Classic clear/combo and Adventure Level 1 windows | Classic visual recalibrations cover the 8×8 surface, block palette, board/HUD proportions, phased score heart, lower-board combo label, and piece-tinted clear beam; one Classic drag and controlled clear effect plus one Adventure opening move are checked at a 390×844 Chrome viewport. Full scoring/clear behavior, later levels, daily flow, physical Android Chrome, and clean music/effects remain open. | Not passed |
 | [Block Blast Lite](block-blast-lite/) | Official Lite listing; shared Block Blast clip | No Lite-specific gameplay footage; exact Lite/Beta skin flow and screen differences remain unverified. | Not passed |
 | [Block Journey](block-journey/) | Official listing and Classic footage | Journey rules, level map, board seeds, illustrations, progression, and music are inferred or missing. | Not passed |
 | [Double Tile](double-tile/) | Store listing and tutorial/gameplay footage | Original level layouts and special-tile rules are not available; current boards are representative. | Not passed |
