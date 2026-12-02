@@ -1,4 +1,4 @@
-const CACHE = 'splash-buster-shell-v1';
+const CACHE = 'splash-buster-shell-v3';
 const FILES = ['./', './index.html', './styles.css', './game.js', './audio.js', './manifest.webmanifest', './assets/icon.svg'];
 self.addEventListener('install', (event) => event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (event) => event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith('splash-buster-') && key !== CACHE).map((key) => caches.delete(key)))).then(() => self.clients.claim())));

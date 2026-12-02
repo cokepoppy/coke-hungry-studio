@@ -4,21 +4,41 @@ const $ = (selector) => document.querySelector(selector);
 const STORAGE_KEY = 'splash-buster-progress-v1';
 const W = 400;
 const H = 760;
-const GROUND = 516;
+const GROUND = 468;
 const GRAVITY = 920;
-const MUZZLE = { x: 67, y: 568 };
+const MUZZLE = { x: 200, y: 704 };
 const COLORS = {
-  wood: ['#d89555', '#a86537', '#f1bd72'], glass: ['#7ee3dc', '#40aeb9', '#b9fff2'],
-  stone: ['#8da5bb', '#627d97', '#c2d1d9'], ice: ['#9be9f1', '#4eb4cb', '#ddffff'],
-  can: ['#ef6f62', '#b94554', '#ffd18a'], fruit: ['#f7bb50', '#d97548', '#ffe394'], duck: ['#ffe06a', '#e3a945', '#fff2a4'],
+  wood: ['#e3a84f', '#a85a35', '#ffe18a'], glass: ['#7ee3dc', '#2796ae', '#d4fff3'],
+  stone: ['#82b7d4', '#385b9c', '#c8f4ef'], ice: ['#66d5ff', '#168bd0', '#e1ffff'],
+  can: ['#fc6b4f', '#bb2851', '#ffe372'], fruit: ['#ffbf37', '#e95a39', '#fff179'], duck: ['#ffe03d', '#e89b1c', '#fff8a0'],
   barrel: ['#d96f54', '#944b52', '#ffbf6a'],
+};
+const PAINTS = {
+  blue: ['#31cafa', '#1176d1', '#a8f9ff'], purple: ['#a94df1', '#5326b4', '#ebbdff'],
+  red: ['#f34055', '#a92356', '#ffadb0'], yellow: ['#ffd332', '#df8423', '#fff6a0'],
 };
 
 const LEVELS = {
-  1: { name: 'First Splash', shots: 5, threeAt: 3, twoAt: 1, group: 'cans', bodies: [
-    body('plank-a', 'wood', 250, 498, 132, 22, false, 'cans'),
-    body('can-a', 'can', 202, 466, 27, 38, true, 'cans', ['plank-a']), body('can-b', 'can', 234, 466, 27, 38, true, 'cans', ['plank-a']),
-    body('can-c', 'can', 266, 466, 27, 38, true, 'cans', ['plank-a']), body('can-d', 'can', 298, 466, 27, 38, true, 'cans', ['plank-a']),
+  1: { name: 'First Splash', shots: 20, threeAt: 16, twoAt: 10, group: 'cans', bodies: [
+    body('plinth', 'wood', 200, 447, 260, 24, false, 'cans'),
+    body('foot-left', 'stone', 126, 420, 56, 43, false, 'cans', ['plinth'], 'blue'),
+    body('foot-right', 'stone', 274, 420, 56, 43, false, 'cans', ['plinth'], 'blue'),
+    body('base-target-left', 'ice', 165, 416, 36, 38, true, 'cans', ['plinth'], 'purple'),
+    body('base-target-center', 'can', 200, 416, 36, 38, true, 'cans', ['plinth'], 'red'),
+    body('base-target-right', 'ice', 235, 416, 36, 38, true, 'cans', ['plinth'], 'blue'),
+    body('lower-beam', 'wood', 200, 390, 224, 19, false, 'cans', ['foot-left', 'foot-right']),
+    body('lower-left', 'wood', 142, 359, 53, 43, false, 'cans', ['lower-beam'], 'purple'),
+    body('lower-mid-left', 'wood', 184, 359, 40, 43, false, 'cans', ['lower-beam'], 'blue'),
+    body('lower-mid-right', 'wood', 216, 359, 40, 43, false, 'cans', ['lower-beam'], 'blue'),
+    body('lower-right', 'wood', 258, 359, 53, 43, false, 'cans', ['lower-beam'], 'purple'),
+    body('mid-beam', 'wood', 200, 329, 196, 17, false, 'cans', ['lower-left', 'lower-mid-left', 'lower-mid-right', 'lower-right']),
+    body('mid-left', 'can', 157, 299, 35, 42, true, 'cans', ['mid-beam'], 'red'),
+    body('mid-core', 'ice', 200, 299, 46, 42, true, 'cans', ['mid-beam'], 'purple'),
+    body('mid-right', 'can', 243, 299, 35, 42, true, 'cans', ['mid-beam'], 'red'),
+    body('top-beam', 'wood', 200, 268, 158, 16, false, 'cans', ['mid-left', 'mid-core', 'mid-right']),
+    body('top-left', 'ice', 177, 239, 42, 42, true, 'cans', ['top-beam'], 'yellow'),
+    body('top-right', 'ice', 223, 239, 42, 42, true, 'cans', ['top-beam'], 'yellow'),
+    body('crown', 'barrel', 200, 202, 34, 49, false, 'cans', ['top-left', 'top-right']),
   ] },
   2: { name: 'Glass Garden', shots: 6, threeAt: 4, twoAt: 2, bodies: [
     body('box-left', 'wood', 224, 489, 58, 30, false, 'tower'), body('box-right', 'wood', 282, 489, 58, 30, false, 'tower'),
@@ -66,37 +86,51 @@ const LEVELS = {
   ] },
 };
 
-function body(id, material, x, y, w, h, target, group, supports = []) {
-  return { id, material, x, y, w, h, target, group, supports, hp: material === 'stone' || material === 'ice' ? 2 : 1 };
+function body(id, material, x, y, w, h, target, group, supports = [], paint = null) {
+  return { id, material, x, y, w, h, target, group, supports, paint, hp: material === 'stone' || material === 'ice' ? 2 : 1 };
 }
 
 function makeLevel(number) {
-  if (LEVELS[number]) return structuredClone(LEVELS[number]);
-  const base = structuredClone(LEVELS[4 + ((number - 9) % 4)]);
-  const shift = ((number * 19) % 35) - 17;
-  base.name = ['Fizzy Factory', 'Sky High Smash', 'Jelly Jumble', 'Crystal Crash'][number % 4];
-  base.shots += Math.min(4, Math.floor((number - 9) / 5));
-  base.bodies.forEach((item, index) => {
-    item.x += index % 2 ? shift : -shift * .45;
-    item.y += ((number + index * 3) % 3) * 4;
-    if (index % 5 === number % 5 && item.material === 'wood') { item.material = 'ice'; item.hp = 2; }
-  });
-  return base;
+  let level;
+  if (LEVELS[number]) level = structuredClone(LEVELS[number]);
+  else {
+    level = structuredClone(LEVELS[4 + ((number - 9) % 4)]);
+    const shift = ((number * 19) % 35) - 17;
+    level.name = ['Fizzy Factory', 'Sky High Smash', 'Jelly Jumble', 'Crystal Crash'][number % 4];
+    level.bodies.forEach((item, index) => {
+      item.x += index % 2 ? shift : -shift * .45;
+      item.y += ((number + index * 3) % 3) * 4;
+      if (index % 5 === number % 5 && item.material === 'wood') { item.material = 'ice'; item.hp = 2; }
+    });
+  }
+  if (number > 1) {
+    level.shots *= 4;
+    level.threeAt *= 4;
+    level.twoAt *= 4;
+    level.bodies.forEach((item) => {
+      item.x = 200 + (item.x - 258) * 1.35;
+      item.y = GROUND + (item.y - 516) * 1.62;
+      item.w *= 1.2;
+      item.h *= 1.45;
+    });
+  }
+  return level;
 }
 
 const ui = {
   shell: $('#gameShell'), canvas: $('#playfield'), ctx: $('#playfield').getContext('2d'), level: $('#levelValue'), name: $('#levelName'),
   targets: $('#targetsValue'), goalFill: $('#goalFill'), ammo: $('#ammoValue'), ammoDots: $('#ammoDots'), coins: $('#coinValue'),
   aim: $('#aimReadout'), toast: $('#toast'), floatLayer: $('#floatLayer'), modal: $('#modalLayer'),
+  sourceTip: $('#sourceTip'),
   tutorial: $('#tutorialDialog'), pause: $('#pauseDialog'), result: $('#resultDialog'), fail: $('#failDialog'), stars: $('#resultStars'),
   reward: $('#rewardValue'), music: $('#musicToggle'), effects: $('#effectsToggle'), fire: $('#fireButton'), hint: $('#hintButton'),
 };
 const audio = new SplashBusterAudio();
 const state = {
   level: 1, coins: 120, musicOn: true, effectsOn: true, tutorialSeen: false, paused: false,
-  bodies: [], levelData: null, targetsTotal: 0, targetsLeft: 0, ammoLeft: 0, aim: { angle: 42 * Math.PI / 180, power: .78 },
+  bodies: [], levelData: null, targetsTotal: 0, targetsLeft: 0, ammoLeft: 0, aim: { angle: 1.52, power: 1.22, direction: 1, target: { x: 200, y: 330 } },
   pointer: null, projectile: null, particles: [], stars: 0, busyUntil: 0, toastTimer: 0, hintUntil: 0,
-  lastAimSound: 0, lastFrame: 0, raf: 0, coinsBefore: 120, won: false, failQueued: false,
+  lastAimSound: 0, lastFrame: 0, raf: 0, coinsBefore: 120, won: false, failQueued: false, muzzleFlashUntil: 0,
   runId: 0, winTimer: 0, resultTimer: 0, failTimer: 0,
 };
 
@@ -133,28 +167,28 @@ function setupLevel() {
   state.busyUntil = 0;
   state.hintUntil = 0;
   state.failQueued = false;
-  state.aim = { angle: 42 * Math.PI / 180, power: .78 };
+  state.aim = { angle: 1.52, power: 1.22, direction: 1, target: { x: 200, y: 330 } };
   state.paused = false;
   ui.level.textContent = String(state.level);
-  ui.name.textContent = state.levelData.name;
-  ui.coins.textContent = String(state.coins);
+  if (ui.name) ui.name.textContent = state.levelData.name;
+  if (ui.coins) ui.coins.textContent = String(state.coins);
   updateHud();
   save();
 }
 
 function updateHud() {
-  ui.targets.textContent = String(state.targetsLeft);
+  if (ui.targets) ui.targets.textContent = String(state.targetsLeft);
   const cleared = state.targetsTotal - state.targetsLeft;
-  ui.goalFill.style.width = `${state.targetsTotal ? cleared / state.targetsTotal * 100 : 100}%`;
+  if (ui.goalFill) ui.goalFill.style.width = `${state.targetsTotal ? cleared / state.targetsTotal * 100 : 100}%`;
   ui.ammo.textContent = String(state.ammoLeft);
-  ui.ammoDots.replaceChildren(...Array.from({ length: state.levelData.shots }, (_, index) => {
+  if (ui.ammoDots) ui.ammoDots.replaceChildren(...Array.from({ length: state.levelData.shots }, (_, index) => {
     const dot = document.createElement('i');
     if (index >= state.ammoLeft) dot.classList.add('is-used');
     return dot;
   }));
   const angle = Math.round(state.aim.angle * 180 / Math.PI);
-  ui.aim.innerHTML = `ANGLE ${angle}° <span>•</span> POWER ${Math.round(state.aim.power * 100)}%`;
-  ui.fire.disabled = Boolean(state.projectile) || performance.now() < state.busyUntil || state.ammoLeft <= 0 || state.paused || state.won;
+  if (ui.aim) ui.aim.innerHTML = `ANGLE ${angle}° <span>•</span> POWER ${Math.round(state.aim.power * 100)}%`;
+  if (ui.fire) ui.fire.disabled = Boolean(state.projectile) || performance.now() < state.busyUntil || state.ammoLeft <= 0 || state.paused || state.won;
 }
 
 function openDialog(dialog) {
@@ -193,28 +227,31 @@ function canvasPoint(event) {
 }
 
 function getMuzzle() {
-  return { x: MUZZLE.x + Math.cos(state.aim.angle) * 46, y: MUZZLE.y - Math.sin(state.aim.angle) * 46 };
+  return { x: MUZZLE.x + state.aim.direction * Math.cos(state.aim.angle) * 136, y: MUZZLE.y - Math.sin(state.aim.angle) * 136 };
 }
 
 function aimFrom(point) {
-  const dx = point.x - MUZZLE.x;
+  const rawDx = point.x - MUZZLE.x;
+  const dx = Math.abs(rawDx);
   const dy = MUZZLE.y - point.y;
   if (Math.hypot(dx, dy) < 18) return;
-  if (dx < -4 || dy < -4) return;
+  if (dy < -4) return;
+  state.aim.direction = rawDx < 0 ? -1 : 1;
+  state.aim.target = { x: point.x, y: point.y };
   const distance = Math.hypot(dx, dy);
-  state.aim.power = Math.max(.48, Math.min(1.22, .45 + distance / 250));
-  const speed = 720 * state.aim.power;
+  state.aim.power = Math.max(.56, Math.min(1.22, .48 + distance / 255));
+  const speed = 660 * state.aim.power;
   let angle = Math.atan2(Math.max(5, dy), Math.max(12, dx));
   for (let pass = 0; pass < 3; pass += 1) {
-    const startX = MUZZLE.x + Math.cos(angle) * 46;
-    const startY = MUZZLE.y - Math.sin(angle) * 46;
-    const shotX = Math.max(12, point.x - startX);
+    const startX = MUZZLE.x + state.aim.direction * Math.cos(angle) * 136;
+    const startY = MUZZLE.y - Math.sin(angle) * 136;
+    const shotX = Math.max(12, Math.abs(point.x - startX));
     const shotY = Math.max(5, startY - point.y);
     const cosine = Math.max(.18, Math.cos(angle));
     const gravityLift = GRAVITY * shotX * shotX / (2 * speed * speed * cosine * cosine);
     angle = Math.atan2(shotY + gravityLift, shotX);
   }
-  state.aim.angle = Math.max(.19, Math.min(1.39, angle));
+  state.aim.angle = Math.max(.1, Math.min(1.53, angle));
   const now = performance.now();
   if (now - state.lastAimSound > 85) { audio.playAim(); state.lastAimSound = now; }
   updateHud();
@@ -225,13 +262,15 @@ function launch() {
   if (state.paused || state.won) return;
   if (state.ammoLeft <= 0) { toast('No shots left — restart the stage', true); return; }
   if (state.projectile || performance.now() < state.busyUntil) { toast('Wait for the splash to settle'); return; }
+  if (!state.tutorialSeen) { state.tutorialSeen = true; if (ui.sourceTip) ui.sourceTip.hidden = true; save(); }
   state.ammoLeft -= 1;
   const muzzle = getMuzzle();
-  const speed = 720 * state.aim.power;
+  const speed = 660 * state.aim.power;
   state.projectile = {
-    x: muzzle.x, y: muzzle.y, vx: Math.cos(state.aim.angle) * speed, vy: -Math.sin(state.aim.angle) * speed,
-    age: 0, trail: [], radius: 9,
+    x: muzzle.x, y: muzzle.y, vx: state.aim.direction * Math.cos(state.aim.angle) * speed, vy: -Math.sin(state.aim.angle) * speed,
+    age: 0, trail: [], radius: 9, targetY: state.aim.target?.y ?? 330,
   };
+  state.muzzleFlashUntil = performance.now() + 180;
   state.busyUntil = performance.now() + 950;
   audio.playFire(state.aim.power);
   navigator.vibrate?.(10);
@@ -273,8 +312,9 @@ function fireBurst(bodyHit, px, py, power) {
     neighbor.vx += dir * (24 + power * 38);
     neighbor.vy -= 23 + power * 28;
     neighbor.va += neighbor.x < bodyHit.x ? -.45 : .45;
+    if (neighbor.target && !neighbor.clearAt) neighbor.clearAt = now + 480;
   }
-  state.busyUntil = Math.max(state.busyUntil, performance.now() + (bodyHit.material === 'barrel' ? 1550 : 1150));
+  state.busyUntil = Math.max(state.busyUntil, performance.now() + (bodyHit.material === 'barrel' ? 2200 : 1800));
   if (bodyHit.material !== 'barrel') toast(bodyHit.target ? 'TARGET HIT!' : bodyHit.hp > 0 ? 'STONE / ICE CRACKED — HIT AGAIN' : 'SUPPORT BROKEN — CHAIN REACTION!');
   window.setTimeout(updateHud, bodyHit.material === 'barrel' ? 1650 : 1250);
 }
@@ -360,7 +400,7 @@ function destroyTarget(item) {
   updateHud();
   if (state.targetsLeft === 0) {
     const runId = state.runId;
-    state.winTimer = window.setTimeout(() => { if (runId === state.runId) finishLevel(); }, 650);
+    state.winTimer = window.setTimeout(() => { if (runId === state.runId) finishLevel(); }, 1500);
   }
 }
 
@@ -376,12 +416,15 @@ function floatScore(x, y, value) {
 
 function impact(projectile, item) {
   state.projectile = null;
+  document.body.classList.remove('is-shaking');
+  void document.body.offsetWidth;
+  document.body.classList.add('is-shaking');
   fireBurst(item, projectile.x, projectile.y, state.aim.power);
   updateHud();
 }
 
-function bodyAt(x, y) {
-  const sorted = [...state.bodies].filter((item) => !item.cleared).sort((a, b) => b.y - a.y);
+function bodyAt(x, y, aimY = H) {
+  const sorted = [...state.bodies].filter((item) => !item.cleared && item.id !== 'plinth' && item.y <= aimY + 2).sort((a, b) => b.y - a.y);
   return sorted.find((item) => Math.abs(x - item.x) <= item.w * .5 + 10 && Math.abs(y - item.y) <= item.h * .5 + 10);
 }
 
@@ -396,7 +439,7 @@ function updatePhysics(dt, now) {
     projectile.y += projectile.vy * dt;
     projectile.trail.push({ x: previousX, y: previousY, life: 1 });
     if (projectile.trail.length > 8) projectile.trail.shift();
-    const hit = bodyAt(projectile.x, projectile.y) || bodyAt((projectile.x + previousX) * .5, (projectile.y + previousY) * .5);
+    const hit = bodyAt(projectile.x, projectile.y, projectile.targetY) || bodyAt((projectile.x + previousX) * .5, (projectile.y + previousY) * .5, projectile.targetY);
     if (hit) impact(projectile, hit);
     else if (projectile.age > 2.7 || projectile.x > 430 || projectile.x < -30 || projectile.y > 700) {
       state.projectile = null;
@@ -464,7 +507,7 @@ function finishLevel() {
   navigator.vibrate?.([15, 25, 45]);
   save();
   const runId = state.runId;
-  state.resultTimer = window.setTimeout(() => { if (runId === state.runId) openDialog(ui.result); }, 260);
+  state.resultTimer = window.setTimeout(() => { if (runId === state.runId) openDialog(ui.result); }, 650);
 }
 
 function restartLevel() {
@@ -486,9 +529,11 @@ function showHint() {
   const support = target && state.bodies.find((item) => item.group === target.group && !item.cleared && !item.target) || target;
   if (!support) return;
   state.bodies.forEach((item) => { item.glow = item.id === support.id; });
-  const dx = support.x - MUZZLE.x;
+  const rawDx = support.x - MUZZLE.x;
+  const dx = Math.abs(rawDx);
   const dy = MUZZLE.y - support.y;
-  state.aim.angle = Math.max(.19, Math.min(1.39, Math.atan2(dy, dx)));
+  state.aim.direction = rawDx < 0 ? -1 : 1;
+  state.aim.angle = Math.max(.1, Math.min(1.53, Math.atan2(dy, dx)));
   state.aim.power = Math.max(.65, Math.min(1.05, Math.hypot(dx, dy) / 260));
   state.hintUntil = performance.now() + 1900;
   ui.shell.classList.add('is-aiming');
@@ -500,24 +545,49 @@ function showHint() {
 }
 
 function drawBackground(ctx, now) {
-  const sky = ctx.createLinearGradient(0, 0, 0, 570);
-  sky.addColorStop(0, '#68d2e7'); sky.addColorStop(.53, '#c3f0e8'); sky.addColorStop(1, '#f7efc5');
+  const sky = ctx.createLinearGradient(0, 0, 0, 445);
+  sky.addColorStop(0, '#55cfff'); sky.addColorStop(.6, '#9be8ff'); sky.addColorStop(1, '#d7f8fb');
   ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(255,245,177,.82)'; ctx.beginPath(); ctx.arc(326, 171, 36, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,.45)';
-  cloud(ctx, 55, 190, .76); cloud(ctx, 350, 267, .52);
-  ctx.fillStyle = '#91d9c1'; ctx.beginPath(); ctx.moveTo(0, 369); ctx.quadraticCurveTo(88, 328, 168, 371); ctx.quadraticCurveTo(287, 318, 400, 365); ctx.lineTo(400, 530); ctx.lineTo(0, 530); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#68c8b4'; ctx.beginPath(); ctx.moveTo(0, 415); ctx.quadraticCurveTo(117, 382, 202, 421); ctx.quadraticCurveTo(301, 386, 400, 420); ctx.lineTo(400, 550); ctx.lineTo(0, 550); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = 'rgba(239,255,225,.58)';
-  for (let index = 0; index < 5; index += 1) {
-    const y = 445 + index * 16;
-    ctx.beginPath(); ctx.ellipse(210 + Math.sin(now / 3400 + index) * 18, y, 90 - index * 8, 2, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.94)';
+  cloud(ctx, 52, 86 + Math.sin(now / 5100) * 2, .7); cloud(ctx, 315, 139 + Math.sin(now / 5900) * 2, .54);
+
+  ctx.fillStyle = '#61d455'; ctx.beginPath(); ctx.moveTo(0, 338); ctx.quadraticCurveTo(78, 285, 157, 338); ctx.quadraticCurveTo(280, 283, 400, 334); ctx.lineTo(400, 492); ctx.lineTo(0, 492); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#3dbe4d'; ctx.beginPath(); ctx.moveTo(0, 380); ctx.quadraticCurveTo(99, 337, 194, 378); ctx.quadraticCurveTo(300, 330, 400, 374); ctx.lineTo(400, 515); ctx.lineTo(0, 515); ctx.closePath(); ctx.fill();
+
+  ctx.strokeStyle = 'rgba(130,228,231,.88)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(4, 374); ctx.bezierCurveTo(54, 324, 105, 380, 151, 345); ctx.bezierCurveTo(194, 316, 232, 382, 266, 348); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,240,144,.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(4, 379); ctx.bezierCurveTo(54, 329, 105, 385, 151, 350); ctx.bezierCurveTo(194, 321, 232, 387, 266, 353); ctx.stroke();
+
+  ctx.save(); ctx.translate(39, 361);
+  ctx.fillStyle = '#c64058'; ctx.beginPath(); ctx.moveTo(-32, 0); ctx.lineTo(0, -43); ctx.lineTo(32, 0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#fff5d5'; ctx.beginPath(); ctx.moveTo(-20, 0); ctx.lineTo(-9, -28); ctx.lineTo(0, 0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#fff5d5'; ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(20, -28); ctx.lineTo(29, 0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ec6339'; ctx.fillRect(-32, 0, 64, 15); ctx.fillStyle = '#ffe77a'; ctx.fillRect(-32, 11, 64, 4); ctx.restore();
+
+  ctx.save(); ctx.translate(361, 333); ctx.strokeStyle = '#458fbc'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(0, 0, 35, 0, Math.PI * 2); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.stroke();
+  for (let spoke = 0; spoke < 8; spoke += 1) { const angle = spoke * Math.PI / 4; const x = Math.cos(angle) * 34; const y = Math.sin(angle) * 34; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(x, y); ctx.stroke(); ctx.fillStyle = spoke % 2 ? '#ff9750' : '#58d7eb'; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill(); }
+  ctx.strokeStyle = '#4489ad'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-20, 45); ctx.lineTo(0, 0); ctx.lineTo(20, 45); ctx.stroke(); ctx.restore();
+
+  const tree = (x, y, scale, tint) => {
+    ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+    ctx.fillStyle = '#8a5838'; ctx.fillRect(-5, 11, 10, 42);
+    ctx.fillStyle = tint; ctx.beginPath(); ctx.arc(0, 0, 27, 0, Math.PI * 2); ctx.arc(-19, 10, 19, 0, Math.PI * 2); ctx.arc(18, 10, 18, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(224,255,149,.48)'; ctx.beginPath(); ctx.arc(-7, -9, 11, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  };
+  tree(15, 374, .4, '#26bd53'); tree(83, 379, .42, '#27c65c'); tree(391, 375, .38, '#2abd50'); tree(324, 383, .4, '#20b84c');
+
+  const lawn = ctx.createLinearGradient(0, 410, 0, H);
+  lawn.addColorStop(0, '#30bd3e'); lawn.addColorStop(.54, '#20a937'); lawn.addColorStop(1, '#0e8f35');
+  ctx.fillStyle = lawn; ctx.beginPath(); ctx.moveTo(0, 421); ctx.quadraticCurveTo(80, 393, 180, 423); ctx.quadraticCurveTo(300, 394, 400, 421); ctx.lineTo(400, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(184,255,108,.36)';
+  for (let index = 0; index < 38; index += 1) {
+    const x = (index * 53 + 17) % 400; const y = 449 + ((index * 37) % 300);
+    ctx.beginPath(); ctx.ellipse(x, y, 7 + index % 4 * 2, 1.5, -.22, 0, Math.PI * 2); ctx.fill();
   }
-  ctx.fillStyle = '#f4d994'; ctx.beginPath(); ctx.moveTo(0, 488); ctx.quadraticCurveTo(114, 465, 202, 489); ctx.quadraticCurveTo(303, 461, 400, 486); ctx.lineTo(400, 760); ctx.lineTo(0, 760); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,.34)';
-  for (let index = 0; index < 16; index += 1) {
-    const x = (index * 67 + 21) % 400; const y = 551 + (index % 4) * 47;
-    ctx.beginPath(); ctx.ellipse(x, y, 7 + index % 3 * 3, 2, -.3, 0, Math.PI * 2); ctx.fill();
+  for (let index = 0; index < 9; index += 1) {
+    const x = (index * 47 + 18) % 400; const y = 483 + ((index * 61) % 245);
+    ctx.fillStyle = index % 2 ? '#fff79a' : '#fff'; ctx.beginPath(); ctx.arc(x, y, 2.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f5a93b'; ctx.beginPath(); ctx.arc(x, y, .9, 0, Math.PI * 2); ctx.fill();
   }
 }
 
@@ -528,26 +598,27 @@ function cloud(ctx, x, y, scale) {
 
 function drawArena(ctx) {
   ctx.save();
-  ctx.fillStyle = 'rgba(52,111,114,.19)'; ctx.beginPath(); ctx.ellipse(266, 523, 136, 25, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(139, 489); ctx.lineTo(339, 489); ctx.lineTo(374, 510); ctx.lineTo(174, 510); ctx.closePath();
-  const side = ctx.createLinearGradient(0, 490, 0, 530); side.addColorStop(0, '#e7aa67'); side.addColorStop(1, '#bd7955'); ctx.fillStyle = side; ctx.fill(); ctx.strokeStyle = '#a76750'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(139, 489); ctx.lineTo(339, 489); ctx.lineTo(374, 468); ctx.lineTo(174, 468); ctx.closePath();
-  const top = ctx.createLinearGradient(0, 464, 0, 508); top.addColorStop(0, '#ffe6aa'); top.addColorStop(1, '#e3b97b'); ctx.fillStyle = top; ctx.fill(); ctx.strokeStyle = '#fff0c3'; ctx.lineWidth = 3; ctx.stroke();
-  ctx.strokeStyle = 'rgba(154,111,70,.18)'; ctx.lineWidth = 1;
-  for (let x = 190; x < 340; x += 38) { ctx.beginPath(); ctx.moveTo(x, 469); ctx.lineTo(x - 33, 489); ctx.stroke(); }
+  ctx.fillStyle = 'rgba(13,93,39,.34)'; ctx.beginPath(); ctx.ellipse(207, 478, 160, 23, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(62, 453); ctx.lineTo(336, 453); ctx.lineTo(370, 471); ctx.lineTo(96, 471); ctx.closePath();
+  const side = ctx.createLinearGradient(0, 452, 0, 497); side.addColorStop(0, '#ff9b31'); side.addColorStop(1, '#d94d28'); ctx.fillStyle = side; ctx.fill(); ctx.strokeStyle = '#a53d30'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(62, 453); ctx.lineTo(336, 453); ctx.lineTo(370, 435); ctx.lineTo(96, 435); ctx.closePath();
+  const top = ctx.createLinearGradient(0, 434, 0, 472); top.addColorStop(0, '#fff883'); top.addColorStop(.52, '#ffd139'); top.addColorStop(1, '#ee962d'); ctx.fillStyle = top; ctx.fill(); ctx.strokeStyle = '#fff4a0'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.strokeStyle = 'rgba(181,83,36,.4)'; ctx.lineWidth = 1.3;
+  for (let x = 108; x < 335; x += 38) { ctx.beginPath(); ctx.moveTo(x, 436); ctx.lineTo(x - 33, 453); ctx.stroke(); }
   ctx.restore();
 }
 
 function drawAim(ctx, now) {
+  if (!state.pointer && now >= state.hintUntil) return;
   const muzzle = getMuzzle();
-  const speed = 720 * state.aim.power;
+  const speed = 660 * state.aim.power;
   let firstHit = null;
   for (let index = 1; index <= 28; index += 1) {
     const t = index * .055;
-    const x = muzzle.x + Math.cos(state.aim.angle) * speed * t;
+    const x = muzzle.x + state.aim.direction * Math.cos(state.aim.angle) * speed * t;
     const y = muzzle.y - Math.sin(state.aim.angle) * speed * t + .5 * GRAVITY * t * t;
     if (x > W || y > H || x < 0) break;
-    if (bodyAt(x, y)) { firstHit = { x, y }; break; }
+    if (bodyAt(x, y, state.aim.target?.y ?? H)) { firstHit = { x, y }; break; }
     const alpha = .73 * (1 - index / 31);
     ctx.fillStyle = `rgba(255,255,241,${alpha})`;
     ctx.beginPath(); ctx.arc(x, y, 2.1 + (index % 3) * .25, 0, Math.PI * 2); ctx.fill();
@@ -568,24 +639,36 @@ function drawAim(ctx, now) {
 
 function drawCannon(ctx) {
   ctx.save();
-  ctx.translate(MUZZLE.x - 8, MUZZLE.y + 5);
-  ctx.fillStyle = 'rgba(63,106,109,.22)'; ctx.beginPath(); ctx.ellipse(9, 16, 47, 12, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#61758b'; ctx.beginPath(); ctx.ellipse(0, 5, 29, 13, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#f29b48'; ctx.strokeStyle = '#b96743'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(-31, -3, 62, 22, 9); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#ffe2a0'; ctx.beginPath(); ctx.ellipse(-21, 4, 6, 3, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.restore();
-  ctx.save(); ctx.translate(MUZZLE.x, MUZZLE.y); ctx.rotate(-state.aim.angle);
-  const tube = ctx.createLinearGradient(0, -21, 0, 16); tube.addColorStop(0, '#70d0df'); tube.addColorStop(.48, '#3caabd'); tube.addColorStop(1, '#277e9c');
-  ctx.fillStyle = tube; ctx.strokeStyle = '#fff1c2'; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.roundRect(-3, -17, 52, 31, 11); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#368ca7'; ctx.beginPath(); ctx.ellipse(48, -1.5, 7, 15, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#d8f9ee'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(49, -1.5, 4.3, 11, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.translate(MUZZLE.x, MUZZLE.y);
+  ctx.rotate(state.aim.direction * (Math.PI / 2 - state.aim.angle));
+  ctx.fillStyle = 'rgba(5,91,32,.32)'; ctx.beginPath(); ctx.ellipse(5, 31, 119, 24, 0, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = '#a92543'; ctx.strokeStyle = '#ffb842'; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.ellipse(0, 19, 116, 42, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#187db9'; ctx.strokeStyle = '#ffdf48'; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.ellipse(0, 7, 93, 34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  const barrel = ctx.createLinearGradient(-65, 0, 65, 0);
+  barrel.addColorStop(0, '#e83d45'); barrel.addColorStop(.22, '#ffb52e'); barrel.addColorStop(.49, '#ffe449'); barrel.addColorStop(.75, '#f28c21'); barrel.addColorStop(1, '#be2747');
+  ctx.fillStyle = barrel; ctx.strokeStyle = '#9e3156'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(-77, 14); ctx.lineTo(-57, -102); ctx.lineTo(-42, -151); ctx.quadraticCurveTo(0, -169, 42, -151); ctx.lineTo(57, -102); ctx.lineTo(77, 14); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#1687c9'; ctx.beginPath(); ctx.moveTo(-56, 6); ctx.lineTo(-43, -102); ctx.lineTo(-31, -142); ctx.quadraticCurveTo(0, -153, 31, -142); ctx.lineTo(43, -102); ctx.lineTo(56, 6); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ffe849'; ctx.beginPath(); ctx.moveTo(-48, -46); ctx.lineTo(48, -46); ctx.lineTo(42, -71); ctx.lineTo(-42, -71); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#fff27b'; ctx.strokeStyle = '#f59a28'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.ellipse(0, -150, 41, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#37518c'; ctx.beginPath(); ctx.ellipse(0, -151, 25, 7, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ffd936'; ctx.strokeStyle = '#fff4a0'; ctx.lineWidth = 2; ctx.font = '900 45px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('★', 0, -22);
+  ctx.fillStyle = 'rgba(255,255,255,.68)'; ctx.beginPath(); ctx.ellipse(-29, -112, 7, 34, -.12, 0, Math.PI * 2); ctx.fill();
+  if (performance.now() < state.muzzleFlashUntil) {
+    const power = (state.muzzleFlashUntil - performance.now()) / 180;
+    ctx.fillStyle = `rgba(255,242,125,${power * .85})`; ctx.beginPath(); ctx.ellipse(0, -158, 20 + power * 22, 27 + power * 30, 0, 0, Math.PI * 2); ctx.fill();
+  }
   ctx.restore();
 }
 
 function drawBody(ctx, item, now) {
   if (item.cleared) return;
-  const palette = COLORS[item.material] || COLORS.wood;
+  const palette = item.paint ? PAINTS[item.paint] : COLORS[item.material] || COLORS.wood;
   const [bright, dark, highlight] = palette;
   const flash = item.glow && now < state.hintUntil;
   ctx.save();
@@ -599,6 +682,12 @@ function drawBody(ctx, item, now) {
   else if (item.material === 'can') drawCan(ctx, item, bright, dark, highlight, flash);
   else if (item.material === 'barrel') drawBarrel(ctx, item, bright, dark, highlight, flash);
   else drawCrate(ctx, item, bright, dark, highlight, flash);
+  if (item.paint && item.material !== 'barrel') {
+    ctx.fillStyle = 'rgba(255,255,255,.68)';
+    ctx.beginPath(); ctx.moveTo(-item.w * .19, -item.h * .08); ctx.lineTo(0, -item.h * .34); ctx.lineTo(item.w * .19, -item.h * .08); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = item.paint === 'yellow' ? '#f36d3f' : '#fff5a2';
+    ctx.beginPath(); ctx.arc(0, item.h * .18, Math.min(item.w, item.h) * .095, 0, Math.PI * 2); ctx.fill();
+  }
   if (item.target) {
     ctx.fillStyle = 'rgba(255,249,187,.9)'; ctx.beginPath(); ctx.arc(0, 0, 3.1, 0, Math.PI * 2); ctx.fill();
   }
@@ -744,17 +833,19 @@ function bindUI() {
     if (!state.pointer || state.pointer.id !== event.pointerId) return;
     aimFrom(canvasPoint(event));
   });
-  const endAim = (event) => {
+  const endAim = (event, shoot = false) => {
     if (!state.pointer || state.pointer.id !== event.pointerId) return;
+    if (shoot) aimFrom(canvasPoint(event));
     state.pointer = null;
     try { ui.canvas.releasePointerCapture(event.pointerId); } catch (_) { /* It may already be released. */ }
     ui.shell.classList.remove('is-aiming');
+    if (shoot) launch();
   };
-  ui.canvas.addEventListener('pointerup', endAim);
-  ui.canvas.addEventListener('pointercancel', endAim);
-  ui.fire.addEventListener('click', launch);
-  ui.hint.addEventListener('click', showHint);
-  $('#pauseButton').addEventListener('click', () => { audio.unlock(); openDialog(ui.pause); });
+  ui.canvas.addEventListener('pointerup', (event) => endAim(event, true));
+  ui.canvas.addEventListener('pointercancel', (event) => endAim(event, false));
+  ui.fire?.addEventListener('click', launch);
+  ui.hint?.addEventListener('click', showHint);
+  $('#pauseButton').addEventListener('click', () => { audio.unlock(); if (state.paused && !ui.pause.hidden) closeDialog(); else openDialog(ui.pause); });
   $('#tutorialButton').addEventListener('click', () => { state.tutorialSeen = true; save(); audio.unlock(); closeDialog(); });
   $('#skipTutorial').addEventListener('click', () => { state.tutorialSeen = true; save(); closeDialog(); });
   $('#restartButton').addEventListener('click', restartLevel);
@@ -767,13 +858,13 @@ function bindUI() {
   ui.effects.addEventListener('click', () => {
     audio.unlock(); state.effectsOn = !state.effectsOn; audio.setEffects(state.effectsOn); updateToggle(ui.effects, state.effectsOn); save();
   });
-  $('#coinButton').addEventListener('click', () => toast('Coins are earned by clearing stages'));
+  $('#coinButton')?.addEventListener('click', () => toast('Coins are earned by clearing stages'));
   window.addEventListener('resize', resizeCanvas, { passive: true });
   document.addEventListener('keydown', (event) => {
     if (event.key === ' ' || event.key === 'Enter') { if (!state.paused) { event.preventDefault(); launch(); } }
     if (event.key === 'Escape') { if (!ui.modal.hidden) closeDialog(); else openDialog(ui.pause); }
-    if (event.key === 'ArrowLeft') { state.aim.angle = Math.min(1.39, state.aim.angle + .035); updateHud(); }
-    if (event.key === 'ArrowRight') { state.aim.angle = Math.max(.19, state.aim.angle - .035); updateHud(); }
+    if (event.key === 'ArrowLeft') { state.aim.angle = Math.min(1.53, state.aim.angle + .035); updateHud(); }
+    if (event.key === 'ArrowRight') { state.aim.angle = Math.max(.1, state.aim.angle - .035); updateHud(); }
     if (event.key.toLowerCase() === 'r' && !state.paused) restartLevel();
   });
 }
@@ -792,7 +883,7 @@ function boot() {
   updateToggle(ui.effects, state.effectsOn);
   resizeCanvas();
   bindUI();
-  if (!state.tutorialSeen) openDialog(ui.tutorial);
+  if (!state.tutorialSeen && ui.sourceTip) ui.sourceTip.hidden = false;
   state.raf = window.requestAnimationFrame(frame);
   if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 }

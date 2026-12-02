@@ -15,40 +15,32 @@
 </head>
 <body>
   <main class="game-shell" id="gameShell" aria-label="Splash Buster cannon puzzle">
-    <canvas id="playfield" aria-label="Aim the cannon at the tower"></canvas>
+    <canvas id="playfield" aria-label="Drag to aim the cannon and release to shoot"></canvas>
 
     <header class="hud-top">
-      <button class="round-button pause-button" id="pauseButton" type="button" aria-label="Pause">Ⅱ</button>
-      <div class="level-stamp"><small>STAGE</small><b id="levelValue">1</b></div>
-      <button class="coin-pill" id="coinButton" type="button" aria-label="Coins"><span>◉</span><b id="coinValue">120</b><i>＋</i></button>
+      <div class="balls-counter" aria-label="Balls remaining"><span class="balls-icon">●</span><span class="balls-label">Balls</span><b id="ammoValue">28</b></div>
+      <button class="round-button settings-button" id="pauseButton" type="button" aria-label="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 14 4l1.6-.3 1.3-1.2 2 1.2-.2 1.8.9 1.3 1.7.5v2.3l-1.6.7-.8 1.5.2 1.7-1.9 1.2-1.5-1-1.7.2-1.1 1.3H9l-.5-1.7-1.4-.9-1.7.2-1.2-2 1-1.5L5 9.7l-1.4-1V6.4l1.7-.5L6 4.5l-.2-1.7 2-1.2 1.4 1 1.7-.2L12 3.2Zm0 4.2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+      </button>
+      <span id="levelValue" hidden>1</span>
     </header>
-
-    <section class="goal-panel" aria-label="Stage objective">
-      <div class="goal-title"><span class="target-icon">✦</span><span>TOPPLE THE TARGETS</span><b id="targetsValue">4</b></div>
-      <div class="goal-track"><i id="goalFill"></i></div>
-    </section>
-
-    <div class="level-name" id="levelName">First Splash</div>
-    <div class="aim-readout" id="aimReadout">ANGLE 42° <span>•</span> POWER 78%</div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <div class="floating-score-layer" id="floatLayer" aria-hidden="true"></div>
-
-    <footer class="aim-controls">
-      <div class="ammo-card" aria-label="Cannon balls remaining">
-        <span class="ammo-icon">●</span><div><small>SHOTS</small><b id="ammoValue">5</b></div>
-        <div class="ammo-dots" id="ammoDots" aria-hidden="true"></div>
-      </div>
-      <button class="hint-button" id="hintButton" type="button" aria-label="Show a weak point"><span>✦</span><small>HINT</small></button>
-      <button class="fire-button" id="fireButton" type="button"><span class="fire-flame">➤</span><b>FIRE!</b></button>
-    </footer>
+    <div class="source-tip" id="sourceTip" role="status" hidden><svg viewBox="0 0 42 52" aria-hidden="true"><path d="M12 23V7a5 5 0 0 1 10 0v13-7a4.5 4.5 0 0 1 9 0v8-4a4.5 4.5 0 0 1 9 0v14c0 10-7 17-17 17h-3c-6 0-9-3-12-8L2 29a4.5 4.5 0 0 1 7-5l3 4Z"/></svg><b>Tap to shoot a ball!</b></div>
+    <div class="powerup-locks left" aria-hidden="true"><i><b></b><em></em></i><i><b></b><em></em></i></div>
+    <div class="powerup-locks right" aria-hidden="true"><i><b></b><em></em></i><i><b></b><em></em></i></div>
+    <span id="coinValue" hidden>120</span>
+    <span id="targetsValue" hidden>0</span><span id="goalFill" hidden></span>
+    <span id="levelName" hidden>First Splash</span><span id="aimReadout" hidden></span>
+    <span id="ammoDots" hidden></span>
 
     <div class="modal-layer" id="modalLayer" hidden>
       <section class="dialog tutorial-dialog" id="tutorialDialog" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" hidden>
         <div class="dialog-kicker">CANNON SMASH 3D</div>
         <h1 id="tutorialTitle">One shot can start a BIG splash!</h1>
         <div class="tutorial-art" aria-hidden="true"><span class="mini-cannon">➤</span><i>•••••</i><b>▣</b><em>✦</em></div>
-        <p>Drag on the arena to aim and set the power. Find a weak support, then tap <strong>FIRE!</strong> to topple the targets. You have limited shots.</p>
-        <button class="primary-button" id="tutorialButton" type="button">LET'S SMASH</button>
+        <p>Drag to line up a shot and set its power. Release to fire. Hit a weak support, topple the targets, and make every ball count.</p>
+        <button class="primary-button" id="tutorialButton" type="button">PLAY</button>
         <button class="text-button" id="skipTutorial" type="button">Skip tutorial</button>
       </section>
 
@@ -61,7 +53,9 @@
       </section>
 
       <section class="dialog result-dialog" id="resultDialog" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
-        <div class="result-burst" aria-hidden="true">✦　✧　✦</div><div class="trophy">★</div>
+        <div class="result-burst" aria-hidden="true">✦　✧　✦</div>
+        <div class="result-logo" aria-label="Splash Buster"><b>SPLASH</b><strong>BUSTER</strong><i>✦</i></div>
+        <div class="grand-carousel" aria-hidden="true"><div class="carousel-roof"><i></i><i></i><i></i><i></i></div><div class="carousel-pole"></div><div class="carousel-horses">♞　♞　♞　♞</div><div class="carousel-base">★　✦　★　✦　★</div></div>
         <div class="ribbon">STAGE CLEAR!</div><h1 id="resultTitle">Fantastic shot!</h1>
         <div class="result-stars" id="resultStars" aria-label="Three stars">★★★</div>
         <div class="reward-line">COINS EARNED <b>+<span id="rewardValue">30</span></b></div>

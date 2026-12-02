@@ -1,27 +1,35 @@
 # Splash Buster
 
-A mobile-first, portrait web recreation of the cannon puzzle loop. Drag on the arena to tune a shot, tap **FIRE!**, and clear the target pieces before you run out of cannon balls.
+A mobile-first portrait web recreation of Splash Buster's cannon physics puzzle.
 
-## Run on a phone
+## Play on a phone
 
-Serve this folder as a static site, then open its address in mobile Chrome. For example, run `python3 -m http.server 8000` here and visit `http://<computer-lan-ip>:8000/` on the phone. The game uses Canvas, Web Audio, local storage, vibration when supported, and a service worker.
+Serve this folder as a static site, then open it in mobile Chrome. For example, run `python3 -m http.server 8000` from this folder and visit `http://<computer-lan-ip>:8000/` on the phone. The game uses Canvas, Web Audio, local storage, vibration when available, and a service worker.
+
+## Controls
+
+- Tap a block to aim at it and fire.
+- Drag to tune the angle and power; release to fire.
+- Use the gear for sound settings and a stage restart.
+
+The first stage starts with 20 balls, following the tutorial walkthrough. It is built around a weak-support shot followed by a clean-up shot. Later stages remix the same material families and keep the limited-ammo, collapse, and three-star loop.
 
 ## Included
 
-- Continuous cannon aiming with gravity-compensated angle and power, dotted trajectory preview, and touch-friendly fire controls.
-- Limited shots, weak-point group collapses, glass and ice shatter, wood and stone impacts, explosive barrel blasts, target progress, three-star results, coin rewards, retry, and saved stage progression.
-- Eight authored opening stages, followed by deterministic remixes with the same material and structure families.
-- Glossy pseudo-3D object rendering, wobble and fall motion, impact chips, shards, burst particles, result flourish, and separate original synthesized music/effects.
+- Portrait scene with a central foreground cannon, stacked colorful blocks, a garden/carnival backdrop, ball counter, settings gear, and locked power-up badges.
+- Gravity-compensated touch aiming, projectile travel, support cascades, material-specific impact/shatter feedback, barrel blasts, limited balls, three-star results, retry, and saved progression.
+- Eight authored stage layouts, then deterministic remixes.
+- Hand-drawn Canvas geometry and original Web Audio music/effects. The Web Audio cues are an approximation; the available gameplay recording had no audible soundtrack to compare.
 
-## References
+## References and evidence
 
-- [Google Play: Splash Buster: Smash Fest 3D](https://play.google.com/store/apps/details?id=com.nebula.splashbuster)
-- [App Store: Splash Buster](https://apps.apple.com/us/app/splash-buster/id6793949299)
+- [Google Play: Splash Buster](https://play.google.com/store/apps/details?id=com.nebula.splashbuster) — first-party screenshots and feature description.
+- [Apple App Store: Splash Buster](https://apps.apple.com/us/app/splash-buster/id6793949299) — first-party drag-aim and weak-point description.
 - [HURELAX / Nebula Studio](https://www.hurelax.com/)
-- [Lim Shi San gameplay walkthrough, 2026-09-24](https://www.youtube.com/watch?v=PgVV58heLI4) — third-party recording.
-- [Bamsi Gaming 1–50 walkthrough, 2026-09-11](https://www.youtube.com/watch?v=SbghO7Bgf7k) — third-party recording.
-- See [reference notes](research/REFERENCE_NOTES.md) for evidence, video review limits, audio decisions, and fidelity gaps.
+- [Lim Shi San gameplay walkthrough, 2026-09-24](https://www.youtube.com/watch?v=PgVV58heLI4) — third-party capture, decoded frame audit.
+- [Bamsi Gaming walkthrough](https://www.youtube.com/watch?v=SbghO7Bgf7k) — third-party source; descriptions only, not used as frame evidence.
+- See [reference notes](research/REFERENCE_NOTES.md) for the frame ledger, audio limitations, touch check, and unresolved gaps. The [`research/mobile-review-2026-12-02/`](research/mobile-review-2026-12-02/) folder contains the three official store screenshots and four local 390×844 captures; [`research/source-frame-manifests/`](research/source-frame-manifests/) contains the sampled source frame timestamps, PTS values, and hashes.
 
 ## Fidelity limits
 
-Store descriptions directly support drag aiming, angle/power adjustment, limited ammunition, weak-point hits, material variety, barrels/traps, chain reactions, and three-star stage clears. The full campaign and the original 3D collision solver are not public. This build uses authored stage layouts, a grouped cascade model, and hand-drawn Canvas forms; it approximates the destruction rhythm rather than reproducing the original physics engine or every stage.
+The audited first-stage shot loop, sparse HUD, cannon/tower composition, and celebratory result have been brought closer to the available reference. The source uses a full 3D rigid-body simulation and richer authored level geometry; this build uses a grouped 2D cascade model. The recording's audio track decoded to silence, so original music and effects could not be compared. This branch is **not marked as meeting the 80–90% target**.
