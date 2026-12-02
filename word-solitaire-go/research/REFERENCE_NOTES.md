@@ -1,12 +1,14 @@
 # Word Solitaire Go reference notes
 
-Research captured 2026-11-30 for this two-day recreation slice. The project separates first-party rules, store-screen observations, and choices made where the available evidence is silent.
+Research started 2026-11-30 and refreshed 2026-12-02 for this two-day recreation slice. The project separates first-party rules, store-screen observations, and choices made where the available evidence is silent.
 
 ## First-party sources
 
 - **Official studio site:** [HURELAX / Nebula Studio](https://www.hurelax.com/). The page lists Word Solitaire Go with the short description “Build words, clear cards, and challenge your vocabulary with fun!” The publisher shown in the stores is Nebula Studio; Google Play identifies HURELAX PTE. LTD. as developer.
 - **Official Google Play listing:** [Word Solitaire Go](https://play.google.com/store/apps/details?id=com.nebula.wordsolitaire), package `com.nebula.wordsolitaire`. Page title: “Word Solitaire Go”; publisher: Nebula Studio. On 2026-11-30 it showed 500K+ downloads and a Nov 16, 2026 update.
 - **Official Apple listing:** [Word Solitaire Go](https://apps.apple.com/us/app/word-solitaire-go/id6758197491), app ID `6758197491`; developer Nebula Studio, provider HURELAX PTE. LTD.
+
+The current Google Play listing was opened again on 2026-12-02. It still identifies the exact product and shows six first-party screenshot assets. The Apple listing page also exposes iPhone/iPad availability and its own screenshot set. The official HURELAX games page names the title and describes it as building words and clearing cards, but provides no playable web version or frame sequence.
 
 The store description specifies that each level starts with a partially revealed card layout. Players establish a foundation by placing group cards, then draw word cards and commit them to the right sets. Placements change the available choices; the move count is limited. The listing describes calm, meaning-based sorting and gradually increasing difficulty. It does not publish exact category counts, level layouts, or move budgets.
 
@@ -25,7 +27,20 @@ Google Play exposes six first-party screenshot assets alongside the description.
 
 Searches on 2026-11-30 included the exact title with “Nebula Studio gameplay”, `site:youtube.com/watch "Word Solitaire Go" "Nebula"`, the package `com.nebula.wordsolitaire`, and “Word Solitaire Go gameplay Android”. No official Word Solitaire Go video or identifiable exact-title play capture surfaced. The returned YouTube results included *Word Solitaire Now!* and *Assolitaire: Word Solitaire*; those are different products and were excluded. The YouTube results page itself was throttled, so absence of a video in the indexed results is not proof that no upload exists.
 
-Because there is no verified footage, there is no per-frame action timeline for this title. The official listing and its screenshot assets are the usable first-party visual reference for this slice; no specific animation timing is claimed as observed.
+The exact-title search was repeated on 2026-12-02 with `site:youtube.com/watch "Word Solitaire Go" "Nebula Studio"`, `site:youtube.com/shorts "Word Solitaire Go"`, and the package name. The results again returned a different product, *Word Solitaire Now!*, rather than a verified source capture. No official channel upload or attributable gameplay recording was identified.
+
+Because there is no verified gameplay video, there is no per-frame action timeline for this title. No animation start/settle time, frame rate, card travel path, or level transition timing is claimed as observed. The Google Play image links above are retained as first-party screenshot references. They resolve to 526×296 (16:9) assets; that URL dimension is recorded, but without a successfully rendered image it is not treated as proof that the live game is landscape-only.
+
+### Reproducible screenshot/frame gap ledger (2026-12-02)
+
+| Reference | Evidence available | Difference against this web build | Confidence / open gap |
+|---|---|---|---|
+| Google Play screenshots 1–6 ([1](https://play-lh.googleusercontent.com/sFTZdup3Dg7KSq_upYLIsyi0d-DsDKFMEe4xTavBH_t9WmM0Z5Cs07Wl3OTpLsZJElCTdCiCHjxgihK90aj-txA=w526-h296), [2](https://play-lh.googleusercontent.com/z5LBN7CDZhJ3HGFftZ8zCbJKHIphOXutMbCupfB-Hyw68CNXQNmLBNm77L1kc8vXWaegKYoSpa5UzCJfz9g6eQ=w526-h296), [3](https://play-lh.googleusercontent.com/7vl4OW84khiU7SZlY-tQxPs9U3fGJj67Xcw3qDq8CZhmGhLJcH5EaA-QBkOThlegOw0O0ZWfRnRJY2qZHXXiNZs=w526-h296), [4](https://play-lh.googleusercontent.com/Cidc001i1k6nMOrohQ2f6OzANG2bHqsU1qRUpj6kLt0-S7IorVtY-FfGndEAR0Y15JU1I-VtkfbQXQox78uLGA=w526-h296), [5](https://play-lh.googleusercontent.com/lluMHRi1AQ5GZCd7QTJKrGMWAAbYjaYNYaQPgved5Jox4CxZQSZur_SjwwWbXyUZQYdco0YgK2FFSrpiL-V8TQ=w526-h296), [6](https://play-lh.googleusercontent.com/_d51_AXwpu3Tc3tDlUJmkXNCxtAimUO9PolXAC7GhB_EQVFMvldItGQuVqet1GEB7xzzl7KlV4UTgtnWaLruQOE=w526-h296)) | Six store assets, each served as 526×296. | The local game is a 4-column portrait board with a top stock/foundation row and a bottom tool row. | Pixel-level color, card dimensions, typography, exact layout, and orientation cannot be compared until the source images render. Keep this as an explicit unresolved mismatch rather than claiming a visual score. |
+| Google Play rules copy, “How to Play” (listing lines 83–95) | Partially revealed word/group cards, foundation first, draw words, sort into sets, limited moves. | The web build implements this loop with a partially revealed tableau, foundations, stock/waste, moves, and matching words. | Rules-level match is supported; exact board/card counts and legal tableau moves remain undocumented and are still authored choices. |
+| Google Play review by Kaitlyn, Nov 23, 2026 (listing lines 200–202) | Reviewer reports placement hints after a few seconds idle and a green stack when a card fits. | Prior web build had a manual hint button but no idle hint and used a gold target pulse. This pass adds an on-by-default, user-toggleable idle hint and green valid-target feedback. | This is user-review evidence, not a published rule. Timing is approximated at 4.6 seconds; exact delay, pulse, and original hint art are unknown. |
+| YouTube | Search results include unrelated *Word Solitaire Now!* and *Assolitaire* products. | No source action sequence is available to compare. | Exact video absent from indexed results; do not infer source animation timing. |
+
+Browser validation limitation: the connected Chrome UI timed out while opening/listing reference tabs on this pass, so screenshots could not be visually decoded in the browser. No claim is made that the image rows above are frame-by-frame inspections.
 
 ## Rules evidence and implemented interpretation
 
@@ -39,10 +54,15 @@ Because there is no verified footage, there is no per-frame action timeline for 
 | Three or four group cards per level | Not stated in the listing; local Gemini draft used three, then four groups | Three groups for levels 1–2, four groups from level 3. |
 | Move cards between tableau columns | Not explained in the listing; inferred from the solitaire structure and local prototype | Same-category word stacks may be moved onto a matching column or an empty column; a group card can be parked in an empty column. |
 | Undo, hint, Joker | Store copy and reviews show hints and extra moves; exact booster inventory/behavior is not specified. Undo/Joker icons and rules in the prior Gemini draft are unverified. | Undo restores the previous move; hint highlights a legal visible card; Joker sends a visible card to its foundation and costs a move. These are recreation choices. |
+| Idle hint and valid target | A Google Play review dated Nov 23, 2026 reports an automatic placement hint after a short pause and a green matching stack. | After 4.6 seconds without input, a visible legal card and matching target glow for 2.6 seconds. The setting can be switched off. Legal foundation targets glow green. | Delay, effect, and whether all levels use it are not specified. |
 | Win and loss loop | Store copy says each round has a complete solution and moves are limited | Win when every group has four words; failure at zero moves, with one free +10 continuation offer per level. |
 
 Category word sets and layouts are authored for this browser slice, not transcribed from source levels. The original app’s exact deck order, level pacing, hints, monetization, reward flows, and ad breaks remain unverified.
 
 ## Music and effects
 
-No verified gameplay video with a reliable game-audio track was found, so the original music and sound effects could not be isolated or measured. The web build uses original Web Audio synthesis: a quiet repeating pentatonic bed, a soft card-select/flip, a rounded placement cue, a brighter group-complete phrase, a low invalid-move cue, and a short level-complete phrase. Music and effects have separate toggles; the audio context starts only after user input and suspends when the page is hidden. These cues are not represented as copies of the original game audio.
+No verified gameplay video with a reliable game-audio track was found, so the original music and sound effects could not be isolated or measured. There is no audio sample hash, PCM window, waveform, or spectrogram for this title. The web build uses original Web Audio synthesis: a quiet repeating pentatonic bed, a soft card-select/flip, a rounded placement cue, a brighter group-complete phrase, a low invalid-move cue, and a short level-complete phrase. Music and effects have separate toggles; the audio context starts only after user input and suspends when the page is hidden. These cues are not represented as copies of the original game audio.
+
+## Fidelity assessment
+
+This pass improves the documented core loop and one observable store-review behavior. It does **not** qualify for an 80–90% pixel-level fidelity claim: the original screenshot pixels could not be rendered for direct inspection, no verified video provides frame timings, and the source audio is unavailable. Exact art, screen composition, colors, typography, progression, boosters, and sound remain unresolved.

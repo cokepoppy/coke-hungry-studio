@@ -35,14 +35,14 @@ const ui = {
   win: document.getElementById('winModal'), fail: document.getElementById('failModal'), settingsModal: document.getElementById('settingsModal'), helpModal: document.getElementById('helpModal'),
   wonLevel: document.getElementById('wonLevel'), wonMoves: document.getElementById('wonMoves'), next: document.getElementById('nextButton'),
   extra: document.getElementById('extraMovesButton'), retry: document.getElementById('retryButton'), settings: document.getElementById('settingsButton'), help: document.getElementById('helpButton'),
-  soundToggle: document.getElementById('soundToggle'), musicToggle: document.getElementById('musicToggle'), restart: document.getElementById('restartCurrentButton')
+  soundToggle: document.getElementById('soundToggle'), musicToggle: document.getElementById('musicToggle'), autoHintToggle: document.getElementById('autoHintToggle'), restart: document.getElementById('restartCurrentButton')
 };
 
 const audio = new WordSolitaireAudio();
 const state = {
   level: 1, movesLeft: 26, jokers: 2, stock: [], waste: [], foundations: [], tableau: [[], [], [], []],
   selected: null, hintIds: [], hintedFoundation: -1, history: [], ended: false, bonusUsed: false,
-  music: true, sound: true, toastTimer: 0, hintTimer: 0, animateCardIds: new Set(), flippedCardIds: new Set(), animateFoundation: -1, animationTimer: 0
+  music: true, sound: true, autoHints: true, hintSource: null, toastTimer: 0, hintTimer: 0, idleHintTimer: 0, animateCardIds: new Set(), flippedCardIds: new Set(), animateFoundation: -1, animationTimer: 0
 };
 
 function shuffle(items) {
@@ -62,6 +62,7 @@ function loadPreferences() {
     if (Number.isFinite(saved.level)) state.level = Math.max(1, Math.floor(saved.level));
     state.sound = saved.sound !== false;
     state.music = saved.music !== false;
+    state.autoHints = saved.autoHints !== false;
   } catch {}
   audio.setEffectsEnabled(state.sound);
   audio.setMusicEnabled(state.music);
@@ -69,7 +70,7 @@ function loadPreferences() {
 }
 
 function savePreferences() {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ level: state.level, sound: state.sound, music: state.music })); } catch {}
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ level: state.level, sound: state.sound, music: state.music, autoHints: state.autoHints })); } catch {}
 }
 
 function syncAudioToggles() {
@@ -77,6 +78,8 @@ function syncAudioToggles() {
     button.setAttribute('aria-pressed', String(enabled));
     button.querySelector('i').textContent = enabled ? 'ON' : 'OFF';
   }
+  ui.autoHintToggle.setAttribute('aria-pressed', String(state.autoHints));
+  ui.autoHintToggle.querySelector('i').textContent = state.autoHints ? 'ON' : 'OFF';
 }
 
 function levelRules(level) {
@@ -109,6 +112,7 @@ function startLevel(level = state.level) {
   state.selected = null;
   state.hintIds = [];
   state.hintedFoundation = -1;
+  state.hintSource = null;
   state.history = [];
   state.foundations = rules.groups.map(() => ({ groupId: null, words: [] }));
 
@@ -168,6 +172,7 @@ function restoreSnapshot(snapshot) {
   state.selected = null;
   state.hintIds = [];
   state.hintedFoundation = -1;
+  state.hintSource = null;
 }
 
 function toast(message, duration = 1650) {
@@ -181,6 +186,11 @@ function setModal(modal) {
   for (const card of [ui.win, ui.fail, ui.settingsModal, ui.helpModal]) card.hidden = card !== modal;
   ui.modalLayer.hidden = !modal;
   ui.modalLayer.setAttribute('aria-hidden', String(!modal));
+  if (modal) {
+    clearTimeout(state.idleHintTimer);
+  } else {
+    scheduleIdleHint();
+  }
 }
 
 function closeModal() { setModal(null); }
@@ -234,6 +244,7 @@ function finishMove({ sound = 'place', check = true, animateIds = [], foundation
   state.selected = null;
   state.hintIds = [];
   state.hintedFoundation = -1;
+  state.hintSource = null;
   document.querySelectorAll('.arriving,.revealed,.foundation-slot.changed').forEach((element) => element.classList.remove('arriving', 'revealed', 'changed'));
   clearTimeout(state.animationTimer);
   state.animateCardIds = new Set(animateIds);
@@ -273,6 +284,7 @@ function drawStock() {
   state.selected = null;
   state.hintIds = [];
   state.hintedFoundation = -1;
+  state.hintSource = null;
   if (!state.stock.length && !state.waste.length) return toast('No cards left to draw');
   saveSnapshot();
   if (state.stock.length) {
@@ -338,6 +350,7 @@ function selectCard(card, source) {
   }
   state.hintIds = [];
   state.hintedFoundation = -1;
+  state.hintSource = null;
   audio.unlock();
   audio.play('select');
   renderAll();
@@ -369,6 +382,7 @@ function handleWasteClick() {
   else state.selected = { loc: 'waste', cardId: card.id };
   state.hintIds = [];
   state.hintedFoundation = -1;
+  state.hintSource = null;
   audio.unlock();
   audio.play('select');
   renderAll();
@@ -383,6 +397,47 @@ function allFaceUpCards() {
     if (index >= 0 && column[index].faceUp) cards.push({ card: column[index], source: { loc: 'tableau', col, index } });
   }
   return cards;
+}
+
+function clearAutoHint() {
+  if (state.hintSource !== 'auto') return false;
+  state.hintIds = [];
+  state.hintedFoundation = -1;
+  state.hintSource = null;
+  return true;
+}
+
+function scheduleIdleHint() {
+  clearTimeout(state.idleHintTimer);
+  if (!state.autoHints || state.ended || !ui.modalLayer.hidden) return;
+  state.idleHintTimer = setTimeout(() => {
+    if (!state.autoHints || state.ended || !ui.modalLayer.hidden || state.selected) return;
+    const options = allFaceUpCards();
+    let choice = options.find(({ card }) => card.isGroup && state.foundations.some((foundation) => !foundation.groupId));
+    let foundationIndex = choice ? state.foundations.findIndex((foundation) => !foundation.groupId) : -1;
+    if (!choice) {
+      for (const candidate of options) {
+        const index = state.foundations.findIndex((foundation) => foundation.groupId === candidate.card.groupId && foundation.words.length < 4);
+        if (!candidate.card.isGroup && index >= 0) { choice = candidate; foundationIndex = index; break; }
+      }
+    }
+    if (!choice || foundationIndex < 0) return;
+    state.hintIds = [choice.card.id];
+    state.hintedFoundation = foundationIndex;
+    state.hintSource = 'auto';
+    renderAll();
+    clearTimeout(state.hintTimer);
+    state.hintTimer = setTimeout(() => {
+      if (clearAutoHint()) renderAll();
+      scheduleIdleHint();
+    }, 2600);
+  }, 4600);
+}
+
+function registerActivity() {
+  clearTimeout(state.idleHintTimer);
+  if (clearAutoHint()) document.querySelectorAll('.hinted').forEach((element) => element.classList.remove('hinted'));
+  scheduleIdleHint();
 }
 
 function useHint() {
@@ -405,10 +460,11 @@ function useHint() {
   state.selected = choice.source;
   state.hintIds = [choice.card.id];
   state.hintedFoundation = foundationIndex;
+  state.hintSource = 'manual';
   renderAll();
   toast(choice.card.isGroup ? `Open the ${choice.card.groupId} group` : `${choice.card.text} fits ${choice.card.groupId}`);
   clearTimeout(state.hintTimer);
-  state.hintTimer = setTimeout(() => { state.hintIds = []; state.hintedFoundation = -1; renderAll(); }, 2300);
+  state.hintTimer = setTimeout(() => { state.hintIds = []; state.hintedFoundation = -1; state.hintSource = null; renderAll(); }, 2300);
 }
 
 function useJoker() {
@@ -581,10 +637,22 @@ ui.musicToggle.addEventListener('click', () => {
   state.music = !state.music; audio.setMusicEnabled(state.music); syncAudioToggles(); savePreferences();
   if (state.music) { audio.unlock(); audio.startMusic(); }
 });
+ui.autoHintToggle.addEventListener('click', () => {
+  state.autoHints = !state.autoHints;
+  if (!state.autoHints) {
+    clearTimeout(state.idleHintTimer);
+    if (clearAutoHint()) renderAll();
+  } else {
+    scheduleIdleHint();
+  }
+  syncAudioToggles();
+  savePreferences();
+});
 document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', closeModal));
 ui.modalLayer.addEventListener('click', (event) => { if (event.target === ui.modalLayer) closeModal(); });
 window.addEventListener('resize', renderAll, { passive: true });
 document.addEventListener('visibilitychange', () => { if (document.hidden) audio.suspend(); });
+document.querySelector('.app-shell').addEventListener('pointerdown', registerActivity, { passive: true });
 
 loadPreferences();
 startLevel(state.level);

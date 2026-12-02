@@ -9,13 +9,13 @@ Serve this directory as a static site, then open it in mobile Chrome. For local 
 ## Included
 
 - Four-column card tableau with face-down cards, a draw pile and waste, three- and four-group levels, and group foundations that accept matching word cards.
-- Move counter, draw-pile recycle, column moves for same-category word runs, undo, hint, and two jokers per level.
+- Move counter, draw-pile recycle, column moves for same-category word runs, undo, manual hint, idle hints, and two jokers per level.
 - Win and out-of-moves flows, one in-round +10 move offer, level progression, saved preferences, and original Web Audio music/effects.
 
 ## Research
 
-Read [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for first-party sources, store-screen references, attempted YouTube searches, audio limits, and inferred mechanics.
+Read [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for first-party sources, a six-image screenshot gap ledger, attempted YouTube searches, audio limits, and inferred mechanics. Idle card/target highlights follow a Google Play review that reports this behavior; switch them off in Settings if desired.
 
 ## Fidelity limits
 
-The studio and app-store descriptions support the word-group sorting loop, draw/deal decisions, and limited moves. The exact available gameplay video could not be verified on YouTube; search returned similarly named but unrelated games. The store screenshots and first-party description anchor the interface and rules. Exact card count, group size, level layout, move budgets, Joker behavior, and sound remain recreation choices because the source listing does not disclose them.
+The studio and app-store descriptions support the word-group sorting loop, draw/deal decisions, and limited moves. The exact available gameplay video could not be verified on YouTube; search returned similarly named but unrelated games. Exact source screenshot pixels were not available to the connected browser during the review. This build is therefore **not** verified at 80–90% pixel-level fidelity. Exact card count, group size, level layout, move budgets, booster behavior, art, animation timing, and sound remain open because the sources do not disclose them.

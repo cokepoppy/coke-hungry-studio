@@ -22,7 +22,7 @@ button { font:inherit; color:inherit; border:0; cursor:pointer; touch-action:man
 .waste-slot .card { width:100%; height:100%; min-height:0; margin:0; }
 .foundation-grid { display:grid; grid-template-columns:repeat(var(--foundation-count,3),minmax(0,1fr)); gap:4px; flex:1 1 auto; min-width:0; }
 .foundation-slot { min-width:0; height:75px; padding:3px; display:flex; flex-direction:column; justify-content:center; align-items:center; border:1.5px dashed #ffffff56; border-radius:10px; color:#d8ebe1; background:#082d2b4a; text-align:center; transition:background .15s,border-color .15s,transform .15s; }
-.foundation-slot.can-drop { border:2px solid #ffe58a; background:#54784caa; box-shadow:0 0 12px #f8d87955; animation:target-pulse .75s ease-in-out infinite alternate; }
+.foundation-slot.can-drop { border:2px solid #a8efa8; background:#2f8a57cc; box-shadow:0 0 12px #87e9a577; animation:target-pulse .75s ease-in-out infinite alternate; }
 .foundation-slot.hinted { border:2px solid #8de7ac; background:#24734f; box-shadow:0 0 15px #71e19a99; }
 .foundation-empty-label { font-size:8px; font-weight:950; letter-spacing:.7px; opacity:.72; }
 .group-card-face { width:100%; justify-content:center; border:1.5px solid #f8d77c!important; color:#4b3510!important; background:linear-gradient(#fff1a8,#e9a82e)!important; box-shadow:0 3px 0 #8f641b,0 4px 8px #071f1d66!important; }
@@ -91,7 +91,7 @@ button { font:inherit; color:inherit; border:0; cursor:pointer; touch-action:man
 .how-example span { padding:7px 2px; border-radius:7px; color:#394b3e; background:#f7f2e3; font-size:8px; font-weight:950; }
 .how-example .example-group { color:#5c410f; background:linear-gradient(#ffef9c,#e4aa34); }
 @keyframes low-pulse { to { transform:scale(1.06); } }
-@keyframes target-pulse { to { box-shadow:0 0 17px #f8d87999; } }
+@keyframes target-pulse { to { box-shadow:0 0 17px #87e9a599; } }
 @keyframes hint-pulse { 50% { transform:translateY(-3px) scale(1.04); } }
 @keyframes card-arrive { from { opacity:.45; transform:translateY(-12px) scale(.93); } to { opacity:1; transform:translateY(0) scale(1); } }
 @keyframes card-reveal { 0% { opacity:.55; transform:perspective(180px) rotateY(72deg) scale(.94); } 65% { transform:perspective(180px) rotateY(-5deg) scale(1.02); } 100% { opacity:1; transform:perspective(180px) rotateY(0) scale(1); } }
