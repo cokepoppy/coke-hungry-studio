@@ -84,6 +84,7 @@ button:focus-visible { outline: 3px solid #fffbac; outline-offset: 2px; }
 
 /* Puzzle screen */
 .game-screen { padding: max(8.1vh, env(safe-area-inset-top)) 0 max(4px, env(safe-area-inset-bottom)); }
+.game-screen[data-puzzle-shape="observed-level5"] { --cell: min(8.2vw, 3.75vh, 34px); }
 .game-header { display:grid;height:4.5vh;min-height:32px;flex:0 0 max(4.5vh,32px);grid-template-columns:56px 1fr 78px;align-items:center;padding:0 9px;border-bottom:2px solid rgba(123,75,36,.42);border-radius:0 0 9px 9px;background:linear-gradient(#e5bd83,#d6a36d);box-shadow:0 2px 0 rgba(119,73,35,.26),inset 0 1px rgba(255,255,255,.45); }
 .back-button { display: grid; width: 31px; height: 31px; place-items: center; border: 0; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #fff0ce, #c38c53); box-shadow: 0 2px 0 rgba(104,61,28,.32), inset 0 1px rgba(255,255,255,.6); color: #88542b; font-family: Georgia, serif; font-size: 28px; font-weight: 900; line-height: 1; cursor: pointer; }
 .game-level-title { color: #64391f; font-family: Georgia, "Times New Roman", serif; font-size: 16px; font-weight: 1000; text-align: center; text-shadow: 0 1px rgba(255,255,255,.5); }
@@ -111,6 +112,8 @@ button:focus-visible { outline: 3px solid #fffbac; outline-offset: 2px; }
 .number-tray::-webkit-scrollbar { display: none; }
 .number-tile { display:grid;min-width:clamp(39px,12.7vw,50px);height:clamp(39px,12.7vw,50px);flex:0 0 clamp(39px,12.7vw,50px);place-items:center;border:1px solid #49821d;border-radius:1px;background:linear-gradient(145deg,#b1ec58,#76c635);box-shadow:inset 1px 1px rgba(255,255,255,.6),inset -2px -2px rgba(74,128,31,.25),0 2px 0 rgba(97,62,31,.24);color:#276018;font-family:Georgia,"Times New Roman",serif;font-size:clamp(17px,5vw,21px);font-weight:1000;cursor:grab;touch-action:none; }
 .number-tray[data-shape="irregular"] .number-tile { min-width:clamp(37px,10.8vw,43px);height:clamp(37px,10.8vw,43px);flex-basis:clamp(37px,10.8vw,43px);font-size:clamp(16px,4.5vw,19px); }
+.number-tray[data-shape="observed-level5"] { flex-wrap:wrap; overflow-x:hidden; overflow-y:hidden; align-content:flex-start; }
+.number-tray[data-shape="observed-level5"] .number-tile { min-width:clamp(47px,12.8vw,51px);height:clamp(47px,12.8vw,51px);flex-basis:clamp(47px,12.8vw,51px);font-size:clamp(18px,5vw,21px); }
 .number-tile.is-selected { border-color: #f5df81; background: linear-gradient(#fff29b, #e5c34c); box-shadow: 0 0 0 2px #fff4bf, 0 3px 6px rgba(77,45,18,.24); transform: translateY(-2px); color: #704820; }
 .number-tile:active { cursor: grabbing; }
 .empty-tray-message { align-self: center; color: rgba(104,61,30,.62); font-family: Georgia, serif; font-size: 14px; font-style: italic; }

@@ -212,12 +212,70 @@ function createPuzzle(level, difficulty, mode) {
   if (level === 1 && difficulty === 'Easy' && mode === 'level') {
     return buildPuzzle(key, 'simple', { values: { a: 3, b: 6, c: 9, x: 2, d: 8, e: 8, f: 10, y: 5, z: 3, q: 1, r: 6 }, ops: ['+', '+', '+', '−', '+'] });
   }
+  if (level === 5 && difficulty === 'Easy' && mode === 'level') return buildObservedLevelFive(key);
   const random = seededRandom(textSeed(key));
   const allowed = operatorsFor(level, difficulty);
   const irregular = level >= 5 && mode === 'level';
   const advanced = irregular || difficulty === 'Expert';
   const answer = irregular ? solutionForIrregular(random, allowed) : advanced ? solutionForAdvanced(random, allowed) : solutionForSimple(random, allowed);
   return buildPuzzle(key, irregular ? 'irregular' : advanced ? 'advanced' : 'simple', answer);
+}
+
+function buildObservedLevelFive(key) {
+  const shape = 'observed-level5';
+  const rows = 11;
+  const cols = 9;
+  const hiddenNames = ['topCross', 'topResult', 'leftResult', 'row2Result', 'inner2', 'rightTop', 'rightMiddle', 'lowerMiddle', 'bottomRight'];
+  const hidden = new Set(hiddenNames);
+  const values = {
+    topLeft: 9, topCross: 6, topResult: 15,
+    leftMiddle: 12, leftResult: 21,
+    center16: 16, center22: 22,
+    upper13: 13, inner2: 2,
+    row2Result: 29, center20: 20, lower9: 9,
+    rightTop: 20, rightMiddle: 5, rightBottom: 25,
+    lowerLeft: 14, lowerMiddle: 13, lowerRight: 1,
+    bottom18: 18, bottomRight: 19,
+  };
+  const cells = {};
+  const equations = [];
+
+  function addLine(name, tokens, row, col, dx, dy) {
+    const lineCells = [];
+    tokens.forEach((token, index) => {
+      const r = row + dy * index;
+      const c = col + dx * index;
+      const cellKey = r + '-' + c;
+      const cell = token.kind === 'number'
+        ? { kind: 'number', variable: token.variable, value: values[token.variable], hidden: hidden.has(token.variable) }
+        : { kind: token.kind, value: token.value };
+      if (cells[cellKey]) {
+        const current = cells[cellKey];
+        if (current.kind !== cell.kind || current.value !== cell.value || current.variable !== cell.variable) {
+          throw new Error('Observed Level 5 layout collision at ' + cellKey + ' in ' + name);
+        }
+      } else cells[cellKey] = cell;
+      lineCells.push({ row: r, col: c, cellKey });
+    });
+    equations.push({ name, tokens: lineCells });
+  }
+
+  addLine('top', [variable('topLeft'), operator('+'), variable('topCross'), equals, variable('topResult')], 0, 0, 1, 0);
+  addLine('left-branch', [variable('topLeft'), operator('+'), variable('leftMiddle'), equals, variable('leftResult')], 0, 0, 0, 1);
+  addLine('cross-one', [variable('topCross'), operator('+'), variable('center16'), equals, variable('center22')], 0, 2, 0, 1);
+  addLine('cross-two', [variable('topResult'), operator('−'), variable('upper13'), equals, variable('inner2')], 0, 4, 0, 1);
+  addLine('middle', [variable('center16'), operator('+'), variable('upper13'), equals, variable('row2Result')], 2, 2, 1, 0);
+  addLine('cross-three', [variable('row2Result'), operator('−'), variable('center20'), equals, variable('lower9')], 2, 6, 0, 1);
+  addLine('left-join', [variable('center22'), operator('−'), variable('inner2'), equals, variable('center20')], 4, 2, 1, 0);
+  addLine('right-branch', [variable('rightTop'), operator('+'), variable('rightMiddle'), equals, variable('rightBottom')], 4, 8, 0, 1);
+  addLine('lower', [variable('lowerLeft'), operator('−'), variable('lower9'), equals, variable('rightMiddle')], 6, 4, 1, 0);
+  addLine('cross-four', [variable('lowerLeft'), operator('−'), variable('lowerMiddle'), equals, variable('lowerRight')], 6, 4, 0, 1);
+  addLine('bottom', [variable('lowerRight'), operator('+'), variable('bottom18'), equals, variable('bottomRight')], 10, 4, 1, 0);
+
+  return {
+    key, shape, rows, cols, cells, equations,
+    slots: hiddenNames.map((name) => ({ variable: name, value: values[name] })),
+  };
 }
 
 function variable(name) { return { kind: 'number', variable: name }; }
@@ -393,8 +451,10 @@ function allEquationsCorrect() {
 
 function renderBoard() {
   if (!state.puzzle) return;
+  ui.game.dataset.puzzleShape = state.puzzle.shape;
   ui.board.style.setProperty('--cols', state.puzzle.cols);
   ui.board.style.setProperty('--rows', state.puzzle.rows);
+  ui.board.dataset.shape = state.puzzle.shape;
   ui.board.replaceChildren();
   const statesByCell = new Map();
   for (const equation of state.puzzle.equations) {

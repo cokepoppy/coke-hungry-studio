@@ -1,6 +1,6 @@
 # MathCross Master!
 
-Mobile-first cross-math recreation for portrait Chrome. The home screen, first Easy board, and first level reward composition are calibrated to sampled 294×640 footage and checked at a 390×844 mobile viewport.
+Mobile-first cross-math recreation for portrait Chrome. The home screen, first Easy board, first level reward composition, and the source-observed Easy Level 5 board are compared against sampled 294×640 footage and checked at a 390×844 mobile viewport.
 
 ## Run
 
@@ -14,4 +14,4 @@ From the repository root, run `python3 -m http.server 4234`, then open `http://l
 - Daily and Endless modes, undo, candidate notes, coin hints, a count-up clock, pause/retry, tutorial, flower progress, and separate music/effects settings are included.
 - Visuals use local CSS, HTML, SVG, and emoji. The original melody and sound effects are synthesized through Web Audio; source audio was not reused.
 
-See [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for source links, frame sampling, observed interactions, audio measurements, and fidelity gaps. The mobile reviews, screenshots, and touch replay scripts are in [pass-02](research/mobile-review-2026-12-02/pass-02/REVIEW.md) and [pass-03](research/mobile-review-2026-12-02/pass-03/REVIEW.md). The home and win garden share a generated transparent rose-pot illustration guided by the source reward frame. MathCross remains below the 80–90% target: original game art, some home/quest assets, complete level data, and clean source music/effects are unavailable; later boards and audio are approximations.
+See [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for source links, frame sampling, observed interactions, audio measurements, and fidelity gaps. The mobile reviews, screenshots, and touch replay scripts are in [pass-02](research/mobile-review-2026-12-02/pass-02/REVIEW.md), [pass-03](research/mobile-review-2026-12-02/pass-03/REVIEW.md), and [pass-04](research/mobile-review-2026-12-03/pass-04/REVIEW.md). The home and win garden share a generated transparent rose-pot illustration guided by the source reward frame. MathCross remains below the 80–90% target: original game art, home/quest assets, other level data, and clean source music/effects are unavailable; the newly matched Level 5 seed covers Easy level mode only.

@@ -1,0 +1,167 @@
+{
+  "source": {
+    "url": "https://www.youtube.com/watch?v=ytm2llCmpsk",
+    "uploader": "IOSTouchplayHD",
+    "captureType": "third-party gameplay video",
+    "format": 134,
+    "dimensionsPx": [
+      294,
+      640
+    ],
+    "framesPerSecond": 29.97,
+    "timeBase": 11988,
+    "videoSha256": "58959f17cc5bd91d5fe2797f7b7889eda4654759f20c0a6e5294176a123f976d",
+    "selectedFramePtsSeconds": 88.521855,
+    "selectedFrameFile": "source-level5-88-5-294x640.png",
+    "selectedFrameSha256": "971a8e914198a424c143b78b67d8192fd226e49277b8805fa79c6a6df05c1d07"
+  },
+  "frameAudit": {
+    "decodedFrames": 91,
+    "fromPtsSeconds": 87.521855,
+    "toPtsSeconds": 90.527,
+    "stableInitialStateFromPtsSeconds": 88.521855,
+    "stableInitialStateThroughPtsSeconds": 89.489,
+    "observations": [
+      "The board and tray enter over successive frames.",
+      "The 88.521855-second frame shows all fixed values and all nine tray values before play.",
+      "The blank at r10c8 is selected at about 89.522 seconds; 19 is placed in the following frames."
+    ]
+  },
+  "sourceTopology": {
+    "rows": 11,
+    "cols": 9,
+    "visibleFixedNumbers": [
+      9,
+      12,
+      16,
+      13,
+      22,
+      20,
+      14,
+      9,
+      25,
+      1,
+      18
+    ],
+    "visibleTileValues": [
+      2,
+      5,
+      6,
+      13,
+      15,
+      19,
+      20,
+      21,
+      29
+    ],
+    "blanks": [
+      { "row": 0, "col": 2, "value": 6 },
+      { "row": 0, "col": 4, "value": 15 },
+      { "row": 2, "col": 6, "value": 29 },
+      { "row": 4, "col": 0, "value": 21 },
+      { "row": 4, "col": 4, "value": 2 },
+      { "row": 4, "col": 8, "value": 20 },
+      { "row": 6, "col": 8, "value": 5 },
+      { "row": 8, "col": 4, "value": 13 },
+      { "row": 10, "col": 8, "value": 19 }
+    ],
+    "equations": [
+      "9 + 6 = 15",
+      "9 + 12 = 21",
+      "6 + 16 = 22",
+      "15 - 13 = 2",
+      "16 + 13 = 29",
+      "29 - 20 = 9",
+      "22 - 2 = 20",
+      "20 + 5 = 25",
+      "14 - 9 = 5",
+      "14 - 13 = 1",
+      "1 + 18 = 19"
+    ]
+  },
+  "fidelity": {
+    "exactSeedScope": "level:Easy:5 only",
+    "globalVerdict": "Not passed",
+    "reason": "Other levels and variants remain unverified; source artwork and clean game audio are unavailable."
+  },
+  "audioLimitations": {
+    "sourceAudioDownloadedThisPass": false,
+    "sourceTrackType": "Uploader-mixed AAC; no clean game music/effect stems",
+    "localAudio": "Original Web Audio approximation; no source-cue match claimed"
+  },
+  "comparison": {
+    "sha256SumsFile": "SHA256SUMS",
+    "file": "comparison-source-local.png",
+    "sha256": "d4279567150c5ffa94affab47bfe995b0fb91dcc16bc0f946db172093fb37edf",
+    "trayWrap": "6+3 visible tiles; no horizontal clipping",
+    "testProgressionCoins": 125,
+    "testProgressionReason": "Matches the source screenshot counter; test-only saved state"
+  },
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "deviceScaleFactor": 2,
+  "input": "CDP Input.dispatchTouchEvent",
+  "serviceWorkerBypass": false,
+  "serviceWorker": {
+    "controller": "http://127.0.0.1:4248/mathcross-master/sw.js",
+    "caches": [
+      "mathcross-master-v9"
+    ]
+  },
+  "level5": {
+    "creationWallMs": 102,
+    "boardRows": 11,
+    "boardCols": 9,
+    "visibleTileValues": [
+      2,
+      5,
+      6,
+      13,
+      15,
+      19,
+      20,
+      21,
+      29
+    ],
+    "solution": {
+      "topCross": 6,
+      "topResult": 15,
+      "row2Result": 29,
+      "leftResult": 21,
+      "inner2": 2,
+      "rightTop": 20,
+      "rightMiddle": 5,
+      "lowerMiddle": 13,
+      "bottomRight": 19
+    },
+    "uniqueValueSolutionsCappedAtTwo": 1,
+    "equationCount": 11,
+    "completed": true
+  },
+  "win": {
+    "title": "Congratulations!",
+    "continue": "LEVEL 6",
+    "coins": "150",
+    "flowers": "60 / 60"
+  },
+  "runtimeExceptions": [],
+  "screenshots": [
+    {
+      "file": "home-390x844-dpr2.png",
+      "sha256": "cc1cdd10e2ac5985f89249769acb20daff86f152da6865bf78547b3281997c19",
+      "bytes": 678189
+    },
+    {
+      "file": "level-5-observed-390x844-dpr2.png",
+      "sha256": "39eeed47b3ec328ec62210136192fa1f23b433d57128891f51f130a96bb0e91d",
+      "bytes": 647106
+    },
+    {
+      "file": "level-5-observed-win-390x844-dpr2.png",
+      "sha256": "7e3fc689d7cec7d720a98f9f14293ef7662628f8b1deea0587788bb1c972d8b7",
+      "bytes": 672022
+    }
+  ]
+}
