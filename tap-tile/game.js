@@ -34,6 +34,10 @@ const FAMILIES = [
   ]
 ];
 
+FAMILIES[0].forEach((item) => {
+  item.artIcon = item.id === 'A' ? 'letter-a' : item.id === 'B' ? 'letter-b' : item.id;
+});
+
 const ui = {
   level: document.getElementById('levelValue'), restart: document.getElementById('restartButton'), help: document.getElementById('helpButton'),
   tray: document.getElementById('tray'), warning: document.getElementById('trayWarning'), stage: document.getElementById('boardStage'),
@@ -83,6 +87,24 @@ function geometry(level) {
 }
 
 function keyed(row, col) { return `${row}:${col}`; }
+
+function tileArtwork(item, className) {
+  if (item.artIcon) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', `${className} tile-art`);
+    svg.setAttribute('viewBox', '0 0 64 64');
+    svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', `./assets/tile-icons.svg#${item.artIcon}`);
+    svg.append(use);
+    return svg;
+  }
+  const fallback = document.createElement('span');
+  fallback.className = `${className} emoji`;
+  fallback.setAttribute('aria-hidden', 'true');
+  fallback.textContent = item.emoji;
+  return fallback;
+}
 
 function assignTypes(positions, family, offset) {
   const groupCount = positions.length / 3;
@@ -182,11 +204,7 @@ function renderBoard() {
     button.style.top = `${tile.row * step - tile.layer * 5}px`;
     button.style.zIndex = String(tile.layer * 1000 + tile.row * 20 + tile.col);
     button.style.setProperty('--tile-size', `${size}px`);
-    const emoji = document.createElement('span');
-    emoji.className = 'emoji';
-    emoji.setAttribute('aria-hidden', 'true');
-    emoji.textContent = item.emoji;
-    button.append(emoji);
+    button.append(tileArtwork(item, 'emoji'));
     ui.board.append(button);
   }
 }
@@ -207,7 +225,8 @@ function renderTray(clearing = []) {
       slot.dataset.tileId = String(tile.tileId);
       const face = document.createElement('span');
       face.className = 'tray-emoji';
-      face.textContent = item.emoji;
+      if (item.artIcon) face.append(tileArtwork(item, 'emoji'));
+      else face.textContent = item.emoji;
       slot.append(face);
     }
     ui.tray.append(slot);
@@ -256,10 +275,7 @@ function animateFlight(fromRect, typeId, slotIndex) {
   clone.style.height = `${fromRect.height}px`;
   clone.style.zIndex = '9999';
   clone.style.pointerEvents = 'none';
-  const face = document.createElement('span');
-  face.className = 'emoji';
-  face.textContent = item.emoji;
-  clone.append(face);
+  clone.append(tileArtwork(item, 'emoji'));
   document.body.append(clone);
   const dx = destination.left + destination.width / 2 - (fromRect.left + fromRect.width / 2);
   const dy = destination.top + destination.height / 2 - (fromRect.top + fromRect.height / 2);

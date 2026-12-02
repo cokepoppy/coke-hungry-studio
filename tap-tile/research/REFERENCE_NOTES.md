@@ -65,3 +65,30 @@ The local implementation was rendered in headless Chrome at 406×720 CSS pixels 
 | A koala result panel appears at the Level 3 clear, with a gold INSIGHTFUL ribbon, player percentile, chest meter, and green next button. | The existing result panel contains these visible elements, but its vector/emoji rendering and exact spacing have not been frame-compared. |
 
 This pass improves observed tile timing and match placement; it does not establish 80–90% fidelity. Exact icon drawings, board maps, booster effects, loss/retry flow, and source game audio remain open comparison points. The available recording's extracted audio is all-zero PCM, so synthesized audio remains an unverified substitute.
+
+## Artwork and mobile touch recheck — 2026-12-02
+
+The official [Google Play listing](https://play.google.com/store/apps/details?id=com.nebula.tiles) and [Apple App Store listing](https://apps.apple.com/us/app/tap-tile/id6762776406) were rechecked for the rules used here: collect tiles, make triples, manage the tray, and clear the board. The only available gameplay capture remains the third-party 75-second [Must Have Games video](https://www.youtube.com/watch?v=oS9VwToQfDk). Its embedded portrait footage begins partway through Level 3; the source-video digest and sampled frame digests above are the frame audit ledger. The source PNG sequence is not checked into this branch, so a pixel-difference score is still unavailable.
+
+### Change made
+
+For the first tile family (Levels 1–3), all 16 item faces now use hand-drawn local SVG symbols, rendered identically on the board, in the collection tray, and during tile flight. This removes OS-specific emoji glyph variation from the part of the game visible in the audited Level 3 footage. The symbols are newly drawn approximations; they were not extracted from or traced over the source game. Later tile families still use system emoji. The service-worker shell cache was bumped to v3 and now precaches the SVG sprite.
+
+### Captures and interaction check
+
+- **Before:** [comparison-local-level3-tray-406x720-2026-12-02.png](comparison-local-level3-tray-406x720-2026-12-02.png) is the full 406×720 CSS-pixel local Chrome view before this artwork change. It shows two collected tiles and the old platform emoji faces.
+- **After:** [comparison-local-level3-vectored-triple-cleared-board-crop-2026-12-02.jpg](comparison-local-level3-vectored-triple-cleared-board-crop-2026-12-02.jpg) is a 305×304-pixel crop from the local Chrome mobile viewport after a match cleared. SHA-256: `996e415bde3bc80f61becef9342733d20d31221928eac7f6cbf6618b313f0e7e`.
+
+![Local Level 3 board after the vector-art update and triple clear](comparison-local-level3-vectored-triple-cleared-board-crop-2026-12-02.jpg)
+
+The browser viewport was set to 406×720 CSS pixels at device scale factor 3 with Chrome touch emulation enabled. At Level 3, three uncovered “Red pepper” tiles were touched at viewport centers `(114.5, 237.4)`, `(350.5, 237.4)`, and `(55.5, 532.4)`. After the 260 ms tile flight and 520 ms match-clear animations had completed, the seven-slot tray was empty and the board contained 45 remaining tile buttons, down from 48. No browser console errors were reported. This verifies the mobile touch path in Chrome emulation, not on a physical handset.
+
+| Comparison point | Evidence and result |
+|---|---|
+| Level 3 tile faces across devices | The old full-screen capture shows emoji; the new crop shows one consistent local SVG style for all first-family icons. This closes the OS-rendering inconsistency, but not source-art matching. |
+| Tap, tray, and triple clear on mobile Chrome | Three touch-emulated taps on exposed matching tiles returned the tray to empty and removed the triple after its animations. |
+| Frame and layout match | The old full-screen local screenshot and new board crop can be reviewed side by side with the video frame observations above. They are not the same crop, source PNG frames are absent from the branch, and no pixel-difference score was measured. |
+| Other game states and themes | Levels 4 onward still use platform emoji; exact level maps, booster outcomes, the loss/retry screen, and the progression economy are not established by the short recording. |
+| Music and effects | The video audio remains all-zero PCM after decoding. Original synthesized cues stay in place; source/game audio fidelity remains unverified. |
+
+This pass is **not 80–90% fidelity**. It improves the Level 1–3 tile art consistency and verifies a matching triple by mobile touch emulation, while the board geometry, scene, UI assets, later icon families, full-level progression, result/failure screens, and audio still lack enough source comparison evidence for that claim.

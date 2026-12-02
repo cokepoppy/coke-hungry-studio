@@ -12,9 +12,9 @@ Read [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for first-party 
 
 ## Comparison status
 
-The 2026-12-02 comparison pass calibrated tile-flight pacing and triple-clear feedback against the recorded 0.5–2.3 second action window. A 406×720 mobile viewport touch run cleared an exposed triple correctly. See [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for the observation-to-implementation log.
+The 2026-12-02 comparison passes calibrated tile-flight pacing and triple-clear feedback against the recorded 0.5–2.3 second action window, then replaced Level 1–3 platform emoji with consistent local vector illustrations. A 406×720 Chrome mobile touch-emulation run cleared an exposed triple correctly. See [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) and its saved before/after captures for the observation-to-implementation log.
 
-This pass does not certify 80–90% fidelity. The official listing confirms the match rules, but visual timing comes from a third-party video. The recording starts mid-Level 3 and does not establish booster behavior or the loss state; its extracted audio is silent. Tile drawings, board layouts, scenery, UI text, music, and sound effects remain original web assets.
+This pass does not certify 80–90% fidelity. The official listing confirms the match rules, but visual timing comes from a third-party video. The recording starts mid-Level 3 and does not establish booster behavior or the loss state; its extracted audio is silent. The new first-family tile drawings are original approximations, and later tile families, board layouts, scenery, UI text, music, and sound effects still need source comparison.
 
 ## Fidelity limits
 
