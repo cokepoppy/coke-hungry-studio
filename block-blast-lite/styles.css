@@ -335,6 +335,11 @@ button {
   transition: opacity .2s ease;
 }
 
+.board-hint[hidden],
+.bottom-note[hidden] {
+  display: none;
+}
+
 .board-hint.is-hidden {
   opacity: 0;
 }

@@ -37,3 +37,36 @@ The fresh Chrome service-worker registration activated `block-blast-lite-shell-v
 ## Remaining gaps
 
 The source clip is not Lite-specific, and the official Google Play screenshot images could not be inspected in this review. Line-clear/game-over flow, Lite spawn distribution, real Android touch behavior, and clean original audio still need separate evidence. This review does not support an 80–90% whole-game fidelity claim.
+
+## Second fidelity and touch pass — 2026-12-02
+
+### Source checks
+
+- Rechecked the [official Block Blast Lite Google Play listing](https://play.google.com/store/apps/details?gl=us&hl=en&id=com.blockblast.lite). It describes an 8×8 board, drag-and-drop placement, row and column clears, combos, high scores, offline play, and no time limit. The page lists 18 screenshots, but this review could not inspect their image contents in the browser.
+- The [official Block Blast YouTube channel](https://www.youtube.com/@BlockBlastOfficial) still has no Lite-specific playthrough identified in this pass. The [60-second challenge clip](https://www.youtube.com/watch?v=v1fSYaYFghE) is shared Block Blast evidence only. At 0:03 it shows the empty 8×8 play surface; it is an edited challenge video, so it cannot establish every Lite-only screen detail.
+- The official developer replies on the Play listing confirm that Beta is in the top-right and opens custom photo selection. Keep that feature, while treating its exact layout and image treatment as unverified.
+
+### UI adjustment
+
+The recreation's first screen previously added a centered “Drag a block onto the board” overlay and a persistent “Complete a row or column to clear blocks” footer. Neither label is visible in the reviewed 0:03 shared gameplay frame, and the Lite listing does not describe either as a persistent HUD element. Both are now hidden in the default play screen; their instructions remain available under Settings → How to play. This is a conservative match to the observed gameplay surface, not proof that the installed Lite app never shows a first-run tutorial. The service-worker shell is now `block-blast-lite-shell-v7`.
+
+### Mobile Chrome input and rule check
+
+- Browser: Chrome 158 headless, mobile emulation, CSS viewport 390×844, DPR 2, touch enabled. This is browser touch emulation, not a physical Android phone.
+- Test-only deterministic input forced the random generator to the one-cell cyan piece so the row-clear sequence could be reproduced. The production generator was not changed.
+- A real CDP touch drag moved the tray piece from `(73.33, 735)` to the top-left board cell center `(41.875, 255.375)`. The score and best changed `0→1`, the selected tray slot was consumed, and the default hint stayed hidden.
+- Then two rows were prepared to seven cells each, and the last cell of each row was placed on consecutive moves. The first line clear ended at score 95; the second ended at 186 with `Combo 2` visible. All 16 sampled cell centers in those cleared rows matched the empty-cell canvas color RGB `(29, 34, 62)`. This verifies one placement, row removal, score animation, consecutive-clear combo state, and tray refill in the current build. It does not verify the complete round, final game-over sequence, or the official score formula.
+- The fresh session activated and was controlled by service-worker shell v7.
+
+### New local captures
+
+These screenshots show the recreation, not source media. SHA-256 values make the reviewed local states identifiable:
+
+- [v7 start, 390×844](./playwright-v7-start-390x844.png) — `d208c421d78be0a93500e9b13347e67562ed0e7550e242276c2146f136297641`
+- [after touch drag](./playwright-v7-after-drag-390x844.png) — `d683d017aea22fade6ced516f7d99807a9c86570866c0e48085ba5fe2a476cc4`
+- [after first row clear](./playwright-v7-after-first-clear-390x844.png) — `463e59c3a4c19ff9823f7c3346e337cf7c45adc5e604aae75b13852976562c2f`
+- [after consecutive second clear](./playwright-v7-after-combo-390x844.png) — `c5c8cfe0d421b1e0cd580db92cf4571572982b9ff0b9b20050944287fd0265d4`
+
+### Fidelity status
+
+**Not passed.** This pass reduces unsupported tutorial copy and verifies more of the touch/clear loop, but there is still no Lite-specific gameplay capture or same-state store screenshot comparison. The spawn distribution, exact scoring, full game-over flow, physical Android Chrome behavior, and clean source music/effects remain unverified. The Web Audio track and effects are still approximations; the available official video mixes music, gameplay audio, and edit sound design, so its soundtrack cannot be transcribed reliably.
