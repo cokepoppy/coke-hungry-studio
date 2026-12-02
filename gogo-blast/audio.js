@@ -49,6 +49,7 @@ export class GameAudio {
   setEffectsEnabled(enabled) {
     this.effectsEnabled = Boolean(enabled);
     if (this.effectsBus && this.context) this.effectsBus.gain.setTargetAtTime(this.effectsEnabled ? .64 : .0001, this.context.currentTime, .05);
+    if (!this.effectsEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
   }
 
   startMusic() {
@@ -121,6 +122,19 @@ export class GameAudio {
     gain.connect(this.effectsBus);
     glide.start(at);
     glide.stop(at + .24);
+    this.speakPraise();
+  }
+
+  speakPraise() {
+    if (!this.effectsEnabled || !window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') return;
+    try {
+      const cue = new window.SpeechSynthesisUtterance('Excellent');
+      cue.lang = 'en-US';
+      cue.rate = 1.18;
+      cue.pitch = 1;
+      cue.volume = .76;
+      window.speechSynthesis.speak(cue);
+    } catch (error) {}
   }
 
   playHint() {

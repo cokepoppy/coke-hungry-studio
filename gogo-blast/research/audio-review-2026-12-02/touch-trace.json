@@ -1,0 +1,240 @@
+{
+  "date": "2026-12-02",
+  "browser": "Chrome 158.0.8127.91, CDP mobile touch emulation",
+  "viewport": {
+    "cssPixels": "290×640",
+    "deviceScaleFactor": 1
+  },
+  "environment": {
+    "viewport": [
+      290,
+      640
+    ],
+    "speechSynthesis": true,
+    "utterance": "function",
+    "voices": [],
+    "homeHidden": false
+  },
+  "steps": [
+    {
+      "action": "fresh page",
+      "state": {
+        "homeHidden": false,
+        "gameHidden": true,
+        "modalOpen": false,
+        "settingsHidden": true,
+        "level": "1",
+        "progress": "0%",
+        "arrows": 0,
+        "sound": "true",
+        "spoken": []
+      }
+    },
+    {
+      "action": "touch Play",
+      "point": {
+        "x": 145,
+        "y": 564.5
+      },
+      "state": {
+        "homeHidden": true,
+        "gameHidden": false,
+        "modalOpen": false,
+        "settingsHidden": true,
+        "level": "1",
+        "progress": "0%",
+        "arrows": 3,
+        "sound": "true",
+        "spoken": []
+      }
+    },
+    {
+      "action": "touch clearable Level 1 arrow a, effects on",
+      "point": {
+        "x": 92.19999694824219,
+        "y": 336.5230712890625
+      },
+      "state": {
+        "homeHidden": true,
+        "gameHidden": false,
+        "modalOpen": false,
+        "settingsHidden": true,
+        "level": "1",
+        "progress": "33%",
+        "arrows": 2,
+        "sound": "true",
+        "spoken": [
+          {
+            "text": "Excellent",
+            "lang": "en-US",
+            "rate": 1.1799999475479126,
+            "volume": 0.7599999904632568
+          }
+        ]
+      }
+    },
+    {
+      "action": "touch Back to Home",
+      "point": {
+        "x": 27,
+        "y": 81
+      },
+      "state": {
+        "homeHidden": false,
+        "gameHidden": true,
+        "modalOpen": false,
+        "settingsHidden": true,
+        "level": "1",
+        "progress": "33%",
+        "arrows": 2,
+        "sound": "true",
+        "spoken": [
+          {
+            "text": "Excellent",
+            "lang": "en-US",
+            "rate": 1.1799999475479126,
+            "volume": 0.7599999904632568
+          }
+        ]
+      }
+    },
+    {
+      "action": "touch Home Settings",
+      "point": {
+        "x": 252,
+        "y": 27
+      },
+      "state": {
+        "homeHidden": false,
+        "gameHidden": true,
+        "modalOpen": true,
+        "settingsHidden": false,
+        "level": "1",
+        "progress": "33%",
+        "arrows": 2,
+        "sound": "true",
+        "spoken": [
+          {
+            "text": "Excellent",
+            "lang": "en-US",
+            "rate": 1.1799999475479126,
+            "volume": 0.7599999904632568
+          }
+        ]
+      }
+    },
+    {
+      "action": "touch Sound Effects off",
+      "point": {
+        "x": 221.5,
+        "y": 316.5
+      },
+      "state": {
+        "homeHidden": false,
+        "gameHidden": true,
+        "modalOpen": true,
+        "settingsHidden": false,
+        "level": "1",
+        "progress": "33%",
+        "arrows": 2,
+        "sound": "false",
+        "spoken": [
+          {
+            "text": "Excellent",
+            "lang": "en-US",
+            "rate": 1.1799999475479126,
+            "volume": 0.7599999904632568
+          }
+        ]
+      }
+    },
+    {
+      "action": "close Settings",
+      "point": {
+        "x": 52,
+        "y": 200.5
+      },
+      "state": {
+        "homeHidden": false,
+        "gameHidden": true,
+        "modalOpen": false,
+        "settingsHidden": true,
+        "level": "1",
+        "progress": "33%",
+        "arrows": 2,
+        "sound": "false",
+        "spoken": [
+          {
+            "text": "Excellent",
+            "lang": "en-US",
+            "rate": 1.1799999475479126,
+            "volume": 0.7599999904632568
+          }
+        ]
+      }
+    },
+    {
+      "action": "touch Play again with effects off",
+      "point": {
+        "x": 145,
+        "y": 564.5
+      },
+      "state": {
+        "homeHidden": true,
+        "gameHidden": false,
+        "modalOpen": false,
+        "settingsHidden": true,
+        "level": "1",
+        "progress": "0%",
+        "arrows": 3,
+        "sound": "false",
+        "spoken": [
+          {
+            "text": "Excellent",
+            "lang": "en-US",
+            "rate": 1.1799999475479126,
+            "volume": 0.7599999904632568
+          }
+        ]
+      }
+    },
+    {
+      "action": "touch clearable Level 1 arrow a, effects off",
+      "point": {
+        "x": 92.19999694824219,
+        "y": 336.5230712890625
+      },
+      "state": {
+        "homeHidden": true,
+        "gameHidden": false,
+        "modalOpen": false,
+        "settingsHidden": true,
+        "level": "1",
+        "progress": "33%",
+        "arrows": 2,
+        "sound": "false",
+        "spoken": [
+          {
+            "text": "Excellent",
+            "lang": "en-US",
+            "rate": 1.1799999475479126,
+            "volume": 0.7599999904632568
+          }
+        ]
+      }
+    }
+  ],
+  "assertions": {
+    "firstExit": "33%, two arrows remain",
+    "spokenCue": {
+      "text": "Excellent",
+      "lang": "en-US",
+      "rate": 1.1799999475479126,
+      "volume": 0.7599999904632568
+    },
+    "effectsOffExit": "33%, two arrows remain",
+    "spokenCueCountAfterOff": 1,
+    "expected": "one “Excellent” request with effects on; no new request with effects off",
+    "acousticComparison": "not captured or compared; intercepted API calls only"
+  }
+}

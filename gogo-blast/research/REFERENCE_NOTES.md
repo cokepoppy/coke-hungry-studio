@@ -35,7 +35,9 @@ Implementation branch: `codex/gogo-blast`
 ## Audio limits
 
 - Third-party audio M4A SHA-256: `7f23fd338c833c295bbfd63c5ee1a775b17a8f63375cb0e347a2999d53689324`; decoded PCM16 WAV SHA-256: `796aa881466c1731267b3a4f5a7af41696e65ed1456b2272620fae92f1511c5b`. A full-pass 100 ms RMS/spectrum audit found sharp peaks but cannot reliably map them to an arrow exit versus soundtrack/edit audio. The app uses an original low-volume synth loop plus tap, blocked, exit, hint, and victory cues. No captured recording is shipped.
+- A Google Play review by Sherri Zelinski dated 2026-09-02 says an audible “Excellent” plays after every cleared arrow and describes it as the app's only spoken cue. This is player-reported evidence rather than an official audio spec. The web build now requests the phrase from the platform's English speech synthesizer whenever an arrow exits and sound effects are enabled. The original voice recording, voice identity, duration, and mix are still unavailable; device TTS is only a functional approximation and may vary by Android voice pack.
+- The repeated speech is cancelled when sound effects are switched off. A focused mobile test record is in [the audio review folder](audio-review-2026-12-02/README.md).
 
 ## Fidelity decision
 
-The checked Level 1 sequence and visible Level 2 start state are close frame matches at the sampled mobile resolution. The complete game does not meet the requested 80–90% threshold: its home screen, most puzzle data, extended progression, collision edge cases, and audio remain unverified or approximated. Do not mark this title as fully replicated.
+The checked Level 1 sequence and visible Level 2 start state are close frame matches at the sampled mobile resolution. The complete game does not meet the requested 80–90% threshold: its home screen, most puzzle data, extended progression, collision edge cases, and original audio remain unverified or approximated. Do not mark this title as fully replicated.
