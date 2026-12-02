@@ -11,7 +11,7 @@ const DIRECTIONS = {
   left: { row: 0, col: -1, glyph: '←' }
 };
 const COLOR_SETS = [
-  ['#171a45', '#ed6177', '#f0a33b', '#f2c443'],
+  ['#438ccc', '#e36383', '#e99e43', '#4ab98a'],
   ['#6a8ce0', '#f47c6c', '#e6b33b', '#48b49e'],
   ['#418ccc', '#e36383', '#e99e43', '#62bc79']
 ];
@@ -194,7 +194,9 @@ function renderBoard() {
   ui.board.replaceChildren();
   ui.board.setAttribute('viewBox', '0 0 ' + (GRID * CELL + ORIGIN * 2) + ' ' + (GRID * CELL + ORIGIN * 2));
   ui.board.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-  const boardScale = state.level === 2 ? 0.78 : 1;
+  // The source recording keeps Levels 1–3 compact; Level 3 is about 57% of
+  // the viewBox's natural size, while Level 4 expands to the full board.
+  const boardScale = state.level === 2 ? 0.78 : state.level === 3 ? 0.57 : 1;
   const center = (GRID * CELL + ORIGIN * 2) / 2;
   const dots = svgElement('g', { fill: '#d8e3f1', opacity: '.85', 'aria-hidden': 'true' });
   const allCells = activeArrows().flatMap((entry) => entry.cells);
@@ -229,7 +231,7 @@ function renderBoard() {
       center + (ORIGIN + row * CELL - center) * boardScale
     ]);
     const d = points.map(([x, y], index) => (index ? 'L' : 'M') + x + ' ' + y).join(' ');
-    const sourceColor = state.level <= 2 ? '#171a45' : colorSet[entry.color];
+    const sourceColor = state.level <= 3 ? '#171a45' : colorSet[entry.color];
     const visiblePath = svgElement('path', { class: 'arrow-path', d, stroke: sourceColor });
     const hitPath = svgElement('path', { d, fill: 'none', stroke: 'transparent', 'stroke-width': 13, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: 'arrow-hit' });
     const head = drawArrowHead(points[points.length - 1], entry.dir, sourceColor);
@@ -306,7 +308,7 @@ function tapArrow(id) {
   const dy = vector.row * CELL * (GRID + 3) * exitScale;
   const group = ui.board.querySelector('[data-arrow-id="' + id + '"]');
   if (group) {
-    const leavingColor = COLOR_SETS[state.palette][entry.color];
+    const leavingColor = state.level <= 3 ? '#171a45' : COLOR_SETS[state.palette][entry.color];
     group.querySelector('.arrow-path')?.setAttribute('stroke', leavingColor);
     group.querySelector('.arrow-head')?.setAttribute('fill', leavingColor);
     group.setAttribute('transform', 'translate(' + dx + ' ' + dy + ')');

@@ -1,6 +1,6 @@
 # GOGO! Blast reference notes
 
-Research date: 2026-11-30; second frame audit: 2026-12-01
+Research date: 2026-11-30; frame audits: 2026-12-01 and 2026-12-02
 Implementation branch: `codex/gogo-blast`
 
 ## Publisher and first-party reference
@@ -17,6 +17,8 @@ Implementation branch: `codex/gogo-blast`
 - The first 90 seconds include quick tutorial levels, `Well done` interstitials, a level with a green `NORMAL` banner, and larger puzzle layouts. By about 31 seconds, colored polylines are visible; at 38 seconds, several arrow paths bend while each has one directional head. Later samples show changing layouts and growing percentage progress.
 - Frame-by-frame review at 0–7 seconds shows Level 1 starts with three straight arrows. At 1 second the right arrow is gone and progress is 33%; at 2 seconds the center arrow is gone, progress is 67%, and `Combo 2` is visible; at 3 seconds the board is cleared with 100% and `Combo 3`; at 4 seconds the full-screen `Well done!` interstitial appears. The local 290×640 build was manually played in that same order and matched the progress values, both combo callouts, the cleared-board dot pattern, and the Level 2 victory card.
 - The 6-second Level 2 board contains five arrows. At 7 seconds the upward arrow is leaving and progress reads 20%. The local board has five paths, and a manually cleared upward arrow produced the same 20% state. The visible line geometry is traced from these frames, but the complete original Level 2 solution order and later layouts remain unknown.
+- The 14-second Level 3 frame was re-opened at source resolution on 2026-12-02. Its paths are still monochrome navy and occupy about 120×111 px (x≈85–205, y≈278–389) in the 290×640 source frame. This contradicts the former local color threshold and natural-size board. The web renderer now keeps Levels 1–3 navy and scales its Level 3 board to 0.57; this is a source-derived geometry correction, not yet a post-change browser screenshot comparison.
+- The 28-second Level 4 opening is a much larger path puzzle; paths are colored by 31 seconds, and the 38-second frame shows 22% progress with Combo 5. The current local Level 4 still rotates a small early template and does not reproduce this observed layout.
 - The footage contains mixed music and game/edit sounds. A mixed audio track cannot reliably map a sound to an individual arrow exit or blocked tap.
 
 ## Rules and implementation decisions
