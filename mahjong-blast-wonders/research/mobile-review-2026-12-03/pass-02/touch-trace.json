@@ -1,0 +1,66 @@
+{
+  "reviewDate": "2026-12-03",
+  "localUrl": "http://127.0.0.1:4243/",
+  "browser": {
+    "product": "HeadlessChrome/158.0.0.0",
+    "cdpPort": 19251,
+    "viewportCssPixels": [390, 844],
+    "deviceScaleFactor": 2,
+    "mobileEmulation": true,
+    "touchInput": true,
+    "physicalHandset": false
+  },
+  "level1": {
+    "initial": {
+      "tiles": 14,
+      "score": 0,
+      "matches": 3,
+      "tutorial": "Tap two identical tiles to match and remove them.",
+      "highlightedTileIds": ["12", "13"]
+    },
+    "touchPairs": [
+      {"tileIds": ["12", "13"], "face": "Crown emblem", "score": 30, "matches": 2, "remainingTiles": 12},
+      {"tileIds": ["0", "1"], "face": "Red dragon", "score": 60, "matches": 3, "remainingTiles": 10},
+      {"tileIds": ["2", "5"], "face": "Blue and red crest", "score": 90, "matches": 3, "remainingTiles": 8},
+      {"tileIds": ["3", "4"], "face": "West wind", "score": 120, "matches": 3, "remainingTiles": 6},
+      {"tileIds": ["6", "9"], "face": "Blue and red crest", "score": 150, "matches": 2, "remainingTiles": 4},
+      {"tileIds": ["7", "8"], "face": "West wind", "score": 180, "matches": 0, "remainingTiles": 2},
+      {"tileIds": ["10", "11"], "face": "Crown emblem", "score": 393, "matches": 0, "remainingTiles": 0}
+    ],
+    "result": {
+      "title": "Unbelievable!",
+      "score": 393,
+      "primaryButton": "Level 2",
+      "allTilesRemoved": true
+    }
+  },
+  "level2": {
+    "initial": {
+      "tiles": 96,
+      "freeTiles": 24,
+      "score": 0,
+      "matches": 0,
+      "boardCssPixels": {"x": 63.484375, "y": 173.703125, "width": 263.015625, "height": 487.59375}
+    },
+    "firstPair": {
+      "face": "White Dragon",
+      "score": 30,
+      "matches": 2,
+      "remainingTiles": 94
+    }
+  },
+  "sourceComparison": {
+    "level1": "The tutorial order, pair values, second-pair score 60, and final 393-point clear align with sampled 2025 states. Source time 18s shows a brief Score 0 / Matches 2 state before the first scored removal; local opening is Score 0 / Matches 3.",
+    "level2": "Source shows Matches 2 at 39s, 3 by 40s, and Score 30 / Matches 3 at 40.5s. Local opens at Matches 0 and reaches 2 after the first pair. The short source sample does not establish counter semantics.",
+    "audio": "Only the mixed YouTube AAC track is available; game music and effects cannot be separated confidently. Local Web Audio remains synthesized and unverified against an isolated source track."
+  },
+  "screenshots": [
+    "home-390x844.png",
+    "level-1-tutorial-390x844.png",
+    "level-1-first-match-390x844.png",
+    "level-1-result-390x844.png",
+    "level-2-start-390x844.png",
+    "level-2-first-match-390x844.png"
+  ],
+  "status": "not-passed"
+}

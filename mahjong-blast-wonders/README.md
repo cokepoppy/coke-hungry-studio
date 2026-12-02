@@ -26,6 +26,12 @@ Level 1, Level 2, and the Daily Puzzle were played through Chrome touch events. 
 
 This is a partial fidelity pass, not an 80–90% certification. The new Level 2 silhouette is less symmetric but still more regular than the recorded board. Original tile art and isolated audio are unavailable, and later levels, home, and settings have not been calibrated frame by frame. The final 183 points of the Level 1 score are inferred from the reference score trace and remain unverified as a general scoring rule; Level 2 combo scoring is also not fully established from the short sample.
 
+## Second mobile review, 2026-12-03
+
+The main 2025 capture was re-downloaded with the same SHA-256 and reviewed around the full Level 1 tutorial and the Level 2 opening. Chrome mobile touch emulation cleared all seven Level 1 pairs, reached the 393-point result, opened the 96-tile Level 2 board, and cleared its first pair. The Level 1 score/tutorial sequence tracks the sampled capture; the Level 2 `Matches` counter does not (local `0→2`, source `2→3`, then `3` after the first score). This counter's meaning is still unknown, so its behavior remains an open fidelity gap.
+
+Six screenshots and the touch trace are in [the second-pass evidence folder](research/mobile-review-2026-12-03/pass-02/). The 2025 gameplay capture has visibly raised tiles and more dimensional face art than the local board; a separate 2026 Level 113–114 third-party video shows a green play surface and dense 3D tile layers. The later-level clip is not verified as the same app build or official footage. Original art and clean game-only music/effects are unavailable; the available YouTube AAC mixes music and effects. This review is **not passed** for 80–90% overall fidelity.
+
 ## Reference and limits
 
 The project keeps the directory title `Mahjong Blast — Wonders Solitaire`. The current Google Play listing is `Mahjong Blast` by Nebula Studio (package `com.nebula.mahjongtile`); the iOS-era title and sampled gameplay video use `Mahjong Wonders`. The Hungry Studio collection name remains the user's catalogue label; these publisher names are not represented as the same studio.
