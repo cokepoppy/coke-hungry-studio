@@ -1,5 +1,5 @@
 import { GameAudio } from './audio.js';
-import { SOURCE_LEVEL_FOUR } from './level-four.mjs?v=19';
+import { SOURCE_LEVEL_FOUR } from './level-four.mjs?v=20';
 
 const GRID = 12;
 const CELL = 24;
@@ -32,14 +32,17 @@ const TEMPLATES = [
     arrow('e', 2, 'left', [[6.5, 7.5], [6.5, 9.5], [8.5, 9.5], [8.5, 8]])
   ],
   [
-    arrow('a', 0, 'up', [[5, 1], [4, 1], [3, 1], [2, 1]]),
-    arrow('b', 1, 'left', [[5, 4], [5, 3], [5, 2]]),
-    arrow('c', 3, 'down', [[5, 8], [6, 8], [7, 8], [8, 8]]),
-    arrow('d', 2, 'right', [[8, 5], [8, 6], [8, 7]]),
-    arrow('e', 0, 'right', [[2, 7], [3, 7], [3, 6], [4, 6], [4, 7]]),
-    arrow('f', 2, 'down', [[1, 5], [1, 4], [2, 4], [2, 3], [3, 3]]),
-    arrow('g', 1, 'left', [[10, 6], [10, 5], [10, 4]]),
-    arrow('h', 3, 'right', [[1, 9], [1, 10]])
+    // Level 3 is transcribed from the static board at 16 s and the exits at
+    // 18–25 s. Its nine dark arrows share a compact 11×10 lattice.
+    arrow('a', 0, 'up', [[1, 7], [7, 7], [7, 0], [0, 0]]),
+    arrow('b', 1, 'up', [[6, 1], [0, 1]]),
+    arrow('c', 3, 'left', [[9, 7], [9, 8], [0, 8], [0, 2]]),
+    arrow('d', 2, 'right', [[2, 6], [3, 6], [3, 4], [6, 4], [6, 2], [1, 2], [1, 3]]),
+    arrow('e', 0, 'right', [[1, 4], [1, 6]]),
+    arrow('f', 2, 'down', [[9, 10], [6, 10], [6, 9], [5, 9], [5, 10], [4, 10], [4, 9], [2, 9], [1, 9], [0, 9], [1, 9], [1, 10], [3, 10]]),
+    arrow('g', 1, 'left', [[5, 5], [4, 5], [4, 6], [6, 6], [6, 5]]),
+    arrow('h', 3, 'left', [[8, 1], [8, 0], [9, 0], [9, 2], [9, 5], [9, 3]]),
+    arrow('i', 0, 'up', [[9, 6], [9, 7], [8, 7]])
   ]
 ];
 
@@ -202,8 +205,8 @@ function renderBoard() {
   ui.board.setAttribute('preserveAspectRatio', 'xMidYMid meet');
   // The source recording keeps Levels 1–3 compact; Level 3 is about 57% of
   // the viewBox's natural size, while Level 4 expands to the full board.
-  const boardScale = state.level === 2 ? 0.78 : state.level === 3 ? 0.57 : state.level >= 4 ? 0.96 : 1;
-  const boardOffset = state.level >= 4 ? { x: 12, y: 10 } : { x: 0, y: 0 };
+  const boardScale = state.level === 2 ? 0.78 : state.level === 3 ? 0.592 : state.level >= 4 ? 0.96 : 1;
+  const boardOffset = state.level === 3 ? { x: 14, y: 20 } : state.level >= 4 ? { x: 12, y: 10 } : { x: 0, y: 0 };
   const center = boardSize / 2;
   const dots = svgElement('g', { fill: '#d8e3f1', opacity: '.85', 'aria-hidden': 'true' });
   const allCells = activeArrows().flatMap((entry) => entry.cells);

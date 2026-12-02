@@ -1,0 +1,117 @@
+{
+  "browser": "Chrome/158.0.8127.91",
+  "viewport": {
+    "width": 290,
+    "height": 640,
+    "deviceScaleFactor": 1,
+    "mobileTouch": true
+  },
+  "initialArrows": 9,
+  "steps": [
+    {
+      "arrow": "a",
+      "progress": "11%",
+      "remaining": 8,
+      "combo": "",
+      "resultOpen": false,
+      "tapXY": [
+        84,
+        330
+      ]
+    },
+    {
+      "arrow": "b",
+      "progress": "22%",
+      "remaining": 7,
+      "combo": "Combo 2",
+      "resultOpen": false,
+      "tapXY": [
+        96,
+        330
+      ]
+    },
+    {
+      "arrow": "c",
+      "progress": "33%",
+      "remaining": 6,
+      "combo": "Combo 3",
+      "resultOpen": false,
+      "tapXY": [
+        140,
+        279
+      ]
+    },
+    {
+      "arrow": "f",
+      "progress": "44%",
+      "remaining": 5,
+      "combo": "Combo 4",
+      "resultOpen": false,
+      "tapXY": [
+        205,
+        370
+      ]
+    },
+    {
+      "arrow": "h",
+      "progress": "56%",
+      "remaining": 4,
+      "combo": "Combo 5",
+      "resultOpen": false,
+      "tapXY": [
+        137,
+        388
+      ]
+    },
+    {
+      "arrow": "i",
+      "progress": "67%",
+      "remaining": 3,
+      "combo": "Combo 6",
+      "resultOpen": false,
+      "tapXY": [
+        169,
+        382
+      ]
+    },
+    {
+      "arrow": "e",
+      "progress": "78%",
+      "remaining": 2,
+      "combo": "Combo 7",
+      "resultOpen": false,
+      "tapXY": [
+        145,
+        291
+      ]
+    },
+    {
+      "arrow": "d",
+      "progress": "89%",
+      "remaining": 1,
+      "combo": "Combo 8",
+      "resultOpen": false,
+      "tapXY": [
+        108,
+        322
+      ]
+    },
+    {
+      "arrow": "g",
+      "progress": "100%",
+      "remaining": 0,
+      "combo": "Combo 9",
+      "resultOpen": false,
+      "tapXY": [
+        155,
+        350
+      ]
+    }
+  ],
+  "inputMethod": "CDP Input.dispatchTouchEvent touchStart/touchEnd at the rendered arrow paths; touch emulation is enabled.",
+  "victoryAfterClear": {
+    "visible": true,
+    "nextLevel": "Level 4",
+    "sampledSourceInterstitialSecond": 27
+  }
+}

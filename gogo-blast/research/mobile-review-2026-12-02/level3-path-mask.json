@@ -1,0 +1,18 @@
+{
+  "source_size": [
+    290,
+    640
+  ],
+  "crop": [
+    72,
+    265,
+    220,
+    400
+  ],
+  "threshold": "sRGB luma < 105",
+  "source_pixels": 3250,
+  "local_pixels": 2887,
+  "exact_iou": 0.5149,
+  "one_px_tolerant_f1": 0.8923,
+  "two_px_tolerant_f1": 0.9215
+}

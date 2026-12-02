@@ -48,5 +48,5 @@ export const SOURCE_LEVEL_FOUR = [
   route('l4-g1', 3, 'right', [[0, 0], [4, 0], [4, 1]])
 ];
 
-// A 60 fps audit of source frames 31–38 confirms these five exits in order.
+// A 30 fps audit of source frames 31–38 confirms these five exits in order.
 export const SOURCE_LEVEL_FOUR_OPENING_EXITS = ['l4-r7', 'l4-o7', 'l4-b7', 'l4-r3', 'l4-o4'];
