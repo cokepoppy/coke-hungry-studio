@@ -15,6 +15,7 @@ const ITEM_TYPES = [
   { id: 'cupcake', label: 'Cupcake', emoji: '🧁' }, { id: 'cookie', label: 'Cookie', emoji: '🍪' }
 ];
 const TYPE_BY_ID = Object.fromEntries(ITEM_TYPES.map((type) => [type.id, type]));
+const ART_ITEMS = new Set(['strawberry', 'avocado', 'robot', 'bear', 'donut', 'pineapple', 'apple']);
 
 const ui = {
   home: document.getElementById('homeScreen'), game: document.getElementById('gameScreen'),
@@ -42,6 +43,23 @@ const state = {
 };
 
 function type(id) { return TYPE_BY_ID[id]; }
+function itemVisual(typeId, className) {
+  const item = type(typeId);
+  if (ART_ITEMS.has(typeId)) {
+    const image = document.createElement('img');
+    image.className = `${className} item-art`;
+    image.src = `./assets/items/${typeId}.svg`;
+    image.alt = '';
+    image.draggable = false;
+    image.setAttribute('aria-hidden', 'true');
+    return image;
+  }
+  const emoji = document.createElement('span');
+  emoji.className = className;
+  emoji.textContent = item.emoji;
+  emoji.setAttribute('aria-hidden', 'true');
+  return emoji;
+}
 function shuffle(items) {
   for (let index = items.length - 1; index > 0; index -= 1) {
     const swap = Math.floor(Math.random() * (index + 1));
@@ -202,7 +220,11 @@ function renderGoals() {
     const chip = document.createElement('div');
     chip.className = `goal-chip${goal.remaining === 0 ? ' is-done' : ''}`;
     chip.setAttribute('aria-label', `${type(goal.id).label}: ${goal.remaining} left`);
-    chip.innerHTML = `<span class="goal-emoji">${type(goal.id).emoji}</span><b class="goal-count">${goal.remaining}</b>`;
+    chip.append(itemVisual(goal.id, 'goal-emoji'));
+    const count = document.createElement('b');
+    count.className = 'goal-count';
+    count.textContent = String(goal.remaining);
+    chip.append(count);
     ui.goals.appendChild(chip);
   }
 }
@@ -243,10 +265,7 @@ function renderBoard() {
     button.style.top = `${object.row * stepY - object.layer * 6}px`;
     button.style.zIndex = String(object.layer * 1000 + object.row * 20 + object.col);
     button.style.setProperty('--tilt', `${object.tilt}deg`);
-    const emoji = document.createElement('span');
-    emoji.className = 'object-emoji';
-    emoji.textContent = type(object.typeId).emoji;
-    button.appendChild(emoji);
+    button.appendChild(itemVisual(object.typeId, 'object-emoji'));
     button.addEventListener('click', () => pickObject(object.id));
     ui.pile.appendChild(button);
   }
@@ -259,9 +278,8 @@ function renderTray() {
     slot.className = `collection-slot${state.tray[index] ? ' has-item' : ''}`;
     slot.setAttribute('role', 'listitem');
     if (state.tray[index]) {
-      const item = document.createElement('span');
-      item.className = `slot-emoji${state.clearingIds?.includes(state.tray[index].id) ? ' is-clearing' : ''}`;
-      item.textContent = type(state.tray[index].typeId).emoji;
+      const item = itemVisual(state.tray[index].typeId, 'slot-emoji');
+      if (state.clearingIds?.includes(state.tray[index].id)) item.classList.add('is-clearing');
       slot.appendChild(item);
     }
     ui.bar.appendChild(slot);

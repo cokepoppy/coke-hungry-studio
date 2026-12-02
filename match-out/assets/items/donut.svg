@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="dough" x1=".1" y1=".1" x2=".85" y2=".95"><stop stop-color="#fbd08a"/><stop offset=".55" stop-color="#df8b49"/><stop offset="1" stop-color="#a85236"/></linearGradient>
+    <linearGradient id="icing" x1=".15" y1=".05" x2=".9" y2=".95"><stop stop-color="#ff9aca"/><stop offset=".55" stop-color="#ed5eaa"/><stop offset="1" stop-color="#bb398d"/></linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".23"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <ellipse cx="64" cy="108" rx="39" ry="8" fill="#29254a" opacity=".18"/>
+  <g filter="url(#shadow)">
+    <path fill="url(#dough)" fill-rule="evenodd" stroke="#ac623b" stroke-width="3" d="M64 16a47 47 0 1 0 0 94 47 47 0 0 0 0-94Zm0 28a19 19 0 1 1 0 38 19 19 0 0 1 0-38Z"/>
+    <path d="M31 39c7-15 20-23 35-20 18 3 29 15 28 29-1 8-7 7-12 4-6-4-10 1-12 8-2 9-8 13-14 8-5-4-11-9-16-2-7 9-16 5-17-4-2-9-1-16 8-23Z" fill="url(#icing)" stroke="#c1468d" stroke-width="2"/>
+    <g fill="#fff09b" stroke="#d66f9d" stroke-width="1"><rect x="39" y="33" width="8" height="3" rx="1.5" transform="rotate(27 39 33)"/><rect x="67" y="28" width="8" height="3" rx="1.5" transform="rotate(-22 67 28)"/><rect x="85" y="42" width="8" height="3" rx="1.5" transform="rotate(42 85 42)"/><rect x="34" y="60" width="8" height="3" rx="1.5" transform="rotate(-35 34 60)"/><rect x="75" y="59" width="8" height="3" rx="1.5" transform="rotate(15 75 59)"/></g>
+    <ellipse cx="48" cy="32" rx="13" ry="5" fill="#fff" opacity=".25" transform="rotate(-26 48 32)"/>
+  </g>
+</svg>

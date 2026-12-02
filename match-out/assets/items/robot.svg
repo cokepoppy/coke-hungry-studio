@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="head" x1=".14" y1=".08" x2=".88" y2=".92"><stop stop-color="#8ceaff"/><stop offset=".45" stop-color="#42b8ee"/><stop offset="1" stop-color="#2770c5"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffdf79"/><stop offset="1" stop-color="#ff8d43"/></linearGradient>
+    <linearGradient id="glass" x1=".1" y1="0" x2=".85" y2="1"><stop stop-color="#344c80"/><stop offset="1" stop-color="#14234b"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-25%" width="160%" height="175%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".24"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <ellipse cx="64" cy="113" rx="35" ry="7" fill="#29254a" opacity=".2"/>
+  <g filter="url(#shadow)" stroke-linejoin="round">
+    <path d="M63 23V13" stroke="#427fd1" stroke-width="7" stroke-linecap="round"/><circle cx="63" cy="11" r="6" fill="#ff7f70" stroke="#d85359" stroke-width="2"/>
+    <path d="M32 39 23 47v33l10 7M96 39l9 8v33l-10 7" fill="url(#body)" stroke="#df8052" stroke-width="3"/>
+    <rect x="28" y="25" width="72" height="59" rx="19" fill="url(#head)" stroke="#3579ba" stroke-width="3"/>
+    <rect x="37" y="39" width="54" height="31" rx="13" fill="url(#glass)" stroke="#9deaff" stroke-width="2"/>
+    <ellipse cx="51" cy="54" rx="5" ry="7" fill="#a3fff3"/><ellipse cx="77" cy="54" rx="5" ry="7" fill="#a3fff3"/>
+    <path d="M51 64q13 8 26 0" fill="none" stroke="#ffa5a2" stroke-width="3" stroke-linecap="round"/>
+    <rect x="43" y="82" width="42" height="26" rx="10" fill="url(#body)" stroke="#df8052" stroke-width="3"/>
+    <rect x="52" y="89" width="24" height="12" rx="5" fill="#fff1bc"/><circle cx="64" cy="95" r="4" fill="#f57551"/>
+    <path d="M47 106v7m34-7v7" stroke="#3073b9" stroke-width="9" stroke-linecap="round"/>
+    <path d="M37 35q7-7 16-7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+  </g>
+</svg>

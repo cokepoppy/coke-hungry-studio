@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="fruit" x1=".1" y1=".08" x2=".86" y2=".94"><stop stop-color="#ff7769"/><stop offset=".5" stop-color="#ed354b"/><stop offset="1" stop-color="#a71942"/></linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a6e45f"/><stop offset="1" stop-color="#32864c"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-25%" width="160%" height="175%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".24"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <ellipse cx="64" cy="112" rx="37" ry="7" fill="#29254a" opacity=".19"/>
+  <g filter="url(#shadow)">
+    <path d="M64 34c-9-14-22-12-31-7C9 40 23 95 48 108c7 4 12 3 16 0 4 3 9 4 16 0 25-13 39-68 15-81-9-5-22-7-31 7Z" fill="url(#fruit)" stroke="#b62443" stroke-width="3"/>
+    <path d="M64 37c-3-8-2-15 2-21" fill="none" stroke="#73502f" stroke-width="7" stroke-linecap="round"/>
+    <path d="M66 23c9-12 21-14 31-9-5 11-16 17-29 14" fill="url(#leaf)" stroke="#49844b" stroke-width="2"/>
+    <path d="M38 49c4-8 10-12 18-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+    <ellipse cx="43" cy="67" rx="4" ry="11" fill="#ffb1a0" opacity=".3"/>
+  </g>
+</svg>

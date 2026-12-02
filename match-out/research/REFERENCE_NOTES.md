@@ -3,7 +3,7 @@
 ## Official sources
 
 - Hungry Studio site: [About Hungry Studio](https://www.hungrystudio.com/en/about-us). It confirms the developer and describes the company's casual-game focus. Search did not reveal a dedicated Match Out website page.
-- Official listing: [Match Out! — App Store](https://apps.apple.com/us/app/match-out/id6503449621). Checked 2026-11-30. Store subtitle: “Triple Tile 3D Puzzle Game”; developer Hungry Studio; version 1.1.0 dated 2025-01-16.
+- Official listings: [Match Out! — App Store](https://apps.apple.com/us/app/match-out/id6503449621) and [Match Out! — Google Play](https://play.google.com/store/apps/details?id=com.hungrystudio.matchout.match3d). Rechecked 2026-12-02. The App Store subtitle is “Triple Tile 3D Puzzle Game”; both listings identify HungryStudio and describe 3D objects, triple collection, timed objectives, boosters, and fruit/toy/cake themes. Google Play reports its latest update as 2025-10-25. No dedicated Match Out page was found on the studio website.
 - The listing describes finding and matching three identical 3D objects, collecting until the board is cleared, completing each level's objectives within a time limit, and using boosters. It mentions themes including fruits, toys and cakes.
 
 ## YouTube frame review
@@ -44,7 +44,15 @@
 
 - Implemented: tap exposed items into a seven-slot bar; clear any three matching items; decrement a matching goal by three; win when all goal counts reach zero; fail when the bar fills or the timer expires.
 - The recording supports the seven-slot bar, timer, objectives and boosters, but it does not expose every blocker, all special-item rules, precise scoring, or star thresholds. The 5-minute timer, the Lv.3/Lv.5/Lv.7/Lv.9 booster labels, and staged early goals mirror sampled footage; later goals and level-specific layouts remain representative approximations.
-- The object pile uses mobile emoji with CSS depth, layering and shadows instead of the original detailed 3D models. The public listing and video do not provide the original level layouts or asset/audio files.
+- Most of the object pile still uses mobile emoji with CSS depth and layering instead of the original detailed 3D models. The public listing and video do not provide the original level layouts or asset/audio files.
+
+## Object art refinement — 2026-12-02
+
+- Added local glossy SVG illustrations for strawberry, avocado, robot, teddy bear, donut, pineapple, and apple. These cover the Level 1 goal trio, the Level 2 bear objective, and known Level 4 goal types; goal chips, board pieces, the collection bar, and title splash reuse the same art. The remaining item types still use platform emoji.
+- These are original vector approximations with controlled colors and shading. They are not extracted from the game and do not reproduce its detailed 3D models. The source recording and official listings confirm a 3D item presentation, but do not provide clean object assets.
+- The service worker cache was advanced to v5 and now precaches the seven local SVGs for offline use.
+- No post-change Chrome screenshot or touch replay was captured for these illustrations because desktop browser control was unavailable in this session. SVG XML parsing, JavaScript syntax checks, and `git diff --check` passed; rendered size, appearance, and actual-device behavior remain unverified for this change.
+- **Fidelity remains Not passed.** This edit reduces emoji/platform variation on common items; it does not provide a whole-screen comparison, replace all item art, verify additional campaign layouts, or isolate the original music and effect cues from the third-party recording.
 
 ## Tutorial fidelity correction — 2026-12-01
 
