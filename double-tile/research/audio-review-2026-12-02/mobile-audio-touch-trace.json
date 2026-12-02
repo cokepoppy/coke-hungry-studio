@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-02",
+  "browser": "Google Chrome 158.0.8127.91 headless",
+  "viewportCssPx": [346, 640],
+  "deviceScaleFactor": 1,
+  "input": "Chrome DevTools Protocol Input.dispatchTouchEvent start/end at live tile centers",
+  "level": 2,
+  "source": {
+    "url": "https://www.youtube.com/watch?v=SMKgqPO_QaE",
+    "attribution": "KHG, third-party Levels 1–20 recording",
+    "audioFormat": "M4A AAC; original file retained outside the repository",
+    "audioSha256": "2482949ef6bd33324a3dce0ea3238ccdab01b8177a29e040e53e4c8373a7780e",
+    "windowStartSeconds": 13.5,
+    "windowEndSeconds": 19.0,
+    "decodedPcm": "44.1 kHz stereo PCM16 LE",
+    "windowWavSha256": "366d0122d62e811b8245e8d8d764e047aa1541579aa20ba20f1a00561b92f957",
+    "measured20msRmsPeaks": [
+      {"sourceSeconds": 13.99, "rms": 0.34435},
+      {"sourceSeconds": 16.20, "rms": 0.30032},
+      {"sourceSeconds": 17.12, "rms": 0.30107},
+      {"sourceSeconds": 18.47, "rms": 0.3156}
+    ]
+  },
+  "local": {
+    "recording": "Web Audio master graph via MediaStreamAudioDestinationNode and MediaRecorder",
+    "webmMime": "audio/webm;codecs=opus",
+    "webmBytes": 36038,
+    "webmSha256": "9551db16b38763e88de610bf5b10d36fe25cdd616b47755a4b6ea2323e3a11e5",
+    "decodedWav": "48 kHz stereo PCM16",
+    "decodedWavBytes": 426284,
+    "decodedWavSha256": "3343c8c3b02830c4c2e537a0a26dd86818575cf16d673bdf11d10c94d7f55526",
+    "touchMoves": [
+      {"pair": "Y", "tileIds": [0, 34], "inputWindowMs": [2, 780], "score": [0, 240], "matchCueApproxSeconds": 0.29},
+      {"pair": "tree", "tileIds": [1, 15], "inputWindowMs": [782, 1528], "score": [240, 360], "matchCueApproxSeconds": 1.05},
+      {"pair": "reindeer", "tileIds": [4, 9], "inputWindowMs": [1529, 2271], "score": [360, 520], "matches": 3, "combo3": true, "matchCueApproxSeconds": 1.79}
+    ],
+    "measured20msRmsMaximum": 0.01663,
+    "note": "Capture is a digital Web Audio graph tap, not speaker/microphone output. Do not compare its absolute RMS with the source video recording."
+  },
+  "comparisonFigure": {
+    "file": "mixed-audio-comparison.png",
+    "sha256": "17379f562e761de6576638fa9c3d30e1a584ef70a640fd254072a5e7247163dd",
+    "normalization": "Each clip normalized to its own peak."
+  },
+  "result": "Three real touch matches produced 240, 360, 520 and Combo 3. The source has transients in the corresponding visual interval, but its mixed audio cannot be reliably separated into match effects, music, voice and recording artifacts."
+}

@@ -25,6 +25,6 @@ The store listing confirms pair matching, level progression, and Hint/Shuffle bo
 
 ## Research
 
-See [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for first-party references, sampled video timestamps, SHA-256 records, gameplay observations, audio limits, and the two-day scope boundary.
+See [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for first-party references, sampled video timestamps, SHA-256 records, gameplay observations, audio limits, and the two-day scope boundary. The second-pass mixed-source audio check is documented in [research/audio-review-2026-12-02/](research/audio-review-2026-12-02/README.md).
 
 The Dec 2 Chrome mobile-emulation touch check and saved comparison screenshots are in [research/mobile-review-2026-12-02/](research/mobile-review-2026-12-02/README.md). This update improves the visible Level 2 Combo 3 feedback and its sampled score sequence; the game is still **not verified at 80–90% fidelity**.
