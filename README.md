@@ -20,7 +20,7 @@ No game in this repository has yet passed the requested 80%–90% source compari
 | 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | Playable prototype; source fidelity not verified |
 | 7 | Match Out! — Triple 3D Puzzle | [match-out/](match-out/) | Playable prototype; source fidelity not verified |
 | 8 | MathCross Master! | [mathcross-master/](mathcross-master/) | Playable prototype; source fidelity not verified |
-| 9 | Nut Sort GO! | [nut-sort-go/](nut-sort-go/) | Playable prototype; source fidelity not verified |
+| 9 | Nut Sort GO! | [nut-sort-go/](nut-sort-go/) | Opening sort/room loop checked; restored-room art refined; still below 80–90% |
 | 10 | Rotate Rings | rotate-rings/ | Queued |
 | 11 | Splash Buster — Cannon Smash 3D | splash-buster/ | Queued |
 | 12 | Sudoku Blast! — Classic 9×9 Puzzle | sudoku-blast/ | Queued |

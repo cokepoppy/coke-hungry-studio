@@ -26,6 +26,9 @@ body { color:var(--ink); } button { color:inherit;font:inherit;touch-action:mani
 .room-diorama { position:relative;display:grid;width:min(100%,420px);min-height:0;max-height:570px;flex:1 1 auto;place-items:center;overflow:visible;margin:0 auto; }
 .room-glow { position:absolute;inset:15% 5% 3%;border-radius:50%;background:radial-gradient(ellipse,rgba(216,253,255,.34),rgba(137,220,255,.09) 55%,transparent 72%);filter:blur(10px); }
 .room-art { position:absolute;z-index:1;top:50%;left:50%;width:100%;height:min(50vh,420px);transform:translate(-50%,-50%) translateY(80px);overflow:visible;filter:drop-shadow(0 7px 4px rgba(1,35,84,.3)); }
+.room-furnished-art { display:none;position:absolute;z-index:1;top:50%;left:50%;width:100%;height:min(50vh,420px);transform:translate(-50%,-50%) translateY(80px);object-fit:fill;filter:drop-shadow(0 7px 4px rgba(1,35,84,.3));clip-path:polygon(50% 1%,76% 15%,96% 29%,98% 42%,97% 58%,99% 65%,100% 68%,97% 73%,99% 86%,97% 90%,50% 100%,3% 90%,1% 86%,4% 73%,1% 68%,3% 64%,3% 58%,2% 42%,4% 30%,24% 16%); }
+.room-diorama[data-stage="3"] .room-furnished-art { display:block; }
+.room-diorama[data-stage="3"] .room-art { visibility:hidden; }
 .home-screen.is-build-mode .room-art { filter:brightness(.72) saturate(.9) drop-shadow(0 7px 4px rgba(1,35,84,.3)); }
 .home-screen.is-build-mode .room-nameplate { visibility:hidden; }
 .room-art .sofa-decor,.room-art .table-decor { opacity:1;transform:translateY(0); }
