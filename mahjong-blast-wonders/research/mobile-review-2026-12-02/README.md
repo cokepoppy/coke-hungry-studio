@@ -20,6 +20,16 @@ At 294×640, the local board measures x=47.1, y=126.5, w=199.8, h=370.0. At 390�
 
 A complete Level 2 run then cleared all 48 pairs by touch with no deadlock and displayed the result modal. The automated touches were about 305 ms apart, which kept the combo active and inflated the local score to 17,655; that figure is a stress-run output, not a source-matched score claim. The source clip only exposes a few Level 2 states, so the later scoring curve and result wording remain unverified.
 
+## Follow-up touch verification — 2026-12-02
+
+After the daily-layout and tutorial-face changes, Chrome was set to a 390×844 CSS-pixel viewport with device scale factor 1 and mobile touch emulation enabled. CDP `touchStart` / `touchEnd` events, rather than mouse clicks, were used for the interactions.
+
+- Level 1 opened with 14 tiles. The first highlighted Crown pair also appeared in the tutorial demo; tapping the two board tiles with touch moved score 0→30, removed 2 tiles, and advanced the instruction to unlocking the tiles below.
+- The Daily Puzzle opened a 92-tile layered board on the review date. There were 26 free tiles at the start. Tapping one identical free pair moved score 0→30 and remaining tiles 92→90; the no-open-pairs dialog stayed hidden.
+- This was a Chrome mobile-emulation run, not a physical Android handset test. The earlier PNGs in this folder are unchanged; `level-1-tutorial.png` shows the pre-fix Red Dragon demo and is retained as a record of the prior pass. The live post-fix tutorial and daily board were visually inspected but not saved as replacement PNGs.
+
+The Google Play listing describes daily challenges with fresh layouts. The web build now rotates among three generated layer silhouettes (82, 92, and 96 tiles) and changes the face deal by date. These shapes repeat every three days and are not verified as the original daily layouts.
+
 ## Screenshots
 
 - [Level 1 tutorial](level-1-tutorial.png)
@@ -40,4 +50,4 @@ Hashes for these PNG files are in [SHA256SUMS](SHA256SUMS).
 - The new Level 2 silhouette has a raised narrow top, but its row edges remain more regular and its tiles less dimensional than the captured board.
 - Tile faces, tutorial hand, title art, buttons, and celebration ornament are CSS/SVG approximations. The home screen and settings still need frame-by-frame calibration.
 - The YouTube audio mixes music and effects; no clean isolated game soundtrack or sound effects were available. The Web Audio melody and cues remain original approximations, not a measured transcription.
-- Later levels, daily challenge layouts, progression rewards, and exact combo scoring have not been matched to source data. This pass does not establish 80–90% overall fidelity.
+- Later levels, original daily challenge layouts, progression rewards, and exact combo scoring have not been matched to source data. This pass does not establish 80–90% overall fidelity.

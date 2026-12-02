@@ -57,6 +57,17 @@ function levelShape(level) {
   return { rows: 6, cols: 8, layers: [{ rows: 6, cols: 8 }, { rows: 4, cols: 6 }, { rows: 2, cols: 2 }] };
 }
 
+function dailyShape(dayKey) {
+  const [year, month, day] = dayKey.split('-').map(Number);
+  const dayNumber = Math.floor(Date.UTC(year, month - 1, day) / 86400000);
+  const variants = [
+    { rows: 12, cols: 8, stacked: true, layers: [{ rows: 9, cols: 8, rowOffset: 3 }, { rows: 3, cols: 6, rowOffset: 0 }, { rows: 1, cols: 6, rowOffset: 0 }] },
+    { rows: 11, cols: 8, stacked: true, layers: [{ rows: 8, cols: 8, rowOffset: 3 }, { rows: 4, cols: 4, rowOffset: 1 }, { rows: 1, cols: 2, rowOffset: 1 }] },
+    { rows: 10, cols: 8, stacked: true, layers: [{ rows: 8, cols: 8, rowOffset: 2 }, { rows: 4, cols: 6, rowOffset: 0 }, { rows: 1, cols: 4, rowOffset: 0 }] }
+  ];
+  return variants[((dayNumber % variants.length) + variants.length) % variants.length];
+}
+
 function shuffle(items, random = Math.random) {
   for (let i = items.length - 1; i > 0; i -= 1) {
     const j = Math.floor(random() * (i + 1));
@@ -157,9 +168,10 @@ function todayKey() {
 }
 
 function createTiles(level, daily = false) {
-  const shape = levelShape(daily ? 2 : level);
+  const dayKey = todayKey();
+  const shape = daily ? dailyShape(dayKey) : levelShape(level);
   const tiles = [];
-  const random = seededRandom(daily ? todayKey() : `mahjong-level-${level}`);
+  const random = seededRandom(daily ? dayKey : `mahjong-level-${level}`);
   if (shape.starterBoard && !daily) {
     const crown = { id: 'starter-crown', category: 'starter-crown', label: 'Crown emblem' };
     const center = { id: 'starter-center', category: 'starter-center', glyph: '中', label: 'Red dragon' };
@@ -388,7 +400,8 @@ function setTutorial() {
       const demoTile = document.createElement('div');
       demoTile.className = 'tutorial-demo-tile';
       demoTile.setAttribute('role', 'button');
-      demoTile.setAttribute('aria-label', 'Match this pair');
+      const demoFace = demoTargets[index]?.face || { category: 'starter-center', glyph: '中', label: 'Red Dragon' };
+      demoTile.setAttribute('aria-label', `Match ${demoFace.label || 'this tile'}`);
       demoTile.tabIndex = 0;
       demoTile.addEventListener('click', () => {
         if (demoTargets[index]) handleTileTap(demoTargets[index].id);
@@ -399,7 +412,7 @@ function setTutorial() {
           if (demoTargets[index]) handleTileTap(demoTargets[index].id);
         }
       });
-      demoTile.appendChild(renderFace({ category: 'starter-center', glyph: '中', label: 'Red Dragon' }));
+      demoTile.appendChild(renderFace(demoFace));
       ui.tutorialDemo.appendChild(demoTile);
     }
   }

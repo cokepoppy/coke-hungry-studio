@@ -17,12 +17,12 @@ Open `http://localhost:4173/mahjong-blast-wonders/`. The app is touch-friendly a
 - Match two identical free tiles. A tile is free when no tile covers it and at least one horizontal side is open.
 - Clear the upper layer, then work from the outer edges inward. Clear the whole board to finish a level.
 - The first board has a guided 14-tile layout. Its reference sequence awards 30 points per pair and reaches 393 on a perfect clear. Later boards add quick-combo scoring and denser layers.
-- Hint, Shuffle, settings, restart, daily puzzle, sound and music toggles, vibration, score persistence, and level progression are included.
+- Hint, Shuffle, settings, restart, daily puzzle, sound and music toggles, vibration, score persistence, and level progression are included. Daily layouts rotate between three seeded layered silhouettes; this recreates the listing's daily-layout promise but does not claim to use the original boards.
 - The blue gameplay screen, pale raised Mahjong tiles, gold selection feedback, combo message, confetti, home castle, and result screen are original CSS/SVG/HTML recreations. Audio uses an original Web Audio loop and synthesized effects.
 
 ## Mobile review, 2026-12-02
 
-Level 1 and Level 2 were played through Chrome touch events. The Level 2 board now uses a narrow, raised top tier over a wider base, with a deterministic legal-pair deal. At 390×844 its 96-tile playable slice measures about 263×488 CSS pixels, matching the captured board's scaled bounds. The first pair and full 48-pair clear were exercised; screenshots and measurements are saved in [the review folder](research/mobile-review-2026-12-02/).
+Level 1, Level 2, and the Daily Puzzle were played through Chrome touch events. The Level 1 tutorial demo now shows the same Crown pair as the highlighted board tiles. The Daily Puzzle changes its tile count and layered silhouette by date while keeping a planned legal clear sequence. The Level 2 board uses a narrow, raised top tier over a wider base; at 390×844 its 96-tile playable slice measures about 263×488 CSS pixels, close to the captured board's scaled bounds. The Level 1 first pair, one daily pair, and full 48-pair Level 2 clear were exercised; screenshots and measurements from the earlier review are saved in [the review folder](research/mobile-review-2026-12-02/).
 
 This is a partial fidelity pass, not an 80–90% certification. The new Level 2 silhouette is less symmetric but still more regular than the recorded board. Original tile art and isolated audio are unavailable, and later levels, home, and settings have not been calibrated frame by frame. The final 183 points of the Level 1 score are inferred from the reference score trace and remain unverified as a general scoring rule; Level 2 combo scoring is also not fully established from the short sample.
 
