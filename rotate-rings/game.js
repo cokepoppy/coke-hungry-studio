@@ -13,8 +13,8 @@ const ui = {
 };
 
 const COLORS = {
-  orange: { label: 'orange', stroke: '#ef913a', dark: '#b95827' },
-  green: { label: 'green', stroke: '#2cc36d', dark: '#17864e' },
+  orange: { label: 'orange', stroke: '#df7f28', dark: '#b95827' },
+  green: { label: 'green', stroke: '#25b349', dark: '#17864e' },
   red: { label: 'red', stroke: '#ec5362', dark: '#ad3045' },
   blue: { label: 'blue', stroke: '#4a82e4', dark: '#2b56a9' },
   cyan: { label: 'aqua', stroke: '#38bdc9', dark: '#197e94' },
@@ -486,7 +486,7 @@ function completeLevel() {
   window.clearTimeout(state.detailsTimer);
   state.resultTimer = window.setTimeout(() => {
     openDialog(ui.result);
-    state.detailsTimer = window.setTimeout(() => $('#resultDetails').classList.remove('is-hidden'), 900);
+    state.detailsTimer = window.setTimeout(() => $('#resultDetails').classList.remove('is-hidden'), 1500);
   }, 920);
 }
 
