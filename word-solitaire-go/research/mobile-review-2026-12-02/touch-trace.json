@@ -1,0 +1,220 @@
+{
+  "date": "2026-12-02",
+  "browser": "Chrome 158.0.8127.91, CDP touch emulation",
+  "viewport": {
+    "cssPixels": "390×844",
+    "deviceScaleFactor": 2
+  },
+  "steps": [
+    {
+      "action": "fresh Level 1",
+      "state": {
+        "url": "http://127.0.0.1:4231/word-solitaire-go/",
+        "viewport": [
+          390,
+          844
+        ],
+        "level": "LEVEL 1",
+        "moves": 26,
+        "stock": "5",
+        "waste": "",
+        "groupCard": "MUSIC",
+        "foundations": [
+          "GROUP",
+          "GROUP",
+          "GROUP"
+        ],
+        "faceup": [
+          {
+            "text": "MUSIC",
+            "id": "6"
+          },
+          {
+            "text": "KIWI",
+            "id": "5"
+          },
+          {
+            "text": "TIDE",
+            "id": "15"
+          },
+          {
+            "text": "VIOLIN",
+            "id": "10"
+          }
+        ],
+        "hints": {
+          "cards": 0,
+          "foundations": 0
+        }
+      },
+      "screenshot": "01-initial.png"
+    },
+    {
+      "action": "idle for 4.9 seconds",
+      "state": {
+        "url": "http://127.0.0.1:4231/word-solitaire-go/",
+        "viewport": [
+          390,
+          844
+        ],
+        "level": "LEVEL 1",
+        "moves": 26,
+        "stock": "5",
+        "waste": "",
+        "groupCard": "MUSIC",
+        "foundations": [
+          "GROUP",
+          "GROUP",
+          "GROUP"
+        ],
+        "faceup": [
+          {
+            "text": "MUSIC",
+            "id": "6"
+          },
+          {
+            "text": "KIWI",
+            "id": "5"
+          },
+          {
+            "text": "TIDE",
+            "id": "15"
+          },
+          {
+            "text": "VIOLIN",
+            "id": "10"
+          }
+        ],
+        "hints": {
+          "cards": 1,
+          "foundations": 1
+        }
+      },
+      "screenshot": "02-idle-hint.png"
+    },
+    {
+      "action": "touch visible group card → first empty foundation",
+      "state": {
+        "url": "http://127.0.0.1:4231/word-solitaire-go/",
+        "viewport": [
+          390,
+          844
+        ],
+        "level": "LEVEL 1",
+        "moves": 25,
+        "stock": "5",
+        "waste": "",
+        "groupCard": "",
+        "foundations": [
+          "GROUPMUSIC0/4",
+          "GROUP",
+          "GROUP"
+        ],
+        "faceup": [
+          {
+            "text": "APPLE",
+            "id": "2"
+          },
+          {
+            "text": "KIWI",
+            "id": "5"
+          },
+          {
+            "text": "TIDE",
+            "id": "15"
+          },
+          {
+            "text": "VIOLIN",
+            "id": "10"
+          }
+        ],
+        "hints": {
+          "cards": 0,
+          "foundations": 0
+        }
+      }
+    },
+    {
+      "action": "touch matching word → matching foundation",
+      "match": {
+        "kind": "tableau",
+        "id": "10",
+        "text": "VIOLIN"
+      },
+      "state": {
+        "url": "http://127.0.0.1:4231/word-solitaire-go/",
+        "viewport": [
+          390,
+          844
+        ],
+        "level": "LEVEL 1",
+        "moves": 24,
+        "stock": "5",
+        "waste": "",
+        "groupCard": "",
+        "foundations": [
+          "GROUPMUSIC1/4",
+          "GROUP",
+          "GROUP"
+        ],
+        "faceup": [
+          {
+            "text": "APPLE",
+            "id": "2"
+          },
+          {
+            "text": "KIWI",
+            "id": "5"
+          },
+          {
+            "text": "TIDE",
+            "id": "15"
+          },
+          {
+            "text": "PLUM",
+            "id": "4"
+          }
+        ],
+        "hints": {
+          "cards": 0,
+          "foundations": 0
+        }
+      },
+      "screenshot": "03-after-match.png"
+    },
+    {
+      "action": "touch stock draw pile",
+      "state": {
+        "viewport": [
+          390,
+          844
+        ],
+        "moves": "23",
+        "stock": "4",
+        "waste": "CORAL"
+      },
+      "screenshot": "04-after-draw.png"
+    }
+  ],
+  "layoutProbe": {
+    "description": "Temporary DOM text-only probe of the six-letter word VIOLIN in the 48px waste card; visible game state restored immediately after measuring.",
+    "testedText": "VIOLIN",
+    "visibleTextBeforeProbe": "CORAL",
+    "viewport": [
+      390,
+      844
+    ],
+    "box": {
+      "width": 32,
+      "scrollWidth": 32,
+      "height": 10,
+      "scrollHeight": 10
+    },
+    "whiteSpace": "nowrap",
+    "overflowWrap": "normal",
+    "fontSize": "8.97px"
+  },
+  "sourceComparison": {
+    "status": "No source screenshot was visually decoded in this run. Six official Google Play screenshot URLs are indexed in REFERENCE_NOTES.md; the image CDN was unreachable from this shell session, and direct image open was rejected by the web tool. Local screenshots are build captures only, not pixel-match proof."
+  }
+}

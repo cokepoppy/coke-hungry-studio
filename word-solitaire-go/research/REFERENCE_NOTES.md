@@ -66,3 +66,17 @@ No verified gameplay video with a reliable game-audio track was found, so the or
 ## Fidelity assessment
 
 This pass improves the documented core loop and one observable store-review behavior. It does **not** qualify for an 80–90% pixel-level fidelity claim: the original screenshot pixels could not be rendered for direct inspection, no verified video provides frame timings, and the source audio is unavailable. Exact art, screen composition, colors, typography, progression, boosters, and sound remain unresolved.
+
+## Mobile touch recheck (2026-12-02)
+
+The local build was replayed in Chrome 158.0.8127.91 with CDP mobile emulation set to 390×844 CSS px at DPR 2. This is a simulated mobile viewport and touch input, not a physical phone. The first-party references remain the [official Google Play listing](https://play.google.com/store/apps/details?id=com.nebula.wordsolitaire), [official App Store listing](https://apps.apple.com/us/app/word-solitaire-go/id6758197491), and [HURELAX studio site](https://www.hurelax.com/).
+
+- Waiting 4.9 seconds on a fresh Level 1 highlighted one available group card and one empty foundation slot.
+- Touching the MUSIC group card and first empty foundation changed moves 26→25.
+- Touching the visible VIOLIN card and MUSIC foundation changed moves 25→24 and foundation progress 0/4→1/4.
+- Touching the stock pile changed moves 24→23 and stock count 5→4; the waste showed CORAL.
+- The replay trace, state checkpoints, and local build captures are in [the mobile review folder](mobile-review-2026-12-02/README.md). They document the local interaction, not a source-image comparison.
+
+The replay exposed a narrow-card layout issue: a six-letter word could wrap in the 48px waste slot. `styles.css` now keeps waste-card words on one line. At 390×844, a temporary DOM text probe for VIOLIN measured a 32px text box and a 32px scroll width at 8.97px type; the temporary text was restored immediately. This is a local layout check, not a source-derived font measurement. The shell could not reach the Google Play image CDN, and the web tool rejected opening the direct image URL, so no official screenshot pixels were compared. Do not count these local captures as pixel-frame evidence.
+
+**Status remains below the 80–90% target.** The exact board composition, original card art, source animations, full level progression, booster/result flows, and original music/effects still lack a verified screenshot/video/audio comparison. No physical phone check has been done.
