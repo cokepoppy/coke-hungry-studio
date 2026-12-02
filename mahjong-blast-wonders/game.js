@@ -513,7 +513,12 @@ function startMatch(first, second) {
   state.combo = now - state.lastMatchAt < 2600 ? state.combo + 1 : 1;
   state.lastMatchAt = now;
   const guidedLevel = state.level === 1 && !state.daily;
-  const points = guidedLevel ? 30 : 30 + (state.combo >= 3 ? (state.combo - 2) * 15 : 0);
+  const sampledLevelTwo = state.level === 2 && !state.daily;
+  // One source sequence shows Level 2 settling at 30, then 70 after the next quick match.
+  // The +10 combo step bridges those observed checkpoints; later combo tiers are still inferred.
+  const levelTwoPoints = 30 + Math.max(0, state.combo - 1) * 10;
+  const otherLevelPoints = 30 + (state.combo >= 3 ? (state.combo - 2) * 15 : 0);
+  const points = guidedLevel ? 30 : sampledLevelTwo ? levelTwoPoints : otherLevelPoints;
   audio.playMatch(state.combo);
   if (state.vibration && navigator.vibrate) navigator.vibrate(state.combo >= 3 ? [12,20,12] : 12);
   renderBoard();
