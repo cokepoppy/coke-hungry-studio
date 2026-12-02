@@ -1,0 +1,48 @@
+{
+  "review_date": "2026-12-03",
+  "branch": "codex/tap-tile",
+  "status": "not-passed-80-90-percent",
+  "reference": {
+    "url": "https://www.youtube.com/watch?v=oS9VwToQfDk",
+    "sha256": "0f6ce7d692302c3348d965f624455c6482efd4e255b041cb374f75c84da808fa",
+    "fps": 60,
+    "source_size": "1280x720",
+    "portrait_crop": {"x": 437, "y": 0, "width": 406, "height": 720},
+    "audio": "Decoded AAC was all-zero PCM; source music/effects could not be compared."
+  },
+  "source_frames": [
+    {"time_seconds": 1.75, "sha256_full_frame": "c9103c2595b5ae8cb982827f2fd287d019b078a64aaf428b9c04689fa742fc7e", "observation": "Burst near tray and upper board."},
+    {"time_seconds": 2.0, "sha256_full_frame": "53533fa83a2b354782579517ab38dcc92eb26c4b74c08218205faeeeb3b780ac", "observation": "Bright fragments spread across upper and central tile field."},
+    {"time_seconds": 2.25, "sha256_full_frame": "2a0891d71b2d16983d4f980754cd38aabfdc409a105fdae321291ed7b3127bc3", "observation": "Fragments reach lower board and settle."},
+    {"time_seconds": 34.0, "sha256_full_frame": "54f133a91788b23575d998c3f64e765a5ce5595d4670dd770fc1bdc4d217b3be", "sha256_portrait_crop": "0686b0b2e5780750eb6c84c77d0063a4a605acad6631873c0f01819767843657", "observation": "Level 3 result composition, 96% copy and Level 4 button."}
+  ],
+  "local_replay": {
+    "browser": "Chrome headless with CDP touch emulation",
+    "viewport_css_px": "406x720",
+    "device_pixel_ratio": 1,
+    "physical_android_device": false,
+    "fps_profiled": false,
+    "full_level": {"level": 3, "touch_taps": 48, "tiles_cleared": 48, "triples": 16, "tray_empty": true, "result": "Level 4 shown"},
+    "burst_replay": {"sample_after_third_touch_ms": [220, 470, 720], "tray_setup_matches_source": false, "note": "Local replay starts with a partial matching trio; source excerpt starts with two different tray items."}
+  },
+  "local_png_sha256": {
+    "tap-tile-burst-before-third.png": "09ffa4d1bbc762c776154c1f6308727390d2015637a2b9f3c827016dc8ca8069",
+    "tap-tile-burst-fixed-220ms.png": "f400b0f89381c38b46bbd4ca983d9517ade1e5161fa503349ccbe51f0a488fa9",
+    "tap-tile-burst-fixed-470ms.png": "ada0eee740f25eff1eede4a547a6a27bb0bfc4b37df99d2200d9572e31737980",
+    "tap-tile-burst-fixed-720ms.png": "413d1914b2ed9c53bf2d127898b87186167d9b548817c80233b00ba6d6642293",
+    "tap-tile-level3-result-406x720.png": "ef4146d1a2eebab70fcaee66968669814e8e1f94ac88603692ceb6a15dfaf921"
+  },
+  "source_to_local_result_element_y_css_px": {
+    "ribbon": {"source_approx": 220, "local": 217},
+    "result_copy": {"source_approx": 338, "local": 324},
+    "next_level_button": {"source_approx": 477, "local": 475},
+    "chest_label": {"source_approx": 596, "local": 601},
+    "chest_meter": {"source_approx": 642, "local": 650}
+  },
+  "major_remaining_gaps": [
+    "Source 3D koala art versus local platform emoji",
+    "Source tile icon art, board map, harbor scene and other UI art are not matched",
+    "Booster, fail/retry, and broader progression/economy flows lack sufficient source evidence",
+    "Original music and effects could not be compared because the capture audio decodes to zero-valued PCM"
+  ]
+}

@@ -142,6 +142,7 @@ function setModal(modal) {
   for (const card of [ui.win, ui.fail, ui.settingsModal, ui.helpModal]) card.hidden = card !== modal;
   ui.modal.hidden = !modal;
   ui.modal.setAttribute('aria-hidden', String(!modal));
+  ui.modal.classList.toggle('win-mode', modal === ui.win);
 }
 
 function closeModal() { setModal(null); }
@@ -288,18 +289,21 @@ function animateFlight(fromRect, typeId, slotIndex) {
 
 function particleBurst(x, y) {
   const colors = ['#ffffff', '#e8f9ff', '#c7efff', '#a9e3fb'];
-  for (let index = 0; index < 32; index += 1) {
+  for (let index = 0; index < 144; index += 1) {
     const piece = document.createElement('i');
-    const angle = (Math.PI * 2 * index) / 32 + Math.random() * .18;
-    const distance = 44 + Math.random() * 102;
+    const wave = Math.floor(index / 48);
+    const angle = (Math.PI * 2 * (index % 48)) / 48 + Math.random() * .18;
+    const distance = [50, 75, 100][wave] + Math.random() * [60, 100, 140][wave];
     piece.className = 'particle';
     piece.style.left = `${x}px`;
     piece.style.top = `${y}px`;
-    piece.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
-    piece.style.setProperty('--dy', `${Math.sin(angle) * distance - 26}px`);
+    piece.style.setProperty('--dx', `${Math.cos(angle) * distance * .85}px`);
+    piece.style.setProperty('--dy', `${(Math.sin(angle) * .65 + 1.3) * distance * 1.5}px`);
     piece.style.setProperty('--rot', `${Math.random() * 560 - 280}deg`);
-    piece.style.setProperty('--size', `${4 + Math.random() * 6}px`);
+    piece.style.setProperty('--size', `${5 + Math.random() * 8}px`);
     piece.style.setProperty('--color', colors[index % colors.length]);
+    piece.style.setProperty('--duration', `${[600, 700, 700][wave]}ms`);
+    piece.style.setProperty('--delay', `${wave * 50}ms`);
     ui.particles.append(piece);
     piece.addEventListener('animationend', () => piece.remove(), { once: true });
   }

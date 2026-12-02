@@ -92,3 +92,29 @@ The browser viewport was set to 406×720 CSS pixels at device scale factor 3 wit
 | Music and effects | The video audio remains all-zero PCM after decoding. Original synthesized cues stay in place; source/game audio fidelity remains unverified. |
 
 This pass is **not 80–90% fidelity**. It improves the Level 1–3 tile art consistency and verifies a matching triple by mobile touch emulation, while the board geometry, scene, UI assets, later icon families, full-level progression, result/failure screens, and audio still lack enough source comparison evidence for that claim.
+
+## Comparison pass — burst and Level 3 result — 2026-12-03
+
+The same third-party [75-second Tap Tile! capture](https://www.youtube.com/watch?v=oS9VwToQfDk) remains the only usable gameplay reference found. The video file SHA-256 is `0f6ce7d692302c3348d965f624455c6482efd4e255b041cb374f75c84da808fa`. The source clip was decoded at 60 fps and the 406×720 portrait gameplay region was inspected frame by frame. The following reference moments are useful for this burst comparison (source frame hashes here are full 1280×720 frames):
+
+| Video time | SHA-256 | Visible comparison point |
+|---:|---|---|
+| 1.750 s | `c9103c2595b5ae8cb982827f2fd287d019b078a64aaf428b9c04689fa742fc7e` | Burst concentrated near the tray and upper board. |
+| 2.000 s | `53533fa83a2b354782579517ab38dcc92eb26c4b74c08218205faeeeb3b780ac` | Bright fragments spread across the upper and central tile field. |
+| 2.250 s | `2a0891d71b2d16983d4f980754cd38aabfdc409a105fdae321291ed7b3127bc3` | Fragments have reached the lower board and are settling. |
+| 34.000 s | `54f133a91788b23575d998c3f64e765a5ce5595d4670dd770fc1bdc4d217b3be` | Koala, INSIGHTFUL ribbon, 96% result copy, green Level 4 button, and chest progress. The portrait crop hash is `0686b0b2e5780750eb6c84c77d0063a4a605acad6631873c0f01819767843657`. |
+
+The local comparison screenshots are in [pass-03](mobile-review-2026-12-03/pass-03/). They were captured at 406×720 CSS pixels, DPR 1, with Chrome touch emulation. The local burst replay begins with a partial trio in the tray, rather than reproducing the source clip's two different pre-existing tray items; the screenshots are sampled 220, 470, and 720 ms after the third touch. This aligns the visual phase and spatial spread, but is not a fully state-matched replay.
+
+| Local evidence | Comparison and observed difference |
+|---|---|
+| `tap-tile-burst-fixed-220ms.png` | New burst is still close to the tray, corresponding to the source's early 1.75 s state. The local geometry is more radial and regular. |
+| `tap-tile-burst-fixed-470ms.png` | Three delayed waves spread blue-white shards across the central board, corresponding to source's 2.00 s broad coverage. The source has denser, more irregular fragments and brighter screen-space bloom. |
+| `tap-tile-burst-fixed-720ms.png` | Later fragments reach the lower board and begin to disappear, corresponding to source's 2.25 s settling phase. The local particles are larger/angular, and their fall paths are more uniform. |
+| `tap-tile-level3-result-406x720.png` | After Level 3 clear, the local result elements are positioned near the source's 34 s composition: ribbon y≈217, copy y≈324, button y≈475, chest label y≈601, meter y≈650. Source positions are approximately ribbon 220, copy 338, button 477, label 596, meter 642 (all relative to the 406×720 crop). The layout is closer, but the source koala is 3D art while the local character is a platform emoji; background and other artwork also differ. |
+
+The burst implementation now emits 144 shards in three staggered waves. A full Level 3 Chrome touch replay used 48 actual touch taps to clear all 48 tiles (16 triples), emptied the tray, and opened the Level 4 result screen; the stored screenshot and its SHA are included beside this note. The animation-only replay confirms the local touch event path and burst placement, but its tray setup differs from the source excerpt. No physical Android device was used and frame rate was not profiled.
+
+### Fidelity outcome
+
+This is a **not passed** review against the requested 80–90% target. It improves the observed burst progression and result-screen element placement, and records a complete mobile-emulated level transition. A representative source board-map and tile-art match, original character/result artwork, source-matched harbor and UI, booster and fail/retry flows, and synchronized original audio are still unverified or visibly different. The reference video's extracted AAC decodes to zero-valued PCM (see Audio study above), so its music and sound effects cannot be assessed; local synthesized audio remains an unverified substitute. The screenshots and hash ledger support these specific comparisons only, not a global percentage score.
