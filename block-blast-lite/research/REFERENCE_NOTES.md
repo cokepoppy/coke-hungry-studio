@@ -102,3 +102,13 @@ The web version schedules original short Web Audio cues and a quiet ambient loop
 - The service-worker shell cache is now v8 so updated scoring ships to returning installations.
 
 **Fidelity remains not passed.** This improves a score sequence using shared Block Blast evidence; there is still no Lite-specific screen/video comparison, no source-isolated Lite audio, no full natural session or game-over comparison, and no physical Android device test.
+
+## Fourth pass: official screenshot access and full touch round — 2026-12-03
+
+- Rechecked the [official Google Play listing](https://play.google.com/store/apps/details?hl=en_US&id=com.blockblast.lite). It now lists 18 screenshots, describes the 8×8 drag-and-drop row/column-clear combo loop, high scores, offline play and no time limit, and shows an update date of Dec 1, 2026.
+- The listing's first screenshot link resolved to `https://play-lh.googleusercontent.com/yDZzj6st3g3pULyWKhH9eYw4PjRpvgrUuRDZDYqOqnn3rmeBRcDugcxWEAZ5XJv4COeXrgCHzl_SuaE7uOc1cA=w526-h296`. A bounded direct request on 2026-12-03 timed out after 25.0086 seconds with curl status `000` and 0 bytes. A prior browser image attempt returned HTTP 400. No official HURELAX screenshot page was identified. Since no pixels were returned, source screenshot boundaries, colors and layout cannot be measured; no visual values were guessed.
+- A full controlled mobile touch replay is recorded in [mobile-review-2026-12-03](./mobile-review-2026-12-03/README.md), including its JSON move trace and three hashed screenshots. Headless Chrome 158 at 390×844 CSS px, DPR 2, touch enabled, placed seven pieces through CDP touch drags. Two horizontal four-cell placements cleared row 0 and displayed local score 18; the remaining four-cell piece and four 3×3 corner squares ended with the `No more moves` modal and score/best 58.
+- The replay deck was forced for this deterministic interaction check. It proves the local tray-to-board touch path, one line clear and one end-of-game path in this build; it does not establish natural spawn weights, Lite's exact scoring formula, or parity with the inaccessible Lite presentation. This is emulator evidence, not a physical Android test.
+- No code changed because no accessible Lite pixels established a concrete visual discrepancy. The clean original Lite audio source remains unavailable; local procedural Web Audio is still an approximation, and the edited shared challenge video is not Lite-specific audio evidence.
+
+**Fidelity remains not passed.** The official gameplay rules and one complete controlled local touch round are now documented, but direct visual parity, natural scoring/spawn behavior, physical Android behavior, and original audio remain unverified.

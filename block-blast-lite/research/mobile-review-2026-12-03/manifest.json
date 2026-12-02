@@ -1,0 +1,72 @@
+{
+  "reviewedAt": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/block-blast-lite",
+  "testedCodeCommit": "a5b60cbf3bb76ed5e80ee87c1b0952f6bb508404",
+  "codeChanged": false,
+  "officialReference": {
+    "listingUrl": "https://play.google.com/store/apps/details?hl=en_US&id=com.blockblast.lite",
+    "screenshotCountShown": 18,
+    "screenshotIndex": 1,
+    "screenshotDirectUrl": "https://play-lh.googleusercontent.com/yDZzj6st3g3pULyWKhH9eYw4PjRpvgrUuRDZDYqOqnn3rmeBRcDugcxWEAZ5XJv4COeXrgCHzl_SuaE7uOc1cA=w526-h296",
+    "directFetch": {
+      "tool": "curl",
+      "timeoutSeconds": 25,
+      "elapsedSeconds": 25.008624,
+      "httpStatus": "000",
+      "bytesReceived": 0,
+      "result": "timeout; no screenshot pixels available"
+    },
+    "officialHurelaxScreenshotPageFound": false,
+    "sourcePixelMeasurements": null,
+    "officialStoreRules": [
+      "8x8 board",
+      "drag and drop",
+      "clear rows and columns",
+      "combos and high scores",
+      "offline play",
+      "no time limits"
+    ],
+    "updatedOn": "2026-12-01"
+  },
+  "localReplay": {
+    "browser": "Chrome/158.0.8127.91",
+    "deviceEmulation": {
+      "viewportCss": [390, 844],
+      "deviceScaleFactor": 2,
+      "touchEnabled": true,
+      "physicalAndroidDevice": false
+    },
+    "input": "CDP Input.dispatchTouchEvent drag sequences through tray pointer handlers",
+    "deckControl": "Math.random was controlled to emit three horizontal four-cell pieces, followed by 3x3 squares; this is a deterministic test deck, not a spawn-distribution sample.",
+    "localBoardRectCss": {
+      "x": 20,
+      "y": 233.5,
+      "width": 350,
+      "height": 350,
+      "cellSize": 43.75
+    },
+    "localEmptyCellColor": "#1d223e",
+    "moves": [
+      {"traySlot": 0, "piece": "horizontal four-cell line", "anchor": [0, 0], "scoreAfter": 4, "result": "piece consumed"},
+      {"traySlot": 1, "piece": "horizontal four-cell line", "anchor": [0, 4], "scoreAfter": 18, "result": "row 0 cleared; local +10 feedback"},
+      {"traySlot": 2, "piece": "horizontal four-cell line", "anchor": [4, 0], "scoreAfter": 22, "result": "tray regenerated with three 3x3 squares"},
+      {"traySlot": 0, "piece": "3x3 square", "anchor": [0, 0], "scoreAfter": 31, "result": "piece consumed"},
+      {"traySlot": 1, "piece": "3x3 square", "anchor": [0, 5], "scoreAfter": 40, "result": "piece consumed"},
+      {"traySlot": 2, "piece": "3x3 square", "anchor": [5, 0], "scoreAfter": 49, "result": "tray regenerated; one corner remains open"},
+      {"traySlot": 0, "piece": "3x3 square", "anchor": [5, 5], "scoreAfter": 58, "result": "No more moves modal; final/best score 58"}
+    ],
+    "screenshots": [
+      {"file": "start-390x844-dpr2.png", "sha256": "09c9ff657347707f3c184bd56ed6cfc30f91d6fae39a7e261bd79290c50f978f", "pixels": [780, 1688]},
+      {"file": "after-row-clear-390x844-dpr2.png", "sha256": "6f1363f97db0e1cb52982c1e5c3a464cc2757106c0905574a7f3e59be09e2129", "pixels": [780, 1688]},
+      {"file": "round-over-390x844-dpr2.png", "sha256": "e33633b3d8fa003c863289e79b111ca8aeebee6cb92a1248cfe045633f3c0782", "pixels": [780, 1688]}
+    ]
+  },
+  "limitations": [
+    "No same-state visual comparison was possible because the official screenshot response returned zero bytes.",
+    "The controlled replay verifies local touch interaction and one clear/game-over path only; it does not validate Lite spawn weights or scoring rules.",
+    "No Lite-specific gameplay capture or clean original audio source was found; local procedural Web Audio remains an approximation.",
+    "No physical Android Chrome run was performed."
+  ],
+  "fidelityPassed": false
+}
