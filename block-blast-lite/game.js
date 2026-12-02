@@ -653,7 +653,7 @@ function finishPiece(slotIndex, row, col) {
   if (lineCount > 0) {
     state.combo += 1;
     updateComboDisplay();
-    const bonus = lineCount * SIZE * 10 + Math.max(0, state.combo - 1) * 10;
+    const bonus = lineCount * 10 * state.combo;
     const clearCells = new Set();
     fullLines.rows.forEach((clearRow) => {
       for (let clearCol = 0; clearCol < SIZE; clearCol += 1) clearCells.add(clearRow + ',' + clearCol);

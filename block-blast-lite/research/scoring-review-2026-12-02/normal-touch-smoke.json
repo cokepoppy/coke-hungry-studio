@@ -1,0 +1,38 @@
+{
+  "route": "http://127.0.0.1:4233/block-blast-lite/",
+  "note": "Service-worker bypass enabled; fixture query removed from route and source code hook removed before this replay.",
+  "browser": "Chrome 158.0.8127.91",
+  "viewport": "390×844 CSS px, DPR2, touch emulation",
+  "before": {
+    "viewport": [
+      390,
+      844
+    ],
+    "score": "0",
+    "piece": "Block 1: domino, blue",
+    "cells": 2,
+    "slotDisabled": false,
+    "board": {
+      "x": 20,
+      "y": 233.5,
+      "w": 350,
+      "h": 350
+    }
+  },
+  "pointer": {
+    "s": {
+      "x": 73.328125,
+      "y": 721
+    },
+    "t": {
+      "x": 41.875,
+      "y": 255.375
+    }
+  },
+  "after": {
+    "score": "2",
+    "best": "222",
+    "slotDisabled": true,
+    "slotLabel": "Block 1 used"
+  }
+}

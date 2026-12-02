@@ -1,0 +1,233 @@
+{
+  "browser": "Chrome 158.0.8127.91, CDP touch emulation",
+  "viewport": "390×844 CSS px, DPR2",
+  "source": {
+    "url": "https://www.youtube.com/watch?v=v1fSYaYFghE",
+    "times": [
+      "29.5–31.5s: Combo 8, +90, Combo 10, +220 Good!"
+    ],
+    "note": "Shared official Block Blast challenge clip; not a Lite capture. Lite listing says it keeps the full gameplay experience."
+  },
+  "fixtures": [
+    {
+      "name": "single",
+      "setup": "Row 7 has seven occupied cells; combo seeded 8; one-cell piece completes it.",
+      "touch": {
+        "s": {
+          "x": 73.328125,
+          "y": 735
+        },
+        "t": {
+          "x": 348.125,
+          "y": 561.625
+        }
+      },
+      "before": {
+        "viewport": [
+          390,
+          844
+        ],
+        "score": "0",
+        "best": "0",
+        "combo": "8",
+        "comboHidden": false,
+        "feedback": "",
+        "scoreFloat": [],
+        "tray": [
+          {
+            "label": "Block 1: single, cyan",
+            "disabled": false,
+            "cubes": 1
+          },
+          {
+            "label": "Block 2 used",
+            "disabled": true,
+            "cubes": 0
+          },
+          {
+            "label": "Block 3 used",
+            "disabled": true,
+            "cubes": 0
+          }
+        ]
+      },
+      "clearing": {
+        "viewport": [
+          390,
+          844
+        ],
+        "score": "1",
+        "best": "1",
+        "combo": "9",
+        "comboHidden": false,
+        "feedback": "",
+        "scoreFloat": [
+          "+90"
+        ],
+        "tray": [
+          {
+            "label": "Block 1 used",
+            "disabled": true,
+            "cubes": 0
+          },
+          {
+            "label": "Block 2 used",
+            "disabled": true,
+            "cubes": 0
+          },
+          {
+            "label": "Block 3 used",
+            "disabled": true,
+            "cubes": 0
+          }
+        ]
+      },
+      "after": {
+        "viewport": [
+          390,
+          844
+        ],
+        "score": "91",
+        "best": "91",
+        "combo": "9",
+        "comboHidden": false,
+        "feedback": "",
+        "scoreFloat": [
+          "+90"
+        ],
+        "tray": [
+          {
+            "label": "Block 1: L block, cyan",
+            "disabled": false,
+            "cubes": 5
+          },
+          {
+            "label": "Block 2: corner, orange",
+            "disabled": false,
+            "cubes": 3
+          },
+          {
+            "label": "Block 3: T block, blue",
+            "disabled": false,
+            "cubes": 4
+          }
+        ]
+      },
+      "screenshots": [
+        "single-before.png",
+        "single-clear-phase.png",
+        "single-after-clear.png"
+      ]
+    },
+    {
+      "name": "double",
+      "setup": "Rows 6 and 7 each have seven occupied cells; combo seeded 10; vertical domino completes both.",
+      "touch": {
+        "s": {
+          "x": 73.328125,
+          "y": 721
+        },
+        "t": {
+          "x": 348.125,
+          "y": 517.875
+        }
+      },
+      "before": {
+        "viewport": [
+          390,
+          844
+        ],
+        "score": "0",
+        "best": "0",
+        "combo": "10",
+        "comboHidden": false,
+        "feedback": "",
+        "scoreFloat": [],
+        "tray": [
+          {
+            "label": "Block 1: domino, cyan",
+            "disabled": false,
+            "cubes": 2
+          },
+          {
+            "label": "Block 2 used",
+            "disabled": true,
+            "cubes": 0
+          },
+          {
+            "label": "Block 3 used",
+            "disabled": true,
+            "cubes": 0
+          }
+        ]
+      },
+      "clearing": {
+        "viewport": [
+          390,
+          844
+        ],
+        "score": "2",
+        "best": "2",
+        "combo": "11",
+        "comboHidden": false,
+        "feedback": "",
+        "scoreFloat": [
+          "+220"
+        ],
+        "tray": [
+          {
+            "label": "Block 1 used",
+            "disabled": true,
+            "cubes": 0
+          },
+          {
+            "label": "Block 2 used",
+            "disabled": true,
+            "cubes": 0
+          },
+          {
+            "label": "Block 3 used",
+            "disabled": true,
+            "cubes": 0
+          }
+        ]
+      },
+      "after": {
+        "viewport": [
+          390,
+          844
+        ],
+        "score": "222",
+        "best": "222",
+        "combo": "11",
+        "comboHidden": false,
+        "feedback": "Good!",
+        "scoreFloat": [
+          "+220"
+        ],
+        "tray": [
+          {
+            "label": "Block 1: rectangle, orange",
+            "disabled": false,
+            "cubes": 6
+          },
+          {
+            "label": "Block 2: zigzag, cyan",
+            "disabled": false,
+            "cubes": 4
+          },
+          {
+            "label": "Block 3: plus, yellow",
+            "disabled": false,
+            "cubes": 5
+          }
+        ]
+      },
+      "screenshots": [
+        "double-before.png",
+        "double-clear-phase.png",
+        "double-after-clear.png"
+      ]
+    }
+  ]
+}

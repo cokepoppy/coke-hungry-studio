@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-02",
+  "browser": "Chrome 158.0.8127.91",
+  "viewport_css": "390x844",
+  "device_scale_factor": 2,
+  "input": "CDP touch emulation",
+  "captures": [
+    {"file":"single-before.png","sha256":"009aa6856abd3887cb5e1470795143a30e78f13deea86b40639ce4825c6c155f","fixture":"one line, prior streak 8"},
+    {"file":"single-clear-phase.png","sha256":"8f3b31f588a2109d7220ae065cb6814808034cbd0724ff3586b11bd1476a9ad6","fixture":"Combo 9, +90"},
+    {"file":"single-after-clear.png","sha256":"fac671888c85628b83993b5faa0a75ea5a7268a32c1b95c620ba1b0c446c461d","fixture":"score 91 after clear"},
+    {"file":"double-before.png","sha256":"8b17930f1d6c7a4f45cd64fe0c0c118f83279288fc21919244e737d4ce323726","fixture":"two lines, prior streak 10"},
+    {"file":"double-clear-phase.png","sha256":"eba51312960ccb589db924005229186102c814269e87cba4e543f1a63d7ad188","fixture":"Combo 11, +220"},
+    {"file":"double-after-clear.png","sha256":"1588106332e1e0893c077b8543da71cc06bc7bf9b71aae1ca87bbd9bca4d22eb","fixture":"score 222 after clear"},
+    {"file":"normal-touch-smoke.png","sha256":"6ace6882e64458667658434793e8767d6b385197e2720178bf4dc93ac39b498e","fixture":"ordinary random hand; two-cell touch placement, score 0 to 2 after temporary fixture hook removal"}
+  ],
+  "source": {
+    "url": "https://www.youtube.com/watch?v=v1fSYaYFghE",
+    "note": "Official Block Blast challenge clip, not a Lite gameplay capture; score mapping is inferred."
+  }
+}
