@@ -38,9 +38,11 @@ button { color:inherit;font:inherit; }
 .progress-meter { display:grid;height:28px;grid-template-columns:1fr 23px;align-items:center;gap:3px;padding:0 5px;border:1px solid #eff3f9;border-radius:9px;background:#fff;box-shadow:0 2px 7px rgba(126,151,184,.08); }.progress-meter b { color:#77899f;font-size:9px;font-weight:900;text-align:right; }
 .puzzle-stage { position:relative;display:grid;min-height:0;place-items:center;overflow:hidden;touch-action:manipulation; }
 .puzzle-board { display:block;width:min(100%,390px);height:100%;overflow:visible; }
+.game-screen.level-four .puzzle-board { width:min(calc(100% + 20px),390px); }
 .puzzle-board .arrow-path { fill:none;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;cursor:pointer;pointer-events:stroke;transition:opacity .16s ease,filter .12s ease; }
 .game-screen.level-one .puzzle-board .arrow-path { stroke-width:5.5; }
 .game-screen.level-two .puzzle-board .arrow-path { stroke-width:4.6; }
+.game-screen.level-four .puzzle-board .arrow-path { stroke-width:6.5; }
 .puzzle-board .arrow-head { stroke:none;pointer-events:none; }.puzzle-board .arrow-hit { pointer-events:stroke;stroke-opacity:.001; }
 .puzzle-board .arrow-group { cursor:pointer; }.puzzle-board .arrow-group:hover .arrow-path { filter:drop-shadow(0 0 2px rgba(70,142,211,.38)); }
 .puzzle-board .arrow-group.hinted .arrow-path { filter:drop-shadow(0 0 4px rgba(255,190,57,.92));stroke-width:4.5; }

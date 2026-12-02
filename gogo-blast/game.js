@@ -1,4 +1,5 @@
 import { GameAudio } from './audio.js';
+import { SOURCE_LEVEL_FOUR } from './level-four.mjs?v=19';
 
 const GRID = 12;
 const CELL = 24;
@@ -11,7 +12,7 @@ const DIRECTIONS = {
   left: { row: 0, col: -1, glyph: '←' }
 };
 const COLOR_SETS = [
-  ['#438ccc', '#e36383', '#e99e43', '#4ab98a'],
+  ['#467dcd', '#cb5254', '#db8c2b', '#189d5a'],
   ['#6a8ce0', '#f47c6c', '#e6b33b', '#48b49e'],
   ['#418ccc', '#e36383', '#e99e43', '#62bc79']
 ];
@@ -86,7 +87,7 @@ function cloneArrow(source) {
   return { id: source.id, color: source.color, dir: source.dir, cells: source.cells.map(([row, col]) => [row, col]), cleared: false, leaving: false };
 }
 
-function rotateArrow(source, turns) {
+function rotateArrow(source, turns, gridSize = GRID) {
   const dirCycle = ['up', 'right', 'down', 'left'];
   const start = dirCycle.indexOf(source.dir);
   return {
@@ -95,7 +96,7 @@ function rotateArrow(source, turns) {
     dir: dirCycle[(start + turns) % 4],
     cells: source.cells.map(([row, col]) => {
       let point = [row, col];
-      for (let i = 0; i < turns; i += 1) point = [point[1], GRID - 1 - point[0]];
+      for (let i = 0; i < turns; i += 1) point = [point[1], gridSize - 1 - point[0]];
       return point;
     }),
     cleared: false,
@@ -145,6 +146,8 @@ function updateHome() {
 
 function activeArrows() { return state.arrows.filter((entry) => !entry.cleared); }
 
+function gridForLevel(level) { return level >= 4 ? 15 : GRID; }
+
 function occupancy(exceptId) {
   const filled = new Map();
   activeArrows().forEach((entry) => {
@@ -156,12 +159,13 @@ function occupancy(exceptId) {
 
 function canExit(entry) {
   const direction = DIRECTIONS[entry.dir];
+  const gridSize = gridForLevel(state.level);
   const filled = occupancy(entry.id);
-  for (let step = 1; step <= GRID + 2; step += 1) {
+  for (let step = 1; step <= gridSize + 2; step += 1) {
     const [row, col] = entry.cells[entry.cells.length - 1];
     const nextRow = row + direction.row * step;
     const nextCol = col + direction.col * step;
-    if (nextRow < 0 || nextRow >= GRID || nextCol < 0 || nextCol >= GRID) continue;
+    if (nextRow < 0 || nextRow >= gridSize || nextCol < 0 || nextCol >= gridSize) continue;
     const blocker = filled.get(nextRow + ',' + nextCol);
     if (blocker) return { clear: false, blocker };
   }
@@ -192,18 +196,21 @@ function svgElement(name, attributes) {
 
 function renderBoard() {
   ui.board.replaceChildren();
-  ui.board.setAttribute('viewBox', '0 0 ' + (GRID * CELL + ORIGIN * 2) + ' ' + (GRID * CELL + ORIGIN * 2));
+  const gridSize = gridForLevel(state.level);
+  const boardSize = gridSize * CELL + ORIGIN * 2;
+  ui.board.setAttribute('viewBox', '0 0 ' + boardSize + ' ' + boardSize);
   ui.board.setAttribute('preserveAspectRatio', 'xMidYMid meet');
   // The source recording keeps Levels 1–3 compact; Level 3 is about 57% of
   // the viewBox's natural size, while Level 4 expands to the full board.
-  const boardScale = state.level === 2 ? 0.78 : state.level === 3 ? 0.57 : 1;
-  const center = (GRID * CELL + ORIGIN * 2) / 2;
+  const boardScale = state.level === 2 ? 0.78 : state.level === 3 ? 0.57 : state.level >= 4 ? 0.96 : 1;
+  const boardOffset = state.level >= 4 ? { x: 12, y: 10 } : { x: 0, y: 0 };
+  const center = boardSize / 2;
   const dots = svgElement('g', { fill: '#d8e3f1', opacity: '.85', 'aria-hidden': 'true' });
   const allCells = activeArrows().flatMap((entry) => entry.cells);
   const minRow = state.level === 1 ? 3 : (allCells.length ? Math.max(0, Math.floor(Math.min(...allCells.map(([row]) => row)))) : GRID);
-  const maxRow = state.level === 1 ? 9 : (allCells.length ? Math.min(GRID - 1, Math.ceil(Math.max(...allCells.map(([row]) => row)))) : -1);
+  const maxRow = state.level === 1 ? 9 : (allCells.length ? Math.min(gridSize - 1, Math.ceil(Math.max(...allCells.map(([row]) => row)))) : -1);
   const minCol = state.level === 1 ? 4 : (allCells.length ? Math.max(0, Math.floor(Math.min(...allCells.map(([, col]) => col)))) : GRID);
-  const maxCol = state.level === 1 ? 7 : (allCells.length ? Math.min(GRID - 1, Math.ceil(Math.max(...allCells.map(([, col]) => col)))) : -1);
+  const maxCol = state.level === 1 ? 7 : (allCells.length ? Math.min(gridSize - 1, Math.ceil(Math.max(...allCells.map(([, col]) => col)))) : -1);
   if (state.total > 0 && state.cleared >= state.total) {
     for (let row = 0; row < 6; row += 1) {
       for (let col = 0; col < 5; col += 1) {
@@ -215,8 +222,8 @@ function renderBoard() {
   } else {
     for (let row = minRow; row <= maxRow; row += 1) {
       for (let col = minCol; col <= maxCol; col += 1) {
-        const cx = center + (ORIGIN + col * CELL - center) * boardScale;
-        const cy = center + (ORIGIN + row * CELL - center) * boardScale;
+        const cx = center + boardOffset.x + (ORIGIN + col * CELL - center) * boardScale;
+        const cy = center + boardOffset.y + (ORIGIN + row * CELL - center) * boardScale;
         dots.appendChild(svgElement('circle', { cx, cy, r: 1.35 * boardScale }));
       }
     }
@@ -227,8 +234,8 @@ function renderBoard() {
     const group = svgElement('g', { class: 'arrow-group', 'data-arrow-id': entry.id, role: 'button', tabindex: '0', 'aria-label': colorName(entry.color) + ' arrow pointing ' + entry.dir });
     if (entry.leaving) group.classList.add('leaving');
     const points = entry.cells.map(([row, col]) => [
-      center + (ORIGIN + col * CELL - center) * boardScale,
-      center + (ORIGIN + row * CELL - center) * boardScale
+      center + boardOffset.x + (ORIGIN + col * CELL - center) * boardScale,
+      center + boardOffset.y + (ORIGIN + row * CELL - center) * boardScale
     ]);
     const d = points.map(([x, y], index) => (index ? 'L' : 'M') + x + ' ' + y).join(' ');
     const sourceColor = state.level <= 3 ? '#171a45' : colorSet[entry.color];
@@ -251,12 +258,12 @@ function colorName(index) { return ['blue', 'coral', 'amber', 'green'][index] ||
 
 function drawArrowHead([x, y], directionName, fill) {
   const direction = DIRECTIONS[directionName];
-  const size = state.level <= 2 ? 12.5 : 7.2;
+  const size = state.level <= 2 ? 12.5 : state.level >= 4 ? 12 : 7.2;
   const tipX = x + direction.col * size;
   const tipY = y + direction.row * size;
   const backX = x - direction.col * size * .65;
   const backY = y - direction.row * size * .65;
-  const wing = state.level <= 2 ? 10.5 : size * .62;
+  const wing = state.level <= 2 ? 10.5 : size * (state.level >= 4 ? .68 : .62);
   const sideX = -direction.row * wing;
   const sideY = direction.col * wing;
   const points = `${tipX},${tipY} ${backX + sideX},${backY + sideY} ${backX - sideX},${backY - sideY}`;
@@ -303,9 +310,10 @@ function tapArrow(id) {
   entry.leaving = true;
   state.busy = true;
   const vector = DIRECTIONS[entry.dir];
+  const gridSize = gridForLevel(state.level);
   const exitScale = state.level === 2 ? 0.78 : 1;
-  const dx = vector.col * CELL * (GRID + 3) * exitScale;
-  const dy = vector.row * CELL * (GRID + 3) * exitScale;
+  const dx = vector.col * CELL * (gridSize + 3) * exitScale;
+  const dy = vector.row * CELL * (gridSize + 3) * exitScale;
   const group = ui.board.querySelector('[data-arrow-id="' + id + '"]');
   if (group) {
     const leavingColor = state.level <= 3 ? '#171a45' : COLOR_SETS[state.palette][entry.color];
@@ -364,6 +372,10 @@ function showHint() {
 }
 
 function makePuzzle(level) {
+  if (level >= 4) {
+    const rotation = (level - 4) % 4;
+    return SOURCE_LEVEL_FOUR.map((entry) => rotation ? rotateArrow(entry, rotation, 15) : cloneArrow(entry));
+  }
   const templateIndex = (level - 1) % TEMPLATES.length;
   const rotation = Math.floor((level - 1) / TEMPLATES.length) % 4;
   return TEMPLATES[templateIndex].map((entry) => {
@@ -376,6 +388,8 @@ function startLevel(level) {
   state.level = Math.max(1, level);
   ui.game.classList.toggle('level-one', state.level === 1);
   ui.game.classList.toggle('level-two', state.level === 2);
+  ui.game.classList.toggle('level-three', state.level === 3);
+  ui.game.classList.toggle('level-four', state.level >= 4);
   state.arrows = makePuzzle(state.level);
   state.total = state.arrows.length;
   state.cleared = 0;
