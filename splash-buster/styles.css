@@ -106,8 +106,8 @@ button { font:inherit; }
 .result-dialog .result-stars { margin:0 0 5px; }
 @keyframes celebration-in { from { opacity:0; } to { opacity:1; } }
 @keyframes firework-pulse { from { opacity:.42;transform:scale(.94); } to { opacity:1;transform:scale(1.03); } }
-@keyframes logo-splash { from { opacity:0;transform:rotate(-12deg) scale(.55); } to { opacity:1;transform:rotate(-4deg) scale(1); } }
-@keyframes carousel-rise { from { opacity:0;transform:translateY(22px) scale(.88); } to { opacity:1;transform:translateY(0) scale(1); } }
+@keyframes logo-splash { from { opacity:0;transform:translateX(-50%) rotate(-12deg) scale(.65); } to { opacity:1;transform:translateX(-50%) rotate(-4deg) scaleX(1.25); } }
+@keyframes carousel-rise { from { opacity:0;transform:translate(-50%,22px) scale(.88); } to { opacity:1;transform:translate(-50%,0) scale(1); } }
 
 /* Keep the win transition closer to the source's logo-and-carousel reveal. */
 .modal-layer:has(.result-dialog:not([hidden])) { background:rgba(4,10,27,.88);backdrop-filter:none; }
@@ -119,4 +119,36 @@ button { font:inherit; }
 .result-dialog .result-stars { margin:1vh 0 .6vh;animation:result-details .3s 2s both; }
 .result-dialog .reward-line { margin-bottom:1vh;animation:result-details .3s 2.18s both; }
 .result-dialog .primary-button { animation:result-details .3s 2.36s both; }
-@keyframes result-details { from { opacity:0;transform:translateY(10px); } to { opacity:1;transform:translateY(0); } }
+@keyframes result-details { from { opacity:0;transform:translate(-50%,10px); } to { opacity:1;transform:translate(-50%,0); } }
+
+/* The recorded clear uses the same park scene as play, dimmed behind the reveal. */
+.game-shell:has(.result-dialog:not([hidden])) { background:#111a31 url('./assets/carnival-background.jpg') center / 100% 100% no-repeat; }
+.game-shell:has(.result-dialog:not([hidden])) #playfield { opacity:0; }
+.modal-layer:has(.result-dialog:not([hidden])) { background:rgba(3,10,24,.84); }
+.result-dialog { background:transparent; }
+.result-dialog::before { opacity:.65; }
+.result-logo,.grand-carousel { z-index:2; }
+.result-logo { position:absolute;top:23vh;left:50%;margin:0;padding:0;font-size:clamp(45px,12.5vw,60px);transform:translateX(-50%) rotate(-4deg) scaleX(1.25); }
+.result-cannon { position:absolute;top:-42px;right:-28px;width:54px;height:42px;filter:drop-shadow(0 3px 1px #582440);transform:rotate(4deg); }
+.grand-carousel { position:absolute;top:61vh;left:50%;width:min(300px,78vw);height:min(228px,27vh);margin:0;transform:translateX(-50%); }
+.grand-carousel img { transform:scaleX(1.08); }
+.grand-carousel::before { display:none; }
+.result-dialog .result-stars { position:absolute;bottom:max(72px,calc(env(safe-area-inset-bottom) + 68px));left:50%;margin:0;transform:translateX(-50%);font-size:22px; }
+.result-dialog .reward-line { display:none; }
+.result-dialog #nextButton { position:absolute;bottom:max(17px,env(safe-area-inset-bottom));left:50%;width:auto;min-width:150px;min-height:40px;padding:5px 22px;transform:translateX(-50%);font-size:10px; }
+.victory-garden { position:absolute;z-index:1;right:0;bottom:0;left:0;height:44vh;pointer-events:none; }
+.victory-path { position:absolute;bottom:-7%;left:31%;width:38%;height:51%;clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);background:repeating-linear-gradient(0deg,rgba(246,230,181,.72) 0 2px,transparent 2px 18px),linear-gradient(90deg,#73634f,#b4a176 50%,#6d604b);filter:drop-shadow(0 4px 5px rgba(0,0,0,.4)); }
+.victory-ring { position:absolute;bottom:27%;left:50%;width:min(73vw,290px);height:20%;transform:translateX(-50%);border:4px solid #d8cc91;border-radius:50%;background:radial-gradient(ellipse at 50% 44%,#c9b987 0 55%,#756c51 57% 64%,#332f2a 67%);box-shadow:0 0 0 3px rgba(55,106,60,.6),0 0 20px rgba(210,212,114,.45); }
+.victory-flags { position:absolute;top:32%;right:5%;left:5%;display:flex;height:20px;justify-content:space-around;border-top:2px solid rgba(255,232,160,.9);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+.victory-flags i { width:13px;height:17px;clip-path:polygon(0 0,100% 0,50% 100%);background:#ffcf54; }
+.victory-flags i:nth-child(3n + 2) { background:#ee5864; }.victory-flags i:nth-child(3n) { background:#38badf; }
+.victory-fence { position:absolute;bottom:31%;width:28%;height:5%;border-bottom:3px solid #f4edc9;background:repeating-linear-gradient(90deg,transparent 0 8px,rgba(246,238,201,.94) 8px 11px,transparent 11px 16px);filter:drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+.victory-fence::before,.victory-fence::after { position:absolute;right:0;left:0;height:3px;background:#f5efcf;content:""; }
+.victory-fence::before { top:34%; }.victory-fence::after { top:67%; }
+.victory-fence.left { left:0; }.victory-fence.right { right:0; }
+.victory-lamp { position:absolute;bottom:35%;width:5px;height:46px;border-radius:3px;background:linear-gradient(90deg,#82684b,#edcf75,#70593f);box-shadow:0 0 8px rgba(249,216,117,.35); }
+.victory-lamp::before { position:absolute;top:-8px;left:-4px;width:13px;height:13px;border:2px solid #ffe7a0;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fffbd6,#ffbf55 70%);box-shadow:0 0 13px #ffc85c;content:""; }
+.victory-lamp.left { left:15%; }.victory-lamp.right { right:15%; }
+.victory-bush { position:absolute;bottom:22%;width:45px;height:25px;border-radius:50%;background:radial-gradient(circle at 28% 39%,#87ce5b 0 8px,transparent 9px),radial-gradient(circle at 53% 27%,#429d4b 0 12px,transparent 13px),radial-gradient(circle at 73% 48%,#6fbd4b 0 10px,transparent 11px);filter:drop-shadow(0 4px 3px rgba(0,0,0,.4)); }
+.victory-bush.left { left:7%; }.victory-bush.right { right:7%; }
+@media (max-height:660px) { .victory-garden { height:39vh; }.grand-carousel { height:min(200px,27vh);top:56vh; }.result-logo { top:16vh; } }

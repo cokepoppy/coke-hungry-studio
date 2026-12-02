@@ -1,0 +1,52 @@
+{
+  "reviewDate": "2026-12-02",
+  "game": "Splash Buster",
+  "viewportCssPixels": "390x844",
+  "deviceScaleFactor": 2,
+  "browser": "Google Chrome 159, DevTools Protocol touch emulation",
+  "source": {
+    "url": "https://www.youtube.com/watch?v=PgVV58heLI4",
+    "kind": "third-party gameplay recording",
+    "frameManifest": "../../source-frame-manifests/clear.json",
+    "comparisonFrame": {
+      "actualSeconds": 17.6,
+      "sourcePts": 270336,
+      "pngSha256": "7796f44367048daab2543da89540401af1eb91a73a43e30365b464e23a279474"
+    },
+    "nearbyTiming": [
+      {"seconds": 16.0, "sourcePts": 245760, "event": "empty park scene begins"},
+      {"seconds": 16.5, "sourcePts": 253440, "event": "screen dim and logo letter reveal begins"},
+      {"seconds": 17.6, "sourcePts": 270336, "event": "full logo, carousel and garden scene"},
+      {"seconds": 18.8, "sourcePts": 288768, "event": "celebration holds"},
+      {"seconds": 19.6, "sourcePts": 301056, "event": "clear overlay fades back to empty play area"}
+    ]
+  },
+  "touchReplay": {
+    "start": {"balls": 20, "targets": 8},
+    "firstShot": {
+      "gesture": "drag from (200,460) to (200,398), then release",
+      "balls": "20 -> 19",
+      "targets": "8 -> 3"
+    },
+    "secondShot": {
+      "gesture": "tap at (200,462)",
+      "balls": "19 -> 18",
+      "targets": "3 -> 0",
+      "resultDialogOpened": true
+    },
+    "resultDetails": "Three stars and a delayed Next Stage control remain visible after the reveal; the source recording does not resolve whether its progression waits for a tap."
+  },
+  "changes": [
+    "Dim the park backdrop on clear and hide the cleared playfield canvas so cannon and debris do not remain under the carousel.",
+    "Add a circular garden pad, bunting, side fences, lamps, bushes and tiled path behind the carousel.",
+    "Add a compact cannon mark to the title and align the reveal to the source clear frame."
+  ],
+  "screenshots": [
+    {"file": "web-390x844-start.jpg", "state": "first-stage tutorial setup", "sha256": "885eda0fac7332fa4296fce73abfca588367c338e9f0bb33a05f86536c4f6fc7"},
+    {"file": "web-390x844-first-settled.jpg", "state": "first-shot cascade settled with three targets remaining", "sha256": "2e325e9fa714383fe23a80c68c250252148b59511074ac2890fea9a236d0854a"},
+    {"file": "web-390x844-clear-reveal.jpg", "state": "full logo and carousel reveal", "sha256": "a093093d110de922943e7c3ba59b7dc4dce4cd9797bce67feaa7d9284b4e1983"},
+    {"file": "web-390x844-clear-details.jpg", "state": "delayed stars and Next Stage control", "sha256": "96589130cda41722906f72e75aff34d3b09267784f389c1fe6032eddb96b7521"}
+  ],
+  "audio": "No verified original audio: the prior YouTube AAC decode produced all-zero PCM. Existing Web Audio synthesis remains an approximation.",
+  "fidelityStatus": "not passed; this pass improves the clear-scene composition and confirms a full mobile touch clear, but initial-stage art, exact 3D assets/physics, all later stages, and original audio remain unverified or approximate"
+}
