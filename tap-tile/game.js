@@ -41,7 +41,7 @@ const ui = {
   undo: document.getElementById('undoButton'), hint: document.getElementById('hintButton'), shuffle: document.getElementById('shuffleButton'), settings: document.getElementById('settingsButton'),
   undoCount: document.getElementById('undoCount'), hintCount: document.getElementById('hintCount'), shuffleCount: document.getElementById('shuffleCount'),
   modal: document.getElementById('modalLayer'), win: document.getElementById('winModal'), fail: document.getElementById('failModal'), settingsModal: document.getElementById('settingsModal'), helpModal: document.getElementById('helpModal'),
-  next: document.getElementById('nextLevelButton'), retry: document.getElementById('retryButton'), music: document.getElementById('musicToggle'), sound: document.getElementById('soundToggle'), flash: document.getElementById('screenFlash')
+  next: document.getElementById('nextLevelButton'), retry: document.getElementById('retryButton'), music: document.getElementById('musicToggle'), sound: document.getElementById('soundToggle')
 };
 
 const audio = new TapTileAudio();
@@ -212,8 +212,11 @@ function renderTray(clearing = []) {
     }
     ui.tray.append(slot);
   }
-  ui.tray.classList.toggle('danger', state.tray.length >= 6);
-  if (state.tray.length >= 6) showWarning();
+  const matching = new Set(state.tray.map((entry) => entry.typeId));
+  const matchReady = [...matching].some((typeId) => state.tray.filter((entry) => entry.typeId === typeId).length >= 3);
+  const danger = state.tray.length >= 6 && !matchReady;
+  ui.tray.classList.toggle('danger', danger);
+  if (danger) showWarning();
   else { ui.warning.classList.remove('show'); clearTimeout(state.warningTimer); }
 }
 
@@ -268,11 +271,11 @@ function animateFlight(fromRect, typeId, slotIndex) {
 }
 
 function particleBurst(x, y) {
-  const colors = ['#fef5bd', '#b4eeff', '#ffffff', '#81d2fb', '#ffe282'];
-  for (let index = 0; index < 25; index += 1) {
+  const colors = ['#ffffff', '#e8f9ff', '#c7efff', '#a9e3fb'];
+  for (let index = 0; index < 32; index += 1) {
     const piece = document.createElement('i');
-    const angle = (Math.PI * 2 * index) / 25 + Math.random() * .18;
-    const distance = 35 + Math.random() * 74;
+    const angle = (Math.PI * 2 * index) / 32 + Math.random() * .18;
+    const distance = 44 + Math.random() * 102;
     piece.className = 'particle';
     piece.style.left = `${x}px`;
     piece.style.top = `${y}px`;
@@ -286,27 +289,25 @@ function particleBurst(x, y) {
   }
 }
 
-function clearTriple(typeId, tileRect) {
+function clearTriple(typeId) {
   const triple = state.tray.filter((entry) => entry.typeId === typeId).slice(-3);
   if (triple.length < 3) return false;
   const ids = triple.map((entry) => entry.tileId);
   state.busy = true;
   state.tiles.filter((tile) => ids.includes(tile.id)).forEach((tile) => { tile.gone = true; });
   renderTray(ids);
-  const stageRect = ui.stage.getBoundingClientRect();
-  particleBurst(tileRect.left + tileRect.width / 2 - stageRect.left, tileRect.top + tileRect.height / 2 - stageRect.top);
+  const trayRect = ui.tray.getBoundingClientRect();
+  particleBurst(trayRect.left + trayRect.width / 2, trayRect.top + trayRect.height / 2);
+  ui.tray.classList.add('matching');
   audio.play('match');
-  ui.flash.classList.remove('flash');
-  void ui.flash.offsetWidth;
-  ui.flash.classList.add('flash');
   setTimeout(() => {
+    ui.tray.classList.remove('matching');
     state.tray = state.tray.filter((entry) => !ids.includes(entry.tileId));
     state.busy = false;
     renderAll();
     if (state.tiles.every((tile) => tile.gone)) winLevel();
     else if (state.tray.length >= 7) loseLevel();
-    else showToast('Lovely match!');
-  }, 310);
+  }, 520);
   return true;
 }
 
@@ -323,19 +324,24 @@ function selectTile(tileId, button) {
   tile.taken = true;
   state.flyingId = tileId;
   state.tray.push({ tileId, typeId });
+  state.busy = true;
   renderAll();
   animateFlight(rect, typeId, index);
   setTimeout(() => {
     state.flyingId = null;
-    ui.tray.querySelector(`[data-tile-id="${tileId}"]`)?.classList.remove('in-flight');
-  }, 270);
-  if (clearTriple(typeId, rect)) return;
-  if (state.tray.length >= 7) {
-    state.busy = true;
-    ui.tray.classList.add('danger');
-    audio.play('error');
-    setTimeout(loseLevel, 370);
-  }
+    if (state.tray.filter((entry) => entry.typeId === typeId).length >= 3) {
+      clearTriple(typeId);
+      return;
+    }
+    if (state.tray.length >= 7) {
+      ui.tray.classList.add('danger');
+      audio.play('error');
+      setTimeout(loseLevel, 370);
+      return;
+    }
+    state.busy = false;
+    renderAll();
+  }, 260);
 }
 
 function winLevel() {

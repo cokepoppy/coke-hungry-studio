@@ -50,3 +50,18 @@ Selected cropped-frame PNG SHA-256 values (the complete 181-frame ledger was ret
 The separate downloaded audio track is AAC stereo, 44.1 kHz, 74.72 seconds; SHA-256 `ea8eafb69c78166dc593ccfd22da9a8d0afdb26c2f7fc43aeee0ef5012b203c3`. Converting it with macOS `afconvert` to 16-bit PCM yielded 3,295,168 frames per channel, all zero-valued samples. That may indicate a muted capture or a decoder/source issue; it does not establish that the game itself is silent. There is no reliable action-synchronized cue to copy or measure from this recording.
 
 This web version therefore uses original Web Audio synthesis: separate settings for effects and background music, a soft pentatonic loop, a short pickup tick, a three-note match flourish, a lower full-tray cue, and a level-complete phrase. AudioContext starts after user input and suspends when the page is hidden. These are original cues shaped for the observed gentle cartoon pacing, not claimed samples of the game's original recordings.
+
+## Comparison pass — 2026-12-02
+
+The official [Google Play listing](https://play.google.com/store/apps/details?id=com.nebula.tiles) was rechecked. It still describes selecting tiles, clearing identical triples, keeping room for upcoming moves, and clearing every tile. The 75-second video remains the only usable gameplay recording in this audit; it is third-party and starts partway through Level 3.
+
+The local implementation was rendered in headless Chrome at 406×720 CSS pixels to match the video crop's 406×720 portrait viewport. A Level 3 capture with two tiles in the tray is saved as [comparison-local-level3-tray-406x720-2026-12-02.png](comparison-local-level3-tray-406x720-2026-12-02.png). Its white raised tiles, seven-cell navy tray, blue harbor scene, header, and four bottom controls follow the written observations. The local tile faces use platform emoji and the harbor, layouts, buttons, and result-card details are original artwork, so this is a composition match rather than an asset-level match. The source frame images themselves are not present in this worktree, so this pass did not run a pixel-difference comparison.
+
+| Observed behavior | Local comparison and change |
+|---|---|
+| Selected tiles travel from the board to the tray, with short pauses between inputs (0.500–1.483 s). | A tile now flies for 260 ms and further board taps wait until that arrival finishes, so consecutive tiles no longer overlap. |
+| A triple begins clearing around 1.533 s; pale blue and white fragments continue through about 2.300 s. | A triple clears from the tray after the final tile arrives. The tray slots shrink away over 520 ms and pale blue/white polygon shards spread from the tray for 720 ms. The full-screen white flash was removed because the frame audit records localized fragments and no screen-wide flash. |
+| The tray has seven cells; the video does not show booster behavior or a full-tray loss. | Touch input was exercised at the 406×720 mobile viewport: selecting three exposed matching tiles returned the tray to empty and reduced the visible board from 18 to 15 tiles. Undo, hint, shuffle, and full-tray loss remain inferred. |
+| A koala result panel appears at the Level 3 clear, with a gold INSIGHTFUL ribbon, player percentile, chest meter, and green next button. | The existing result panel contains these visible elements, but its vector/emoji rendering and exact spacing have not been frame-compared. |
+
+This pass improves observed tile timing and match placement; it does not establish 80–90% fidelity. Exact icon drawings, board maps, booster effects, loss/retry flow, and source game audio remain open comparison points. The available recording's extracted audio is all-zero PCM, so synthesized audio remains an unverified substitute.
