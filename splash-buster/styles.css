@@ -108,3 +108,15 @@ button { font:inherit; }
 @keyframes firework-pulse { from { opacity:.42;transform:scale(.94); } to { opacity:1;transform:scale(1.03); } }
 @keyframes logo-splash { from { opacity:0;transform:rotate(-12deg) scale(.55); } to { opacity:1;transform:rotate(-4deg) scale(1); } }
 @keyframes carousel-rise { from { opacity:0;transform:translateY(22px) scale(.88); } to { opacity:1;transform:translateY(0) scale(1); } }
+
+/* Keep the win transition closer to the source's logo-and-carousel reveal. */
+.modal-layer:has(.result-dialog:not([hidden])) { background:rgba(4,10,27,.88);backdrop-filter:none; }
+.result-dialog { justify-content:flex-start;padding:16vh 16px max(16px,env(safe-area-inset-bottom)); }
+.result-logo { margin-top:0; }
+.grand-carousel { width:min(300px,82vw);height:min(310px,37vh);flex:none;margin:19vh 0 0;filter:drop-shadow(0 12px 8px rgba(0,0,0,.45)); }
+.grand-carousel::before { position:absolute;z-index:0;bottom:-66px;left:28%;width:44%;height:150px;transform:perspective(180px) rotateX(18deg);clip-path:polygon(32% 0,68% 0,100% 100%,0 100%);background:repeating-linear-gradient(0deg,rgba(220,205,152,.55) 0 2px,transparent 2px 22px),linear-gradient(90deg,#665e55,#988b6b 50%,#625b52);content:""; }
+.grand-carousel img { position:relative;z-index:1;width:100%;height:100%;object-fit:contain; }
+.result-dialog .result-stars { margin:1vh 0 .6vh;animation:result-details .3s 2s both; }
+.result-dialog .reward-line { margin-bottom:1vh;animation:result-details .3s 2.18s both; }
+.result-dialog .primary-button { animation:result-details .3s 2.36s both; }
+@keyframes result-details { from { opacity:0;transform:translateY(10px); } to { opacity:1;transform:translateY(0); } }

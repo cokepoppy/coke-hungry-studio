@@ -16,10 +16,10 @@ The first stage starts with 20 balls, following the tutorial walkthrough. It is 
 
 ## Included
 
-- Portrait scene with a central foreground cannon, stacked colorful blocks, a garden/carnival backdrop, ball counter, settings gear, and locked power-up badges.
+- Portrait scene with a central foreground cannon, glossy striped targets, a generated carnival backdrop and carousel prop, ball counter, settings gear, and locked power-up badges.
 - Gravity-compensated touch aiming, projectile travel, support cascades, material-specific impact/shatter feedback, barrel blasts, limited balls, three-star results, retry, and saved progression.
 - Eight authored stage layouts, then deterministic remixes.
-- Hand-drawn Canvas geometry and original Web Audio music/effects. The Web Audio cues are an approximation; the available gameplay recording had no audible soundtrack to compare.
+- Interactive pieces and physics use Canvas geometry; the carnival background and result carousel are original generated approximations, not source game assets. Original Web Audio music/effects are also approximations because the available gameplay recording had no audible soundtrack to compare.
 
 ## References and evidence
 
@@ -28,7 +28,7 @@ The first stage starts with 20 balls, following the tutorial walkthrough. It is 
 - [HURELAX / Nebula Studio](https://www.hurelax.com/)
 - [Lim Shi San gameplay walkthrough, 2026-09-24](https://www.youtube.com/watch?v=PgVV58heLI4) — third-party capture, decoded frame audit.
 - [Bamsi Gaming walkthrough](https://www.youtube.com/watch?v=SbghO7Bgf7k) — third-party source; descriptions only, not used as frame evidence.
-- See [reference notes](research/REFERENCE_NOTES.md) for the frame ledger, audio limitations, touch check, and unresolved gaps. The [`research/mobile-review-2026-12-02/`](research/mobile-review-2026-12-02/) folder contains the three official store screenshots and four local 390×844 captures; [`research/source-frame-manifests/`](research/source-frame-manifests/) contains the sampled source frame timestamps, PTS values, and hashes.
+- See [reference notes](research/REFERENCE_NOTES.md) for the frame ledger, audio limitations, touch check, and unresolved gaps. The [`research/mobile-review-2026-12-02/`](research/mobile-review-2026-12-02/) folder contains three official store screenshots and local captures; the [pass-02 manifest](research/mobile-review-2026-12-02/pass-02/manifest.json) records viewport, touch coordinates, counters, and matching source timing. [`research/source-frame-manifests/`](research/source-frame-manifests/) contains sampled source frame timestamps, PTS values, and hashes.
 
 ## Fidelity limits
 

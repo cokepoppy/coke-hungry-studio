@@ -6,7 +6,9 @@ const W = 400;
 const H = 760;
 const GROUND = 468;
 const GRAVITY = 920;
-const MUZZLE = { x: 200, y: 704 };
+const MUZZLE = { x: 200, y: 748 };
+const carnivalBackground = new Image();
+carnivalBackground.src = new URL('./assets/carnival-background.jpg', import.meta.url).href;
 const COLORS = {
   wood: ['#e3a84f', '#a85a35', '#ffe18a'], glass: ['#7ee3dc', '#2796ae', '#d4fff3'],
   stone: ['#82b7d4', '#385b9c', '#c8f4ef'], ice: ['#66d5ff', '#168bd0', '#e1ffff'],
@@ -20,25 +22,25 @@ const PAINTS = {
 
 const LEVELS = {
   1: { name: 'First Splash', shots: 20, threeAt: 16, twoAt: 10, group: 'cans', bodies: [
-    body('plinth', 'wood', 200, 447, 260, 24, false, 'cans'),
-    body('foot-left', 'stone', 126, 420, 56, 43, false, 'cans', ['plinth'], 'blue'),
-    body('foot-right', 'stone', 274, 420, 56, 43, false, 'cans', ['plinth'], 'blue'),
-    body('base-target-left', 'ice', 165, 416, 36, 38, true, 'cans', ['plinth'], 'purple'),
-    body('base-target-center', 'can', 200, 416, 36, 38, true, 'cans', ['plinth'], 'red'),
-    body('base-target-right', 'ice', 235, 416, 36, 38, true, 'cans', ['plinth'], 'blue'),
-    body('lower-beam', 'wood', 200, 390, 224, 19, false, 'cans', ['foot-left', 'foot-right']),
-    body('lower-left', 'wood', 142, 359, 53, 43, false, 'cans', ['lower-beam'], 'purple'),
-    body('lower-mid-left', 'wood', 184, 359, 40, 43, false, 'cans', ['lower-beam'], 'blue'),
-    body('lower-mid-right', 'wood', 216, 359, 40, 43, false, 'cans', ['lower-beam'], 'blue'),
-    body('lower-right', 'wood', 258, 359, 53, 43, false, 'cans', ['lower-beam'], 'purple'),
-    body('mid-beam', 'wood', 200, 329, 196, 17, false, 'cans', ['lower-left', 'lower-mid-left', 'lower-mid-right', 'lower-right']),
-    body('mid-left', 'can', 157, 299, 35, 42, true, 'cans', ['mid-beam'], 'red'),
-    body('mid-core', 'ice', 200, 299, 46, 42, true, 'cans', ['mid-beam'], 'purple'),
-    body('mid-right', 'can', 243, 299, 35, 42, true, 'cans', ['mid-beam'], 'red'),
-    body('top-beam', 'wood', 200, 268, 158, 16, false, 'cans', ['mid-left', 'mid-core', 'mid-right']),
-    body('top-left', 'ice', 177, 239, 42, 42, true, 'cans', ['top-beam'], 'yellow'),
-    body('top-right', 'ice', 223, 239, 42, 42, true, 'cans', ['top-beam'], 'yellow'),
-    body('crown', 'barrel', 200, 202, 34, 49, false, 'cans', ['top-left', 'top-right']),
+    body('plinth', 'wood', 200, 447, 168, 22, false, 'cans'),
+    body('foot-left', 'stone', 160, 420, 34, 34, false, 'cans', ['plinth'], 'blue'),
+    body('foot-right', 'stone', 240, 420, 34, 34, false, 'cans', ['plinth'], 'blue'),
+    body('base-target-left', 'ice', 174, 416, 26, 34, true, 'cans', ['plinth'], 'purple'),
+    body('base-target-center', 'can', 200, 416, 26, 34, true, 'cans', ['plinth'], 'red'),
+    body('base-target-right', 'ice', 226, 416, 26, 34, true, 'cans', ['plinth'], 'blue'),
+    body('lower-beam', 'wood', 200, 390, 150, 14, false, 'cans', ['foot-left', 'foot-right']),
+    body('lower-left', 'wood', 158, 359, 34, 39, false, 'cans', ['lower-beam'], 'purple'),
+    body('lower-mid-left', 'wood', 186, 359, 34, 39, false, 'cans', ['lower-beam'], 'blue'),
+    body('lower-mid-right', 'wood', 214, 359, 34, 39, false, 'cans', ['lower-beam'], 'blue'),
+    body('lower-right', 'wood', 242, 359, 34, 39, false, 'cans', ['lower-beam'], 'purple'),
+    body('mid-beam', 'wood', 200, 329, 124, 13, false, 'cans', ['lower-left', 'lower-mid-left', 'lower-mid-right', 'lower-right']),
+    body('mid-left', 'can', 168, 299, 32, 38, true, 'cans', ['mid-beam'], 'red'),
+    body('mid-core', 'ice', 200, 299, 38, 38, true, 'cans', ['mid-beam'], 'purple'),
+    body('mid-right', 'can', 232, 299, 32, 38, true, 'cans', ['mid-beam'], 'red'),
+    body('top-beam', 'wood', 200, 268, 94, 12, false, 'cans', ['mid-left', 'mid-core', 'mid-right']),
+    body('top-left', 'ice', 180, 239, 36, 38, true, 'cans', ['top-beam'], 'yellow'),
+    body('top-right', 'ice', 220, 239, 36, 38, true, 'cans', ['top-beam'], 'yellow'),
+    body('crown', 'ice', 200, 202, 30, 40, false, 'cans', ['top-left', 'top-right'], 'purple'),
   ] },
   2: { name: 'Glass Garden', shots: 6, threeAt: 4, twoAt: 2, bodies: [
     body('box-left', 'wood', 224, 489, 58, 30, false, 'tower'), body('box-right', 'wood', 282, 489, 58, 30, false, 'tower'),
@@ -545,6 +547,10 @@ function showHint() {
 }
 
 function drawBackground(ctx, now) {
+  if (carnivalBackground.complete && carnivalBackground.naturalWidth) {
+    ctx.drawImage(carnivalBackground, 0, 0, W, H);
+    return;
+  }
   const sky = ctx.createLinearGradient(0, 0, 0, 445);
   sky.addColorStop(0, '#55cfff'); sky.addColorStop(.6, '#9be8ff'); sky.addColorStop(1, '#d7f8fb');
   ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
@@ -598,14 +604,32 @@ function cloud(ctx, x, y, scale) {
 
 function drawArena(ctx) {
   ctx.save();
-  ctx.fillStyle = 'rgba(13,93,39,.34)'; ctx.beginPath(); ctx.ellipse(207, 478, 160, 23, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(62, 453); ctx.lineTo(336, 453); ctx.lineTo(370, 471); ctx.lineTo(96, 471); ctx.closePath();
-  const side = ctx.createLinearGradient(0, 452, 0, 497); side.addColorStop(0, '#ff9b31'); side.addColorStop(1, '#d94d28'); ctx.fillStyle = side; ctx.fill(); ctx.strokeStyle = '#a53d30'; ctx.lineWidth = 3; ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(62, 453); ctx.lineTo(336, 453); ctx.lineTo(370, 435); ctx.lineTo(96, 435); ctx.closePath();
-  const top = ctx.createLinearGradient(0, 434, 0, 472); top.addColorStop(0, '#fff883'); top.addColorStop(.52, '#ffd139'); top.addColorStop(1, '#ee962d'); ctx.fillStyle = top; ctx.fill(); ctx.strokeStyle = '#fff4a0'; ctx.lineWidth = 3; ctx.stroke();
-  ctx.strokeStyle = 'rgba(181,83,36,.4)'; ctx.lineWidth = 1.3;
-  for (let x = 108; x < 335; x += 38) { ctx.beginPath(); ctx.moveTo(x, 436); ctx.lineTo(x - 33, 453); ctx.stroke(); }
+  ctx.fillStyle = 'rgba(13,93,39,.32)'; ctx.beginPath(); ctx.ellipse(200, 536, 84, 14, 0, 0, Math.PI * 2); ctx.fill();
+  const stem = ctx.createLinearGradient(184, 0, 216, 0); stem.addColorStop(0, '#175c9e'); stem.addColorStop(.3, '#35b5e8'); stem.addColorStop(.72, '#1589c8'); stem.addColorStop(1, '#124f91');
+  ctx.beginPath(); ctx.moveTo(185, 451); ctx.lineTo(215, 451); ctx.lineTo(211, 522); ctx.quadraticCurveTo(200, 532, 189, 522); ctx.closePath(); ctx.fillStyle = stem; ctx.fill(); ctx.strokeStyle = '#ffe15b'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = '#e63745'; ctx.beginPath(); ctx.ellipse(200, 525, 40, 15, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ffbf35'; ctx.strokeStyle = '#fff070'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(200, 520, 40, 13, 0, Math.PI, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#f13c45'; ctx.beginPath(); ctx.ellipse(200, 522, 30, 8, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ffe452'; ctx.strokeStyle = '#fff2a1'; ctx.lineWidth = 1.2; ctx.font = '900 19px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('★', 200, 522);
   ctx.restore();
+}
+
+function drawPlatform(ctx, item, flash) {
+  const w = item.w; const h = item.h; const depth = Math.max(5, h * .32);
+  ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2 + 2); ctx.lineTo(w / 2, -h / 2 + 2); ctx.lineTo(w / 2 + depth, -h / 2 - depth); ctx.lineTo(-w / 2 + depth, -h / 2 - depth); ctx.closePath();
+  const top = ctx.createLinearGradient(0, -h / 2 - depth, 0, -h / 2 + 2); top.addColorStop(0, '#fff59b'); top.addColorStop(.45, '#ffd747'); top.addColorStop(1, '#f3a02c'); ctx.fillStyle = top; ctx.fill(); ctx.strokeStyle = flash ? '#fff' : '#fff4b0'; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2 + 2, w, h * .76, 4); const front = ctx.createLinearGradient(0, -h / 2, 0, h / 2); front.addColorStop(0, '#ffdd4a'); front.addColorStop(.26, '#ef4249'); front.addColorStop(.78, '#d32752'); front.addColorStop(1, '#176eaf'); ctx.fillStyle = front; ctx.fill(); ctx.strokeStyle = flash ? '#fff' : '#ffe98a'; ctx.lineWidth = flash ? 2.5 : 1.6; ctx.stroke();
+  ctx.fillStyle = '#228fc4'; ctx.fillRect(-w / 2 + 1, h * .25, w - 2, h * .15);
+  ctx.fillStyle = 'rgba(255,255,255,.68)'; ctx.fillRect(-w / 2 + 5, -h / 2 + 5, w - 12, 2);
+}
+
+function drawCandyShelf(ctx, item, flash) {
+  const w = item.w; const h = Math.max(10, item.h); const depth = Math.max(4, h * .35);
+  ctx.beginPath(); ctx.moveTo(-w / 2, -h * .3); ctx.lineTo(w / 2, -h * .3); ctx.lineTo(w / 2 + depth, -h * .3 - depth); ctx.lineTo(-w / 2 + depth, -h * .3 - depth); ctx.closePath();
+  ctx.fillStyle = '#ffdc5b'; ctx.fill(); ctx.strokeStyle = flash ? '#fff' : '#fff2a0'; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(-w / 2, -h * .3, w, h * .62, 3); const side = ctx.createLinearGradient(0, -h, 0, h); side.addColorStop(0, '#ffb638'); side.addColorStop(.45, '#ef4051'); side.addColorStop(.82, '#d52458'); side.addColorStop(1, '#1687c4'); ctx.fillStyle = side; ctx.fill(); ctx.strokeStyle = flash ? '#fff' : '#ffe99b'; ctx.lineWidth = 1.2; ctx.stroke();
+  ctx.fillStyle = '#328bc0'; ctx.fillRect(-w / 2 + 1, h * .18, w - 2, Math.max(2, h * .13));
+  ctx.fillStyle = 'rgba(255,255,255,.68)'; ctx.fillRect(-w / 2 + 4, -h * .18, w - 9, 1.5);
 }
 
 function drawAim(ctx, now) {
@@ -641,6 +665,7 @@ function drawCannon(ctx) {
   ctx.save();
   ctx.translate(MUZZLE.x, MUZZLE.y);
   ctx.rotate(state.aim.direction * (Math.PI / 2 - state.aim.angle));
+  ctx.scale(.76, .76);
   ctx.fillStyle = 'rgba(5,91,32,.32)'; ctx.beginPath(); ctx.ellipse(5, 31, 119, 24, 0, 0, Math.PI * 2); ctx.fill();
 
   ctx.fillStyle = '#a92543'; ctx.strokeStyle = '#ffb842'; ctx.lineWidth = 8;
@@ -649,15 +674,16 @@ function drawCannon(ctx) {
   ctx.beginPath(); ctx.ellipse(0, 7, 93, 34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
   const barrel = ctx.createLinearGradient(-65, 0, 65, 0);
-  barrel.addColorStop(0, '#e83d45'); barrel.addColorStop(.22, '#ffb52e'); barrel.addColorStop(.49, '#ffe449'); barrel.addColorStop(.75, '#f28c21'); barrel.addColorStop(1, '#be2747');
+  barrel.addColorStop(0, '#b91e46'); barrel.addColorStop(.2, '#ee3945'); barrel.addColorStop(.47, '#fa5948'); barrel.addColorStop(.77, '#df293e'); barrel.addColorStop(1, '#a91645');
   ctx.fillStyle = barrel; ctx.strokeStyle = '#9e3156'; ctx.lineWidth = 5;
   ctx.beginPath(); ctx.moveTo(-77, 14); ctx.lineTo(-57, -102); ctx.lineTo(-42, -151); ctx.quadraticCurveTo(0, -169, 42, -151); ctx.lineTo(57, -102); ctx.lineTo(77, 14); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#1687c9'; ctx.beginPath(); ctx.moveTo(-56, 6); ctx.lineTo(-43, -102); ctx.lineTo(-31, -142); ctx.quadraticCurveTo(0, -153, 31, -142); ctx.lineTo(43, -102); ctx.lineTo(56, 6); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#ffe849'; ctx.beginPath(); ctx.moveTo(-48, -46); ctx.lineTo(48, -46); ctx.lineTo(42, -71); ctx.lineTo(-42, -71); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#f04443'; ctx.beginPath(); ctx.moveTo(-56, 6); ctx.lineTo(-43, -102); ctx.lineTo(-31, -142); ctx.quadraticCurveTo(0, -153, 31, -142); ctx.lineTo(43, -102); ctx.lineTo(56, 6); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ffe849'; ctx.beginPath(); ctx.moveTo(-48, -48); ctx.lineTo(48, -48); ctx.lineTo(43, -67); ctx.lineTo(-43, -67); ctx.closePath(); ctx.fill();
   ctx.fillStyle = '#fff27b'; ctx.strokeStyle = '#f59a28'; ctx.lineWidth = 4;
   ctx.beginPath(); ctx.ellipse(0, -150, 41, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#37518c'; ctx.beginPath(); ctx.ellipse(0, -151, 25, 7, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#ffd936'; ctx.strokeStyle = '#fff4a0'; ctx.lineWidth = 2; ctx.font = '900 45px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('★', 0, -22);
+  ctx.fillStyle = '#ffd936'; ctx.strokeStyle = '#fff4a0'; ctx.lineWidth = 1.5; ctx.font = '900 29px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('★', -17, -26); ctx.fillText('★', 18, -91); ctx.font = '900 22px system-ui'; ctx.fillText('★', -7, -120);
   ctx.fillStyle = 'rgba(255,255,255,.68)'; ctx.beginPath(); ctx.ellipse(-29, -112, 7, 34, -.12, 0, Math.PI * 2); ctx.fill();
   if (performance.now() < state.muzzleFlashUntil) {
     const power = (state.muzzleFlashUntil - performance.now()) / 180;
@@ -677,21 +703,37 @@ function drawBody(ctx, item, now) {
   ctx.fillStyle = `rgba(68,92,86,${item.falling ? .13 : .2})`;
   ctx.beginPath(); ctx.ellipse(4, item.h * .48 + 4, item.w * .58, 6, 0, 0, Math.PI * 2); ctx.fill();
 
-  if (item.material === 'glass' || item.material === 'fruit') drawJar(ctx, item, bright, dark, highlight, flash);
+  if (item.id === 'plinth') drawPlatform(ctx, item, flash);
+  else if (item.id.endsWith('-beam')) drawCandyShelf(ctx, item, flash);
+  else if (item.paint && item.material !== 'barrel') drawPatternedCan(ctx, item, bright, dark, highlight, flash);
+  else if (item.material === 'glass' || item.material === 'fruit') drawJar(ctx, item, bright, dark, highlight, flash);
   else if (item.material === 'duck') drawDuck(ctx, item, bright, dark, highlight, flash);
   else if (item.material === 'can') drawCan(ctx, item, bright, dark, highlight, flash);
   else if (item.material === 'barrel') drawBarrel(ctx, item, bright, dark, highlight, flash);
   else drawCrate(ctx, item, bright, dark, highlight, flash);
-  if (item.paint && item.material !== 'barrel') {
-    ctx.fillStyle = 'rgba(255,255,255,.68)';
-    ctx.beginPath(); ctx.moveTo(-item.w * .19, -item.h * .08); ctx.lineTo(0, -item.h * .34); ctx.lineTo(item.w * .19, -item.h * .08); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = item.paint === 'yellow' ? '#f36d3f' : '#fff5a2';
-    ctx.beginPath(); ctx.arc(0, item.h * .18, Math.min(item.w, item.h) * .095, 0, Math.PI * 2); ctx.fill();
-  }
-  if (item.target) {
-    ctx.fillStyle = 'rgba(255,249,187,.9)'; ctx.beginPath(); ctx.arc(0, 0, 3.1, 0, Math.PI * 2); ctx.fill();
-  }
   ctx.restore();
+}
+
+function drawPatternedCan(ctx, item, bright, dark, highlight, flash) {
+  const w = item.w; const h = item.h;
+  const rim = item.paint === 'red' ? '#ffd951' : '#ef5363';
+  const bodyFill = ctx.createLinearGradient(-w * .48, 0, w * .48, 0);
+  bodyFill.addColorStop(0, dark); bodyFill.addColorStop(.18, bright); bodyFill.addColorStop(.48, highlight);
+  bodyFill.addColorStop(.72, bright); bodyFill.addColorStop(1, dark);
+  ctx.fillStyle = bodyFill;
+  ctx.strokeStyle = flash ? '#fff67e' : 'rgba(255,255,255,.82)'; ctx.lineWidth = flash ? 2.8 : 1.5;
+  ctx.beginPath(); ctx.roundRect(-w * .47, -h * .38, w * .94, h * .76, Math.min(w * .2, 9)); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = rim; ctx.beginPath(); ctx.roundRect(-w * .46, -h * .32, w * .92, Math.max(3, h * .1), 2); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(-w * .46, h * .22, w * .92, Math.max(3, h * .1), 2); ctx.fill();
+  const triangleY = h * .13;
+  ctx.fillStyle = '#fff4d1';
+  for (const x of [-.26, 0, .26]) {
+    ctx.beginPath(); ctx.moveTo(w * (x - .13), triangleY - h * .16); ctx.lineTo(w * x, triangleY + h * .03); ctx.lineTo(w * (x + .13), triangleY - h * .16); ctx.closePath(); ctx.fill();
+  }
+  ctx.fillStyle = highlight; ctx.beginPath(); ctx.ellipse(0, -h * .37, w * .45, Math.max(3, h * .12), 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.ellipse(0, -h * .39, w * .32, Math.max(1.5, h * .045), 0, Math.PI, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.roundRect(-w * .35, -h * .25, Math.max(2, w * .08), h * .38, 2); ctx.fill();
+  ctx.fillStyle = 'rgba(92,31,90,.2)'; ctx.beginPath(); ctx.ellipse(0, h * .38, w * .4, Math.max(2, h * .06), 0, 0, Math.PI * 2); ctx.fill();
 }
 
 function drawDuck(ctx, item, bright, dark, highlight, flash) {

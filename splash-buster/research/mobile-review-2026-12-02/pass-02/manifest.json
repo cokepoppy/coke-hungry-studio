@@ -1,0 +1,46 @@
+{
+  "reviewDate": "2026-12-02",
+  "game": "Splash Buster",
+  "viewportCssPixels": "390x844",
+  "captureDeviceScaleFactor": 2,
+  "captureBrowser": "Google Chrome 159.0.8140.0 via DevTools Protocol",
+  "captureFormat": "Page.captureScreenshot PNG, downsampled to 390x844 JPEG quality 90 for repository size",
+  "sourceFrameLedgers": [
+    "../../../source-frame-manifests/shot-01.csv",
+    "../../../source-frame-manifests/shot-02.csv",
+    "../../../source-frame-manifests/clear.csv"
+  ],
+  "touchRun": {
+    "settings": {
+      "actions": ["tap gear at 362,29", "toggle music off/on at 351,75", "tap gear to close"],
+      "observed": "settings drawer opened, music toggle changed aria-pressed to false, then drawer closed"
+    },
+    "firstShot": {
+      "gesture": "drag from 200,460 to 200,398 and release",
+      "ballCount": "20 -> 19",
+      "remainingTargets": 3,
+      "sourceTimingForComparison": "first tutorial shot spent at 3.433333 s; source impact at 3.900000 s"
+    },
+    "secondShot": {
+      "gesture": "tap at 200,462",
+      "ballCount": "19 -> 18",
+      "remainingTargets": 0,
+      "observed": "result dialog opened after the clear transition"
+    },
+    "nextStage": {
+      "gesture": "touch the visible Next Stage button",
+      "observed": "level changed 1 -> 2, title changed to Glass Garden, and ammo reset from 18 to 24"
+    }
+  },
+  "screenshots": [
+    {"file": "web-390x844-start.jpg", "state": "tutorial / first-stage setup"},
+    {"file": "web-390x844-settings.jpg", "state": "settings icon rail open"},
+    {"file": "web-390x844-first-impact.jpg", "state": "about 0.5 s after first touch release"},
+    {"file": "web-390x844-after-first.jpg", "state": "about 2.25 s after first touch release; 3 targets remain"},
+    {"file": "web-390x844-second-impact.jpg", "state": "about 0.5 s after second tap"},
+    {"file": "web-390x844-result-reveal.jpg", "state": "logo and carousel reveal, before result controls appear"},
+    {"file": "web-390x844-result-details.jpg", "state": "stars, reward, and next-stage control visible"},
+    {"file": "web-390x844-level-2.jpg", "state": "Level 2 after touching Next Stage"}
+  ],
+  "fidelityStatus": "not passed; the first-stage touch sequence is checked, but the source rigid-body solver, exact 3D assets, later layouts, and original audio remain unverified or approximate"
+}
