@@ -1,0 +1,9 @@
+794d98fb887016857b124d60a7014d784820ef0a78d218e9c1e2009ea2418bf2  double-tile/research/mobile-review-2026-12-03/pass-03/README.md
+5ac240b840b9f218a463090dce54670197edab66ad6f327afddd24773fca56e7  double-tile/research/mobile-review-2026-12-03/pass-03/replay.mjs
+941c7007ba7f3efc9af832a2cf0ae77922ea067ae7f38ef01668c1579a830bab  double-tile/research/mobile-review-2026-12-03/pass-03/source-frame-index.json
+b4c1eba86591bcc42df127051f5b66e52709daac7c431d166b05203f5d576ebc  double-tile/research/mobile-review-2026-12-03/pass-03/touch-trace.json
+c13a6f184cb844f1c400b36c53409077fbf84c22748f85327b2ae89b7c12678e  double-tile/research/mobile-review-2026-12-03/pass-03/level2-after-pair1.png
+bf6feaa39d34c071a16a6b3f3dc874750460d5fefb3f148140ceff9b59c0ebad  double-tile/research/mobile-review-2026-12-03/pass-03/level2-combo3-plus-1000ms.png
+ec3b9ef7bd5ba7522a98210d45df16556d957fcfb4eb34f232f689846c494e75  double-tile/research/mobile-review-2026-12-03/pass-03/level2-combo3-plus-220ms.png
+0feed38521dd07492764b6d92a8989d5a2169684eba21de7346eacad8141eaf6  double-tile/research/mobile-review-2026-12-03/pass-03/level2-combo3-plus-600ms.png
+7f4850135beff24a313122bc053a72210d618a3179caa9145cbe5e29540cc87e  double-tile/research/mobile-review-2026-12-03/pass-03/level2-initial.png

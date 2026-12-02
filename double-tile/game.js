@@ -141,9 +141,20 @@ function saveState() {
   } catch (error) {}
 }
 
-function shuffle(items) {
+function seededRandom(seed) {
+  let value = seed >>> 0;
+  return function nextRandom() {
+    value = (value + 0x6D2B79F5) | 0;
+    let mixed = value;
+    mixed = Math.imul(mixed ^ (mixed >>> 15), mixed | 1);
+    mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61);
+    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffle(items, random = Math.random) {
   for (let i = items.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(random() * (i + 1));
     [items[i], items[j]] = [items[j], items[i]];
   }
   return items;
@@ -184,11 +195,11 @@ function levelShape(level) {
   };
 }
 
-function pairedTypes(count, themeIndex) {
+function pairedTypes(count, themeIndex, random = Math.random) {
   const pool = THEMES[themeIndex % THEMES.length];
   const pairs = [];
   for (let i = 0; i < count / 2; i += 1) pairs.push(pool[i % pool.length]);
-  shuffle(pairs);
+  shuffle(pairs, random);
   return pairs.flatMap((type) => [type, type]);
 }
 
@@ -210,9 +221,14 @@ function createTiles(level) {
   }
   let id = 0;
   const tiles = [];
+  // The source recording shows a fixed Level 2 board, but its complete tile
+  // map is not readable from the saved review frames. Keep this reconstructed
+  // board deterministic so frame and touch comparisons replay the same state;
+  // the seed is a local replay fixture, not a recovered source seed.
+  const random = level === 2 ? seededRandom(15729) : Math.random;
   shape.layers.forEach((cells) => {
-    const types = pairedTypes(cells.length, shape.theme);
-    shuffle(types);
+    const types = pairedTypes(cells.length, shape.theme, random);
+    shuffle(types, random);
     cells.forEach((cell, index) => {
       tiles.push({ id: id++, row: cell.row, col: cell.col, layer: cell.layer, type: types[index], removed: false });
     });

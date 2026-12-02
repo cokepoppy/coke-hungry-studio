@@ -1,0 +1,88 @@
+{
+  "reference": {
+    "title": "Double Tile! - Levels 1-20",
+    "publisher": "KHG (third-party gameplay recording)",
+    "url": "https://www.youtube.com/watch?v=SMKgqPO_QaE",
+    "published": "2026-01-26",
+    "videoSha256": "a782ff2f674be95be1f8f5d7e7787f0f707e1cd4da2d2d2fc7148e1b649a9abd",
+    "resolution": [346, 640],
+    "frameRate": 29,
+    "durationSeconds": 1254.8,
+    "sourceBinaryAvailableInCurrentWorktree": false,
+    "ptsManifestAvailableInCurrentWorktree": false,
+    "ptsPolicy": "The previous review preserved video timeline seconds and PNG hashes, but its temporary PTS manifest is absent. Exact PTS values are null and must not be inferred from the nominal 29 fps rate."
+  },
+  "sourceFrames": [
+    {
+      "timelineSeconds": 14.0,
+      "ptsSeconds": null,
+      "sha256": "d53875849b6213b0e00b644698821a831c83aa29c61c51592690ba2f3a2c6a98",
+      "observation": "Transient +240 score pop while the HUD still reads 0."
+    },
+    {
+      "timelineSeconds": 15.0,
+      "ptsSeconds": null,
+      "sha256": "8cdc042adbb0c170c26f827817d3da3154e5e2f728d26047411e1f09d06b1c33",
+      "observation": "Level 2 HUD settles at score 240."
+    },
+    {
+      "timelineSeconds": 17.0,
+      "ptsSeconds": null,
+      "sha256": "26b4fbd9228a5f9942c59cfcd88a0735c3177baf9c4e441514851ebde949bdd8",
+      "observation": "Score 520 and COMBO 3."
+    },
+    {
+      "timelineSeconds": 17.2,
+      "ptsSeconds": null,
+      "sha256": "45086756740834276699f95b9259d0e54ad52898784cb06690eeff439fc1f6e7",
+      "observation": "Festive character and sparkle layer are visible."
+    },
+    {
+      "timelineSeconds": 17.6,
+      "ptsSeconds": null,
+      "sha256": "765e3492711e1e4b4b3a28a1682bf322457a973cd944f8a74a900c461d04f849",
+      "observation": "Character/sparkle effect remains visible."
+    },
+    {
+      "timelineSeconds": 18.0,
+      "ptsSeconds": null,
+      "sha256": "8f2b923df3c0b89d337af6abf74824af1dc18bd0dccf8837fefccff479009fb8",
+      "observation": "Combo character/sparkle effect has ended."
+    }
+  ],
+  "localFrames": [
+    {
+      "file": "level2-initial.png",
+      "sha256": "7f4850135beff24a313122bc053a72210d618a3179caa9145cbe5e29540cc87e",
+      "observation": "Fresh Level 2: score 0, matches 0, 56 tiles / 26 available."
+    },
+    {
+      "file": "level2-after-pair1.png",
+      "sha256": "c13a6f184cb844f1c400b36c53409077fbf84c22748f85327b2ae89b7c12678e",
+      "observation": "After local first pair, score 240 / matches 1."
+    },
+    {
+      "file": "level2-combo3-plus-220ms.png",
+      "sha256": "ec3b9ef7bd5ba7522a98210d45df16556d957fcfb4eb34f232f689846c494e75",
+      "captureRequestOffsetMsAfterSecondTouch": 235,
+      "comboVisible": true
+    },
+    {
+      "file": "level2-combo3-plus-600ms.png",
+      "sha256": "0feed38521dd07492764b6d92a8989d5a2169684eba21de7346eacad8141eaf6",
+      "captureRequestOffsetMsAfterSecondTouch": 600,
+      "comboVisible": true
+    },
+    {
+      "file": "level2-combo3-plus-1000ms.png",
+      "sha256": "bf6feaa39d34c071a16a6b3f3dc874750460d5fefb3f148140ceff9b59c0ebad",
+      "captureRequestOffsetMsAfterSecondTouch": 1009,
+      "comboVisible": false
+    }
+  ],
+  "limitations": [
+    "Source frames are referenced by their existing hashes but are not redistributed in this repository.",
+    "No new source frame decode or pixel mask could be reproduced from the files in this worktree.",
+    "The Level 2 seed 15729 is a deterministic local replay fixture, not the source game's level seed or recovered exact tile map."
+  ]
+}
