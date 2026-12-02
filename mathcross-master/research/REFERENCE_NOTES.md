@@ -1,6 +1,6 @@
 # MathCross Master! reference notes
 
-Research date: 2026-12-01. The game has a two-day implementation cap; this is a focused mobile recreation, not a dump of original level data.
+Research date: 2026-12-02. The game has a two-day implementation cap; this is a focused mobile recreation, not a dump of original level data.
 
 ## First-party references
 
@@ -60,9 +60,17 @@ The video’s upper-right clock increments while the official listing says there
 ## Visual and interaction audit — 2026-12-01
 
 - The sampled 294×640 Level 1 frame at 24 s was compared with a 390×844 Chrome viewport. The seven-column board spans about x=42–251 and y=133–402 in the source; the implementation's board spans x=57–333 and y=173–528. After scaling the source by the viewport ratio, the board bounds differ by under 6 px. Tile size, board structure, source numbers, wood/tan cell palette, green number bank, and control row were adjusted to match that frame.
-- The source home frame at 3 s was used to move the header and coin counter, single-line title, rose/pot progress ring, side Quests and Daily buttons, Level button, and orange New Game button to the same screen-height positions. A small original SVG rose and pot stands in for the source flower artwork.
+- The source home frame at 3 s was used to move the header and coin counter, single-line title, rose/pot progress ring, side Quests and Daily buttons, Level button, and orange New Game button to the same screen-height positions. A local rose illustration replaces the unavailable source flower artwork.
 - The source Level 1 answer bank is 2, 5, 6, 9, 10, filling blanks with 9, 2, 10, 5, 6. Those values were entered through the mobile UI. The crossing equations completed, the matching cells turned green, the coin count rose from 10 to 35, and the collection meter reached 35/60.
 - The completion layout now uses the source's full-screen wood backdrop, top home/coin row, Congratulations title, partially filled flower ring, daily quest strip, and Level 2 button. This replaces the generic centered reward modal.
 - The source-matched Quests and Daily shortcuts are active: Quests opens the daily challenge panel, Daily selects the daily puzzle mode, and the trophy shortcut selects Endless. A full-screen decorative layer initially swallowed side-button taps; pointer events were restored and both side paths were checked in mobile Chrome.
 - During the mobile interaction audit, `game.js` had an extra `);` after `onTrayClick`; the browser could not parse the module and therefore the start button did nothing. The syntax error is fixed. Checks must use module mode (`node --check --input-type=module < game.js`), which detects this error while plain `node --check game.js` did not in this environment.
 - This is not an 80–90% pass. The source uses more detailed flower and UI art; the quest chest, profile/trophy assets, collection screens, and daily quest state remain simplified. Only the first Easy board has a fully observed solution; generated progression, exact later level layouts and collection economy remain approximate. The gameplay upload has music and effects mixed together, so the Web Audio score and effects are original approximations, not copies of the source recordings.
+
+## Garden artwork refinement — 2026-12-02
+
+- Rechecked the [official Google Play listing](https://play.google.com/store/apps/details?id=com.nebula.crossmath): it still describes cross equations, all four arithmetic operations, drag input, difficulty tiers, daily/endless play, and no time pressure; latest listing update shown is 2026-08-19. The [official HURELAX site](https://www.hurelax.com/) includes MathCross Master! in its game catalog. The reviewed [YouTube footage](https://www.youtube.com/watch?v=ytm2llCmpsk) remains third-party, not a studio upload.
+- Source frame 34 at 294×640 shows a red rose bouquet with green foliage in a pale angular pot, centered inside a partially filled green progress ring. The previous local bloom used a flat, hand-drawn SVG.
+- Added `assets/rose-pot-3d.png`, a transparent PNG guided by that frame, and reused it for the home garden and level reward screen. The generated 1199×1312 RGBA asset has transparent pixels and SHA-256 `b30f2247e8c5453f24994a8e254eebf757e95a90d20bffaa0319e06d9dce1c99`; the reference frame SHA-256 is `b57d7807a117433b1cc2a21b4c61ee94a1345f9d046a025dab3bed6af02d74b3`.
+- The service worker cache is now v7 and precaches the illustration for offline play. The generated flower is a visual approximation, not an extracted source asset.
+- No post-change Chrome screenshot or touch replay was captured because desktop browser control was unavailable in this session. The source frame and generated transparent asset were visually inspected; runtime sizing, screen placement, and device rendering remain unverified for this change. **MathCross remains below 80–90% overall.** The detailed home/quest collection, complete original level bank, game-specific audio, and full-screen comparison are still open.

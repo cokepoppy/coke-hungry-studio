@@ -17,7 +17,7 @@ Playable does not mean 80–90% fidelity. A game is only marked as meeting that 
 | 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | First playable arrow-path slice; Play publisher is Nebula Studio |
 | 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | First playable layered Mahjong solitaire slice; current Play publisher is Nebula Studio |
 | 7 | Match Out! — Triple 3D Puzzle | [match-out/](match-out/) | Level 1 layout and completion loop checked; original 3D art/audio still missing; below target |
-| 8 | MathCross Master! | [mathcross-master/](mathcross-master/) | Home, Level 1, and result layouts calibrated; first level loop verified; 80–90% target not yet met |
+| 8 | MathCross Master! | [mathcross-master/](mathcross-master/) | Home, Level 1, and result flow calibrated; 3D rose art refined; runtime comparison open; below 80–90% |
 | 9 | Nut Sort GO! | nut-sort-go/ | Queued |
 | 10 | Rotate Rings | rotate-rings/ | Queued |
 | 11 | Splash Buster — Cannon Smash 3D | splash-buster/ | Queued |
