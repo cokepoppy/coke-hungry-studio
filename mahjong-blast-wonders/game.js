@@ -49,7 +49,10 @@ const state = {
 
 function levelShape(level) {
   if (level <= 1) return { rows: 4, cols: 4, layers: [{ rows: 4, cols: 4 }, { rows: 1, cols: 2 }], starterBoard: true };
-  if (level === 2) return { rows: 9, cols: 8, layers: [{ rows: 9, cols: 8 }, { rows: 5, cols: 4 }, { rows: 2, cols: 2 }] };
+  if (level === 2) return {
+    rows: 12, cols: 8, stacked: true,
+    layers: [{ rows: 9, cols: 8, rowOffset: 3 }, { rows: 3, cols: 6, rowOffset: 0 }, { rows: 1, cols: 6, rowOffset: 0 }]
+  };
   if (level === 3) return { rows: 4, cols: 8, layers: [{ rows: 4, cols: 8 }, { rows: 2, cols: 6 }, { rows: 1, cols: 2 }] };
   return { rows: 6, cols: 8, layers: [{ rows: 6, cols: 8 }, { rows: 4, cols: 6 }, { rows: 2, cols: 2 }] };
 }
@@ -72,6 +75,32 @@ function seededRandom(seedText) {
     value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
     return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+function planClearablePairs(tiles, random) {
+  for (let attempt = 0; attempt < 32; attempt += 1) {
+    const remaining = new Set(tiles.map((tile) => tile.id));
+    const pairs = [];
+    let complete = true;
+    while (remaining.size) {
+      const free = tiles.filter((tile) => {
+        if (!remaining.has(tile.id)) return false;
+        const covered = tiles.some((other) => remaining.has(other.id) && other.layer > tile.layer && other.row === tile.row && other.col === tile.col);
+        if (covered) return false;
+        const left = tiles.some((other) => remaining.has(other.id) && other.layer === tile.layer && other.row === tile.row && other.col === tile.col - 1);
+        const right = tiles.some((other) => remaining.has(other.id) && other.layer === tile.layer && other.row === tile.row && other.col === tile.col + 1);
+        return !left || !right;
+      });
+      if (free.length < 2) { complete = false; break; }
+      const first = free.splice(Math.floor(random() * free.length), 1)[0];
+      const second = free[Math.floor(random() * free.length)];
+      pairs.push([first.id, second.id]);
+      remaining.delete(first.id);
+      remaining.delete(second.id);
+    }
+    if (complete) return pairs;
+  }
+  return [];
 }
 
 function loadState() {
@@ -130,7 +159,7 @@ function todayKey() {
 function createTiles(level, daily = false) {
   const shape = levelShape(daily ? 2 : level);
   const tiles = [];
-  const random = daily ? seededRandom(todayKey()) : Math.random;
+  const random = seededRandom(daily ? todayKey() : `mahjong-level-${level}`);
   if (shape.starterBoard && !daily) {
     const crown = { id: 'starter-crown', category: 'starter-crown', label: 'Crown emblem' };
     const center = { id: 'starter-center', category: 'starter-center', glyph: '中', label: 'Red dragon' };
@@ -161,7 +190,7 @@ function createTiles(level, daily = false) {
   let pairIndex = 0;
   for (let layerIndex = shape.layers.length - 1; layerIndex >= 0; layerIndex -= 1) {
     const layerSpec = shape.layers[layerIndex];
-    const rowOffset = Math.floor((shape.rows - layerSpec.rows) / 2);
+    const rowOffset = Number.isFinite(layerSpec.rowOffset) ? layerSpec.rowOffset : Math.floor((shape.rows - layerSpec.rows) / 2);
     const colOffset = Math.floor((shape.cols - layerSpec.cols) / 2);
     for (let row = 0; row < layerSpec.rows; row += 1) {
       for (let band = 0; band < layerSpec.cols / 2; band += 1) {
@@ -175,6 +204,16 @@ function createTiles(level, daily = false) {
         pairIndex += 1;
       }
     }
+  }
+  if (shape.stacked) {
+    const plannedPairs = planClearablePairs(tiles, random);
+    plannedPairs.forEach(([firstId, secondId], index) => {
+      const face = shuffledFaces[index % shuffledFaces.length];
+      for (const id of [firstId, secondId]) {
+        tiles[id].face = face;
+        tiles[id].pair = index;
+      }
+    });
   }
   return { shape, tiles };
 }
@@ -267,13 +306,13 @@ function renderBoard() {
   if (!rect.width || !rect.height) return;
   const maxLayer = state.shape.layers.length - 1;
   const denseBoard = state.level > 1 || state.daily;
-  const aspect = denseBoard ? 1.58 : 1.26;
-  const maxWidth = denseBoard ? 26 : 53;
+  const aspect = denseBoard ? (state.shape.stacked ? 1.35 : 1.58) : 1.26;
+  const maxWidth = state.shape.stacked ? Math.min(34, rect.width * .0823) : denseBoard ? 26 : 53;
   let tileWidth = Math.min(maxWidth, (rect.width - 30 - maxLayer * 4) / state.shape.cols, (rect.height - 28 - maxLayer * 5) / (state.shape.rows * aspect));
   tileWidth = Math.max(denseBoard ? 23 : 25, tileWidth);
   const tileHeight = tileWidth * aspect;
   const stepX = tileWidth + (denseBoard ? -.25 : .4);
-  const stepY = tileHeight + (denseBoard ? -2.2 : 0);
+  const stepY = tileHeight + (denseBoard ? (state.shape.stacked ? -tileWidth * .12 : -2.2) : 0);
   state.tileWidth = tileWidth;
   const boardWidth = (state.shape.cols - 1) * stepX + tileWidth + maxLayer * 4;
   const boardHeight = (state.shape.rows - 1) * stepY + tileHeight + (state.shape.starterBoard ? 0 : maxLayer * 5);
@@ -298,7 +337,9 @@ function renderBoard() {
     const rowNudge = denseBoard ? (((tile.row * 3 + tile.col * 5 + tile.layer) % 5) - 2) * .65 : 0;
     const colNudge = denseBoard ? (((tile.row * 7 + tile.col * 2 + tile.layer * 3) % 5) - 2) * .7 : 0;
     button.style.left = `${tile.col * stepX + tile.layer * 4 + colNudge}px`;
-    button.style.top = `${tile.row * stepY - tile.layer * (state.shape.starterBoard ? 0 : 5) + rowNudge}px`;
+    const stackedLayerLift = state.shape.stacked ? (maxLayer - tile.layer) * 5 : -tile.layer * (state.shape.starterBoard ? 0 : 5);
+    button.style.top = `${tile.row * stepY + stackedLayerLift + rowNudge}px`;
+    if (state.shape.stacked) button.style.rotate = `${(((tile.id * 7 + tile.row * 3) % 5) - 2) * .7}deg`;
     button.style.zIndex = String(tile.layer * 1000 + tile.row * 10 + tile.col);
     if (open && state.highlightFree) button.classList.add('is-highlighted');
     button.appendChild(renderFace(tile.face));
@@ -579,10 +620,11 @@ function showWin() {
   const reward = state.daily ? 0 : 10;
   if (state.daily) state.dailyDate = todayKey();
   else state.coins += reward;
+  const perfectTutorialClear = state.level === 1 && !state.daily;
   ui.resultKicker.textContent = state.daily ? 'DAILY PUZZLE COMPLETE' : 'LEVEL COMPLETE';
-  ui.resultTitle.textContent = state.level === 1 && !state.daily ? 'Unbelievable!' : state.combo >= 6 ? 'Unbelievable!' : state.combo >= 4 ? 'Amazing!' : 'Well Done!';
+  ui.resultTitle.textContent = perfectTutorialClear ? 'Unbelievable!' : state.combo >= 4 ? 'Amazing!' : 'Well Done!';
   ui.resultScore.textContent = String(state.score);
-  ui.resultProgress.textContent = state.level === 1 && !state.daily || state.combo >= 6 ? 'You were absolutely perfect!' : 'Great work clearing the board!';
+  ui.resultProgress.textContent = perfectTutorialClear ? 'You were absolutely perfect!' : 'Great work clearing the board!';
   ui.resultPrimary.textContent = state.daily ? 'Back to Home' : `Level ${state.level + 1}`;
   audio.playVictory();
   saveState();
