@@ -1,6 +1,6 @@
 # Block Blast Lite reference notes
 
-Research date: 2026-12-01
+Research date: 2026-12-02
 Implementation branch: codex/block-blast-lite
 
 ## First-party references
@@ -71,3 +71,15 @@ The web version schedules original short Web Audio cues and a quiet ambient loop
 - The clear beam follows the palette of the just-placed piece, with a narrow white core and a colored outer band. The 27.1 s greenish beam and 30.6 s orange/gold beam support that as an inference from the shared clip; exact per-mode Lite behavior remains unconfirmed.
 - Score updates use a pink heart flare plus a delayed outline pulse based on the recorded score-heart sequence around 26.9 s.
 - The changed visual assets are in the Lite service-worker shell cache so offline installs receive them after the new worker activates.
+
+## Board surface and mobile touch review — 2026-12-02
+
+- Rechecked the [official Google Play listing](https://play.google.com/store/apps/details?gl=us&hl=en&id=com.blockblast.lite) on 2026-12-02. The page describes the 8×8 drag-and-drop, row/column clear and combo loop, lists 18 screenshots, and shows an update date of Dec 1, 2026. The screenshot links are present on the page, but their image contents were not available for same-state visual inspection in this review.
+- The best first-party gameplay visual source remains the official channel's shared challenge clip, [“Challenging the highest score in 60s”](https://www.youtube.com/watch?v=v1fSYaYFghE). It is a challenge edit, not a Lite capture. Its temporary source copy is outside Git at `/tmp/block-blast-research/blockblast-official-1080p.mp4`, SHA-256 `57d438a879d984f98e038bec6dcda1e32dfa03f3e8d98b12e944336e22b3b045`.
+- For the empty-grid surface, the reviewed 1080×1920 source frame at 3.000 s is `/tmp/block-blast-research/overview/frame-00006-req-003.000000-pts-46080.png`, SHA-256 `ce7ec504c0dcacec3ea267de817978e52c3c2a706552bfe6a656c573c362bdef`. Sampled source pixels away from the promo banner are RGB `(48,66,123)` at screen `(20,300)` for the backdrop and `(29,34,62)` at `(100,900)` in an empty board cell. The visible design is a flat blue backdrop, near-uniform dark indigo board with a thin square grid, and floating beveled pieces without three separate tray cards.
+- A same-viewport baseline from starting commit `da0be32` is saved as [before-board-surface-390x844.png](./mobile-review-2026-12-02/before-board-surface-390x844.png), SHA-256 `705ee009ae5c820a3d0d500cd3204f64059a188c09e1af6585164c4466a2a221`. It showed the backdrop at `(61,99,166)` and empty cell at `(27,49,85)`, with a decorative diagonal pattern and individually rounded cell wells. The updated local start capture samples `(48,69,126)` on the backdrop and `(29,34,62)` inside the board cell. The cell interior now matches the sampled source value; the subdued backdrop differs by at most 3 RGB levels at the inspected pixel.
+- The 2026-12-02 visual pass removes the diagonal backdrop treatment, reduces the blue saturation/brightness to the source range, changes empty cells to square flat wells separated by a one-pixel dark seam, trims the board frame, removes the tray card fills, and clips tray/drag cubes into the faceted shape used on the board. The service-worker shell cache was bumped to v6 so a fresh install fetches the edited files together.
+- Mobile interaction record: Chrome mobile device emulation at CSS 390×844, DPR 2, touch input enabled. A manual touch drag moved the randomized first tray piece (“single, cyan”, one cell) from `(73.33,735)` to the top-left board cell center `(41.88,255.38)`. The score and best score changed `0→1`, slot 1 became disabled/empty, the other two pieces remained available, and the initial drag hint disappeared. This verifies one touch path through the app state; it does not exercise line clearing or game-over, and it is not a physical Android phone test.
+- The fresh Chrome service-worker registration activated `block-blast-lite-shell-v6` and controlled the page. This confirms the changed app files are present in the current shell cache; offline playback while disconnected from the network was not tested.
+- Review screenshots, captured locally rather than copied from the source, are in [mobile-review-2026-12-02](./mobile-review-2026-12-02/README.md). The start screenshot is `start-390x844.png`; the post-placement screenshot is `placed-piece-390x844.png`.
+- This is a measured surface calibration against one shared Block Blast clip, not proof of 80–90% whole-game similarity. Lite-only screenshot appearance, exact spawn distribution, full line-clear/game-over progression, and source-isolated music/effects are still unverified. The existing Web Audio sounds remain approximations. Fidelity status remains **not passed**.

@@ -376,10 +376,10 @@ function drawBoard(now) {
   boardContext.clearRect(0, 0, rect.width, rect.height);
 
   const cell = state.cellSize;
-  const gap = Math.max(2, cell * .067);
+  const gap = Math.max(1, cell * .026);
   const clearingProgress = state.clearing ? clamp((now - state.clearing.start) / state.clearing.duration, 0, 1) : 0;
 
-  boardContext.fillStyle = '#132646';
+  boardContext.fillStyle = '#1a203b';
   boardContext.fillRect(0, 0, rect.width, rect.height);
   for (let row = 0; row < SIZE; row += 1) {
     for (let col = 0; col < SIZE; col += 1) {
@@ -394,12 +394,8 @@ function drawBoard(now) {
       if (value) {
         drawCube(boardContext, x, y, side, PALETTE[value.color], alpha, scale);
       } else {
-        pathRoundRect(boardContext, x + .5, y + .5, side - 1, side - 1, Math.max(2, side * .13));
-        boardContext.fillStyle = '#1b3155';
-        boardContext.fill();
-        boardContext.lineWidth = 1;
-        boardContext.strokeStyle = 'rgba(101, 143, 202, .13)';
-        boardContext.stroke();
+        boardContext.fillStyle = '#1d223e';
+        boardContext.fillRect(x, y, side, side);
       }
     }
   }
@@ -451,7 +447,7 @@ function drawPlacementPreview() {
   const valid = canPlace(piece.shape, drag.hoverRow, drag.hoverCol);
   const lines = valid ? findLines(piece.shape, drag.hoverRow, drag.hoverCol) : { rows: [], cols: [] };
   const cell = state.cellSize;
-  const gap = Math.max(2, cell * .067);
+  const gap = Math.max(1, cell * .026);
   boardContext.save();
   if (valid) {
     boardContext.fillStyle = 'rgba(140, 232, 255, .14)';
