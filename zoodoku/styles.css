@@ -82,7 +82,13 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 @keyframes sparkle-rise { from { opacity: 0; transform: translate(-50%,-50%) scale(.2); } 25% { opacity: 1; } to { opacity: 0; transform: translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.45); } }
 .cell.hint-cell { box-shadow: inset 0 0 0 4px #fff4a6, 0 0 0 3px #fff9d4; animation: hint-pulse .65s ease-in-out 3; z-index: 2; }
 @keyframes hint-pulse { 50% { filter: brightness(1.28); transform: scale(.95); } }
+.cell.tutorial-target { z-index: 4; overflow: visible; outline: 3px solid rgba(255,246,187,.94); outline-offset: -4px; animation: tutorial-cell-glow .8s ease-in-out infinite alternate; }
+.cell.tutorial-target::before { position:absolute;inset:-5px;border:2px solid rgba(255,255,255,.88);border-radius:inherit;content:"";pointer-events:none; }
+.tutorial-hand { position:absolute;right:-12px;bottom:-19px;z-index:5;width:34px;height:42px;filter:drop-shadow(0 2px 1px rgba(57,80,87,.35));pointer-events:none;animation:tutorial-hand-tap 1.1s ease-in-out infinite; }
+@keyframes tutorial-cell-glow { to { filter:brightness(1.12); } }
+@keyframes tutorial-hand-tap { 0%,72%,100% { transform:translate(0,0) scale(1); } 84% { transform:translate(-3px,3px) scale(.88); } }
 .gesture-tip { min-height: 19px; margin: 10px 0 8px; text-align: center; color: #96745a; font-size: 11px; line-height: 1.2; font-weight: 800; visibility: hidden; }
+.gesture-tip.is-visible { display:grid;place-items:center;width:min(100%,360px);min-height:32px;margin:5px 0 5px;padding:6px 10px;border-radius:11px;background:#fffdf7;box-shadow:0 2px 0 rgba(119,86,53,.12),0 5px 10px rgba(100,69,43,.09);color:#704e36;visibility:visible;animation:card-in .22s ease-out both; }
 .tool-row { display: flex; justify-content: center; gap: 53px; min-height: 65px; padding-bottom: 2px; transform: translateY(36px); }
 .tool-button { position: relative; width: 58px; height: 56px; border: 0; border-radius: 13px; background: var(--card); box-shadow: var(--shadow); display: grid; place-items: center; cursor: pointer; }
 .tool-emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif; font-size: 31px; line-height: 1; filter: drop-shadow(0 1px 0 rgba(84,55,34,.12)); }

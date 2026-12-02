@@ -66,10 +66,23 @@ The source was paused at 00:40 and 00:42 and compared with the local build at th
 - Local screenshots from this pass: [opening Level 1](comparison-local-level1-392x854-2026-12-02.png), [rules](comparison-local-rules-392x854-2026-12-02.png), [animal placement](comparison-local-placement-392x854-2026-12-02.png), and [win](comparison-local-win-392x854-2026-12-02.png). They are dated local captures, not source-game images.
 - A generated transparent husky face now replaces the previous vector husky on the first board. It is an approximation informed by the visible reference, not an extracted original asset; other species also remain vector artwork.
 
-This pass does **not** establish 80–90% fidelity. The first-boot loading and tutorial sequence is skipped, the win/first-medal sequence is only approximate, the later puzzle catalog is much shorter than the source, animal artwork is not original, and the original music and effects could not be obtained for comparison. No overall percentage is claimed.
+This pass does **not** establish 80–90% fidelity. The first-boot loading screen and full tutorial sequence are missing, the win/first-medal sequence is only approximate, the later puzzle catalog is much shorter than the source, animal artwork is not original, and the original music and effects could not be obtained for comparison. No overall percentage is claimed.
+
+## Comparison pass — first-run tutorial — 2026-12-02
+
+The largest previously identified onboarding gap was the absence of the first-run tutorial. The IOSTouchplayHD recording shows a double-tap callout and animated finger over the first target at 00:06–00:12 (`https://www.youtube.com/watch?v=7kaByCyzFGA&t=6s`). At 00:14–00:20 it switches to swipe-mark guidance and demonstrates drawing Xs by hand; the game's marks do not appear automatically after placing an animal (`https://www.youtube.com/watch?v=7kaByCyzFGA&t=14s`). These are third-party-recording timestamps, not first-party tutorial documentation.
+
+The local first board now shows a highlighted solution cell, a pulsing hand cue, and a short double-tap instruction. After a correct placement the instruction changes to swipe-mark guidance; the player can keep placing at any time. The first completed swipe hides the tutorial and saves `tutorialDone`, so it does not block play on later visits. This reproduces the two observed gesture prompts at a basic level, not the source's full scripted tutorial and dog-space lesson.
+
+Chrome touch emulation was run at 392×854 CSS pixels, DPR 1, with a fresh local save. The first target was row 1 / column 2 at x=108.6–193.5, y=263.8–348.7. Two touch taps placed the correct animal; the next prompt changed to swipe marking, the total on-board animals became two including the given animal, and all three hearts remained. A real touch drag from row 2 columns 1 to 2 marked both cells, hid the tutor, and persisted `tutorialDone: true`. This is mobile viewport and touch-event evidence in Chrome emulation, not a physical-device test.
+
+Local captures from the updated build, all 392×854 PNGs: [first-run cue](comparison-local-tutorial-first-run-392x854-2026-12-02.png), [after double-tap](comparison-local-tutorial-placed-392x854-2026-12-02.png), and [after swipe marks](comparison-local-tutorial-swipe-392x854-2026-12-02.png). These are local screenshots; the source comparison can be rechecked at the linked video timestamps. The original game's tutorial art, exact finger motion, staged explanatory overlays and full tutorial-to-board transition are still missing. This pass raises onboarding fidelity for the opening gestures but does not justify the requested 80–90% overall claim.
+
+No new soundtrack/SFX comparison was possible. The source video's audio stream remains unavailable through the available YouTube fetch, so no sound match is claimed.
 
 ## Fidelity limits
 
 - No source game APK, clean first-party audio, or developer-published gameplay recording was available for this review.
 - The husky face is generated artwork; the remaining vector animal faces and all sound are newly authored, not the game's original raster faces or original audio.
 - Five base boards (4×4 through 8×8) and reflected variations form a short playable slice, not the store's hundreds of levels.
+- The first-run tutorial now covers the observed double-tap placement and swipe-mark gestures with original web artwork and copy, but omits the loading screen, staged overlays and complete tutorial sequence.

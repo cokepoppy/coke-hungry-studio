@@ -27,6 +27,9 @@
     levelIndex: Number.isInteger(saved.levelIndex) ? Math.max(0, saved.levelIndex) : 0,
     unlocked: Number.isInteger(saved.unlocked) ? Math.max(0, saved.unlocked) : 0,
     firstWin: Boolean(saved.firstWin),
+    tutorialDone: Boolean(saved.tutorialDone),
+    tutorialActive: false,
+    tutorialStep: 2,
     dailyCompletedKey: saved.dailyCompletedKey || '',
     isDaily: false,
     puzzle: null,
@@ -41,7 +44,7 @@
   dailyCompletedKey = state.dailyCompletedKey;
 
   function persist() {
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ levelIndex: state.levelIndex, unlocked: state.unlocked, firstWin: state.firstWin, dailyCompletedKey })); } catch { /* private browsing */ }
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ levelIndex: state.levelIndex, unlocked: state.unlocked, firstWin: state.firstWin, tutorialDone: state.tutorialDone, dailyCompletedKey })); } catch { /* private browsing */ }
   }
   function clonePuzzle(puzzle) {
     return { size: puzzle.size, regions: puzzle.regions.map(row => row.slice()), solution: puzzle.solution.slice(), givenRows: puzzle.givenRows.slice(), pet: puzzle.pet };
@@ -112,6 +115,8 @@
     state.isDaily = daily;
     state.levelIndex = daily ? state.levelIndex : index;
     state.puzzle = daily ? dailyPuzzle() : puzzleFor(index);
+    state.tutorialActive = !daily && index === 0 && !state.tutorialDone;
+    state.tutorialStep = state.tutorialActive ? 0 : 2;
     state.placed = {};
     state.marks = new Set();
     state.selected = null;
@@ -124,7 +129,17 @@
     $('ruleCard').hidden = true;
     $('gestureTip').textContent = daily ? 'Take your time · swipe to mark X · double-tap to place' : 'Double-tap to place · Swipe to mark X';
     render();
+    updateTutorialTip();
     persist();
+  }
+
+  function updateTutorialTip() {
+    const tip = $('gestureTip');
+    tip.classList.toggle('is-visible', state.tutorialActive);
+    if (!state.tutorialActive) return;
+    tip.textContent = state.tutorialStep === 0
+      ? 'Double-tap the highlighted square to place your pup'
+      : 'Swipe empty squares to mark X · keep placing anytime';
   }
 
   function render() {
@@ -151,6 +166,9 @@
   }
   function renderBoard() {
     const n = state.puzzle.size;
+    const tutorialRow = state.tutorialActive && state.tutorialStep === 0
+      ? Array.from({ length: n }, (_, row) => row).find(row => !Object.hasOwn(state.placed, row))
+      : -1;
     board.style.setProperty('--board-size', n);
     board.innerHTML = '';
     board.setAttribute('aria-label', `${n} by ${n} animal puzzle`);
@@ -162,13 +180,15 @@
         const occupied = isPlaced(r, c);
         const marked = state.marks.has(key);
         cell.type = 'button';
-        cell.className = `cell${occupied ? ' has-animal' : ''}${marked ? ' marked' : ''}${state.selected === key ? ' selected' : ''}${isGiven(r) && occupied ? ' given' : ''}`;
+        const tutorialTarget = r === tutorialRow && c === state.puzzle.solution[r];
+        cell.className = `cell${occupied ? ' has-animal' : ''}${marked ? ' marked' : ''}${state.selected === key ? ' selected' : ''}${isGiven(r) && occupied ? ' given' : ''}${tutorialTarget ? ' tutorial-target' : ''}`;
         cell.style.setProperty('--territory', colorFor(state.puzzle.regions[r][c]));
         cell.dataset.row = r;
         cell.dataset.col = c;
         cell.setAttribute('role', 'gridcell');
         cell.setAttribute('aria-label', `Row ${r+1}, column ${c+1}, ${occupied ? 'animal' : marked ? 'crossed out' : 'empty'}`);
         if (occupied) cell.innerHTML = animalSvg(state.puzzle.pet);
+        else if (tutorialTarget) cell.innerHTML = '<svg class="tutorial-hand" viewBox="0 0 48 58" aria-hidden="true"><path d="M15 31V12a4 4 0 0 1 8 0v13-9a4 4 0 0 1 8 0v10-7a4 4 0 0 1 8 0v16c0 11-7 19-18 19h-2c-7 0-11-4-14-10l-5-9a4 4 0 0 1 7-4l8 9Z" fill="#fffdf5" stroke="#559ec1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>';
         fragment.appendChild(cell);
       }
     }
@@ -247,10 +267,12 @@
       return;
     }
     state.placed[row] = col;
+    if (state.tutorialActive && state.tutorialStep === 0) state.tutorialStep = 1;
     state.marks.delete(cellKey(row, col));
     state.selected = null;
     state.lastTap = null;
     render();
+    updateTutorialTip();
     const placedCell = board.querySelector(`[data-row="${row}"][data-col="${col}"]`);
     placedCell?.classList.add('animal-pop');
     if (placedCell) {
@@ -325,7 +347,16 @@
     const current = gesture;
     gesture = null;
     try { board.releasePointerCapture(event.pointerId); } catch { /* already released */ }
-    if (current.moved || current.longPress) return;
+    if (current.moved || current.longPress) {
+      if (state.tutorialActive && state.tutorialStep === 1) {
+        state.tutorialActive = false;
+        state.tutorialStep = 2;
+        state.tutorialDone = true;
+        updateTutorialTip();
+        persist();
+      }
+      return;
+    }
     chooseCell(cellData(current.start));
   }
 
@@ -367,6 +398,8 @@
       return;
     }
     state.unlocked = Math.max(state.unlocked, state.levelIndex + 1);
+    state.tutorialDone = true;
+    state.tutorialActive = false;
     const first = !state.firstWin;
     state.firstWin = true;
     persist();

@@ -1,6 +1,6 @@
 # Zoodoku! — mobile web recreation
 
-A portrait-first, touch-friendly Zoodoku slice for Chrome on Android and iOS. It opens directly into the first board and works offline after its first load.
+A portrait-first, touch-friendly Zoodoku slice for Chrome on Android and iOS. It opens directly into the first board, shows a brief first-run placement and swipe-mark tutorial, and works offline after its first load.
 
 ## Run
 
@@ -26,4 +26,4 @@ The original app has hundreds of handcrafted puzzles. This recreation includes a
 
 See [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for source links, observed controls, frame timestamps, hashes and audio confidence. The review video is third-party gameplay. Its video stream was available, but YouTube's audio stream required a sign-in check during this review, so the in-game music and sound effects could not be identified from it. The included gentle loop and short effects are original Web Audio cues, not copied recordings.
 
-The 2026-12-02 visual and emulated-touch comparison pass is documented there with same-size screenshots and measured board alignment. Zoodoku remains below the requested fidelity threshold: first-run tutorial, full puzzle catalog, original animal artwork and original audio are not reproduced.
+The 2026-12-02 visual and emulated-touch comparison passes are documented there with same-size screenshots and measured board alignment. The new first-run cue is a short reconstruction of the observed placement and swipe-mark prompts; it does not reproduce the original full tutorial sequence. Zoodoku remains below the requested fidelity threshold: the full puzzle catalog, original animal artwork and original audio are not reproduced.
