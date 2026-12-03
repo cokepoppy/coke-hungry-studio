@@ -8,7 +8,7 @@ Serve this directory as a static site, then open its URL in mobile Chrome. For e
 
 ## Included
 
-- Seeded, solvable level generation with increasing colors, bolt counts, and puzzle length.
+- Seeded, solvable level generation with increasing colors, bolt counts, and puzzle length; sampled tutorial and Level 3 boards plus the six-bolt, four-color Level 4 opening are explicit.
 - One-nut moves onto an empty bolt or a bolt topped by the same color; four matching nuts complete a stack.
 - Tutorial, tap and drag controls, undo, hint, extra-bolt booster, restart, and progress persistence.
 - Level-clear reward, screw wallet, and the observed one-hold, 12-screw room-restoration loop.
@@ -27,4 +27,4 @@ The source video exposes only a short tutorial, early levels, and one room loop.
 
 **Status:** the 390×844 Chrome flow was replayed for room restoration and again with touch input for the tutorial board. Tap selection, tap transfer, and drag transfer all work. A visual pass added faceted nut shading and more reflective bolt details; screenshots, hashes, touch results, and frame-level comparison notes are under [mobile review](research/mobile-review-2026-12-02/). Earlier checks cover both observed tutorial boards, the 0→4→6→8→12 counter sequence, reward screen, and sampled Level 3 board. The hardware is still CSS artwork, and intermediate room designs, later original levels, and isolated original audio remain approximations or incomplete. The game is still below the 80%–90% fidelity target; no acceptance score is claimed. See [reference notes](research/REFERENCE_NOTES.md) for source-frame times, capture details, and remaining gaps.
 
-The 2026-12-03 second-pass source audit found no new source-supported rule difference and did not rerun touch input; earlier 390×844 touch and room-flow evidence remains in the 2026-12-02 mobile review. The current pass is documentary, not a new device-validation claim. See [second-pass findings](research/mobile-review-2026-12-03/pass-02/README.md). Nut Sort GO remains below the 80%–90% gate.
+The 2026-12-03 Level 4 pass encodes its observed six-bolt/four-color board and score progression. A fresh 392×854 Chrome touch-emulation replay solved it and reached the observed final total of 28; matched screenshots and frame/audio observations are in [pass 03](research/mobile-review-2026-12-03/pass-03/README.md). The 58.1-second result display, source 3D hardware, remaining level catalog, and isolated source audio are still unmatched. Nut Sort GO remains below the 80%–90% gate.

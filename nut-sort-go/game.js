@@ -54,7 +54,11 @@ function topColor(tube) { return tube.length ? tube[tube.length - 1] : null; }
 function colorCountFor(level) { return Math.min(6, 2 + Math.floor((level - 1) / 2)); }
 function emptyCountFor(level) { return level <= 2 ? 1 : 2; }
 function puzzleKey(level) { return 'level-' + level; }
-function currentPuzzleKey() { return state.level === 1 && state.sublevel === 2 ? 'level-1-2' : puzzleKey(state.level); }
+function currentPuzzleKey() {
+  if (state.level === 1 && state.sublevel === 2) return 'level-1-2';
+  if (state.level === 4) return 'level-4-reference-2026-12-03';
+  return puzzleKey(state.level);
+}
 
 function buildPuzzle(level) {
   if (level === 1 && state.sublevel === 1) {
@@ -76,6 +80,24 @@ function buildPuzzle(level) {
         { from: 1, to: 4 }, { from: 1, to: 4 }, { from: 1, to: 4 },
         { from: 0, to: 2 }, { from: 0, to: 2 }, { from: 0, to: 2 },
         { from: 1, to: 3 }, { from: 0, to: 4 },
+      ],
+    };
+  }
+  if (level === 4) {
+    return {
+      key: 'level-4-reference-2026-12-03', level, colors: ['red', 'yellow', 'green', 'cyan'], capacity: CAPACITY,
+      tubes: [
+        ['red', 'yellow', 'yellow', 'yellow'],
+        ['green', 'red', 'green', 'green'],
+        ['yellow', 'cyan', 'cyan', 'cyan'],
+        ['green', 'cyan', 'red', 'red'],
+        [], [],
+      ],
+      solutionPath: [
+        { from: 2, to: 4 }, { from: 2, to: 4 }, { from: 2, to: 4 },
+        { from: 0, to: 2 }, { from: 0, to: 2 }, { from: 0, to: 2 },
+        { from: 3, to: 0 }, { from: 3, to: 0 }, { from: 3, to: 4 },
+        { from: 1, to: 3 }, { from: 1, to: 3 }, { from: 1, to: 0 }, { from: 1, to: 3 },
       ],
     };
   }
@@ -390,8 +412,9 @@ function moveNut(from, to) {
     if (solved > state.runSolvedCount) {
       const newlySolved = solved - state.runSolvedCount;
       state.runSolvedCount = solved;
-      state.screws += newlySolved * 2;
-      state.runScrews += newlySolved * 2;
+      const screwsPerSolvedStack = state.level === 4 ? 4 : 2;
+      state.screws += newlySolved * screwsPerSolvedStack;
+      state.runScrews += newlySolved * screwsPerSolvedStack;
       updateHome();
       renderBoard();
     }
@@ -592,7 +615,7 @@ function completeLevel() {
   state.won = true;
   state.pendingWin = true;
   ui.clearEffect.hidden = false;
-  state.pendingReward = state.level === 1 && state.sublevel === 2 ? 4 : 10 + Math.min(36, state.level * 2);
+  state.pendingReward = (state.level === 1 && state.sublevel === 2) ? 4 : state.level === 4 ? 12 : 10 + Math.min(36, state.level * 2);
   state.screws += state.pendingReward;
   state.selectedBolt = null;
   audio.playWin();
