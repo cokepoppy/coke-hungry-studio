@@ -1,0 +1,80 @@
+{
+  "game": "GOGO! Blast",
+  "reviewPass": "2026-12-03/pass-03",
+  "branch": "codex/gogo-blast",
+  "reference": {
+    "title": "GOGO! Blast Gameplay | Line Up & Clear Arrows Effectively",
+    "creator": "Empty Fellow",
+    "url": "https://www.youtube.com/watch?v=FstZjKyfxXM",
+    "videoSha256": "04c7bf4294adb7f062194dfeed8e3479598693db728c9fc513946217bee719c7",
+    "sourceFramesCommitted": false
+  },
+  "capture": {
+    "browser": "Chrome/158.0.8127.91 Headless",
+    "viewportCssPx": [290, 640],
+    "deviceScaleFactor": 1,
+    "input": "CDP mobile touch emulation",
+    "serviceWorkerBypassed": true,
+    "cacheDisabled": true,
+    "stylesheet": "styles.css?v=28",
+    "gameScript": "game.js?v=27"
+  },
+  "replayedState": {
+    "level": 4,
+    "sourceObservedArrowSequence": ["l4-r7", "l4-o7", "l4-b7", "l4-r3", "l4-o4"],
+    "progressSteps": ["4%", "9%", "13%", "17%", "22%"],
+    "finalArrows": 18,
+    "combo": "Combo 5",
+    "trace": "../pass-02/level4-touch-replay.json"
+  },
+  "sourceFrames": [
+    {
+      "seconds": 31.0,
+      "pts": 475648,
+      "state": "Level 4, 0%, 23 arrows",
+      "sha256": "5062c28eb196143a477116efb0fbb1896167acac1bb6605cfb6762e72e5c4e3b"
+    },
+    {
+      "seconds": 38.0,
+      "pts": 583168,
+      "state": "Level 4, 22%, Combo 5, 18 arrows",
+      "sha256": "0ddb0afb45c7f42c70f253ef09a5e91b0f035d3d04a4f22e2e432594199e3267"
+    }
+  ],
+  "localFrames": [
+    {
+      "file": "level4-0-290x640.png",
+      "state": "Level 4, 0%, 23 arrows",
+      "sha256": "a407be759ba180416468bd73746ca3df1f0b4674b1dc68a083106d137fb0e33e"
+    },
+    {
+      "file": "level4-22-combo5-290x640.png",
+      "state": "Level 4, 22%, Combo 5, 18 arrows",
+      "sha256": "6c60b0350ec978a29490cf7f7afd09b6a64ea39b63116f36eb55be6e8bda194e"
+    }
+  ],
+  "metrics": {
+    "method": "Same-size source/local PNGs, no scaling/registration; mean absolute RGB error and proportion of pixels whose maximum-channel absolute error is within threshold; board mask method is in compare-frame-mask.py",
+    "level4_0_percent": {
+      "wholeScreenMaeRgb": 11.16,
+      "wholeScreenPixelsMaxChannelErrorAtMost16Percent": 86.8,
+      "wholeScreenPixelsMaxChannelErrorAtMost32Percent": 90.0,
+      "boardMaskExactIouPercent": 55.8,
+      "boardMaskF1With2PxTolerancePercent": 93.8
+    },
+    "level4_22_percent": {
+      "wholeScreenMaeRgb": 9.38,
+      "wholeScreenPixelsMaxChannelErrorAtMost16Percent": 89.6,
+      "wholeScreenPixelsMaxChannelErrorAtMost32Percent": 92.1,
+      "headerMaeRgb": 9.54,
+      "headerPixelsMaxChannelErrorAtMost16Percent": 90.1,
+      "boardMaeRgb": 13.47,
+      "boardPixelsMaxChannelErrorAtMost16Percent": 82.5,
+      "toolRowMaeRgb": 6.4,
+      "toolRowPixelsMaxChannelErrorAtMost16Percent": 94.6,
+      "boardMaskExactIouPercent": 59.2,
+      "boardMaskF1With2PxTolerancePercent": 95.8
+    },
+    "wholeGameFidelityPassed": false
+  }
+}

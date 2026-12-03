@@ -50,7 +50,7 @@ button { color:inherit;font:inherit; }
 .puzzle-board .arrow-group.leaving { opacity:0;transition:transform .34s ease-in,opacity .3s ease-in;pointer-events:none; }
 .stage-toast { position:absolute;top:14%;left:50%;max-width:90%;padding:7px 13px;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 3px 12px rgba(112,137,170,.12);color:#74869c;font-size:11px;font-weight:850;opacity:0;pointer-events:none;transform:translate(-50%,-6px);transition:opacity .16s ease,transform .16s ease;white-space:nowrap; }
 .stage-toast.visible { opacity:1;transform:translate(-50%,0); }
-.combo-banner { position:absolute;z-index:3;top:105px;right:10px;left:auto;color:#4f77b7;font-size:12px;font-style:italic;font-weight:1000;-webkit-text-stroke:.6px white;paint-order:stroke fill;text-shadow:0 1px 1px rgba(65,117,177,.22);opacity:0;pointer-events:none;transform:translateY(6px) scale(.8);white-space:nowrap; }
+.combo-banner { position:absolute;z-index:3;top:105px;right:22px;left:auto;color:#4f77b7;font-size:12px;font-style:italic;font-weight:1000;-webkit-text-stroke:.6px white;paint-order:stroke fill;text-shadow:0 1px 1px rgba(65,117,177,.22);opacity:0;pointer-events:none;transform:translateY(6px) scale(.8);white-space:nowrap; }
 .combo-banner.show { animation:combo-pop-right 1.5s ease-out forwards; }
 .combo-number { color:#f4c033;text-shadow:0 1px 0 #fff; }
 .tool-row { display:flex;align-items:center;justify-content:center;gap:25px;border-top:1px solid rgba(220,229,240,.2); }
