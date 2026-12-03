@@ -288,35 +288,95 @@ function isClearingCell(row, col) {
   return state.clearing && state.clearing.cells.has(row + ',' + col);
 }
 
-function drawClassicClearBeam(ctx, rect, cell, axis, line, progress, beam) {
-  const pulse = Math.sin(Math.PI * clamp(progress, 0, 1));
+function drawClassicClearBeam(ctx, rect, cell, axis, line, progress) {
+  if (!state.clearing?.sourceTimedTwoColumnClear || axis !== 'column') {
+    const pulse = Math.sin(Math.PI * clamp(progress, 0, 1));
+    if (pulse < .015) return;
+    const center = (line + .5) * cell;
+    const vertical = axis === 'column';
+    const outer = vertical
+      ? ctx.createLinearGradient(center - cell * .48, 0, center + cell * .48, 0)
+      : ctx.createLinearGradient(0, center - cell * .48, 0, center + cell * .48);
+    outer.addColorStop(0, 'rgba(255,255,255,0)');
+    outer.addColorStop(.5, state.clearing?.beam.main || '#fff');
+    outer.addColorStop(1, 'rgba(255,255,255,0)');
+    const core = vertical
+      ? ctx.createLinearGradient(center - cell * .1, 0, center + cell * .1, 0)
+      : ctx.createLinearGradient(0, center - cell * .1, 0, center + cell * .1);
+    core.addColorStop(0, 'rgba(255,255,255,0)');
+    core.addColorStop(.5, '#fff');
+    core.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    ctx.fillStyle = outer;
+    ctx.globalAlpha = .44 * pulse;
+    ctx.fillRect(0, 0, rect.width, rect.height);
+    ctx.fillStyle = core;
+    ctx.globalAlpha = .7 * pulse;
+    ctx.shadowColor = state.clearing?.beam.light || '#fff';
+    ctx.shadowBlur = cell * .2;
+    ctx.fillRect(0, 0, rect.width, rect.height);
+    ctx.restore();
+    return;
+  }
+  const elapsed = progress * (state.clearing ? state.clearing.duration : 300);
+  const beamProgress = clamp((elapsed - 20) / 313, 0, 1);
+  const frontProgress = clamp((elapsed - 20) / 55, 0, 1);
+  const pulse = Math.sin(Math.PI * beamProgress);
   if (pulse < .015) return;
   const center = (line + .5) * cell;
   const vertical = axis === 'column';
+  const growth = clamp(beamProgress / .3, 0, 1);
+  const activeLength = (vertical ? rect.height : rect.width) * (.58 + .42 * frontProgress);
+  const spanWidth = vertical ? rect.width : activeLength;
+  const spanHeight = vertical ? activeLength : rect.height;
+  const outerHalf = cell * (.04 + .45 * growth);
+  const coreHalf = cell * (.014 + .023 * growth);
   const outer = vertical
-    ? ctx.createLinearGradient(center - cell * .48, 0, center + cell * .48, 0)
-    : ctx.createLinearGradient(0, center - cell * .48, 0, center + cell * .48);
+    ? ctx.createLinearGradient(center - outerHalf, 0, center + outerHalf, 0)
+    : ctx.createLinearGradient(0, center - outerHalf, 0, center + outerHalf);
   outer.addColorStop(0, 'rgba(255,255,255,0)');
-  outer.addColorStop(.5, beam.main);
+  outer.addColorStop(.18, 'rgba(255,150,20,.06)');
+  outer.addColorStop(.34, 'rgba(255,154,22,.3)');
+  outer.addColorStop(.5, 'rgba(255,174,38,.48)');
+  outer.addColorStop(.66, 'rgba(255,154,22,.3)');
+  outer.addColorStop(.82, 'rgba(255,150,20,.06)');
   outer.addColorStop(1, 'rgba(255,255,255,0)');
 
   const core = vertical
-    ? ctx.createLinearGradient(center - cell * .1, 0, center + cell * .1, 0)
-    : ctx.createLinearGradient(0, center - cell * .1, 0, center + cell * .1);
+    ? ctx.createLinearGradient(center - coreHalf, 0, center + coreHalf, 0)
+    : ctx.createLinearGradient(0, center - coreHalf, 0, center + coreHalf);
   core.addColorStop(0, 'rgba(255,255,255,0)');
-  core.addColorStop(.5, '#fff');
+  core.addColorStop(.5, '#ffd044');
   core.addColorStop(1, 'rgba(255,255,255,0)');
 
   ctx.save();
+  const body = vertical
+    ? ctx.createLinearGradient(center - outerHalf, 0, center + outerHalf, 0)
+    : ctx.createLinearGradient(0, center - outerHalf, 0, center + outerHalf);
+  body.addColorStop(0, 'rgba(132,72,0,0)');
+  body.addColorStop(.18, 'rgba(132,72,0,.28)');
+  body.addColorStop(.34, 'rgba(132,72,0,.62)');
+  body.addColorStop(.5, 'rgba(132,72,0,.9)');
+  body.addColorStop(.66, 'rgba(132,72,0,.62)');
+  body.addColorStop(.82, 'rgba(132,72,0,.28)');
+  body.addColorStop(1, 'rgba(132,72,0,0)');
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = body;
+  ctx.globalAlpha = .74 * pulse;
+  ctx.fillRect(0, 0, spanWidth, spanHeight);
+
   ctx.globalCompositeOperation = 'screen';
   ctx.fillStyle = outer;
-  ctx.globalAlpha = .44 * pulse;
-  ctx.fillRect(0, 0, rect.width, rect.height);
+  ctx.globalAlpha = .48 * pulse;
+  ctx.shadowColor = 'rgba(255,177,32,.72)';
+  ctx.shadowBlur = cell * .24;
+  ctx.fillRect(0, 0, spanWidth, spanHeight);
   ctx.fillStyle = core;
-  ctx.globalAlpha = .7 * pulse;
-  ctx.shadowColor = beam.light;
-  ctx.shadowBlur = cell * .2;
-  ctx.fillRect(0, 0, rect.width, rect.height);
+  ctx.globalAlpha = .5 * pulse;
+  ctx.shadowColor = '#ffbd2b';
+  ctx.shadowBlur = cell * .14;
+  ctx.fillRect(0, 0, spanWidth, spanHeight);
   ctx.restore();
 }
 
@@ -394,6 +454,9 @@ function drawBoard(now) {
   const adventureBlockFade = state.clearing && state.mode === 'adventure'
     ? clamp((now - state.clearing.start) / 34, 0, 1)
     : 0;
+  const classicBlockFade = state.clearing && state.mode === 'classic'
+    ? (state.clearing.sourceTimedTwoColumnClear ? 1 : clearingProgress * .88)
+    : 0;
 
   boardContext.fillStyle = state.mode === 'adventure' ? '#20264b' : '#1d223e';
   boardContext.fillRect(0, 0, rect.width, rect.height);
@@ -415,10 +478,10 @@ function drawBoard(now) {
       const side = cell - gap;
       const clearing = isClearingCell(row, col);
       const scale = clearing
-        ? 1 - (state.mode === 'adventure' ? adventureBlockFade * .28 : clearingProgress * .35)
+        ? 1 - (state.mode === 'adventure' ? adventureBlockFade * .28 : classicBlockFade * .35)
         : 1;
       const alpha = clearing
-        ? 1 - (state.mode === 'adventure' ? adventureBlockFade : clearingProgress * .88)
+        ? 1 - (state.mode === 'adventure' ? adventureBlockFade : classicBlockFade)
         : 1;
       const value = state.board[row][col];
 
@@ -434,8 +497,8 @@ function drawBoard(now) {
 
   if (state.clearing && clearingProgress < 1) {
     if (state.mode === 'classic') {
-      state.clearing.cols.forEach((col) => drawClassicClearBeam(boardContext, rect, cell, 'column', col, clearingProgress, state.clearing.beam));
-      state.clearing.rows.forEach((row) => drawClassicClearBeam(boardContext, rect, cell, 'row', row, clearingProgress, state.clearing.beam));
+      state.clearing.cols.forEach((col) => drawClassicClearBeam(boardContext, rect, cell, 'column', col, clearingProgress));
+      state.clearing.rows.forEach((row) => drawClassicClearBeam(boardContext, rect, cell, 'row', row, clearingProgress));
     } else {
       drawAdventureClearEffect(boardContext, rect, cell, state.clearing.rows, state.clearing.cols, clearingProgress);
     }
@@ -784,8 +847,9 @@ function finishPiece(slotIndex, row, col) {
       }, {}),
       rows: fullLines.rows,
       cols: fullLines.cols,
+      sourceTimedTwoColumnClear: state.mode === 'classic' && fullLines.rows.length === 0 && fullLines.cols.length === 2,
       beam: piecePalette(piece.color),
-      duration: state.mode === 'adventure' ? 600 : 250,
+      duration: state.mode === 'adventure' ? 600 : (state.mode === 'classic' && fullLines.rows.length === 0 && fullLines.cols.length === 2 ? 333 : 250),
       start: performance.now(),
       bonus: bonus,
       streak: state.combo,
@@ -1106,7 +1170,8 @@ function spawnClearParticles(cells) {
         gravity: 220,
         size: 2.2 + Math.random() * 3.3,
         color: color,
-        life: .42 + Math.random() * .2,
+        life: state.clearing?.sourceTimedTwoColumnClear ? .2 + Math.random() * .07 : .42 + Math.random() * .2,
+        delay: state.clearing?.sourceTimedTwoColumnClear ? .08 : 0,
         age: 0
       });
     }
@@ -1142,14 +1207,16 @@ function drawParticles(delta) {
   for (let index = state.particles.length - 1; index >= 0; index -= 1) {
     const particle = state.particles[index];
     particle.age += delta;
-    if (particle.age >= particle.life) {
+    const activeAge = particle.age - (particle.delay || 0);
+    if (activeAge >= particle.life) {
       state.particles.splice(index, 1);
       continue;
     }
+    if (activeAge < 0) continue;
     particle.x += particle.vx * delta;
     particle.y += particle.vy * delta;
     particle.vy += particle.gravity * delta;
-    const alpha = 1 - particle.age / particle.life;
+    const alpha = 1 - activeAge / particle.life;
     effectContext.globalAlpha = alpha;
     effectContext.fillStyle = particle.color;
     effectContext.shadowColor = particle.color;

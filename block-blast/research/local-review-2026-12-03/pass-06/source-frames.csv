@@ -1,0 +1,13 @@
+frame_index,actual_seconds,source_pts,source_timescale,png_sha256,temporary_filename,observed_state
+0,26.833333333,412160,15360,41bc98087f1d973f2769133b01fa5b22bf69454df0a0a2adf0c9fdb4ac344efa,final-00.png,"score 451; two central yellow columns still occupied"
+1,26.866666667,412672,15360,a95dc12701c0b80a5aea6cd22699951eaedebdfa8399f8439e83159b4b5e32a6,final-01.png,"score 454; central columns empty; no visible beam"
+2,26.900000000,413184,15360,f95b64bffa9dab438c13e05927880f3f20d6767df6d0a3590cb9707e22cf742f,final-02.png,"score 456; thin amber vertical beams appear"
+3,26.933333333,413696,15360,ef73583a245e4b100badb54d3cea2629834488572d851479bdae07f591e82f97,final-03.png,"amber beams and fragments become visible"
+4,26.966666667,414208,15360,93c992dd6d68a35805818e64e4c7fa10dfb7e829a60bb7677c20ebbe2ab4ab4e,final-04.png,"gold vertical clear effect continues"
+5,27.000000000,414720,15360,bd5d9485c7ad1545bdb382da0289f9483f40fd04dc3bf6f0218f78beb654a5a4,final-05.png,"gold vertical clear effect continues"
+6,27.033333333,415232,15360,c0510001cb9092177086762e3899f5dee87b8ef43bd04dc76af5f2b6ebf63ec2,final-06.png,"gold columns and square fragments"
+7,27.066666667,415744,15360,30ea83e804438af0005fd34367b9cd5a9decf74f5599f7e6d7248a0b635e770e,final-07.png,"broad gold columns persist"
+8,27.100000000,416256,15360,d0f16ee7c69293c4c1c19cbd9dec97c5c385342c72a9323c7cf452d947a56a99,final-08.png,"gold columns and fragments continue"
+9,27.133333333,416768,15360,9602e918f41b3f4f04dab138f45077bc8a23b3c0273a85586883b880eb157fe0,final-09.png,"gold effect begins to dim"
+10,27.166666667,417280,15360,9db12df8c62b480872855d8caa712281684d30d46f94f6487520a081522e5039,final-10.png,"fading gold effect remains"
+11,27.200000000,417792,15360,08955a41f2a7f48e02304b2fa37e199068eb4487431bc993a4490021b76d95f3,final-11.png,"beam gone; next green piece begins moving"

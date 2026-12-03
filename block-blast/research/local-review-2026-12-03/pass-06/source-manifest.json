@@ -1,0 +1,16 @@
+{
+  "reference_url": "https://www.youtube.com/watch?v=v1fSYaYFghE",
+  "reference_title": "Challenging the highest score in 60s",
+  "reference_channel": "Block Blast Official",
+  "original_video_sha256": "57d438a879d984f98e038bec6dcda1e32dfa03f3e8d98b12e944336e22b3b045",
+  "temporary_review_copy": "/private/tmp/block-blast-official.mp4",
+  "temporary_review_copy_sha256": "796ff0495e4489e6a70482a1bec425e1c5691d095782b1d4cd7dd140ce62adc5",
+  "review_copy_resolution": [608, 1080],
+  "source_timescale": 15360,
+  "frame_rate": 30,
+  "frame_hash_type": "SHA-256 of each FFmpeg-decoded PNG file",
+  "decoder": "FFmpeg 9.0",
+  "frame_ledger": "source-frames.csv",
+  "source_pngs_committed": false,
+  "notes": "The review copy is a temporary lower-resolution HLS rendition of the first-party video. The original video hash is retained separately. Source frames were inspected locally and retained only as timestamps, PTS values, hashes, and written observations."
+}
