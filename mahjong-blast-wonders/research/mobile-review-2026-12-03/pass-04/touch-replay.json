@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-03T07:51:15.374Z",
+  "url": "http://127.0.0.1:4244/mahjong-blast-wonders/",
+  "browser": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "cdpPort": 19254,
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "maxTouchPoints": 1
+    },
+    "touchInput": true,
+    "physicalHandset": false
+  },
+  "opening": {
+    "level": "2",
+    "score": "0",
+    "matches": "0",
+    "tileCount": 96,
+    "freeCount": 22,
+    "board": {
+      "x": 57.703125,
+      "y": 164.453125,
+      "width": 274.59375,
+      "height": 506.078125
+    },
+    "screenshot": {
+      "file": "level-2-opening-390x844.png",
+      "sha256": "78b440949d6a43570e29380c3007ff3145af1266abcba6a3161c033d0864e757"
+    }
+  },
+  "pairs": [
+    {
+      "tileIds": [
+        "51",
+        "5"
+      ],
+      "face": "3 Bamboo",
+      "score": 30,
+      "matches": 2,
+      "remainingTiles": 94,
+      "combo": "",
+      "comboVisible": false,
+      "openTiles": 23,
+      "availablePairs": 8,
+      "screenshot": {
+        "file": "level-2-after-first-pair-390x844.png",
+        "sha256": "ef8130ab5af3fc82842c794785abe55e5e6f0925beafe2436f4b4cf615516a90"
+      }
+    },
+    {
+      "tileIds": [
+        "52",
+        "36"
+      ],
+      "face": "6 Characters",
+      "score": 70,
+      "matches": 4,
+      "remainingTiles": 92,
+      "combo": "",
+      "comboVisible": false,
+      "openTiles": 23,
+      "availablePairs": 7,
+      "screenshot": {
+        "file": "level-2-after-second-pair-390x844.png",
+        "sha256": "d9b5e9ec8a6cc0fb2f4c7eec012cece7cb9aff249c55e9b67e739e839a29123b"
+      }
+    },
+    {
+      "tileIds": [
+        "16",
+        "31"
+      ],
+      "face": "South Wind",
+      "score": 120,
+      "matches": 6,
+      "remainingTiles": 90,
+      "combo": "Combo 3",
+      "comboVisible": false,
+      "openTiles": 24,
+      "availablePairs": 7,
+      "tweenScreenshot": {
+        "file": "level-2-third-pair-score-tween-390x844.png",
+        "sha256": "429c61bb877b345c5340b5d81c3fc10d15bc236873eea9b0f1b148c4e3b8f29f"
+      },
+      "tweenCaptureWaitMs": 555,
+      "screenshot": {
+        "file": "level-2-after-third-pair-390x844.png",
+        "sha256": "36f0735344cd9af0ea2e9bcd1222569d7731e9c5acd0f3410558a3c506ad3160"
+      }
+    }
+  ],
+  "runtimeErrors": [],
+  "status": "score-check-passed"
+}

@@ -50,8 +50,8 @@ const state = {
 function levelShape(level) {
   if (level <= 1) return { rows: 4, cols: 4, layers: [{ rows: 4, cols: 4 }, { rows: 1, cols: 2 }], starterBoard: true };
   if (level === 2) return {
-    rows: 12, cols: 8, stacked: true,
-    layers: [{ rows: 9, cols: 8, rowOffset: 3 }, { rows: 3, cols: 6, rowOffset: 0 }, { rows: 1, cols: 6, rowOffset: 0 }]
+    rows: 9, cols: 5, stacked: true, referenceStack: true,
+    layers: [{ rows: 9, cols: 5, rowOffset: 0 }, { rows: 7, cols: 5, rowOffset: 1 }, { rows: 4, cols: 4, rowOffset: 2 }]
   };
   if (level === 3) return { rows: 4, cols: 8, layers: [{ rows: 4, cols: 8 }, { rows: 2, cols: 6 }, { rows: 1, cols: 2 }] };
   return { rows: 6, cols: 8, layers: [{ rows: 6, cols: 8 }, { rows: 4, cols: 6 }, { rows: 2, cols: 2 }] };
@@ -203,9 +203,9 @@ function createTiles(level, daily = false) {
   for (let layerIndex = shape.layers.length - 1; layerIndex >= 0; layerIndex -= 1) {
     const layerSpec = shape.layers[layerIndex];
     const rowOffset = Number.isFinite(layerSpec.rowOffset) ? layerSpec.rowOffset : Math.floor((shape.rows - layerSpec.rows) / 2);
-    const colOffset = Math.floor((shape.cols - layerSpec.cols) / 2);
+    const colOffset = Math.round((shape.cols - layerSpec.cols) / 2);
     for (let row = 0; row < layerSpec.rows; row += 1) {
-      for (let band = 0; band < layerSpec.cols / 2; band += 1) {
+      for (let band = 0; band < Math.floor(layerSpec.cols / 2); band += 1) {
         const outsideOrder = band;
         const face = shuffledFaces[pairIndex % shuffledFaces.length];
         const leftCol = outsideOrder;
@@ -213,6 +213,11 @@ function createTiles(level, daily = false) {
         const base = { row: row + rowOffset, layer: layerIndex, face, pair: pairIndex, removed: false };
         tiles.push({ ...base, id: tiles.length, col: leftCol + colOffset });
         tiles.push({ ...base, id: tiles.length, col: rightCol + colOffset });
+        pairIndex += 1;
+      }
+      if (layerSpec.cols % 2 === 1) {
+        const face = shuffledFaces[pairIndex % shuffledFaces.length];
+        tiles.push({ id: tiles.length, row: row + rowOffset, col: Math.floor(layerSpec.cols / 2) + colOffset, layer: layerIndex, face, pair: pairIndex, removed: false });
         pairIndex += 1;
       }
     }
@@ -318,13 +323,16 @@ function renderBoard() {
   if (!rect.width || !rect.height) return;
   const maxLayer = state.shape.layers.length - 1;
   const denseBoard = state.level > 1 || state.daily;
-  const aspect = denseBoard ? (state.shape.stacked ? 1.35 : 1.58) : 1.26;
-  const maxWidth = state.shape.stacked ? Math.min(34, rect.width * .0823) : denseBoard ? 26 : 53;
-  let tileWidth = Math.min(maxWidth, (rect.width - 30 - maxLayer * 4) / state.shape.cols, (rect.height - 28 - maxLayer * 5) / (state.shape.rows * aspect));
+  const aspect = state.shape.referenceStack ? 1.2 : denseBoard ? (state.shape.stacked ? 1.35 : 1.58) : 1.26;
+  const maxWidth = state.shape.referenceStack ? 53 : state.shape.stacked ? Math.min(34, rect.width * .0823) : denseBoard ? 26 : 53;
+  const verticalSpanPerTile = state.shape.referenceStack
+    ? (state.shape.rows - 1) * (aspect - .18) + aspect + maxLayer * 5 / maxWidth
+    : state.shape.rows * aspect;
+  let tileWidth = Math.min(maxWidth, (rect.width - 30 - maxLayer * 4) / state.shape.cols, (rect.height - 28 - maxLayer * 5) / verticalSpanPerTile);
   tileWidth = Math.max(denseBoard ? 23 : 25, tileWidth);
   const tileHeight = tileWidth * aspect;
-  const stepX = tileWidth + (denseBoard ? -.25 : .4);
-  const stepY = tileHeight + (denseBoard ? (state.shape.stacked ? -tileWidth * .12 : -2.2) : 0);
+  const stepX = tileWidth + (state.shape.referenceStack ? .4 : denseBoard ? -.25 : .4);
+  const stepY = tileHeight + (state.shape.referenceStack ? -tileWidth * .18 : denseBoard ? (state.shape.stacked ? -tileWidth * .12 : -2.2) : 0);
   state.tileWidth = tileWidth;
   const boardWidth = (state.shape.cols - 1) * stepX + tileWidth + maxLayer * 4;
   const boardHeight = (state.shape.rows - 1) * stepY + tileHeight + (state.shape.starterBoard ? 0 : maxLayer * 5);
@@ -341,6 +349,7 @@ function renderBoard() {
     button.type = 'button';
     button.className = `tile${open ? ' is-open' : ' is-covered'}${tile.id === state.selected ? ' is-selected' : ''}${isHinted ? ' is-highlighted' : ''}${tutorialTargets.has(tile.id) ? ' is-tutorial-target' : ''}${state.matching.includes(tile.id) ? ' is-matching' : ''}`;
     if (denseBoard) button.classList.add('is-compact');
+    if (state.shape.referenceStack) button.classList.add('is-reference-stack');
     button.setAttribute('role', 'gridcell');
     button.setAttribute('aria-label', `${tile.face.label}${open ? ', free to match' : ', blocked'}`);
     button.dataset.tileId = String(tile.id);
@@ -351,7 +360,7 @@ function renderBoard() {
     button.style.left = `${tile.col * stepX + tile.layer * 4 + colNudge}px`;
     const stackedLayerLift = state.shape.stacked ? (maxLayer - tile.layer) * 5 : -tile.layer * (state.shape.starterBoard ? 0 : 5);
     button.style.top = `${tile.row * stepY + stackedLayerLift + rowNudge}px`;
-    if (state.shape.stacked) button.style.rotate = `${(((tile.id * 7 + tile.row * 3) % 5) - 2) * .7}deg`;
+    if (state.shape.stacked) button.style.rotate = state.shape.referenceStack ? '0deg' : `${(((tile.id * 7 + tile.row * 3) % 5) - 2) * .7}deg`;
     button.style.zIndex = String(tile.layer * 1000 + tile.row * 10 + tile.col);
     if (open && state.highlightFree) button.classList.add('is-highlighted');
     button.appendChild(renderFace(tile.face));
@@ -519,6 +528,7 @@ function startMatch(first, second) {
   const levelTwoPoints = 30 + Math.max(0, state.combo - 1) * 10;
   const otherLevelPoints = 30 + (state.combo >= 3 ? (state.combo - 2) * 15 : 0);
   const points = guidedLevel ? 30 : sampledLevelTwo ? levelTwoPoints : otherLevelPoints;
+  const scoreBeforeMatch = state.score;
   audio.playMatch(state.combo);
   if (state.vibration && navigator.vibrate) navigator.vibrate(state.combo >= 3 ? [12,20,12] : 12);
   renderBoard();
@@ -536,6 +546,7 @@ function startMatch(first, second) {
     state.locked = false;
     setTutorial();
     updateHUD();
+    if (sampledLevelTwo) animateScore(scoreBeforeMatch, state.score, 800);
     renderBoard();
     saveState();
     if (levelComplete) {
@@ -544,6 +555,18 @@ function startMatch(first, second) {
       window.setTimeout(() => showModal(ui.stuck), 220);
     }
   }, 280);
+}
+
+function animateScore(from, to, duration) {
+  if (from === to) return;
+  ui.score.textContent = String(from);
+  const started = performance.now();
+  const tick = (now) => {
+    const progress = Math.min(1, (now - started) / duration);
+    ui.score.textContent = String(Math.round(from + (to - from) * progress));
+    if (progress < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 }
 
 function showCombo() {

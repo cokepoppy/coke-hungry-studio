@@ -1,4 +1,4 @@
-const CACHE = 'mahjong-blast-wonders-v5';
+const CACHE = 'mahjong-blast-wonders-v10';
 const FILES = ['./', './index.html', './styles.css', './game.js', './audio.js', './manifest.webmanifest', './assets/icon.svg'];
 
 self.addEventListener('install', (event) => {
