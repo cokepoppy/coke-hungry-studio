@@ -12,7 +12,7 @@ Serve this folder as a static site, then open it in mobile Chrome. For example, 
 - Drag to tune the angle and power; release to fire.
 - Use the gear for sound settings and a stage restart.
 
-The first stage starts with 20 balls, following the tutorial walkthrough. It is built around a weak-support shot followed by a clean-up shot. Later stages remix the same material families and keep the limited-ammo, collapse, and three-star loop.
+The first stage starts with 20 balls, following the tutorial walkthrough. It is built around a weak-support shot followed by a clean-up shot. Level 6 now uses a 25-shot wood-crate stack and a one-time wood tutorial based on source video frames; its six target anchors and faster volley timing are local inferences because the recording does not expose the source objective counter or exact physics. Other later stages remix material families and keep the limited-ammo, collapse, and three-star loop.
 
 ## Included
 
@@ -28,7 +28,7 @@ The first stage starts with 20 balls, following the tutorial walkthrough. It is 
 - [HURELAX / Nebula Studio](https://www.hurelax.com/)
 - [Lim Shi San gameplay walkthrough, 2026-09-24](https://www.youtube.com/watch?v=PgVV58heLI4) — third-party capture, decoded frame audit.
 - [Bamsi Gaming walkthrough](https://www.youtube.com/watch?v=SbghO7Bgf7k) — third-party source; descriptions only, not used as frame evidence.
-- See [reference notes](research/REFERENCE_NOTES.md) and the [fidelity scorecard](FIDELITY_SCORECARD.md) for the frame ledger, audio limitations, current status, and unresolved gaps. The [`research/mobile-review-2026-12-02/`](research/mobile-review-2026-12-02/) folder contains official store screenshots and earlier local captures; the [pass-04 review](research/mobile-review-2026-12-03/pass-04/README.md) adds same-time 3.4/17.6/19.5/20.8 s source comparisons, mobile touch trace, and screenshot hashes. [`research/source-frame-manifests/`](research/source-frame-manifests/) contains sampled source timestamps, PTS values, and hashes.
+- See [reference notes](research/REFERENCE_NOTES.md) and the [fidelity scorecard](FIDELITY_SCORECARD.md) for the frame ledger, audio limitations, current status, and unresolved gaps. The [`research/mobile-review-2026-12-02/`](research/mobile-review-2026-12-02/) folder contains official store screenshots and earlier local captures; [pass 04](research/mobile-review-2026-12-03/pass-04/README.md) records Stage 1/2 transitions, and [pass 05](research/mobile-review-2026-12-03/pass-05/README.md) records the Stage 6 wood tutorial, six-touch replay, frame hashes, and pixel-error measurements. [`research/source-frame-manifests/`](research/source-frame-manifests/) contains earlier source timestamps, PTS values, and hashes.
 
 ## Fidelity limits
 

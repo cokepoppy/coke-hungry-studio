@@ -76,12 +76,7 @@ const LEVELS = {
     body('crate', 'wood', 253, 423, 49, 45, false, 'ducks', ['wood-deck']), body('duck-b', 'duck', 296, 425, 39, 43, true, 'ducks', ['wood-deck']),
     body('duck-c', 'duck', 253, 376, 40, 43, true, 'ducks', ['crate']),
   ] },
-  6: { name: 'Fruit Stand', shots: 7, threeAt: 5, twoAt: 2, bodies: [
-    body('crate-a', 'wood', 210, 492, 54, 29, false, 'stand'), body('crate-b', 'wood', 264, 492, 54, 29, false, 'stand'),
-    body('crate-c', 'wood', 237, 455, 54, 29, false, 'stand', ['crate-a', 'crate-b']), body('fruit-a', 'fruit', 210, 417, 34, 42, true, 'stand', ['crate-a']),
-    body('fruit-b', 'fruit', 237, 417, 34, 42, true, 'stand', ['crate-c']), body('fruit-c', 'fruit', 264, 417, 34, 42, true, 'stand', ['crate-b']),
-    body('glass', 'glass', 290, 417, 29, 43, true, 'stand', ['crate-b']),
-  ] },
+  6: { name: 'Wood Works', shots: 25, threeAt: 20, twoAt: 14, bodies: makeWoodIntroBodies() },
   7: { name: 'Stone Steps', shots: 8, threeAt: 6, twoAt: 3, bodies: [
     body('stone-a', 'stone', 200, 495, 47, 31, false, 'stones'), body('stone-b', 'stone', 246, 495, 47, 31, false, 'stones'),
     body('stone-c', 'stone', 292, 495, 47, 31, false, 'stones'), body('stone-d', 'stone', 223, 458, 47, 31, false, 'stones', ['stone-a', 'stone-b']),
@@ -102,6 +97,60 @@ function body(id, material, x, y, w, h, target, group, supports = [], paint = nu
   return { id, material, x, y, w, h, target, group, supports, paint, hp: material === 'stone' || material === 'ice' ? 2 : 1 };
 }
 
+function makeWoodIntroBodies() {
+  const block = (id, x, y, w, h, supports) => body(id, 'wood', x, y, w, h, true, 'wood-intro', supports);
+  const platform = body('plinth', 'wood', 200, 442, 330, 22, false, 'wood-intro');
+  const base = [
+    block('wood-base-left-a', 73, 411, 42, 35, ['plinth']),
+    block('wood-base-left-b', 112, 411, 42, 35, ['plinth']),
+    block('wood-base-center', 200, 411, 82, 32, ['plinth']),
+    block('wood-base-right-a', 288, 411, 42, 35, ['plinth']),
+    block('wood-base-right-b', 327, 411, 42, 35, ['plinth']),
+  ];
+  const row1 = [
+    block('wood-row-1-left', 94, 371, 82, 31, [base[0].id, base[1].id]),
+    block('wood-row-1-center', 200, 371, 42, 35, [base[2].id]),
+    block('wood-row-1-right', 306, 371, 82, 31, [base[3].id, base[4].id]),
+  ];
+  const row2 = [
+    block('wood-row-2-left-a', 73, 331, 42, 35, [row1[0].id]),
+    block('wood-row-2-left-b', 112, 331, 42, 35, [row1[0].id]),
+    block('wood-row-2-center', 200, 331, 82, 31, [row1[1].id]),
+    block('wood-row-2-right-a', 288, 331, 42, 35, [row1[2].id]),
+    block('wood-row-2-right-b', 327, 331, 42, 35, [row1[2].id]),
+  ];
+  const row3 = [
+    block('wood-row-3-left', 94, 291, 82, 31, [row2[0].id, row2[1].id]),
+    block('wood-row-3-center', 200, 291, 42, 35, [row2[2].id]),
+    block('wood-row-3-right', 306, 291, 82, 31, [row2[3].id, row2[4].id]),
+  ];
+  const row4 = [
+    block('wood-row-4-left-a', 73, 251, 42, 35, [row3[0].id]),
+    block('wood-row-4-left-b', 112, 251, 42, 35, [row3[0].id]),
+    block('wood-row-4-center', 200, 251, 82, 31, [row3[1].id]),
+    block('wood-row-4-right-a', 288, 251, 42, 35, [row3[2].id]),
+    block('wood-row-4-right-b', 327, 251, 42, 35, [row3[2].id]),
+  ];
+  const row5 = [
+    block('wood-row-5-left', 81, 211, 42, 35, [row4[0].id, row4[1].id]),
+    block('wood-row-5-center', 200, 211, 42, 35, [row4[2].id]),
+    block('wood-row-5-right', 319, 211, 42, 35, [row4[3].id, row4[4].id]),
+  ];
+  const blocks = [platform, ...base, ...row1, ...row2, ...row3, ...row4, ...row5];
+  const targetIds = new Set([
+    'wood-base-center', 'wood-row-1-left', 'wood-row-2-right-b',
+    'wood-row-3-left', 'wood-row-4-center', 'wood-row-4-right-b'
+  ]);
+  for (const item of blocks) {
+    item.target = targetIds.has(item.id);
+    if (item.target) item.supports = ['plinth'];
+  }
+  for (const item of blocks) {
+    if (!item.target) item.supports = item.supports.map((support) => targetIds.has(support) ? 'plinth' : support);
+  }
+  return blocks;
+}
+
 function makeLevel(number) {
   let level;
   if (LEVELS[number]) level = structuredClone(LEVELS[number]);
@@ -115,6 +164,7 @@ function makeLevel(number) {
       if (index % 5 === number % 5 && item.material === 'wood') { item.material = 'ice'; item.hp = 2; }
     });
   }
+  if (number === 6) return level;
   if (number > 2) {
     level.shots *= 4;
     level.threeAt *= 4;
@@ -134,12 +184,13 @@ const ui = {
   targets: $('#targetsValue'), goalFill: $('#goalFill'), ammo: $('#ammoValue'), ammoDots: $('#ammoDots'), coins: $('#coinValue'),
   aim: $('#aimReadout'), toast: $('#toast'), floatLayer: $('#floatLayer'), modal: $('#modalLayer'),
   sourceTip: $('#sourceTip'),
+  woodIntro: $('#woodIntroDialog'), woodIntroContinue: $('#woodIntroContinue'),
   tutorial: $('#tutorialDialog'), pause: $('#pauseDialog'), result: $('#resultDialog'), fail: $('#failDialog'), stars: $('#resultStars'),
   reward: $('#rewardValue'), music: $('#musicToggle'), effects: $('#effectsToggle'), fire: $('#fireButton'), hint: $('#hintButton'),
 };
 const audio = new SplashBusterAudio();
 const state = {
-  level: 1, coins: 120, musicOn: true, effectsOn: true, tutorialSeen: false, paused: false,
+  level: 1, coins: 120, musicOn: true, effectsOn: true, tutorialSeen: false, woodIntroSeen: false, woodIntroPending: false, woodIntroTimer: 0, paused: false,
   bodies: [], levelData: null, targetsTotal: 0, targetsLeft: 0, ammoLeft: 0, aim: { angle: 1.52, power: 1.22, direction: 1, target: { x: 200, y: 330 } },
   pointer: null, projectile: null, particles: [], stars: 0, busyUntil: 0, toastTimer: 0, hintUntil: 0,
   lastAimSound: 0, lastFrame: 0, raf: 0, coinsBefore: 120, won: false, failQueued: false, muzzleFlashUntil: 0,
@@ -154,11 +205,12 @@ function safeLoad() {
     state.musicOn = saved.musicOn !== false;
     state.effectsOn = saved.effectsOn !== false;
     state.tutorialSeen = Boolean(saved.tutorialSeen);
+    state.woodIntroSeen = Boolean(saved.woodIntroSeen);
   } catch (_) { /* Storage is optional; start with a fresh level. */ }
 }
 
 function save() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ level: state.level, coins: state.coins, musicOn: state.musicOn, effectsOn: state.effectsOn, tutorialSeen: state.tutorialSeen })); }
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ level: state.level, coins: state.coins, musicOn: state.musicOn, effectsOn: state.effectsOn, tutorialSeen: state.tutorialSeen, woodIntroSeen: state.woodIntroSeen })); }
   catch (_) { /* The current session remains playable without persistence. */ }
 }
 
@@ -168,6 +220,9 @@ function setupLevel() {
   window.clearTimeout(state.resultTimer);
   window.clearTimeout(state.transitionTimer);
   window.clearTimeout(state.failTimer);
+  window.clearTimeout(state.woodIntroTimer);
+  state.woodIntroPending = false;
+  if (ui.woodIntro) ui.woodIntro.hidden = true;
   state.levelData = makeLevel(state.level);
   if (!state.stageStartedAt) state.stageStartedAt = performance.now();
   state.shownElapsedSecond = -1;
@@ -188,6 +243,22 @@ function setupLevel() {
   if (ui.name) ui.name.textContent = state.levelData.name;
   if (ui.coins) ui.coins.textContent = String(state.coins);
   updateHud();
+  if (state.level === 6 && !state.woodIntroSeen) {
+    state.woodIntroPending = true;
+    const runId = state.runId;
+    state.woodIntroTimer = window.setTimeout(() => {
+      if (runId === state.runId && state.woodIntroPending && ui.woodIntro) ui.woodIntro.hidden = false;
+    }, 300);
+  }
+  save();
+}
+
+function dismissWoodIntro() {
+  if (!state.woodIntroPending) return;
+  state.woodIntroSeen = true;
+  state.woodIntroPending = false;
+  window.clearTimeout(state.woodIntroTimer);
+  if (ui.woodIntro) ui.woodIntro.hidden = true;
   save();
 }
 
@@ -261,7 +332,7 @@ function aimFrom(point) {
   state.aim.target = { x: point.x, y: point.y };
   const distance = Math.hypot(dx, dy);
   state.aim.power = Math.max(.56, Math.min(1.22, .48 + distance / 255));
-  const speed = 660 * state.aim.power;
+  const speed = (state.level === 6 ? 1800 : 660) * state.aim.power;
   let angle = Math.atan2(Math.max(5, dy), Math.max(12, dx));
   for (let pass = 0; pass < 3; pass += 1) {
     const startX = MUZZLE.x + state.aim.direction * Math.cos(angle) * 136;
@@ -280,19 +351,19 @@ function aimFrom(point) {
 
 function launch() {
   audio.unlock();
-  if (state.paused || state.won) return;
+  if (state.paused || state.won || state.woodIntroPending) return;
   if (state.ammoLeft <= 0) { toast('No shots left — restart the stage', true); return; }
   if (state.projectile || performance.now() < state.busyUntil) { toast('Wait for the splash to settle'); return; }
   if (!state.tutorialSeen) { state.tutorialSeen = true; if (ui.sourceTip) ui.sourceTip.hidden = true; save(); }
   state.ammoLeft -= 1;
   const muzzle = getMuzzle();
-  const speed = 660 * state.aim.power;
+  const speed = (state.level === 6 ? 1800 : 660) * state.aim.power;
   state.projectile = {
     x: muzzle.x, y: muzzle.y, vx: state.aim.direction * Math.cos(state.aim.angle) * speed, vy: -Math.sin(state.aim.angle) * speed,
     age: 0, trail: [], radius: 9, targetY: state.aim.target?.y ?? 330,
   };
   state.muzzleFlashUntil = performance.now() + 180;
-  state.busyUntil = performance.now() + 950;
+  state.busyUntil = performance.now() + (state.level === 6 ? 100 : 950);
   audio.playFire(state.aim.power);
   navigator.vibrate?.(10);
   updateHud();
@@ -335,8 +406,9 @@ function fireBurst(bodyHit, px, py, power) {
     neighbor.va += neighbor.x < bodyHit.x ? -.45 : .45;
     if (neighbor.target && !neighbor.clearAt) neighbor.clearAt = now + 480;
   }
-  state.busyUntil = Math.max(state.busyUntil, performance.now() + (bodyHit.material === 'barrel' ? 2200 : 1800));
-  if (bodyHit.material !== 'barrel') toast(bodyHit.target ? 'TARGET HIT!' : bodyHit.hp > 0 ? 'STONE / ICE CRACKED — HIT AGAIN' : 'SUPPORT BROKEN — CHAIN REACTION!');
+  const impactCooldown = bodyHit.material === 'barrel' ? 2200 : state.level === 6 ? 100 : 1800;
+  state.busyUntil = Math.max(state.busyUntil, performance.now() + impactCooldown);
+  if (bodyHit.material !== 'barrel' && state.level !== 6) toast(bodyHit.target ? 'TARGET HIT!' : bodyHit.hp > 0 ? 'STONE / ICE CRACKED — HIT AGAIN' : 'SUPPORT BROKEN — CHAIN REACTION!');
   window.setTimeout(updateHud, bodyHit.material === 'barrel' ? 1650 : 1250);
 }
 
@@ -421,7 +493,8 @@ function destroyTarget(item) {
   updateHud();
   if (state.targetsLeft === 0) {
     const runId = state.runId;
-    state.winTimer = window.setTimeout(() => { if (runId === state.runId) finishLevel(); }, 2200);
+    const clearSettleDelay = state.level === 6 ? 1400 : 2200;
+    state.winTimer = window.setTimeout(() => { if (runId === state.runId) finishLevel(); }, clearSettleDelay);
   }
 }
 
@@ -538,6 +611,7 @@ function finishLevel() {
   navigator.vibrate?.([15, 25, 45]);
   save();
   const runId = state.runId;
+  const clearRevealDelay = state.level === 6 ? 500 : 650;
   state.resultTimer = window.setTimeout(() => {
     if (runId !== state.runId) return;
     openDialog(ui.result);
@@ -551,7 +625,7 @@ function finishLevel() {
         }, 1350);
       }, 360);
     }, 2550);
-  }, 650);
+  }, clearRevealDelay);
 }
 
 function restartLevel() {
@@ -593,6 +667,10 @@ function showHint() {
 function drawBackground(ctx, now) {
   if (state.level === 2) {
     drawCandyBackground(ctx, now);
+    return;
+  }
+  if (state.level === 6) {
+    drawWaterParkBackground(ctx, now);
     return;
   }
   if (carnivalBackground.complete && carnivalBackground.naturalWidth) {
@@ -686,6 +764,55 @@ function drawCandyBackground(ctx, now) {
   }
 }
 
+function drawWaterParkBackground(ctx, now) {
+  const sky = ctx.createLinearGradient(0, 0, 0, 315);
+  sky.addColorStop(0, '#079be9'); sky.addColorStop(.66, '#51d4f3'); sky.addColorStop(1, '#a8eff0');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(255,255,255,.9)'; cloud(ctx, 47, 110, .83); cloud(ctx, 352, 156, .48);
+
+  ctx.fillStyle = '#e9d2a1';
+  ctx.beginPath(); ctx.moveTo(0, 292); ctx.bezierCurveTo(63, 267, 100, 286, 143, 293); ctx.bezierCurveTo(238, 279, 322, 270, 400, 296); ctx.lineTo(400, 478); ctx.lineTo(0, 478); ctx.closePath(); ctx.fill();
+  const poolEdge = new Path2D();
+  poolEdge.moveTo(-28, 322); poolEdge.bezierCurveTo(49, 295, 103, 323, 166, 313); poolEdge.bezierCurveTo(241, 298, 309, 312, 430, 302);
+  poolEdge.lineTo(430, 426); poolEdge.bezierCurveTo(364, 463, 308, 455, 248, 442); poolEdge.bezierCurveTo(159, 423, 103, 469, 28, 441); poolEdge.bezierCurveTo(-6, 425, -22, 381, -28, 322); poolEdge.closePath();
+  ctx.fillStyle = '#f5e5c1'; ctx.lineWidth = 16; ctx.strokeStyle = '#fff0d4'; ctx.stroke(poolEdge); ctx.fill(poolEdge);
+  const water = ctx.createLinearGradient(0, 320, 0, 446);
+  water.addColorStop(0, '#18c5e7'); water.addColorStop(.6, '#14b5e4'); water.addColorStop(1, '#0395ce');
+  ctx.fillStyle = water; ctx.fill(poolEdge);
+  ctx.save(); ctx.clip(poolEdge);
+  for (let i = 0; i < 17; i += 1) {
+    const x = (i * 67 + 22 + Math.sin(now / 940 + i) * 5) % 420;
+    const y = 334 + ((i * 43) % 112);
+    ctx.strokeStyle = i % 3 ? 'rgba(201,251,255,.42)' : 'rgba(255,255,255,.68)'; ctx.lineWidth = i % 4 === 0 ? 2.4 : 1.2;
+    ctx.beginPath(); ctx.ellipse(x, y, 8 + i % 5 * 3, 2 + i % 2, -.08, .08, Math.PI - .08); ctx.stroke();
+  }
+  ctx.restore();
+
+  // The left edge of the reference stage is framed by a bright yellow water slide.
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#de8a12'; ctx.lineWidth = 29;
+  ctx.beginPath(); ctx.moveTo(-7, 327); ctx.bezierCurveTo(16, 310, 23, 270, 44, 264); ctx.bezierCurveTo(70, 256, 82, 286, 71, 310); ctx.bezierCurveTo(58, 338, 32, 345, 23, 367); ctx.stroke();
+  ctx.strokeStyle = '#ffc52d'; ctx.lineWidth = 22;
+  ctx.beginPath(); ctx.moveTo(-7, 323); ctx.bezierCurveTo(16, 306, 23, 266, 44, 260); ctx.bezierCurveTo(70, 252, 82, 282, 71, 306); ctx.bezierCurveTo(58, 334, 32, 341, 23, 363); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,250,170,.72)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(10, 321); ctx.bezierCurveTo(25, 300, 30, 274, 47, 270); ctx.stroke();
+
+  const sand = ctx.createLinearGradient(0, 432, 0, H);
+  sand.addColorStop(0, '#ead1a4'); sand.addColorStop(.45, '#d9bd8e'); sand.addColorStop(1, '#c4a77d');
+  ctx.fillStyle = sand; ctx.beginPath(); ctx.moveTo(0, 430); ctx.quadraticCurveTo(83, 418, 156, 435); ctx.quadraticCurveTo(270, 417, 400, 431); ctx.lineTo(400, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(132,100,66,.23)'; ctx.lineWidth = 1.3;
+  for (let row = 0; row < 14; row += 1) {
+    const y = 439 + row * row * 1.7;
+    if (y > H) break;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.quadraticCurveTo(200, y - 7, 400, y); ctx.stroke();
+    const inset = 15 + row * 8;
+    for (let x = -inset + (row % 2 ? inset : 0); x <= W + inset; x += 44 + row * 2.5) {
+      ctx.beginPath(); ctx.moveTo(x, y - 3); ctx.lineTo(x + (row + 1) * 1.6, y + 12 + row * 2.2); ctx.stroke();
+    }
+  }
+  ctx.fillStyle = '#6cc56d'; ctx.beginPath(); ctx.ellipse(18, 291, 28, 13, -.5, 0, Math.PI * 2); ctx.ellipse(379, 292, 34, 12, .2, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#f5dca4'; ctx.beginPath(); ctx.ellipse(15, 285, 24, 17, -.3, 0, Math.PI * 2); ctx.ellipse(389, 288, 25, 16, .4, 0, Math.PI * 2); ctx.fill();
+}
+
 function cloud(ctx, x, y, scale) {
   ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale); ctx.beginPath();
   ctx.arc(0, 9, 12, Math.PI, 0); ctx.arc(17, 0, 18, Math.PI, 0); ctx.arc(36, 9, 13, Math.PI, 0); ctx.lineTo(47, 19); ctx.lineTo(-12, 19); ctx.closePath(); ctx.fill(); ctx.restore();
@@ -724,7 +851,7 @@ function drawCandyShelf(ctx, item, flash) {
 function drawAim(ctx, now) {
   if (!state.pointer && now >= state.hintUntil) return;
   const muzzle = getMuzzle();
-  const speed = 660 * state.aim.power;
+  const speed = (state.level === 6 ? 1800 : 660) * state.aim.power;
   let firstHit = null;
   for (let index = 1; index <= 28; index += 1) {
     const t = index * .055;
@@ -794,6 +921,7 @@ function drawBody(ctx, item, now) {
 
   if (item.id === 'plinth') drawPlatform(ctx, item, flash);
   else if (item.id.endsWith('-beam')) drawCandyShelf(ctx, item, flash);
+  else if (item.group === 'wood-intro') drawWoodToken(ctx, item, flash);
   else if (item.paint && item.material !== 'barrel') drawPatternedCan(ctx, item, bright, dark, highlight, flash);
   else if (item.material === 'glass' || item.material === 'fruit') drawJar(ctx, item, bright, dark, highlight, flash);
   else if (item.material === 'duck') drawDuck(ctx, item, bright, dark, highlight, flash);
@@ -873,6 +1001,29 @@ function drawCrate(ctx, item, bright, dark, highlight, flash) {
     ctx.strokeStyle = 'rgba(255,255,255,.44)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-w * .36, h * .13); ctx.lineTo(-w * .03, -h * .2); ctx.stroke();
   }
   ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.beginPath(); ctx.roundRect(-w / 2 + bevel * .35, -h / 2 + 2, w - bevel, 3, 2); ctx.fill();
+}
+
+function drawWoodToken(ctx, item, flash) {
+  const w = item.w; const h = item.h; const depth = Math.max(5, Math.min(9, h * .19));
+  ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2 + 1); ctx.lineTo(-w / 2 + depth, -h / 2 - depth); ctx.lineTo(w / 2 + depth, -h / 2 - depth); ctx.lineTo(w / 2, -h / 2 + 1); ctx.closePath();
+  const top = ctx.createLinearGradient(0, -h / 2 - depth, 0, -h / 2 + 2); top.addColorStop(0, '#ffe66a'); top.addColorStop(1, '#ffbd15'); ctx.fillStyle = top; ctx.fill(); ctx.strokeStyle = '#e18b09'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(w / 2, -h / 2 + 1); ctx.lineTo(w / 2 + depth, -h / 2 - depth); ctx.lineTo(w / 2 + depth, h / 2 - depth); ctx.lineTo(w / 2, h / 2 + 1); ctx.closePath();
+  ctx.fillStyle = '#df8b09'; ctx.fill(); ctx.strokeStyle = '#b56c08'; ctx.stroke();
+  const front = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); front.addColorStop(0, '#ffe05a'); front.addColorStop(.52, '#ffc425'); front.addColorStop(1, '#f1a511');
+  ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, Math.min(5, h * .12)); ctx.fillStyle = front; ctx.fill();
+  ctx.lineWidth = flash ? 3 : 1.7; ctx.strokeStyle = flash ? '#fffbd0' : '#e69308'; ctx.stroke();
+  const inset = Math.max(4, Math.min(7, w * .13));
+  ctx.beginPath(); ctx.roundRect(-w / 2 + inset, -h / 2 + inset * .75, w - inset * 2, h - inset * 1.5, Math.min(4, h * .1));
+  ctx.fillStyle = 'rgba(255,188,30,.35)'; ctx.fill(); ctx.lineWidth = 1.7; ctx.strokeStyle = 'rgba(214,135,6,.76)'; ctx.stroke();
+  const outer = Math.min(w, h) * .27; const inner = outer * .48;
+  ctx.beginPath();
+  for (let point = 0; point < 10; point += 1) {
+    const angle = -Math.PI / 2 + point * Math.PI / 5; const radius = point % 2 ? inner : outer;
+    const x = Math.cos(angle) * radius; const y = Math.sin(angle) * radius;
+    if (!point) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.closePath(); ctx.fillStyle = 'rgba(255,235,115,.86)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,247,170,.72)'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.beginPath(); ctx.roundRect(-w / 2 + 4, -h / 2 + 3, Math.max(3, w * .4), 2.2, 2); ctx.fill();
 }
 
 function drawJar(ctx, item, bright, dark, highlight, flash) {
@@ -959,8 +1110,10 @@ function frame(now) {
 }
 
 function bindUI() {
+  ui.woodIntroContinue?.addEventListener('click', dismissWoodIntro);
+  ui.woodIntro?.addEventListener('pointerdown', (event) => { event.preventDefault(); dismissWoodIntro(); });
   ui.canvas.addEventListener('pointerdown', (event) => {
-    if (state.paused || state.won || state.projectile) return;
+    if (state.paused || state.won || state.projectile || state.woodIntroPending) return;
     audio.unlock();
     state.pointer = { id: event.pointerId };
     try { ui.canvas.setPointerCapture(event.pointerId); } catch (_) { /* Pointer capture is optional. */ }
