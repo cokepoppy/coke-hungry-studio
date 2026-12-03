@@ -1,0 +1,60 @@
+{
+  "reviewPass": "2026-12-03/pass-05",
+  "game": "GOGO! Blast",
+  "source": {
+    "title": "GOGO! Blast Gameplay | Line Up & Clear Arrows Effectively",
+    "creator": "Empty Fellow (third party)",
+    "url": "https://www.youtube.com/watch?v=FstZjKyfxXM",
+    "videoSha256": "04c7bf4294adb7f062194dfeed8e3479598693db728c9fc513946217bee719c7",
+    "dimensions": [290, 640],
+    "nominalFps": 29.999998,
+    "timescale": 15360,
+    "sourceFramesNotCommitted": true
+  },
+  "contextualFrames": [
+    {
+      "requestedSeconds": 27,
+      "actualSeconds": 27,
+      "pts": 414208,
+      "sha256": "63c9191152f61ee7709c09f491f0d445df02e1ffc7e09682ec9dc3620f8d9d38",
+      "observedState": "Level 3 victory card: Well done! / Level 4 / Normal / Back; pale radial and geometric background"
+    }
+  ],
+  "frames": [
+    {
+      "requestedSeconds": 0,
+      "actualSeconds": 0,
+      "pts": 0,
+      "sha256": "7c116640302568e1dc504ef5b1ccb5d5f54280a1be8d68784f622ac63792ea58",
+      "observedState": "Level 1, three arrows, progress 0%"
+    },
+    {
+      "requestedSeconds": 1,
+      "actualSeconds": 1,
+      "pts": 15360,
+      "sha256": "acbe63d7eac6525f9091a7e804927d2972d9e6ac4d3561242712be0fc9dd4a92",
+      "observedState": "Level 1 progress 33%; right arrow has exited"
+    },
+    {
+      "requestedSeconds": 2,
+      "actualSeconds": 2,
+      "pts": 30720,
+      "sha256": "e143a7d062127fba75ae66f36320d8789f3533242e132dad7ab59f0fc9cb5999",
+      "observedState": "Progress 67%; center arrow has exited; Combo 2 is visible"
+    },
+    {
+      "requestedSeconds": 3,
+      "actualSeconds": 3,
+      "pts": 46080,
+      "sha256": "4e6bbb1122dc38a8939e2caac4a196564ca3bdb7b41ca68e6cfb15e5bd5f5fd8",
+      "observedState": "Progress 100%; board is empty; Combo 3 is visible"
+    },
+    {
+      "requestedSeconds": 4,
+      "actualSeconds": 4,
+      "pts": 61440,
+      "sha256": "7c7fe1cb6f3453a376ab41b14a1cdcd8e10f8a0c8befc28776277637f41269cc",
+      "observedState": "Well done! result screen with Level 2 Normal button and no radial rays"
+    }
+  ]
+}

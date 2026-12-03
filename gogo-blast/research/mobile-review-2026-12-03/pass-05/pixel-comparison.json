@@ -1,0 +1,63 @@
+{
+  "level1Frames": [
+    {
+      "sourceSecond": 0,
+      "sourceFile": "frame-00-0.000s.png",
+      "sourceSha256": "7c116640302568e1dc504ef5b1ccb5d5f54280a1be8d68784f622ac63792ea58",
+      "localFile": "level1-start-290x640.png",
+      "localSha256": "daebaefa1d8f87348864b1699960418ed9997ac43fb4768a4a3c425c77289646",
+      "rgbMeanAbsoluteError": 5.3059,
+      "pixelsWithin16MaxChannelPct": 97.09,
+      "pixelsWithin32MaxChannelPct": 97.97
+    },
+    {
+      "sourceSecond": 1,
+      "sourceFile": "frame-01-1.000s.png",
+      "sourceSha256": "acbe63d7eac6525f9091a7e804927d2972d9e6ac4d3561242712be0fc9dd4a92",
+      "localFile": "level1-01s-290x640.png",
+      "localSha256": "47299a05fb870512790274f0820e03d96789478a7902392bccf88ebaf14a4d1f",
+      "rgbMeanAbsoluteError": 5.0621,
+      "pixelsWithin16MaxChannelPct": 97.21,
+      "pixelsWithin32MaxChannelPct": 98.04
+    },
+    {
+      "sourceSecond": 2,
+      "sourceFile": "frame-02-2.000s.png",
+      "sourceSha256": "e143a7d062127fba75ae66f36320d8789f3533242e132dad7ab59f0fc9cb5999",
+      "localFile": "level1-02s-290x640.png",
+      "localSha256": "84a2e3718c8f5d3d81a2fcdb70d3a6e128c9e5b8d94a511554b6d6073366cdc8",
+      "rgbMeanAbsoluteError": 5.0465,
+      "pixelsWithin16MaxChannelPct": 97.3,
+      "pixelsWithin32MaxChannelPct": 98.08
+    },
+    {
+      "sourceSecond": 3,
+      "sourceFile": "frame-03-3.000s.png",
+      "sourceSha256": "4e6bbb1122dc38a8939e2caac4a196564ca3bdb7b41ca68e6cfb15e5bd5f5fd8",
+      "localFile": "level1-03s-290x640.png",
+      "localSha256": "0fb8e37a786c24387e5a6ba1a780ce91472129881c3279203869673df205cf49",
+      "rgbMeanAbsoluteError": 4.7557,
+      "pixelsWithin16MaxChannelPct": 97.4,
+      "pixelsWithin32MaxChannelPct": 98.38
+    },
+    {
+      "sourceSecond": 4,
+      "sourceFile": "frame-04-4.000s.png",
+      "sourceSha256": "7c7fe1cb6f3453a376ab41b14a1cdcd8e10f8a0c8befc28776277637f41269cc",
+      "localFile": "level1-04s-290x640.png",
+      "localSha256": "3f3b40a27093cec3bfae2a6a76490f74a6c66ca1a6d298e3ea160901cfad4c5d",
+      "rgbMeanAbsoluteError": 6.1421,
+      "pixelsWithin16MaxChannelPct": 95.92,
+      "pixelsWithin32MaxChannelPct": 97.22
+    }
+  ],
+  "level3ResultStyleProbe": {
+    "sourceFile": "frame-27-27.000s.png",
+    "sourceSha256": "63c9191152f61ee7709c09f491f0d445df02e1ffc7e09682ec9dc3620f8d9d38",
+    "localFile": "level3-result-style-probe-290x640.png",
+    "localSha256": "18ac2531736f51a3af19d91e420db18f6a2a8ed5c7001a0c911d4e6dd810a429",
+    "rgbMeanAbsoluteError": 6.6959,
+    "pixelsWithin16MaxChannelPct": 95.16,
+    "pixelsWithin32MaxChannelPct": 97.25
+  }
+}

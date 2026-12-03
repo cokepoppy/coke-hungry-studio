@@ -368,6 +368,7 @@ function completeLevel() {
   ui.nextButton.querySelector('small').textContent = 'Normal';
   ui.resultHome.textContent = 'Back';
   updateHUD();
+  ui.modalLayer.classList.toggle('result-level-three', finished === 3);
   ui.nextButton.onclick = () => { closeModal(); startLevel(state.level); };
   ui.resultHome.onclick = () => { closeModal(); showHome(); };
   showModal('resultModal');
@@ -437,6 +438,7 @@ function showModal(id) {
 function closeModal() {
   ui.modalLayer.classList.remove('open');
   ui.modalLayer.classList.remove('result-open');
+  ui.modalLayer.classList.remove('result-level-three');
   ui.modalLayer.setAttribute('aria-hidden', 'true');
   [ui.settings, ui.help, ui.result].forEach((modal) => { modal.hidden = true; });
 }
