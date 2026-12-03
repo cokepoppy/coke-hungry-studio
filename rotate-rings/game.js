@@ -99,17 +99,61 @@ const BLUEPRINTS = {
     ring('violet-south', 246, 452, 43, 'purple', 30, 0, 120, ['amber-east']),
   ],
   9: [
-    ring('amber-d-lock', 93, 254, 43, 'orange', 205, 0, 295, [], ['amber-d-lock'], 'd'),
-    ring('rose-s-flex', 193, 248, 43, 'red', 180, 0, 270, ['amber-d-lock'], ['rose-s-flex'], 's'),
-    ring('cyan-frame', 292, 260, 44, 'cyan', 70, 0, 160, ['rose-s-flex'], ['cyan-frame'], 'triangle'),
-    ring('green-west', 96, 348, 43, 'green', 210, 0, 300, ['amber-d-lock']),
-    ring('violet-center', 194, 350, 43, 'purple', 0, 0, 90, ['green-west'], ['violet-center'], 'd'),
-    ring('blue-east', 291, 353, 43, 'blue', 175, 0, 265, ['cyan-frame']),
-    ring('amber-lower', 117, 447, 43, 'orange', 0, 0, 90, ['violet-center'], ['amber-lower'], 'closed'),
-    rod('rose-u-link', 207, 458, 166, 'red', 8, 98, ['blue-east'], ['rose-u-link'], 'u-lock'),
-    ring('green-south', 302, 458, 42, 'green', 180, 0, 270, ['rose-u-link'], ['green-south'], 'u'),
+    ring('amber-north', 184, 159, 51, 'orange', 28, 0, 90, ['green-north'], ['amber-north'], 'c', [{ angle: 5, offset: 3 }, { angle: 331, offset: 4 }], 1),
+    ring('green-north', 286, 118, 50, 'green', 270, 0, 180, [], ['green-north'], 'c', [{ angle: 164, offset: 4 }]),
+    ring('amber-west', 62, 226, 50, 'orange', 0, 0, 90, ['blue-west'], ['amber-west'], 'c', [{ angle: 51, offset: 4 }]),
+    ring('blue-west', 120, 315, 50, 'blue', 180, 0, 270, ['cyan-center'], ['blue-west'], 'c', [{ angle: 310, offset: 4 }, { angle: 145, offset: 3 }]),
+    ring('cyan-center', 211, 351, 50, 'cyan', 90, 0, 0, ['violet-east'], ['cyan-center'], 'c', [{ angle: 213, offset: 3 }, { angle: 78, offset: 4 }]),
+    ring('violet-east', 295, 297, 50, 'purple', 0, 0, 90, ['rose-hook'], ['violet-east'], 'closed', [{ angle: 240, offset: 4 }], 1),
+    ring('rose-south', 117, 432, 50, 'red', 180, 0, 270, ['blue-west'], ['rose-south'], 'closed', [{ angle: 278, offset: 3 }]),
+    ring('blue-east', 330, 383, 50, 'blue', 180, 0, 90, [], ['blue-east'], 'c', [{ angle: 225, offset: 4 }], 1),
+    rod('rose-hook', 222, 212, 108, 'red', 52, 142, ['amber-north'], ['rose-hook'], 'hook', [[0, -13], [30, 19]]),
+    rod('green-stem', 210, 417, 106, 'green', 90, 180, ['blue-east'], ['green-stem'], 'rod', [[0, 0]]),
+  ],
+  10: [
+    ring('blue-north', 114, 164, 50, 'blue', 0, 0, 0, ['amber-hook'], ['blue-north'], 'c', [{ angle: 132, offset: 5 }], 1),
+    rod('amber-hook', 207, 145, 112, 'orange', -42, 48, [], ['amber-hook'], 'short-hook', [[0, -25]]),
+    ring('violet-north', 276, 162, 50, 'purple', 180, 0, 90, ['green-center'], ['violet-north'], 'c', [{ angle: 123, offset: 4 }, { angle: 58, offset: 4 }], 1),
+    ring('cyan-west', 62, 276, 47, 'cyan', 0, 0, 90, ['blue-north'], ['cyan-west'], 's', [{ angle: 310, offset: 2 }]),
+    ring('green-center', 205, 267, 50, 'green', 180, 0, 90, ['cyan-west'], ['green-center'], 'c', [{ angle: 137, offset: 4 }, { angle: 300, offset: 3 }]),
+    ring('rose-east', 323, 267, 50, 'red', 0, 0, 180, ['violet-north'], ['rose-east'], 'c', [{ angle: 222, offset: 4 }, { angle: 265, offset: 4 }]),
+    ring('violet-south', 257, 362, 51, 'purple', 218, 0, 128, ['rose-east'], ['violet-south'], 'c', [{ angle: 55, offset: 4 }]),
+    rod('rose-rail', 192, 350, 112, 'red', 0, 85, [], ['rose-rail'], 'hook', [[-12, -8]]),
+  ],
+  11: [
+    ring('amber-north', 79, 133, 50, 'orange', 0, 0, 90, [], ['amber-north'], 'c', [{ angle: 40, offset: 3 }]),
+    ring('green-north', 266, 133, 51, 'green', 180, 0, 270, [], ['green-north'], 'c', [{ angle: 226, offset: 4 }, { angle: 48, offset: 4 }]),
+    ring('violet-west', 153, 196, 51, 'purple', 180, 0, 270, ['amber-north'], ['violet-west'], 'c', [{ angle: 225, offset: 4 }, { angle: 45, offset: 4 }, { angle: 108, offset: 3 }]),
+    ring('violet-east', 323, 196, 50, 'purple', 0, 0, 90, ['green-north'], ['violet-east'], 'c', [{ angle: 225, offset: 4 }, { angle: 180, offset: 3 }]),
+    ring('green-west', 78, 277, 50, 'green', 0, 0, 90, ['rose-u-lock'], ['green-west'], 'c', [{ angle: 305, offset: 4 }]),
+    ring('green-center', 207, 292, 50, 'green', 228, 0, 318, ['violet-west', 'green-west'], ['green-center'], 'c', [{ angle: 285, offset: 3 }, { angle: 40, offset: 4 }]),
+    ring('violet-south', 307, 317, 50, 'purple', 0, 0, 90, ['green-center', 'violet-east'], ['violet-south'], 'c', [{ angle: 225, offset: 4 }]),
+    rod('rose-u-lock', 137, 335, 160, 'red', 27, 117, ['violet-west', 'violet-east'], ['rose-u-lock'], 'u-lock'),
+  ],
+  12: [
+    ring('amber-west', 82, 164, 51, 'orange', 0, 0, 90, ['green-rail-north'], ['amber-west'], 'c', [{ angle: 40, offset: 4 }, { angle: 305, offset: 3 }]),
+    ring('violet-north', 217, 160, 51, 'purple', 270, 0, 0, ['blue-rail-north'], ['violet-north'], 'c', [{ angle: 45, offset: 3 }, { angle: 224, offset: 4 }], 1),
+    ring('rose-east', 324, 220, 51, 'red', 180, 0, 270, ['violet-north'], ['rose-east'], 'c', [{ angle: 218, offset: 4 }]),
+    ring('violet-west', 116, 270, 50, 'purple', 0, 0, 90, ['green-rail-middle'], ['violet-west'], 'c', [{ angle: 320, offset: 4 }, { angle: 45, offset: 3 }]),
+    ring('violet-south', 221, 340, 51, 'purple', 230, 0, 320, ['rose-east'], ['violet-south'], 'c', [{ angle: 260, offset: 4 }, { angle: 70, offset: 3 }]),
+    ring('blue-south', 268, 426, 51, 'blue', 145, 0, 235, ['green-rail-south'], ['blue-south'], 'c', [{ angle: 248, offset: 4 }]),
+    rod('green-rail-north', 161, 117, 116, 'green', -48, 42, [], ['green-rail-north'], 'rod', [[0, 0]]),
+    rod('blue-rail-north', 306, 117, 124, 'blue', 62, 152, [], ['blue-rail-north'], 'rod', [[0, 0]]),
+    rod('green-rail-middle', 147, 196, 116, 'green', -30, 60, ['violet-north'], ['green-rail-middle'], 'rod', [[0, 0]]),
+    rod('green-rail-south', 201, 408, 146, 'green', 2, 92, ['violet-south'], ['green-rail-south'], 'rod', [[0, 0]]),
   ],
 };
+
+// The source's later boards use smaller tubes and more compact fittings than
+// the oversized opening tutorial pieces. Keep that material scale localized
+// to the source-calibrated Level 9–12 layouts.
+for (const level of [9, 10, 11, 12]) {
+  for (const piece of BLUEPRINTS[level]) {
+    if (piece.kind === 'ring') piece.radius *= 0.9;
+    else piece.length *= 0.9;
+    piece.attachmentScale = 0.54;
+  }
+}
 
 const state = {
   level: 1, score: 0, pieces: [], selectedId: null, hintedId: null, drag: null, won: false,
@@ -160,7 +204,11 @@ function readState() {
     state.saveRun = saved.run || null;
   } catch (_) { /* A blocked storage API should not block a new puzzle. */ }
   const template = blueprintFor(state.level);
-  const run = state.saveRun && state.saveRun.level === state.level ? state.saveRun : null;
+  const savedRun = state.saveRun && state.saveRun.level === state.level ? state.saveRun : null;
+  const expectedIds = template.map((piece) => piece.id).sort();
+  const savedIds = savedRun && savedRun.pieces ? Object.keys(savedRun.pieces).sort() : [];
+  const run = savedRun && expectedIds.join('|') === savedIds.join('|') ? savedRun : null;
+  if (savedRun && !run) state.score = 0;
   state.pieces = template.map((piece) => {
     const savedPiece = run && run.pieces && run.pieces[piece.id];
     return savedPiece ? { ...piece, angle: normalize(Number(savedPiece.angle) || 0), removed: Boolean(savedPiece.removed), clearing: false, pendingClear: false } : { ...piece, removed: false, clearing: false, pendingClear: false };
@@ -267,7 +315,7 @@ function pieceLabel(piece) {
 
 function drawPiece(piece) {
   const group = svgEl('g', {
-    class: `puzzle-piece${piece.id === state.selectedId ? ' is-selected' : ''}${piece.id === state.hintedId ? ' is-hinted' : ''}${piece.clearing ? ' is-clearing' : ''}`,
+    class: `puzzle-piece${state.level >= 9 ? ' is-later-level' : ''}${piece.id === state.selectedId ? ' is-selected' : ''}${piece.id === state.hintedId ? ' is-hinted' : ''}${piece.clearing ? ' is-clearing' : ''}`,
     'data-piece-id': piece.id, role: 'button', tabindex: 0,
     'aria-label': `${pieceLabel(piece)}. Drag to rotate.`,
     transform: `translate(${piece.x} ${piece.y}) rotate(${piece.angle})`,

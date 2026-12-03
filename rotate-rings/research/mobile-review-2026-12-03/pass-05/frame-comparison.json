@@ -1,0 +1,108 @@
+{
+  "source_video_url": "https://www.youtube.com/watch?v=tJ0kVDFUmQU",
+  "source_video_sha256": "41a79e76cda16a56d5d2769e6802c125de112719aae725408c82ac7c5a8e2dd8",
+  "source_credit": "IOSTouchplayHD third-party gameplay capture, 60 fps",
+  "dimensions_px": [
+    588,
+    1280
+  ],
+  "comparison": "Same-size direct RGB comparison; no cropping, registration, or color correction. Pixel thresholds are descriptive and are not a similarity percentage.",
+  "levels": {
+    "9": {
+      "time_s": 156.25,
+      "pts": 2400000,
+      "source_png_sha256": "4a09d38582e88c516bb567afda45acecab0a2c3d4fdee151b67caf702bb2cde3",
+      "local_png_sha256": "c039045d275be652b5a7582373b6a4311ebc47c5153413ea7971cce4011558fd",
+      "metrics": {
+        "full": {
+          "rgb_mae_0_255": 12.8104,
+          "max_channel_delta_le_16_fraction": 0.852028
+        },
+        "hud_y0_330": {
+          "rgb_mae_0_255": 6.7193,
+          "max_channel_delta_le_16_fraction": 0.962688
+        },
+        "board_y330_1050": {
+          "rgb_mae_0_255": 18.4604,
+          "max_channel_delta_le_16_fraction": 0.759295
+        },
+        "lower_y1050_1280": {
+          "rgb_mae_0_255": 3.8631,
+          "max_channel_delta_le_16_fraction": 0.983548
+        }
+      }
+    },
+    "10": {
+      "time_s": 185,
+      "pts": 2841600,
+      "source_png_sha256": "be6a743fe92a5f947d8d2328b4276956b84ef578db70b205067f546eb6a0003a",
+      "local_png_sha256": "efe52391aed47986f3b14537e334780dd8ea930b6aefe16e0dc48969a00e7991",
+      "metrics": {
+        "full": {
+          "rgb_mae_0_255": 12.3829,
+          "max_channel_delta_le_16_fraction": 0.867328
+        },
+        "hud_y0_330": {
+          "rgb_mae_0_255": 6.4386,
+          "max_channel_delta_le_16_fraction": 0.962126
+        },
+        "board_y330_1050": {
+          "rgb_mae_0_255": 18.1265,
+          "max_channel_delta_le_16_fraction": 0.782887
+        },
+        "lower_y1050_1280": {
+          "rgb_mae_0_255": 2.9314,
+          "max_channel_delta_le_16_fraction": 0.995652
+        }
+      }
+    },
+    "11": {
+      "time_s": 210,
+      "pts": 3225600,
+      "source_png_sha256": "0b3040dce20ce7ab1b33d7c830ce8400bac37ba2c7627ecec36b18fa5617c19d",
+      "local_png_sha256": "f808fc6ffc42ec444f0ab1064556f7cad4894c416f9eda5485c9b665696a23da",
+      "metrics": {
+        "full": {
+          "rgb_mae_0_255": 18.1044,
+          "max_channel_delta_le_16_fraction": 0.836941
+        },
+        "hud_y0_330": {
+          "rgb_mae_0_255": 7.1713,
+          "max_channel_delta_le_16_fraction": 0.96191
+        },
+        "board_y330_1050": {
+          "rgb_mae_0_255": 27.7473,
+          "max_channel_delta_le_16_fraction": 0.728964
+        },
+        "lower_y1050_1280": {
+          "rgb_mae_0_255": 3.6045,
+          "max_channel_delta_le_16_fraction": 0.995652
+        }
+      }
+    },
+    "12": {
+      "time_s": 240,
+      "pts": 3686400,
+      "source_png_sha256": "6cc5e30211c2519b27f280866fce5abafe7cf2270d12c73973a5e9b59ee268ec",
+      "local_png_sha256": "66e1145f99bc0d6e09143872b735743f7b430e3946e24a8f41ab885866761899",
+      "metrics": {
+        "full": {
+          "rgb_mae_0_255": 15.9117,
+          "max_channel_delta_le_16_fraction": 0.834084
+        },
+        "hud_y0_330": {
+          "rgb_mae_0_255": 6.4388,
+          "max_channel_delta_le_16_fraction": 0.961596
+        },
+        "board_y330_1050": {
+          "rgb_mae_0_255": 24.2614,
+          "max_channel_delta_le_16_fraction": 0.726635
+        },
+        "lower_y1050_1280": {
+          "rgb_mae_0_255": 3.3652,
+          "max_channel_delta_le_16_fraction": 0.987496
+        }
+      }
+    }
+  }
+}

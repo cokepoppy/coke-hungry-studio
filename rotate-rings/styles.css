@@ -27,6 +27,12 @@ body { color:var(--ink); } button { color:inherit;font:inherit;touch-action:mani
 .piece-body { stroke-width:17.5;filter:drop-shadow(0 1.5px 1px rgba(113,70,43,.2)); }
 .piece-sheen { stroke:rgba(255,255,255,.2);stroke-width:7;stroke-dasharray:62 176 34 510;stroke-dashoffset:-24;filter:blur(1.4px); }
 .piece-gloss { stroke:rgba(255,255,255,.58);stroke-width:1.7;stroke-dasharray:84 720;stroke-dashoffset:-18; }
+.puzzle-piece.is-later-level .piece-underside { stroke-width:18; }
+.puzzle-piece.is-later-level .piece-shadow { stroke-width:19; }
+.puzzle-piece.is-later-level .piece-rim { stroke-width:17; }
+.puzzle-piece.is-later-level .piece-body { stroke-width:14.5; }
+.puzzle-piece.is-later-level .piece-sheen { stroke-width:5.5; }
+.puzzle-piece.is-later-level .piece-gloss { stroke-width:1.4; }
 .piece-anchor { pointer-events:none; }
 .piece-anchor-shadow { fill:rgba(88,57,35,.25); }
 .piece-anchor-edge { stroke:rgba(95,58,31,.18);stroke-width:1; }
@@ -43,6 +49,8 @@ body { color:var(--ink); } button { color:inherit;font:inherit;touch-action:mani
 .hand-cuff-gloss { fill:none;stroke:rgba(255,255,255,.58);stroke-width:1.1;stroke-linecap:round; }
 .piece-rod-shadow { fill:none;stroke:rgba(113,73,47,.22);stroke-width:20;stroke-linecap:round; }
 .piece-rod-body { fill:none;stroke-width:16;stroke-linecap:round;filter:drop-shadow(0 2px 1px rgba(107,70,42,.18)); }
+.puzzle-piece.is-later-level .piece-rod-shadow { stroke-width:16.5; }
+.puzzle-piece.is-later-level .piece-rod-body { stroke-width:13.5; }
 .metal-coupler { fill:url(#metal);stroke:#929aa4;stroke-width:1;filter:drop-shadow(0 1px 1px rgba(80,70,58,.22)); }
 .metal-groove { stroke:rgba(82,89,97,.5);stroke-width:1; }
 .hint-beacon { fill:#fff6b5;stroke:#efad40;stroke-width:3;filter:drop-shadow(0 1px 3px rgba(119,78,25,.32));animation:hint-pulse .72s ease-in-out infinite alternate;pointer-events:none; }

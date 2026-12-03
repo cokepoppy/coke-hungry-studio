@@ -1,0 +1,237 @@
+{
+  "source": {
+    "url": "https://www.youtube.com/watch?v=tJ0kVDFUmQU",
+    "attribution": "IOSTouchplayHD third-party 60 fps gameplay capture",
+    "sha256": "41a79e76cda16a56d5d2769e6802c125de112719aae725408c82ac7c5a8e2dd8",
+    "sourceFrames": [
+      {
+        "level": 9,
+        "time": 156.25,
+        "pts": 2400000
+      },
+      {
+        "level": 10,
+        "time": 185,
+        "pts": 2841600
+      },
+      {
+        "level": 11,
+        "time": 210,
+        "pts": 3225600
+      },
+      {
+        "level": 12,
+        "time": 240,
+        "pts": 3686400
+      }
+    ]
+  },
+  "local": {
+    "browser": "Chrome 158.0.8127.91 headless",
+    "viewportCssPx": [
+      392,
+      853
+    ],
+    "dpr": 1.5,
+    "boardCaptures": [
+      {
+        "imageName": "local-level-9-588x1280",
+        "state": {
+          "viewport": [
+            392,
+            853
+          ],
+          "dpr": 1.5,
+          "level": "Level 9",
+          "score": 0,
+          "pieces": [
+            "green-north",
+            "amber-west",
+            "blue-west",
+            "cyan-center",
+            "rose-south",
+            "rose-hook",
+            "green-stem",
+            "amber-north",
+            "violet-east",
+            "blue-east"
+          ],
+          "tutorialDisplay": "none",
+          "toast": "",
+          "modalHidden": true
+        }
+      },
+      {
+        "imageName": "local-level-10-588x1280",
+        "state": {
+          "viewport": [
+            392,
+            853
+          ],
+          "dpr": 1.5,
+          "level": "Level 10",
+          "score": 0,
+          "pieces": [
+            "amber-hook",
+            "cyan-west",
+            "green-center",
+            "rose-east",
+            "violet-south",
+            "rose-rail",
+            "blue-north",
+            "violet-north"
+          ],
+          "tutorialDisplay": "none",
+          "toast": "",
+          "modalHidden": true
+        }
+      },
+      {
+        "imageName": "local-level-11-588x1280",
+        "state": {
+          "viewport": [
+            392,
+            853
+          ],
+          "dpr": 1.5,
+          "level": "Level 11",
+          "score": 0,
+          "pieces": [
+            "amber-north",
+            "green-north",
+            "violet-west",
+            "violet-east",
+            "green-west",
+            "green-center",
+            "violet-south",
+            "rose-u-lock"
+          ],
+          "tutorialDisplay": "none",
+          "toast": "",
+          "modalHidden": true
+        }
+      },
+      {
+        "imageName": "local-level-12-588x1280",
+        "state": {
+          "viewport": [
+            392,
+            853
+          ],
+          "dpr": 1.5,
+          "level": "Level 12",
+          "score": 0,
+          "pieces": [
+            "amber-west",
+            "rose-east",
+            "violet-west",
+            "violet-south",
+            "blue-south",
+            "green-rail-north",
+            "blue-rail-north",
+            "green-rail-middle",
+            "green-rail-south",
+            "violet-north"
+          ],
+          "tutorialDisplay": "none",
+          "toast": "",
+          "modalHidden": true
+        }
+      }
+    ]
+  },
+  "touchReplay": {
+    "input": "CDP Input.dispatchTouchEvent, 30 interpolated touch moves per drag",
+    "firstFreeRelease": {
+      "viewport": [
+        392,
+        853
+      ],
+      "dpr": 1.5,
+      "level": "Level 10",
+      "score": 100,
+      "pieces": [
+        "amber-hook",
+        "cyan-west",
+        "green-center",
+        "rose-east",
+        "violet-south",
+        "blue-north",
+        "violet-north"
+      ],
+      "tutorialDisplay": "none",
+      "toast": "Ring untied",
+      "modalHidden": true
+    },
+    "blockedBlueAttempt": {
+      "viewport": [
+        392,
+        853
+      ],
+      "dpr": 1.5,
+      "level": "Level 10",
+      "score": 100,
+      "pieces": [
+        "amber-hook",
+        "cyan-west",
+        "green-center",
+        "rose-east",
+        "violet-south",
+        "blue-north",
+        "violet-north"
+      ],
+      "tutorialDisplay": "none",
+      "toast": "Still held by the orange piece",
+      "modalHidden": true
+    },
+    "secondFreeRelease": {
+      "viewport": [
+        392,
+        853
+      ],
+      "dpr": 1.5,
+      "level": "Level 10",
+      "score": 200,
+      "pieces": [
+        "cyan-west",
+        "green-center",
+        "rose-east",
+        "violet-south",
+        "blue-north",
+        "violet-north"
+      ],
+      "tutorialDisplay": "none",
+      "toast": "Ring untied",
+      "modalHidden": true
+    }
+  },
+  "progressMigration": {
+    "viewport": [
+      392,
+      853
+    ],
+    "dpr": 1.5,
+    "level": "Level 10",
+    "score": 0,
+    "pieces": [
+      "amber-hook",
+      "cyan-west",
+      "green-center",
+      "rose-east",
+      "violet-south",
+      "rose-rail",
+      "blue-north",
+      "violet-north"
+    ],
+    "tutorialDisplay": "none",
+    "toast": "",
+    "modalHidden": true
+  },
+  "touchScreenshots": {
+    "local-level-10-after-touch-release-1.png": "95ac045a6a06e99e1e65156befb73bb7f44f9e9eae68ddd0c324bbe2f6b059b6",
+    "local-level-10-blocked-blue-touch.png": "9cf843d50787a1ff01bd8799336c8c7da5455c91d2338f5bc57f849d1fa0509a",
+    "local-level-10-after-touch-release-2.png": "e8e914f6d4fdab664d6e24b28e3dc3adb19eeab007312a0837baa0c59591da6b",
+    "local-level-10-progress-migration.png": "efe52391aed47986f3b14537e334780dd8ea930b6aefe16e0dc48969a00e7991"
+  },
+  "runtimeErrors": []
+}
