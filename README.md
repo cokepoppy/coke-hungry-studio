@@ -12,7 +12,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 2 | Block Blast Lite | [block-blast-lite/](block-blast-lite/) | Classic with Beta skin; first playable slice |
 | 3 | Block Journey! | [block-journey/](block-journey/) | Classic plus sampled Journey result/Level 3 checkpoints; not at fidelity target |
 | 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | Level 1→2 touch path and gap ledger; not yet at fidelity target |
-| 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | First playable arrow-path slice; Play publisher is Nebula Studio |
+| 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | Pass 05 aligns Level 1/3 win-ray gating and a source-specific touch-completion frame; whole game remains below target |
 | 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | Pass 04 aligns the Level 2 stack silhouette and sampled score tween; exact deal, Matches HUD, store media and audio remain open |
 | 7 | Match Out! — Triple 3D Puzzle | [match-out/](match-out/) | Level 1 touch and offline replay plus tutorial-color calibration; still below fidelity target |
 | 8 | MathCross Master! | [mathcross-master/](mathcross-master/) | First playable cross-math slice with touch placement, progression, hints, and audio |
