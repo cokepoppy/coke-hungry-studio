@@ -1,0 +1,12 @@
+{
+  "wholeScreenMaeRgb": 9.38,
+  "wholeScreenPixelsMaxChannelErrorAtMost16Percent": 89.6,
+  "wholeScreenPixelsMaxChannelErrorAtMost32Percent": 92.1,
+  "boardPixelsMaxChannelErrorAtMost16Percent": 82.5,
+  "method": "Same-size 290x640 RGB comparison without scaling or registration; static snapshot only.",
+  "sourceFrameSha256": "0ddb0afb45c7f42c70f253ef09a5e91b0f035d3d04a4f22e2e432594199e3267",
+  "localFrameSha256": "6c60b0350ec978a29490cf7f7afd09b6a64ea39b63116f36eb55be6e8bda194e",
+  "coloredPathMaskExactIouPercent": 59.2,
+  "coloredPathMaskF1With2PxTolerancePercent": 95.8,
+  "wholeGameFidelityPassed": false
+}

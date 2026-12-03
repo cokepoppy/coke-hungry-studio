@@ -37,6 +37,7 @@ button { color:inherit;font:inherit; }
 .arrow-meter { display:flex;align-items:center;justify-content:space-between;overflow:hidden;transform:translateX(-2px); }.arrow-meter span { color:var(--arrow);font-size:18px;font-weight:1000;line-height:1;text-shadow:0 1px 0 white; }
 .progress-meter { display:grid;height:28px;grid-template-columns:1fr 23px;align-items:center;gap:3px;padding:0 5px;border:1px solid #eff3f9;border-radius:9px;background:#fff;box-shadow:0 2px 7px rgba(126,151,184,.08); }.progress-meter b { color:#77899f;font-size:9px;font-weight:900;text-align:right; }
 .puzzle-stage { position:relative;display:grid;min-height:0;place-items:center;overflow:hidden;touch-action:none; }
+.puzzle-stage.exiting { z-index:2;overflow:visible; }
 .puzzle-board { display:block;width:min(100%,390px);height:100%;overflow:visible;transform:translate(var(--board-pan-x,0px),var(--board-pan-y,0px)) scale(var(--board-zoom,1));transform-origin:center;transition:none; }
 .game-screen.level-four .puzzle-board { width:min(calc(100% + 20px),390px); }
 .puzzle-board .arrow-path { fill:none;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;cursor:pointer;pointer-events:stroke;transition:opacity .16s ease,filter .12s ease; }
@@ -44,14 +45,19 @@ button { color:inherit;font:inherit; }
 .game-screen.level-two .puzzle-board .arrow-path { stroke-width:4.6; }
 .game-screen.level-four .puzzle-board .arrow-path { stroke-width:6.8; }
 .puzzle-board .arrow-head { stroke:none;pointer-events:none; }.puzzle-board .arrow-hit { pointer-events:stroke;stroke-opacity:.001; }
-.puzzle-board .arrow-group { cursor:pointer; }.puzzle-board .arrow-group:hover .arrow-path { filter:drop-shadow(0 0 2px rgba(70,142,211,.38)); }
+.puzzle-board .arrow-group { cursor:pointer; }.puzzle-board .arrow-group:focus { outline:none; }.puzzle-board .arrow-group:focus-visible .arrow-path { filter:drop-shadow(0 0 3px rgba(70,142,211,.55)); }.puzzle-board .arrow-group:hover .arrow-path { filter:drop-shadow(0 0 2px rgba(70,142,211,.38)); }
 .puzzle-board .arrow-group.hinted .arrow-path { filter:drop-shadow(0 0 4px rgba(255,190,57,.92));stroke-width:4.5; }
 .puzzle-board .arrow-group.blocked .arrow-path { animation:arrow-jiggle .24s ease; }
-.puzzle-board .arrow-group.leaving { opacity:0;transition:transform .34s ease-in,opacity .3s ease-in;pointer-events:none; }
+.puzzle-board .arrow-group.leaving { opacity:1;transition:transform .33s cubic-bezier(.4,.3,.7,.9);pointer-events:none; }
 .stage-toast { position:absolute;top:14%;left:50%;max-width:90%;padding:7px 13px;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 3px 12px rgba(112,137,170,.12);color:#74869c;font-size:11px;font-weight:850;opacity:0;pointer-events:none;transform:translate(-50%,-6px);transition:opacity .16s ease,transform .16s ease;white-space:nowrap; }
 .stage-toast.visible { opacity:1;transform:translate(-50%,0); }
 .combo-banner { position:absolute;z-index:3;top:105px;right:22px;left:auto;color:#4f77b7;font-size:12px;font-style:italic;font-weight:1000;-webkit-text-stroke:.6px white;paint-order:stroke fill;text-shadow:0 1px 1px rgba(65,117,177,.22);opacity:0;pointer-events:none;transform:translateY(6px) scale(.8);white-space:nowrap; }
-.combo-banner.show { animation:combo-pop-right 1.5s ease-out forwards; }
+.combo-banner::before { content:"";position:absolute;z-index:0;left:50%;top:50%;width:72px;height:40px;transform:translate(-50%,-50%) scale(.28) rotate(-8deg);clip-path:polygon(50% 0,58% 28%,77% 8%,70% 36%,100% 32%,75% 51%,97% 72%,67% 66%,72% 100%,51% 74%,31% 98%,36% 68%,4% 77%,27% 52%,0 35%,32% 37%,25% 8%,45% 29%);background:conic-gradient(from 8deg,#6fd5ff 0 9%,#fff 9% 15%,#5db3fa 15% 27%,#a8e8ff 27% 36%,#468bdf 36% 48%,#fff 48% 57%,#64caff 57% 70%,#9de5ff 70% 81%,#71b5fb 81% 91%,#d5f4ff 91%);filter:drop-shadow(0 1px 2px rgba(58,141,223,.4));opacity:0; }
+.combo-banner::after { content:"✦";position:absolute;z-index:0;right:-8px;top:-5px;color:#55bcff;font-size:10px;font-style:normal;text-shadow:0 1px #fff;opacity:0; }
+.combo-banner span,.combo-banner b { position:relative;z-index:1; }
+.combo-banner.show::before { animation:combo-burst .72s ease-out forwards; }
+.combo-banner.show::after { animation:combo-spark .72s ease-out forwards; }
+.combo-banner.show { animation:combo-pop-right 1s ease-out forwards; }
 .combo-number { color:#f4c033;text-shadow:0 1px 0 #fff; }
 .tool-row { display:flex;align-items:center;justify-content:center;gap:25px;border-top:1px solid rgba(220,229,240,.2); }
 .tool-button { position:relative;top:-7px;display:flex;width:49px;height:52px;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#8795b5;cursor:pointer; }
@@ -80,6 +86,8 @@ button { color:inherit;font:inherit; }
 @keyframes arrow-jiggle { 0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}70%{transform:translateX(3px)} }
 @keyframes combo-pop { 0%{opacity:0;transform:translate(-50%,8px) scale(.75)}20%,75%{opacity:1;transform:translate(-50%,-2px) scale(1.06)}100%{opacity:0;transform:translate(-50%,-20px) scale(.96)} }
 @keyframes combo-pop-right { 0%{opacity:0;transform:translateY(6px) scale(.8)}20%,75%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-12px) scale(.96)} }
+@keyframes combo-burst { 0%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(-8deg)}22%{opacity:.95;transform:translate(-50%,-50%) scale(1) rotate(0)}68%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.12) rotate(8deg)} }
+@keyframes combo-spark { 0%,15%{opacity:0;transform:scale(.5)}30%{opacity:1;transform:scale(1.1)}70%,100%{opacity:0;transform:translate(3px,-5px) scale(.8)} }
 @keyframes card-in { from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)} }
 @media (max-height:700px) { .brand-mark{margin-top:13vh}.game-screen{grid-template-rows:48px minmax(0,1fr) 68px}.tool-row{gap:17px}.tool-button{top:-5px;width:50px;height:52px} }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important} }

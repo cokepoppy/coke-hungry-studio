@@ -1,0 +1,234 @@
+{
+  "browser": "Headless Chrome 158.0.8127.91",
+  "viewportCssPx": [
+    290,
+    640
+  ],
+  "deviceScaleFactor": 1,
+  "input": "CDP Input.dispatchTouchEvent touchStart/touchEnd",
+  "serviceWorkerBypassed": true,
+  "cacheDisabled": true,
+  "loadedAssets": [
+    "http://127.0.0.1:4243/gogo-blast/styles.css?v=29",
+    "http://127.0.0.1:4243/gogo-blast/game.js?v=28"
+  ],
+  "initialState": {
+    "level": "4",
+    "progress": "0%",
+    "arrows": 23,
+    "bounds": {
+      "x": 3,
+      "y": 105,
+      "w": 284,
+      "h": 460
+    },
+    "assets": [
+      "http://127.0.0.1:4243/gogo-blast/styles.css?v=29",
+      "http://127.0.0.1:4243/gogo-blast/game.js?v=28"
+    ]
+  },
+  "sourceObservedTouchReplay": [
+    {
+      "id": "l4-r7",
+      "sourceOffsetMs": 0,
+      "point": [
+        264.635,
+        419.076
+      ],
+      "progress": "4%",
+      "arrowsRemaining": 22
+    },
+    {
+      "id": "l4-o7",
+      "sourceOffsetMs": 2600,
+      "point": [
+        34.595,
+        436.116
+      ],
+      "progress": "9%",
+      "arrowsRemaining": 21
+    },
+    {
+      "id": "l4-b7",
+      "sourceOffsetMs": 3100,
+      "point": [
+        43.115,
+        376.476
+      ],
+      "progress": "13%",
+      "arrowsRemaining": 20
+    },
+    {
+      "id": "l4-r3",
+      "sourceOffsetMs": 3830,
+      "point": [
+        60.155,
+        325.356
+      ],
+      "progress": "17%",
+      "arrowsRemaining": 19
+    },
+    {
+      "id": "l4-o4",
+      "sourceOffsetMs": 4600,
+      "point": [
+        162.395,
+        384.996
+      ],
+      "progress": "22%",
+      "arrowsRemaining": 18
+    }
+  ],
+  "selectedCaptures": [
+    {
+      "label": "r7-first-touch",
+      "sourceEvent": "l4-r7",
+      "scheduledReplayOffsetMs": 0,
+      "captureElapsedAfterTouchMs": 64.79,
+      "requestedSampleMs": 0,
+      "image": "r7-first-touch.png",
+      "sha256": "299eff159123a84a2cb49686af56f39ebb2ef241947653ec20d993f596f5eb5f",
+      "observedProgress": "4%",
+      "remainingArrowGroups": 23,
+      "leavingClassAtCapture": true,
+      "comboText": "",
+      "comboOpacity": 0.0,
+      "movingArrowMaskSegmentsXyxy": [
+        [
+          259,
+          420,
+          269,
+          463
+        ]
+      ]
+    },
+    {
+      "label": "r7-mid-flight",
+      "sourceEvent": "l4-r7",
+      "scheduledReplayOffsetMs": 0,
+      "captureElapsedAfterTouchMs": 260.58,
+      "requestedSampleMs": 150,
+      "image": "r7-mid-flight.png",
+      "sha256": "869d3816dc24b74d3fe8ccad583f580a6eabdf7390b2b3098bf1d830f2ddff9a",
+      "observedProgress": "4%",
+      "remainingArrowGroups": 23,
+      "leavingClassAtCapture": true,
+      "comboText": "",
+      "comboOpacity": 0.0,
+      "movingArrowMaskSegmentsXyxy": [
+        [
+          259,
+          590,
+          269,
+          633
+        ]
+      ]
+    },
+    {
+      "label": "r7-near-screen-edge",
+      "sourceEvent": "l4-r7",
+      "scheduledReplayOffsetMs": 0,
+      "captureElapsedAfterTouchMs": 328.48,
+      "requestedSampleMs": 200,
+      "image": "r7-near-screen-edge.png",
+      "sha256": "4db9b628ac9c9cb0e174325e9aa7f096e26535f2e6ae1e96992ed532056444af",
+      "observedProgress": "4%",
+      "remainingArrowGroups": 23,
+      "leavingClassAtCapture": true,
+      "comboText": "",
+      "comboOpacity": 0.0,
+      "movingArrowMaskSegmentsXyxy": [
+        [
+          262,
+          635,
+          266,
+          639
+        ]
+      ]
+    },
+    {
+      "label": "r7-cleared",
+      "sourceEvent": "l4-r7",
+      "scheduledReplayOffsetMs": 0,
+      "captureElapsedAfterTouchMs": 373.99,
+      "requestedSampleMs": 250,
+      "image": "r7-cleared.png",
+      "sha256": "1ebd4d86e6fe2b0ff9c570b771fe925949fc04af8dc81a69dce51b90d9d4bea0",
+      "observedProgress": "4%",
+      "remainingArrowGroups": 23,
+      "leavingClassAtCapture": true,
+      "comboText": "",
+      "comboOpacity": 0.0,
+      "movingArrowMaskSegmentsXyxy": []
+    },
+    {
+      "label": "combo2-visible",
+      "sourceEvent": "l4-o7",
+      "scheduledReplayOffsetMs": 2600,
+      "captureElapsedAfterTouchMs": 230.09,
+      "requestedSampleMs": 150,
+      "image": "combo2-visible.png",
+      "sha256": "e45d95350e61f4e5017362c936ce0a10ef144a5c6e8afcf505d1fd7b9045fdf8",
+      "observedProgress": "9%",
+      "remainingArrowGroups": 22,
+      "leavingClassAtCapture": true,
+      "comboText": "Combo 2",
+      "comboOpacity": 0.906343,
+      "movingArrowMaskSegmentsXyxy": [
+        [
+          21,
+          573,
+          43,
+          599
+        ]
+      ]
+    },
+    {
+      "label": "o7-near-screen-edge",
+      "sourceEvent": "l4-o7",
+      "scheduledReplayOffsetMs": 2600,
+      "captureElapsedAfterTouchMs": 296.53,
+      "requestedSampleMs": 200,
+      "image": "o7-near-screen-edge.png",
+      "sha256": "f734c6e925a6dd232a287225babbe8dd70171a41dca7bcf2fbd6dc7ae4dc1304",
+      "observedProgress": "9%",
+      "remainingArrowGroups": 22,
+      "leavingClassAtCapture": true,
+      "comboText": "Combo 2",
+      "comboOpacity": 1.0,
+      "movingArrowMaskSegmentsXyxy": [
+        [
+          21,
+          620,
+          43,
+          639
+        ]
+      ]
+    },
+    {
+      "label": "combo5-at-source-38s-state",
+      "sourceEvent": "l4-o4",
+      "scheduledReplayOffsetMs": 4600,
+      "captureElapsedAfterTouchMs": 655.52,
+      "requestedSampleMs": 500,
+      "image": "combo5-at-source-38s-state.png",
+      "sha256": "6c60b0350ec978a29490cf7f7afd09b6a64ea39b63116f36eb55be6e8bda194e",
+      "observedProgress": "22%",
+      "remainingArrowGroups": 18,
+      "leavingClassAtCapture": false,
+      "comboText": "Combo 5",
+      "comboOpacity": 1.0,
+      "movingArrowMaskSegmentsXyxy": []
+    }
+  ],
+  "finalState": {
+    "level": "4",
+    "progress": "22%",
+    "arrows": 18,
+    "combo": "Combo 5",
+    "comboOpacity": "0",
+    "activeElement": "<body>\n    <main class=\"app-shell\">\n      <section class=\"home-screen\" id=\"homeScreen\" aria-label=\"GOGO Blast home\" hidden=\"\">\n        <div class=\"home-topbar\">"
+  },
+  "runtimeExceptionsAndConsoleErrors": 0,
+  "timingNotes": "Each PNG capture command takes about 45–70 ms in this environment; actual screenshot-call completion time is recorded per frame. Compare it with source PTS in source-frame-manifest.json rather than the requested sample label."
+}

@@ -317,13 +317,21 @@ function tapArrow(id) {
   }
   entry.leaving = true;
   state.busy = true;
-  const vector = DIRECTIONS[entry.dir];
-  const gridSize = gridForLevel(state.level);
-  const exitScale = state.level === 2 ? 0.78 : 1;
-  const dx = vector.col * CELL * (gridSize + 3) * exitScale;
-  const dy = vector.row * CELL * (gridSize + 3) * exitScale;
   const group = ui.board.querySelector('[data-arrow-id="' + id + '"]');
   if (group) {
+    ui.stage.classList.add('exiting');
+    const vector = DIRECTIONS[entry.dir];
+    const bounds = group.getBoundingClientRect();
+    const matrix = ui.board.getScreenCTM();
+    const scaleX = Math.max(0.01, Math.hypot(matrix.a, matrix.b));
+    const scaleY = Math.max(0.01, Math.hypot(matrix.c, matrix.d));
+    const margin = 8;
+    const dx = vector.col > 0
+      ? (window.innerWidth - bounds.left + margin) / scaleX
+      : vector.col < 0 ? -(bounds.right + margin) / scaleX : 0;
+    const dy = vector.row > 0
+      ? (window.innerHeight - bounds.top + margin) / scaleY
+      : vector.row < 0 ? -(bounds.bottom + margin) / scaleY : 0;
     const leavingColor = state.level <= 3 ? '#171a45' : COLOR_SETS[state.palette][entry.color];
     group.querySelector('.arrow-path')?.setAttribute('stroke', leavingColor);
     group.querySelector('.arrow-head')?.setAttribute('fill', leavingColor);
@@ -342,9 +350,10 @@ function tapArrow(id) {
     entry.cleared = true;
     entry.leaving = false;
     state.busy = false;
+    ui.stage.classList.remove('exiting');
     renderBoard();
     if (state.cleared >= state.total) window.setTimeout(completeLevel, 620);
-  }, 340);
+  }, 360);
 }
 
 function completeLevel() {
