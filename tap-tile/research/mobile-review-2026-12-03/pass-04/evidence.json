@@ -1,0 +1,162 @@
+{
+  "reviewDate": "2026-12-03",
+  "branch": "codex/tap-tile",
+  "status": "not-passed-80-90-percent",
+  "sources": {
+    "studio": "https://www.hurelax.com/",
+    "googlePlay": "https://play.google.com/store/apps/details?id=com.nebula.tiles",
+    "appStore": "https://apps.apple.com/us/app/tap-tile/id6762776406",
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=oS9VwToQfDk",
+      "title": "Tap Tile! Gameplay Video for Android Mobile",
+      "publisher": "Must Have Games — New Android Gameplay",
+      "published": "2026-05-10",
+      "durationSeconds": 75,
+      "sourceSha256": "0f6ce7d692302c3348d965f624455c6482efd4e255b041cb374f75c84da808fa",
+      "size": "1280x720",
+      "fps": 60,
+      "portraitCrop": {
+        "x": 437,
+        "y": 0,
+        "width": 406,
+        "height": 720
+      },
+      "audio": "AAC stereo decoded to all-zero PCM; original cues could not be compared."
+    }
+  },
+  "sourceFrames": [
+    {
+      "time": 1.75,
+      "sha256": "c9103c2595b5ae8cb982827f2fd287d019b078a64aaf428b9c04689fa742fc7e",
+      "observation": "Burst over the three matched tray tiles and the upper board."
+    },
+    {
+      "time": 2,
+      "sha256": "53533fa83a2b354782579517ab38dcc92eb26c4b74c08218205faeeeb3b780ac",
+      "observation": "Two unmatched tray items remain; shards spread across the upper and central board."
+    },
+    {
+      "time": 2.25,
+      "sha256": "2a0891d71b2d16983d4f980754cd38aabfdc409a105fdae321291ed7b3127bc3",
+      "observation": "Fragments reach the lower board and controls."
+    }
+  ],
+  "localFrameEvidence": {
+    "samples": [
+      {
+        "target": 220,
+        "captureCallBefore": 232.70000000298023,
+        "captureReturned": 400,
+        "liveParticles": 240,
+        "trayCount": 2,
+        "matching": false
+      },
+      {
+        "target": 470,
+        "captureCallBefore": 483.3999999910593,
+        "captureReturned": 625.7000000029802,
+        "liveParticles": 240,
+        "trayCount": 2,
+        "matching": false
+      },
+      {
+        "target": 720,
+        "captureCallBefore": 741.2999999970198,
+        "captureReturned": 896.7999999970198,
+        "liveParticles": 160,
+        "trayCount": 2,
+        "matching": false
+      }
+    ],
+    "state": {
+      "viewport": {
+        "w": 406,
+        "h": 720,
+        "dpr": 1,
+        "touch": true
+      },
+      "level": "3",
+      "board": 43,
+      "tray": 2,
+      "sw": "http://127.0.0.1:4238/tap-tile/sw.js"
+    },
+    "errors": [],
+    "chrome": "158.0.8127.91",
+    "seed": 20261203,
+    "actions": [
+      "Pear",
+      "Letter A",
+      "Potted plant ×3"
+    ],
+    "captureViewportCssPx": [
+      406,
+      720
+    ],
+    "captureDpr": 1,
+    "captureClock": "performance.now() from MutationObserver observation of #tray.matching",
+    "pixelCaptureNote": "screenshot PNGs show the phase at capture request; captureReturned is the time when the PNG operation completed."
+  },
+  "localScreenshotSha256": {
+    "local-406x720-before-third-touch.png": "01ddc10374e7f56daa8002625bf24cb57065a3293a730f3ce3fe0de062034343",
+    "local-406x720-two-unmatched-in-tray.png": "03796ddd9de74b72de248195e85f020739b0e477705ba2b3ad99d4356202a3aa",
+    "local-406x720-match-burst-220ms.png": "0a7eb1f1d49b0605c9a4db5570c2f76d20325874aafb7f9dd890114b001c9098",
+    "local-406x720-match-burst-470ms.png": "938635a2cfa62144485c2fad0b6b653646214a95024dda42c4a2cc1ddf46d5f2",
+    "local-406x720-match-burst-720ms.png": "c9f108a10f98d249844f4bdfd04dce73a510cf9d185f643bfe4ea360277e69f5",
+    "mobile-390x844-start-dpr2.png": "6706ad3bbe0a61a59b372560f948e133b65954de7b8dfef761252ca8661c9a1e",
+    "mobile-390x844-two-tray-dpr2.png": "7cc567c36663fc2210ea021a3728ef1bb995b111d1e7c3901898acf89d8a6c49",
+    "mobile-390x844-burst-dpr2.png": "3b0c530708ae5a70e98bd50d859025fd1396d2bfc9c10dca9504bd9c327bf473",
+    "mobile-390x844-after-clear-dpr2.png": "c4c171798a7d08cc70b451150196e49a61aa5282e066a1a752bfdad60edeaf08"
+  },
+  "mobileTouchEvidence": {
+    "chrome": "158.0.8127.91",
+    "viewport": {
+      "css": [
+        390,
+        844
+      ],
+      "screen": [
+        390,
+        844
+      ],
+      "dpr": 2,
+      "touch": true
+    },
+    "seed": 20261203,
+    "initialAvailable": 36,
+    "actions": [
+      "Pear",
+      "Letter A",
+      "Potted plant ×3"
+    ],
+    "burst": {
+      "particles": 240,
+      "level": "3",
+      "board": 43,
+      "tray": 5
+    },
+    "after500ms": {
+      "level": "3",
+      "board": 43,
+      "tray": 2,
+      "particles": 0,
+      "matching": false,
+      "modalOpen": false
+    },
+    "sw": {
+      "controller": "http://127.0.0.1:4238/tap-tile/sw.js",
+      "caches": [
+        "tap-tile-shell-v7"
+      ],
+      "registrations": [
+        "http://127.0.0.1:4238/tap-tile/sw.js"
+      ]
+    },
+    "errors": []
+  },
+  "remainingGaps": [
+    "Source art, board map, harbor, complete UI and 3D result character are not matched.",
+    "Booster effects, fail/retry, and broad progression/economy lack sufficient direct video evidence.",
+    "Source music and effects could not be compared from the muted/zero-decoded recording.",
+    "The local shard shapes and bloom remain less glossy and less dense than the reference."
+  ]
+}

@@ -58,7 +58,6 @@
       <section class="board-stage" id="boardStage" aria-label="Tile board">
         <div class="board" id="board"></div>
         <div class="toast" id="toast" aria-live="polite"></div>
-        <div class="particle-layer" id="particleLayer" aria-hidden="true"></div>
       </section>
 
       <footer class="controls" aria-label="Game tools">
@@ -67,6 +66,8 @@
         <button class="tool-button" id="shuffleButton" type="button" aria-label="Shuffle tiles"><span class="tool-icon">⟳</span><b class="tool-count" id="shuffleCount">1</b></button>
         <button class="tool-button settings-tool" id="settingsButton" type="button" aria-label="Settings"><span class="tool-icon">⚙</span></button>
       </footer>
+
+      <div class="particle-layer" id="particleLayer" aria-hidden="true"></div>
 
       <div class="modal-layer" id="modalLayer" hidden>
         <section class="modal-card" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winTitle" hidden>

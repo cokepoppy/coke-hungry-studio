@@ -1,0 +1,46 @@
+{
+  "chrome": "158.0.8127.91",
+  "viewport": {
+    "css": [
+      390,
+      844
+    ],
+    "screen": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "touch": true
+  },
+  "seed": 20261203,
+  "initialAvailable": 36,
+  "actions": [
+    "Pear",
+    "Letter A",
+    "Potted plant ×3"
+  ],
+  "burst": {
+    "particles": 240,
+    "level": "3",
+    "board": 43,
+    "tray": 5
+  },
+  "after500ms": {
+    "level": "3",
+    "board": 43,
+    "tray": 2,
+    "particles": 0,
+    "matching": false,
+    "modalOpen": false
+  },
+  "sw": {
+    "controller": "http://127.0.0.1:4238/tap-tile/sw.js",
+    "caches": [
+      "tap-tile-shell-v7"
+    ],
+    "registrations": [
+      "http://127.0.0.1:4238/tap-tile/sw.js"
+    ]
+  },
+  "errors": []
+}

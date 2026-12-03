@@ -1,0 +1,55 @@
+{
+  "samples": [
+    {
+      "target": 220,
+      "captureCallBefore": 232.70000000298023,
+      "captureReturned": 400,
+      "liveParticles": 240,
+      "trayCount": 2,
+      "matching": false
+    },
+    {
+      "target": 470,
+      "captureCallBefore": 483.3999999910593,
+      "captureReturned": 625.7000000029802,
+      "liveParticles": 240,
+      "trayCount": 2,
+      "matching": false
+    },
+    {
+      "target": 720,
+      "captureCallBefore": 741.2999999970198,
+      "captureReturned": 896.7999999970198,
+      "liveParticles": 160,
+      "trayCount": 2,
+      "matching": false
+    }
+  ],
+  "state": {
+    "viewport": {
+      "w": 406,
+      "h": 720,
+      "dpr": 1,
+      "touch": true
+    },
+    "level": "3",
+    "board": 43,
+    "tray": 2,
+    "sw": "http://127.0.0.1:4238/tap-tile/sw.js"
+  },
+  "errors": [],
+  "chrome": "158.0.8127.91",
+  "seed": 20261203,
+  "actions": [
+    "Pear",
+    "Letter A",
+    "Potted plant ×3"
+  ],
+  "captureViewportCssPx": [
+    406,
+    720
+  ],
+  "captureDpr": 1,
+  "captureClock": "performance.now() from MutationObserver observation of #tray.matching",
+  "pixelCaptureNote": "screenshot PNGs show the phase at capture request; captureReturned is the time when the PNG operation completed."
+}

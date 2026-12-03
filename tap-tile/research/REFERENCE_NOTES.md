@@ -118,3 +118,21 @@ The burst implementation now emits 144 shards in three staggered waves. A full L
 ### Fidelity outcome
 
 This is a **not passed** review against the requested 80–90% target. It improves the observed burst progression and result-screen element placement, and records a complete mobile-emulated level transition. A representative source board-map and tile-art match, original character/result artwork, source-matched harbor and UI, booster and fail/retry flows, and synchronized original audio are still unverified or visibly different. The reference video's extracted AAC decodes to zero-valued PCM (see Audio study above), so its music and sound effects cannot be assessed; local synthesized audio remains an unverified substitute. The screenshots and hash ledger support these specific comparisons only, not a global percentage score.
+
+## Comparison pass — burst-origin, draw order, and clear timing — 2026-12-03
+
+The official [HURELAX site](https://www.hurelax.com/), [Google Play listing](https://play.google.com/store/apps/details?id=com.nebula.tiles), and [Apple App Store listing](https://apps.apple.com/us/app/tap-tile/id6762776406) were rechecked. The only usable gameplay footage found remains the third-party [Must Have Games recording](https://www.youtube.com/watch?v=oS9VwToQfDk), whose description identifies `com.nebula.tiles`. Its 1280×720/60 fps source hash and portrait crop are recorded in [pass-04/evidence.json](mobile-review-2026-12-03/pass-04/evidence.json). Three source timestamps (1.75, 2.00, 2.25 s) are recorded with full-frame hashes; source frames are not copied into Git.
+
+### Evidence-driven change
+
+The source at 1.75 s shows shards already covering three matched tray icons. At 2.00 s the matched tiles have cleared and only two unrelated tray items remain; shards fill the upper/central board. At 2.25 s fragments reach the lower board. The previous local burst used 144 regular shards from one tray-center origin. Inspection of the DOM stack also showed its particle layer nested inside the board's lower stacking context, so early fragments were hidden behind the tray.
+
+This pass now emits 240 irregular shards in staggered randomized waves from the three matched tray slots, with a 55 ms wave gap. It places the particle layer above the tray and shortens the match-clear animation from 520 ms to 360 ms. The service-worker shell cache is now v7. The local time-aligned frames and their SHA-256 hashes are in [pass-04/evidence.json](mobile-review-2026-12-03/pass-04/evidence.json); PNGs are in [pass-04](mobile-review-2026-12-03/pass-04/).
+
+### Mobile Chrome check
+
+A 390×844 CSS-pixel Chrome 158 touch-emulation replay at DPR 2 tapped Pear, Letter A, then three Potted plant tiles. At match start the page had 240 particles; after the clear it remained on Level 3 with 43 board buttons plus 2 tray items. The match ended, particles were removed, the modal stayed closed, the v7 service-worker cache controlled the page, and there were no page errors. Screenshots and the exact test result are in `pass-04/`.
+
+### Fidelity outcome and open gaps
+
+This is a localized burst improvement, not an 80–90% whole-game match. The local debris now appears over the same tray items and follows the source's upper-to-lower spread, but it still uses flatter angular polygons with less dense glossy bloom. The source tile drawings, board map, harbor, complete UI, 3D koala result art, booster and fail/retry behavior, and broader progression are still not matched or sufficiently observable. The source video's AAC track decoded to all-zero PCM, so local synthesized music and effects remain unverified.

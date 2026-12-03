@@ -287,23 +287,25 @@ function animateFlight(fromRect, typeId, slotIndex) {
   animation.onfinish = () => clone.remove();
 }
 
-function particleBurst(x, y) {
-  const colors = ['#ffffff', '#e8f9ff', '#c7efff', '#a9e3fb'];
-  for (let index = 0; index < 144; index += 1) {
+function particleBurst(origins) {
+  const colors = ['#ffffff', '#f1fbff', '#dff6ff', '#bfeaff', '#96d9fb'];
+  const forms = ['shard', 'triangle', 'sliver'];
+  for (let index = 0; index < 240; index += 1) {
     const piece = document.createElement('i');
-    const wave = Math.floor(index / 48);
-    const angle = (Math.PI * 2 * (index % 48)) / 48 + Math.random() * .18;
-    const distance = [50, 75, 100][wave] + Math.random() * [60, 100, 140][wave];
-    piece.className = 'particle';
-    piece.style.left = `${x}px`;
-    piece.style.top = `${y}px`;
-    piece.style.setProperty('--dx', `${Math.cos(angle) * distance * .85}px`);
-    piece.style.setProperty('--dy', `${(Math.sin(angle) * .65 + 1.3) * distance * 1.5}px`);
-    piece.style.setProperty('--rot', `${Math.random() * 560 - 280}deg`);
-    piece.style.setProperty('--size', `${5 + Math.random() * 8}px`);
-    piece.style.setProperty('--color', colors[index % colors.length]);
-    piece.style.setProperty('--duration', `${[600, 700, 700][wave]}ms`);
-    piece.style.setProperty('--delay', `${wave * 50}ms`);
+    const wave = Math.floor(index / 80);
+    const angle = Math.random() * Math.PI * 2;
+    const distance = [90, 140, 210][wave] + Math.random() * [105, 170, 260][wave];
+    piece.className = `particle ${forms[Math.floor(Math.random() * forms.length)]}`;
+    const origin = origins[index % origins.length];
+    piece.style.left = `${origin.x}px`;
+    piece.style.top = `${origin.y}px`;
+    piece.style.setProperty('--dx', `${Math.cos(angle) * distance * .9}px`);
+    piece.style.setProperty('--dy', `${(Math.sin(angle) * .42 + 1.2) * distance * 1.65}px`);
+    piece.style.setProperty('--rot', `${Math.random() * 840 - 420}deg`);
+    piece.style.setProperty('--size', `${6 + Math.random() * 8}px`);
+    piece.style.setProperty('--color', colors[Math.floor(Math.random() * colors.length)]);
+    piece.style.setProperty('--duration', `${[760, 820, 880][wave]}ms`);
+    piece.style.setProperty('--delay', `${wave * 55}ms`);
     ui.particles.append(piece);
     piece.addEventListener('animationend', () => piece.remove(), { once: true });
   }
@@ -316,8 +318,11 @@ function clearTriple(typeId) {
   state.busy = true;
   state.tiles.filter((tile) => ids.includes(tile.id)).forEach((tile) => { tile.gone = true; });
   renderTray(ids);
-  const trayRect = ui.tray.getBoundingClientRect();
-  particleBurst(trayRect.left + trayRect.width / 2, trayRect.top + trayRect.height / 2);
+  const origins = triple.map((entry) => {
+    const rect = ui.tray.children[state.tray.indexOf(entry)].getBoundingClientRect();
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  });
+  particleBurst(origins);
   ui.tray.classList.add('matching');
   audio.play('match');
   setTimeout(() => {
@@ -327,7 +332,7 @@ function clearTriple(typeId) {
     renderAll();
     if (state.tiles.every((tile) => tile.gone)) winLevel();
     else if (state.tray.length >= 7) loseLevel();
-  }, 520);
+  }, 360);
   return true;
 }
 
