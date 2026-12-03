@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-03T08:55:19.326Z",
+  "browser": "Chrome/158.0.8127.91",
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "deviceScaleFactor": 1,
+  "input": "CDP Input.dispatchTouchEvent touchStart/touchEnd",
+  "serviceWorker": {
+    "controlled": true,
+    "state": "activated"
+  },
+  "assetCache": {
+    "cacheNames": [
+      "match-out-v13"
+    ],
+    "requiredEntries": [
+      {
+        "path": "/match-out/",
+        "cached": true
+      },
+      {
+        "path": "/match-out/index.html",
+        "cached": true
+      },
+      {
+        "path": "/match-out/styles.css?v=12",
+        "cached": true
+      },
+      {
+        "path": "/match-out/game.js?v=12",
+        "cached": true
+      },
+      {
+        "path": "/match-out/audio.js",
+        "cached": true
+      },
+      {
+        "path": "/match-out/assets/items/orange.svg",
+        "cached": true
+      },
+      {
+        "path": "/match-out/assets/items/pear.svg",
+        "cached": true
+      }
+    ],
+    "allCached": true
+  },
+  "levelTwo": {
+    "level": "2",
+    "timer": "05:00",
+    "itemCount": 63,
+    "goals": [
+      "Bunny: 18 left"
+    ],
+    "board": {
+      "x": 15,
+      "y": 303.984375,
+      "width": 360,
+      "height": 351.765625
+    },
+    "orangeArt": [
+      {
+        "loaded": true,
+        "width": 150
+      },
+      {
+        "loaded": true,
+        "width": 150
+      },
+      {
+        "loaded": true,
+        "width": 150
+      },
+      {
+        "loaded": true,
+        "width": 150
+      },
+      {
+        "loaded": true,
+        "width": 150
+      },
+      {
+        "loaded": true,
+        "width": 150
+      }
+    ],
+    "pearArt": [
+      {
+        "loaded": true,
+        "width": 150
+      },
+      {
+        "loaded": true,
+        "width": 150
+      },
+      {
+        "loaded": true,
+        "width": 150
+      },
+      {
+        "loaded": true,
+        "width": 150
+      },
+      {
+        "loaded": true,
+        "width": 150
+      },
+      {
+        "loaded": true,
+        "width": 150
+      }
+    ],
+    "brokenImages": []
+  },
+  "groupTouched": {
+    "label": "Bunny",
+    "ids": [
+      "0",
+      "1",
+      "2"
+    ]
+  },
+  "afterTriple": {
+    "itemCount": 60,
+    "filledSlots": 0,
+    "goals": [
+      "Bunny: 15 left"
+    ],
+    "overflow": false
+  },
+  "offlineAssets": {
+    "controlled": true,
+    "orange": true,
+    "pear": true,
+    "allImagesLoaded": true
+  },
+  "screenshots": [
+    {
+      "file": "level-2-local-board-390x844.png",
+      "sha256": "9176a33fa7898de62a8aa9b3f812603130513bad2957095647fefd2927ea8a13",
+      "bytes": 263585
+    },
+    {
+      "file": "level-2-after-exposed-triple-390x844.png",
+      "sha256": "6fa2f799a9ede62c82a608caf787a066c5f1cee60cec2f58cceb16ed8ad5333b",
+      "bytes": 260682
+    },
+    {
+      "file": "level-2-offline-assets-390x844.png",
+      "sha256": "4283b0ae0ecd2df02188d780254f27a54bf46c79c034bc0f316e97572237ed4d",
+      "bytes": 262941
+    }
+  ],
+  "exceptions": [],
+  "source": {
+    "appStore": "https://apps.apple.com/us/app/match-out/id6503449621",
+    "googlePlay": "https://play.google.com/store/apps/details?id=com.hungrystudio.matchout.match3d",
+    "gameplayVideo": "https://www.youtube.com/watch?v=LTIpQTqAdgE",
+    "videoFrameSeconds": 25.9853,
+    "savedSourcePngSha256": "6c29c2e9bba430f4e3f96f2363fb2309ecd79e98ad6b114fc0f4b982f856f04c"
+  },
+  "sourcePixelsAvailable": false,
+  "fidelityStatus": "not passed; Level 2 emoji fallbacks are replaced, but original 3D models and a fresh source/local pixel comparison remain unavailable"
+}

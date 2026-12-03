@@ -17,7 +17,7 @@ const ITEM_TYPES = [
   { id: 'cupcake', label: 'Cupcake', emoji: '🧁' }, { id: 'cookie', label: 'Cookie', emoji: '🍪' }
 ];
 const TYPE_BY_ID = Object.fromEntries(ITEM_TYPES.map((type) => [type.id, type]));
-const ART_ITEMS = new Set(['strawberry', 'avocado', 'robot', 'bear', 'bunny', 'corn', 'carrot', 'egg', 'donut', 'pineapple', 'apple']);
+const ART_ITEMS = new Set(['strawberry', 'avocado', 'robot', 'bear', 'bunny', 'corn', 'carrot', 'egg', 'donut', 'pineapple', 'apple', 'orange', 'pear']);
 
 const ui = {
   home: document.getElementById('homeScreen'), game: document.getElementById('gameScreen'),
