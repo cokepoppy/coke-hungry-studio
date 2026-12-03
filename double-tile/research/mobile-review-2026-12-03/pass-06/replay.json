@@ -1,0 +1,695 @@
+{
+  "date": "2026-12-03T06:08:24.700Z",
+  "chrome": "Chrome/158.0.8127.91",
+  "environment": {
+    "sourceReferenceViewport": [
+      346,
+      640
+    ],
+    "viewports": [
+      [
+        346,
+        640
+      ],
+      [
+        320,
+        568
+      ]
+    ],
+    "dpr": 1,
+    "input": "CDP touchStart/touchEnd at live button/tile centers; mobile emulation, not a physical Android handset"
+  },
+  "sourceBasis": {
+    "firstParty": "Google Play description says matching identical pairs, Hint/Shuffle and offline play; source screenshots are not available as pixels. Existing KHG recording is 346x640 and third-party, not official footage."
+  },
+  "offlineReplay": {
+    "networkMode": "offline through CDP Network.emulateNetworkConditions",
+    "serviceWorker": {
+      "active": "activated",
+      "scope": "http://127.0.0.1:4337/double-tile/",
+      "controlled": true
+    },
+    "shellCaches": [
+      "double-tile-shell-v23"
+    ],
+    "offlineHome": {
+      "viewport": {
+        "width": 346,
+        "height": 640
+      },
+      "homeHidden": false,
+      "gameHidden": true,
+      "level": "1",
+      "score": "0",
+      "matches": "1",
+      "resultVisible": false,
+      "board": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "tileCount": 0,
+      "tileUnion": null,
+      "tiles": [],
+      "boosters": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0
+        }
+      ],
+      "controller": "http://127.0.0.1:4337/double-tile/sw.js"
+    },
+    "homeTap": [
+      173,
+      524
+    ],
+    "initialLevel1": {
+      "viewport": {
+        "width": 346,
+        "height": 640
+      },
+      "homeHidden": true,
+      "gameHidden": false,
+      "level": "1",
+      "score": "0",
+      "matches": "1",
+      "resultVisible": false,
+      "board": {
+        "x": 21.015625,
+        "y": 283.921875,
+        "width": 319.953125,
+        "height": 119.15625,
+        "right": 340.96875,
+        "bottom": 403.078125
+      },
+      "stage": {
+        "x": 12,
+        "y": 50,
+        "width": 322,
+        "height": 519,
+        "right": 334,
+        "bottom": 569
+      },
+      "tileCount": 6,
+      "tileUnion": {
+        "left": 21.015625,
+        "top": 267.4546813964844,
+        "right": 318.96875,
+        "bottom": 383.5453186035156
+      },
+      "tiles": [
+        {
+          "id": "0",
+          "label": "T tile, covered by an upper tile",
+          "x": 21.015625,
+          "y": 283.921875,
+          "width": 78,
+          "height": 95.15625,
+          "right": 99.015625,
+          "bottom": 379.078125
+        },
+        {
+          "id": "1",
+          "label": "butterfly tile, covered by an upper tile",
+          "x": 94.328125,
+          "y": 283.921875,
+          "width": 78,
+          "height": 95.15625,
+          "right": 172.328125,
+          "bottom": 379.078125
+        },
+        {
+          "id": "2",
+          "label": "butterfly tile, covered by an upper tile",
+          "x": 167.640625,
+          "y": 283.921875,
+          "width": 78,
+          "height": 95.15625,
+          "right": 245.640625,
+          "bottom": 379.078125
+        },
+        {
+          "id": "3",
+          "label": "T tile, covered by an upper tile",
+          "x": 240.96875,
+          "y": 283.921875,
+          "width": 78,
+          "height": 95.15625,
+          "right": 318.96875,
+          "bottom": 379.078125
+        },
+        {
+          "id": "4",
+          "label": "lotus tile, available",
+          "x": 45.35749816894531,
+          "y": 267.4546813964844,
+          "width": 95.16000366210938,
+          "height": 116.09063720703125,
+          "right": 140.5175018310547,
+          "bottom": 383.5453186035156
+        },
+        {
+          "id": "5",
+          "label": "lotus tile, available",
+          "x": 201.3125,
+          "y": 272.921875,
+          "width": 78,
+          "height": 95.15625,
+          "right": 279.3125,
+          "bottom": 368.078125
+        }
+      ],
+      "boosters": [
+        {
+          "x": 83,
+          "y": 574.5,
+          "width": 74,
+          "height": 54,
+          "right": 157,
+          "bottom": 628.5
+        },
+        {
+          "x": 189,
+          "y": 574.5,
+          "width": 74,
+          "height": 54,
+          "right": 263,
+          "bottom": 628.5
+        }
+      ],
+      "controller": "http://127.0.0.1:4337/double-tile/sw.js"
+    },
+    "firstPair": [
+      {
+        "id": 4,
+        "label": "lotus tile, available",
+        "point": [
+          93,
+          326
+        ]
+      },
+      {
+        "id": 5,
+        "label": "lotus tile, available",
+        "point": [
+          240,
+          321
+        ]
+      }
+    ],
+    "firstPairAtSourceViewport": {
+      "viewport": {
+        "width": 346,
+        "height": 640
+      },
+      "homeHidden": true,
+      "gameHidden": false,
+      "level": "1",
+      "score": "240",
+      "matches": "1",
+      "resultVisible": false,
+      "board": {
+        "x": 12,
+        "y": 272.5,
+        "width": 322,
+        "height": 126,
+        "right": 334,
+        "bottom": 398.5
+      },
+      "stage": {
+        "x": 12,
+        "y": 50,
+        "width": 322,
+        "height": 519,
+        "right": 334,
+        "bottom": 569
+      },
+      "tileCount": 4,
+      "tileUnion": {
+        "left": 13,
+        "top": 272.5,
+        "right": 334,
+        "bottom": 384.5
+      },
+      "tiles": [
+        {
+          "id": "0",
+          "label": "T tile, available",
+          "x": 13,
+          "y": 272.5,
+          "width": 92,
+          "height": 112,
+          "right": 105,
+          "bottom": 384.5
+        },
+        {
+          "id": "1",
+          "label": "butterfly tile, covered by an upper tile",
+          "x": 104,
+          "y": 284.5,
+          "width": 68,
+          "height": 96,
+          "right": 172,
+          "bottom": 380.5
+        },
+        {
+          "id": "2",
+          "label": "butterfly tile, covered by an upper tile",
+          "x": 171,
+          "y": 284.5,
+          "width": 68,
+          "height": 96,
+          "right": 239,
+          "bottom": 380.5
+        },
+        {
+          "id": "3",
+          "label": "T tile, available",
+          "x": 238,
+          "y": 272.5,
+          "width": 96,
+          "height": 112,
+          "right": 334,
+          "bottom": 384.5
+        }
+      ],
+      "boosters": [
+        {
+          "x": 83,
+          "y": 574.5,
+          "width": 74,
+          "height": 54,
+          "right": 157,
+          "bottom": 628.5
+        },
+        {
+          "x": 189,
+          "y": 574.5,
+          "width": 74,
+          "height": 54,
+          "right": 263,
+          "bottom": 628.5
+        }
+      ],
+      "controller": "http://127.0.0.1:4337/double-tile/sw.js"
+    },
+    "firstPairAtCompactViewport": {
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "homeHidden": true,
+      "gameHidden": false,
+      "level": "1",
+      "score": "240",
+      "matches": "1",
+      "resultVisible": false,
+      "board": {
+        "x": 12,
+        "y": 236.5,
+        "width": 296,
+        "height": 126,
+        "right": 308,
+        "bottom": 362.5
+      },
+      "stage": {
+        "x": 12,
+        "y": 50,
+        "width": 296,
+        "height": 447,
+        "right": 308,
+        "bottom": 497
+      },
+      "tileCount": 4,
+      "tileUnion": {
+        "left": 12.90625,
+        "top": 236.5,
+        "right": 307.984375,
+        "bottom": 348.5
+      },
+      "tiles": [
+        {
+          "id": "0",
+          "label": "T tile, available",
+          "x": 12.90625,
+          "y": 236.5,
+          "width": 84.5625,
+          "height": 112,
+          "right": 97.46875,
+          "bottom": 348.5
+        },
+        {
+          "id": "1",
+          "label": "butterfly tile, covered by an upper tile",
+          "x": 96.5625,
+          "y": 248.5,
+          "width": 62.5,
+          "height": 96,
+          "right": 159.0625,
+          "bottom": 344.5
+        },
+        {
+          "id": "2",
+          "label": "butterfly tile, covered by an upper tile",
+          "x": 158.15625,
+          "y": 248.5,
+          "width": 62.5,
+          "height": 96,
+          "right": 220.65625,
+          "bottom": 344.5
+        },
+        {
+          "id": "3",
+          "label": "T tile, available",
+          "x": 219.75,
+          "y": 236.5,
+          "width": 88.234375,
+          "height": 112,
+          "right": 307.984375,
+          "bottom": 348.5
+        }
+      ],
+      "boosters": [
+        {
+          "x": 70,
+          "y": 502.5,
+          "width": 74,
+          "height": 54,
+          "right": 144,
+          "bottom": 556.5
+        },
+        {
+          "x": 176,
+          "y": 502.5,
+          "width": 74,
+          "height": 54,
+          "right": 250,
+          "bottom": 556.5
+        }
+      ],
+      "controller": "http://127.0.0.1:4337/double-tile/sw.js"
+    },
+    "compactUnlockedTilesInsideViewport": true,
+    "secondPair": [
+      {
+        "id": 0,
+        "label": "T tile, available",
+        "point": [
+          59,
+          329
+        ]
+      },
+      {
+        "id": 3,
+        "label": "T tile, available",
+        "point": [
+          286,
+          329
+        ]
+      }
+    ],
+    "finalPairAtSourceViewport": {
+      "viewport": {
+        "width": 346,
+        "height": 640
+      },
+      "homeHidden": true,
+      "gameHidden": false,
+      "level": "1",
+      "score": "398",
+      "matches": "1",
+      "resultVisible": false,
+      "board": {
+        "x": 12,
+        "y": 272.5,
+        "width": 322,
+        "height": 126,
+        "right": 334,
+        "bottom": 398.5
+      },
+      "stage": {
+        "x": 12,
+        "y": 50,
+        "width": 322,
+        "height": 519,
+        "right": 334,
+        "bottom": 569
+      },
+      "tileCount": 2,
+      "tileUnion": {
+        "left": 12,
+        "top": 272.5,
+        "right": 334,
+        "bottom": 384.5
+      },
+      "tiles": [
+        {
+          "id": "1",
+          "label": "butterfly tile, available",
+          "x": 12,
+          "y": 272.5,
+          "width": 92,
+          "height": 112,
+          "right": 104,
+          "bottom": 384.5
+        },
+        {
+          "id": "2",
+          "label": "butterfly tile, available",
+          "x": 242,
+          "y": 272.5,
+          "width": 92,
+          "height": 112,
+          "right": 334,
+          "bottom": 384.5
+        }
+      ],
+      "boosters": [
+        {
+          "x": 83,
+          "y": 574.5,
+          "width": 74,
+          "height": 54,
+          "right": 157,
+          "bottom": 628.5
+        },
+        {
+          "x": 189,
+          "y": 574.5,
+          "width": 74,
+          "height": 54,
+          "right": 263,
+          "bottom": 628.5
+        }
+      ],
+      "controller": "http://127.0.0.1:4337/double-tile/sw.js"
+    },
+    "finalPairAtCompactViewport": {
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "homeHidden": true,
+      "gameHidden": false,
+      "level": "1",
+      "score": "398",
+      "matches": "1",
+      "resultVisible": false,
+      "board": {
+        "x": 12,
+        "y": 236.5,
+        "width": 296,
+        "height": 126,
+        "right": 308,
+        "bottom": 362.5
+      },
+      "stage": {
+        "x": 12,
+        "y": 50,
+        "width": 296,
+        "height": 447,
+        "right": 308,
+        "bottom": 497
+      },
+      "tileCount": 2,
+      "tileUnion": {
+        "left": 12,
+        "top": 236.5,
+        "right": 308,
+        "bottom": 348.5
+      },
+      "tiles": [
+        {
+          "id": "1",
+          "label": "butterfly tile, available",
+          "x": 12,
+          "y": 236.5,
+          "width": 92,
+          "height": 112,
+          "right": 104,
+          "bottom": 348.5
+        },
+        {
+          "id": "2",
+          "label": "butterfly tile, available",
+          "x": 216,
+          "y": 236.5,
+          "width": 92,
+          "height": 112,
+          "right": 308,
+          "bottom": 348.5
+        }
+      ],
+      "boosters": [
+        {
+          "x": 70,
+          "y": 502.5,
+          "width": 74,
+          "height": 54,
+          "right": 144,
+          "bottom": 556.5
+        },
+        {
+          "x": 176,
+          "y": 502.5,
+          "width": 74,
+          "height": 54,
+          "right": 250,
+          "bottom": 556.5
+        }
+      ],
+      "controller": "http://127.0.0.1:4337/double-tile/sw.js"
+    },
+    "compactTilesInsideViewport": true,
+    "compactBoostersInsideViewport": true,
+    "finalPair": [
+      {
+        "id": 1,
+        "label": "butterfly tile, available",
+        "point": [
+          58,
+          293
+        ]
+      },
+      {
+        "id": 2,
+        "label": "butterfly tile, available",
+        "point": [
+          262,
+          293
+        ]
+      }
+    ],
+    "result": {
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "homeHidden": true,
+      "gameHidden": false,
+      "level": "2",
+      "score": "720",
+      "matches": "3",
+      "resultVisible": true,
+      "board": {
+        "x": 12,
+        "y": 236.5,
+        "width": 296,
+        "height": 126,
+        "right": 308,
+        "bottom": 362.5
+      },
+      "stage": {
+        "x": 12,
+        "y": 50,
+        "width": 296,
+        "height": 447,
+        "right": 308,
+        "bottom": 497
+      },
+      "tileCount": 0,
+      "tileUnion": null,
+      "tiles": [],
+      "boosters": [
+        {
+          "x": 70,
+          "y": 502.5,
+          "width": 74,
+          "height": 54,
+          "right": 144,
+          "bottom": 556.5
+        },
+        {
+          "x": 176,
+          "y": 502.5,
+          "width": 74,
+          "height": 54,
+          "right": 250,
+          "bottom": 556.5
+        }
+      ],
+      "controller": "http://127.0.0.1:4337/double-tile/sw.js"
+    }
+  },
+  "screenshots": [
+    {
+      "file": "offline-home-346x640.png",
+      "sha256": "5009249ac1763af5ebb4241a9f955b8ed389e9a57b93b84dfbbcbbea67720499",
+      "bytes": 127451
+    },
+    {
+      "file": "level1-opening-offline-346x640.png",
+      "sha256": "933fcf0fc7cbe2ae95651f316d53201c53ae5d345b422b7c58dc02e853798813",
+      "bytes": 125183
+    },
+    {
+      "file": "level1-unlocked-row-346x640.png",
+      "sha256": "182d6751d0388b6642363c283a9804664e8628b1c9aeeeb17bbfaf39d330c31d",
+      "bytes": 112154
+    },
+    {
+      "file": "level1-unlocked-row-320x568.png",
+      "sha256": "a3a19f9c6c9b15431679a73bed49670cacb715f8f234668ab372f4113de23375",
+      "bytes": 96853
+    },
+    {
+      "file": "level1-final-pair-346x640.png",
+      "sha256": "004ae56f320a2ae28c7ffffebb13f92bb3488720449ac2ec3a462f51ca9e3b18",
+      "bytes": 116132
+    },
+    {
+      "file": "level1-final-pair-320x568.png",
+      "sha256": "4038d8a8a7e89aba4eb8a703bd56d0547a8ff289098195a9aeb2ac8b2db8232b",
+      "bytes": 95751
+    },
+    {
+      "file": "level1-result-offline-320x568.png",
+      "sha256": "7c401acb614efba19f6b5ded8bbe14300297f7e0e87e024b1b0ffb36da34e89c",
+      "bytes": 123877
+    }
+  ],
+  "uncaughtRuntimeErrors": []
+}

@@ -303,13 +303,22 @@ function renderBoard() {
     let tileTop = tile.row * stepY - tile.layer * (shape.tutorial ? (tile.tutorialFocus ? 2 : 11) : 10);
     let tileZ = Math.round(tile.layer * 100 + tile.row * shape.cols + tile.col);
     if (tutorialClearedTop && !tutorialFinalPair) {
+      const tutorialLayoutScaleX = Math.min(1, boardWidth / 322);
       const unlockedPosition = {
-        0: [1, 0, 92, 112], 1: [92, 12, 68, 96], 2: [159, 12, 68, 96], 3: [226, 0, 96, 112]
+        0: [1 * tutorialLayoutScaleX, 0, 92 * tutorialLayoutScaleX, 112],
+        1: [92 * tutorialLayoutScaleX, 12, 68 * tutorialLayoutScaleX, 96],
+        2: [159 * tutorialLayoutScaleX, 12, 68 * tutorialLayoutScaleX, 96],
+        3: [226 * tutorialLayoutScaleX, 0, 96 * tutorialLayoutScaleX, 112]
       }[tile.id];
       [tileLeft, tileTop, tileWidth, tileHeight] = unlockedPosition;
       tileZ = tile.type.kind === 'letter' ? 10 : 5;
     } else if (tutorialFinalPair) {
-      const finalPosition = { 1: [0, 0, 92, 112], 2: [230, 0, 92, 112] }[tile.id];
+      const finalTileWidth = 92;
+      const finalRightTileX = Math.max(0, boardWidth - finalTileWidth);
+      const finalPosition = {
+        1: [0, 0, finalTileWidth, 112],
+        2: [finalRightTileX, 0, finalTileWidth, 112]
+      }[tile.id];
       [tileLeft, tileTop, tileWidth, tileHeight] = finalPosition;
     }
     button.style.width = tileWidth + 'px';

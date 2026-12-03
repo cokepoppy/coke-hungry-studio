@@ -27,6 +27,8 @@ See [FIDELITY_SCORECARD.md](FIDELITY_SCORECARD.md) for the current evidence-back
 
 ## Research
 
+The Dec 3 [pass-06 responsive/offline replay](research/mobile-review-2026-12-03/pass-06/README.md) fixes clipped Level 1 tutorial tiles at 320 px width, preserves the existing 346×640 layout, and completes all three tutorial pairs offline at both sizes.
+
 See [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for first-party references, sampled video timestamps, SHA-256 records, gameplay observations, audio limits, and the two-day scope boundary. The second-pass mixed-source audio check is documented in [research/audio-review-2026-12-02/](research/audio-review-2026-12-02/README.md).
 
 The Dec 2 Chrome mobile-emulation touch check and saved comparison screenshots are in [research/mobile-review-2026-12-02/](research/mobile-review-2026-12-02/README.md). The Dec 3 deterministic Level 2 replay and animation timing check are in [research/mobile-review-2026-12-03/pass-03/](research/mobile-review-2026-12-03/pass-03/README.md). They make the sampled sequence repeatable and align Combo 3 visibility at two timestamps; the game is still **not verified at 80–90% fidelity**.
