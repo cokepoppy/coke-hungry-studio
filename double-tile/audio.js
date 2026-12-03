@@ -7,8 +7,10 @@ export class GameAudio {
     this.master = null;
     this.musicBus = null;
     this.effectsBus = null;
+    this.voiceBus = null;
     this.musicEnabled = true;
     this.effectsEnabled = true;
+    this.voiceEnabled = true;
     this.unlocked = false;
     this.musicTimer = null;
     this.musicIndex = 0;
@@ -28,11 +30,14 @@ export class GameAudio {
       this.master = this.context.createGain();
       this.musicBus = this.context.createGain();
       this.effectsBus = this.context.createGain();
+      this.voiceBus = this.context.createGain();
       this.master.gain.value = .62;
       this.musicBus.gain.value = this.musicEnabled ? .16 : .0001;
       this.effectsBus.gain.value = this.effectsEnabled ? .62 : .0001;
+      this.voiceBus.gain.value = this.voiceEnabled ? .44 : .0001;
       this.musicBus.connect(this.master);
       this.effectsBus.connect(this.master);
+      this.voiceBus.connect(this.master);
       this.master.connect(this.context.destination);
     }
     if (this.context.state === 'suspended') this.context.resume().catch(() => {});
@@ -50,6 +55,11 @@ export class GameAudio {
   setEffectsEnabled(enabled) {
     this.effectsEnabled = Boolean(enabled);
     if (this.effectsBus && this.context) this.effectsBus.gain.setTargetAtTime(this.effectsEnabled ? .62 : .0001, this.context.currentTime, .05);
+  }
+
+  setVoiceEnabled(enabled) {
+    this.voiceEnabled = Boolean(enabled);
+    if (this.voiceBus && this.context) this.voiceBus.gain.setTargetAtTime(this.voiceEnabled ? .44 : .0001, this.context.currentTime, .05);
   }
 
   startMusic() {
@@ -111,6 +121,40 @@ export class GameAudio {
       this.tone(note, .2 + index * .035, .075 - index * .012, index === 1 ? 'triangle' : 'sine', this.effectsBus, at + index * .052);
     });
     if (combo >= 3) this.tone(root * 2, .3, .055, 'sine', this.effectsBus, at + .13);
+  }
+
+  playComboVoice() {
+    if (!this.context || !this.voiceEnabled || this.context.state !== 'running') return;
+    const at = this.context.currentTime + .008;
+    const carrier = this.context.createOscillator();
+    const envelope = this.context.createGain();
+    const formants = [
+      { frequency: 690, gain: .66, q: 3.2 },
+      { frequency: 1180, gain: .34, q: 4.1 },
+      { frequency: 2480, gain: .12, q: 5.2 }
+    ];
+    carrier.type = 'sawtooth';
+    carrier.frequency.setValueAtTime(610, at);
+    carrier.frequency.exponentialRampToValueAtTime(790, at + .12);
+    carrier.frequency.exponentialRampToValueAtTime(520, at + .34);
+    envelope.gain.setValueAtTime(.0001, at);
+    envelope.gain.exponentialRampToValueAtTime(.046, at + .035);
+    envelope.gain.setValueAtTime(.032, at + .14);
+    envelope.gain.exponentialRampToValueAtTime(.0001, at + .37);
+    envelope.connect(this.voiceBus);
+    for (const formant of formants) {
+      const filter = this.context.createBiquadFilter();
+      const bandGain = this.context.createGain();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(formant.frequency, at);
+      filter.Q.value = formant.q;
+      bandGain.gain.value = formant.gain;
+      carrier.connect(filter);
+      filter.connect(bandGain);
+      bandGain.connect(envelope);
+    }
+    carrier.start(at);
+    carrier.stop(at + .39);
   }
 
   playHint() {

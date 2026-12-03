@@ -10,7 +10,7 @@
     <title>Double Tile! — Mahjong Puzzle</title>
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./styles.css?v=20">
+    <link rel="stylesheet" href="./styles.css?v=21">
   </head>
   <body>
     <main class="app-shell">
@@ -98,6 +98,7 @@
           <header class="modal-header"><button class="modal-close" type="button" data-close aria-label="Close settings">×</button><h1 id="settingsTitle">Settings</h1><span></span></header>
           <div class="setting-row"><span>♫</span><strong>Music</strong><button class="toggle" id="musicToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle music"><i></i></button></div>
           <div class="setting-row"><span>◖</span><strong>Sound effects</strong><button class="toggle" id="soundToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle sound effects"><i></i></button></div>
+          <div class="setting-row"><span class="voice-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4m4-8v12m4-15v18m4-14v10m4-7v4"/></svg></span><strong>Voice effects</strong><button class="toggle" id="voiceToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle voice effects"><i></i></button></div>
           <div class="settings-actions"><button class="soft-button" id="restartButton" type="button">Restart level</button><button class="primary-button" type="button" data-close>Done</button></div>
           <button class="text-button" id="howToButton" type="button">How to play</button>
         </section>
@@ -135,6 +136,6 @@
         </section>
       </div>
     </main>
-    <script type="module" src="./game.js?v=20"></script>
+    <script type="module" src="./game.js?v=21"></script>
   </body>
 </html>

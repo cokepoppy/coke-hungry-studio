@@ -136,6 +136,7 @@ button { color: inherit; font: inherit; }
 .modal-close { display: grid; width: 32px; height: 32px; place-items: center; padding: 0 0 3px; border: 1px solid rgba(126, 79, 39, .16); border-radius: 50%; background: rgba(162, 107, 53, .1); color: #9b693a; font-size: 25px; line-height: 1; cursor: pointer; }
 .setting-row { display: flex; min-height: 55px; align-items: center; gap: 11px; margin-bottom: 7px; padding: 8px 10px; border: 1px solid rgba(144, 97, 49, .12); border-radius: 12px; background: rgba(223, 197, 150, .22); }
 .setting-row > span { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: rgba(181, 131, 72, .15); color: #93602e; font-size: 18px; }
+.setting-row > span svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
 .setting-row strong { flex: 1; color: #63442a; font-size: 13px; }
 .toggle { position: relative; width: 43px; height: 25px; padding: 3px; border: 0; border-radius: 999px; background: #b9a98d; cursor: pointer; transition: background .16s ease; }
 .toggle i { display: block; width: 19px; height: 19px; border-radius: 50%; background: #fffef8; box-shadow: 0 1px 4px rgba(48, 36, 24, .24); transition: transform .16s ease; }

@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-03T02:15:41.895Z",
+  "browser": "Chrome/158.0.8127.91",
+  "viewport": {
+    "width": 346,
+    "height": 640,
+    "deviceScaleFactor": 1,
+    "mobile": true,
+    "touch": "CDP Input.dispatchTouchEvent"
+  },
+  "settingsOff": {
+    "music": "false",
+    "effects": "false",
+    "voice": "false",
+    "saved": false
+  },
+  "voiceOffScores": [
+    {
+      "score": 240,
+      "matches": 1,
+      "combo": false
+    },
+    {
+      "score": 360,
+      "matches": 2,
+      "combo": false
+    },
+    {
+      "score": 520,
+      "matches": 3,
+      "combo": true
+    }
+  ],
+  "voiceOffComboFilterNodes": 0,
+  "audioNodeTypes": [
+    "AudioDestination",
+    "Gain",
+    "Gain",
+    "Gain",
+    "Gain",
+    "Oscillator",
+    "Gain",
+    "BiquadFilter",
+    "Gain",
+    "BiquadFilter",
+    "Gain",
+    "BiquadFilter",
+    "Gain"
+  ],
+  "webAudioEvents": [
+    "WebAudio.contextCreated",
+    "WebAudio.audioNodeCreated",
+    "WebAudio.audioListenerCreated",
+    "WebAudio.audioParamCreated",
+    "WebAudio.contextChanged",
+    "WebAudio.nodesConnected"
+  ],
+  "settingsOn": {
+    "effects": "false",
+    "voice": "true",
+    "saved": true
+  },
+  "voiceOnScores": [
+    {
+      "score": 240,
+      "matches": 1,
+      "combo": false
+    },
+    {
+      "score": 360,
+      "matches": 2,
+      "combo": false
+    },
+    {
+      "score": 520,
+      "matches": 3,
+      "combo": true
+    }
+  ],
+  "voiceOnComboFilterNodes": 3,
+  "persistedAfterReload": {
+    "aria": "true",
+    "saved": true
+  },
+  "runtimeExceptions": [],
+  "captures": [
+    {
+      "file": "settings-voice-off-346x640.png",
+      "sha256": "e5dc2b4ac76a31c17c1116f346027b0abde2db4396f5653921d9fbc18e58a141",
+      "bytes": 89884
+    },
+    {
+      "file": "settings-voice-on-346x640.png",
+      "sha256": "c6a3b035bda58e336a91aa16efac1f16467e25c5a0a33dc2863c8e80c0a1a845",
+      "bytes": 104584
+    },
+    {
+      "file": "combo3-voice-on-346x640.png",
+      "sha256": "f3a63389a982d106e882c0d387b65958cdde30e2f91250594aac96af2aa230f3",
+      "bytes": 164625
+    }
+  ],
+  "checks": {
+    "independentVoiceSetting": true,
+    "persists": true,
+    "voiceGraphOnlyWhenEnabled": true,
+    "comboScores": true,
+    "noRuntimeExceptions": true
+  },
+  "status": "voice-toggle-touch-check-passed"
+}

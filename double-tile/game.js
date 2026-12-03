@@ -80,7 +80,8 @@ const ui = {
   resultPrimary: document.getElementById('resultPrimary'),
   resultSecondary: document.getElementById('resultSecondary'),
   musicToggle: document.getElementById('musicToggle'),
-  soundToggle: document.getElementById('soundToggle')
+  soundToggle: document.getElementById('soundToggle'),
+  voiceToggle: document.getElementById('voiceToggle')
 };
 
 const audio = new GameAudio();
@@ -98,6 +99,7 @@ const state = {
   shuffles: 3,
   music: true,
   sound: true,
+  voice: true,
   themeIndex: 0,
   tileSize: 0
 };
@@ -116,13 +118,16 @@ function loadSavedState() {
     state.shuffles = Number.isFinite(saved.shuffles) ? Math.max(0, Math.floor(saved.shuffles)) : 3;
     state.music = saved.music !== false;
     state.sound = saved.sound !== false;
+    state.voice = saved.voice !== false;
   } catch (error) {
     state.level = 1;
   }
   audio.setMusicEnabled(state.music);
   audio.setEffectsEnabled(state.sound);
+  audio.setVoiceEnabled(state.voice);
   setSwitch(ui.musicToggle, state.music);
   setSwitch(ui.soundToggle, state.sound);
+  setSwitch(ui.voiceToggle, state.voice);
   ui.homeLevel.textContent = 'Level ' + state.level;
   ui.coinCount.textContent = String(state.coins);
 }
@@ -136,7 +141,8 @@ function saveState() {
       hints: state.hints,
       shuffles: state.shuffles,
       music: audio.musicEnabled,
-      sound: audio.effectsEnabled
+      sound: audio.effectsEnabled,
+      voice: audio.voiceEnabled
     }));
   } catch (error) {}
 }
@@ -423,7 +429,10 @@ function matchPair(first, second) {
   }
   audio.playMatch(state.combo);
   vibrate(state.combo >= 3 ? [16, 25, 20] : 14);
-  if (state.combo >= 3) showCombo();
+  if (state.combo >= 3) {
+    showCombo();
+    audio.playComboVoice();
+  }
   const firstElement = ui.board.querySelector('[data-tile-id="' + first.id + '"]');
   const secondElement = ui.board.querySelector('[data-tile-id="' + second.id + '"]');
   if (firstElement) firstElement.classList.add('is-clearing');
@@ -618,6 +627,14 @@ function toggleAudio(button, isMusic) {
   saveState();
 }
 
+function toggleVoice() {
+  audio.unlock();
+  state.voice = !audio.voiceEnabled;
+  audio.setVoiceEnabled(state.voice);
+  setSwitch(ui.voiceToggle, state.voice);
+  saveState();
+}
+
 function bindEvents() {
   document.getElementById('playButton').addEventListener('click', () => {
     audio.unlock();
@@ -637,6 +654,7 @@ function bindEvents() {
   document.getElementById('howToButton').addEventListener('click', () => showModal('helpModal'));
   ui.musicToggle.addEventListener('click', () => toggleAudio(ui.musicToggle, true));
   ui.soundToggle.addEventListener('click', () => toggleAudio(ui.soundToggle, false));
+  ui.voiceToggle.addEventListener('click', toggleVoice);
   document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', closeModal));
   ui.modalLayer.addEventListener('click', (event) => { if (event.target === ui.modalLayer && !ui.result.hidden) return; if (event.target === ui.modalLayer) closeModal(); });
   window.addEventListener('keydown', (event) => { if (event.key === 'Escape' && ui.modalLayer.classList.contains('open')) closeModal(); });
