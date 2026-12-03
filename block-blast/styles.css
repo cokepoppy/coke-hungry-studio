@@ -1063,7 +1063,7 @@ button {
 .app-shell.is-adventure {
   grid-template-rows: 80px minmax(0, 1fr) 126px;
   gap: 0;
-  background: #3a538d;
+  background: #2e437b;
 }
 
 .app-shell.is-adventure .topbar { position: relative; grid-row: 1; align-items: flex-start; }
@@ -1085,7 +1085,7 @@ button {
 .adventure-target { display: grid; min-width: 24px; justify-items: center; gap: 0; color: #fff; font-size: 12px; font-weight: 900; line-height: 1; text-shadow: 0 1px 2px rgba(12,22,53,.7); }
 .adventure-target svg { display: block; width: 27px; height: 27px; filter: drop-shadow(0 2px 2px rgba(13,24,57,.38)); }
 .app-shell.is-adventure .board-stage { grid-row: 2; }
-.app-shell.is-adventure .board-frame { width: min(67vw, 40svh); padding: 0; border: 1px solid #657cbd; border-radius: 5px; background: #202c56; box-shadow: 0 3px 4px rgba(18,31,65,.3); }
+.app-shell.is-adventure .board-frame { width: min(67vw, 40svh); padding: 0; border: 1px solid #657cbd; border-radius: 5px; background: #20264b; box-shadow: 0 3px 4px rgba(18,31,65,.3); }
 .app-shell.is-adventure #boardCanvas { border-radius: 4px; }
 .app-shell.is-adventure .tray-area { grid-row: 3; padding-top: 6px; }
 .app-shell.is-adventure .piece-tray { width: min(66vw, 285px); height: 112px; align-self: center; gap: 0; }
@@ -1099,6 +1099,11 @@ button {
 .app-shell.is-adventure .feedback-sub { margin-top: -5px; color: #ff424e; font-size: clamp(23px, 6vw, 34px); -webkit-text-stroke: 1px rgba(130,22,42,.3); text-shadow: 0 2px 0 #8e2433, 0 3px 6px rgba(23,27,54,.7); }
 .app-shell.is-adventure .feedback-thumbs { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; margin-top: -2px; }
 .feedback-thumbs svg { width: clamp(18px, 6vw, 30px); height: clamp(18px, 6vw, 30px); overflow: visible; fill: #ffb6bc; filter: drop-shadow(0 1px 1px #ff3347) drop-shadow(0 0 5px rgba(255,74,91,.7)); }
+.feedback-sparkles { position: absolute; inset: 0; pointer-events: none; }
+.feedback-sparkles svg { position: absolute; width: clamp(9px, 3vw, 18px); height: clamp(9px, 3vw, 18px); overflow: visible; fill: #ff8acb; filter: drop-shadow(0 0 3px rgba(255,112,197,.75)); }
+.feedback-sparkles svg:first-child { right: 30%; bottom: 13%; }
+.feedback-sparkles svg:last-child { right: 1%; bottom: 28%; width: clamp(7px, 2.4vw, 15px); height: clamp(7px, 2.4vw, 15px); }
+.feedback-sparkle-core { fill: #ffd0e8; }
 
 .adventure-win-card { overflow: hidden; text-align: center; background: linear-gradient(180deg, #3b58a1, #253d7a); }
 .adventure-win-card .result-kicker { color: #ffc730; }

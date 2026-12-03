@@ -320,6 +320,59 @@ function drawClassicClearBeam(ctx, rect, cell, axis, line, progress, beam) {
   ctx.restore();
 }
 
+function drawAdventureClearEffect(ctx, rect, cell, rows, cols, progress) {
+  const effectStrength = clamp((progress - .035) / .18, 0, 1) * (1 - clamp((progress - .78) / .22, 0, 1));
+  if (effectStrength < .015) return;
+
+  const drawBand = (line, vertical) => {
+    const start = line * cell;
+    const end = start + cell;
+    const band = vertical
+      ? ctx.createLinearGradient(start, 0, end, 0)
+      : ctx.createLinearGradient(0, start, 0, end);
+    band.addColorStop(0, 'rgba(112, 19, 25, 0)');
+    band.addColorStop(.1, 'rgba(116, 19, 25, ' + (.5 * effectStrength) + ')');
+    band.addColorStop(.24, 'rgba(116, 19, 25, ' + (.82 * effectStrength) + ')');
+    band.addColorStop(.5, 'rgba(116, 19, 25, ' + (.86 * effectStrength) + ')');
+    band.addColorStop(.78, 'rgba(116, 19, 25, ' + (.8 * effectStrength) + ')');
+    band.addColorStop(.92, 'rgba(116, 19, 25, ' + (.48 * effectStrength) + ')');
+    band.addColorStop(1, 'rgba(112, 19, 25, 0)');
+
+    const shadow = cell * .34;
+    ctx.save();
+    ctx.fillStyle = band;
+    ctx.shadowColor = 'rgba(255, 43, 48, ' + (.32 * effectStrength) + ')';
+    ctx.shadowBlur = shadow;
+    if (vertical) ctx.fillRect(start, 0, cell, rect.height);
+    else ctx.fillRect(0, start, rect.width, cell);
+    ctx.restore();
+
+    // The source shows square red fragments lingering between the clear band and the reward.
+    const length = vertical ? rect.height : rect.width;
+    const fragments = 6;
+    ctx.save();
+    for (let index = 0; index < fragments; index += 1) {
+      const seed = (index * 37 + line * 19 + (vertical ? 11 : 3)) % 17;
+      const along = ((index + .5) / fragments) * length + Math.sin(progress * 4 + seed) * cell * .16;
+      const across = start + cell * (.22 + ((seed * 7) % 13) / 22);
+      const size = cell * (.075 + (seed % 5) * .018);
+      const drift = progress * cell * .3;
+      const x = vertical ? across + Math.sin(seed + progress * 5) * drift : along;
+      const y = vertical ? along : across + Math.cos(seed + progress * 5) * drift;
+      const life = clamp((progress - .08) / .2, 0, 1) * (1 - clamp((progress - .75) / .25, 0, 1));
+      ctx.globalAlpha = effectStrength * life * (.48 + (seed % 4) * .12);
+      ctx.fillStyle = seed % 3 === 0 ? '#ed4a4b' : '#b92d34';
+      ctx.shadowColor = 'rgba(240, 42, 48, .48)';
+      ctx.shadowBlur = size * .7;
+      ctx.fillRect(x - size / 2, y - size / 2, size, size);
+    }
+    ctx.restore();
+  };
+
+  rows.forEach((row) => drawBand(row, false));
+  cols.forEach((col) => drawBand(col, true));
+}
+
 function drawBoard(now) {
   const rect = boardCanvas.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
@@ -338,8 +391,11 @@ function drawBoard(now) {
   const cell = state.cellSize;
   const gap = Math.max(1.5, cell * (state.mode === 'adventure' ? .045 : .03));
   const clearingProgress = state.clearing ? clamp((now - state.clearing.start) / state.clearing.duration, 0, 1) : 0;
+  const adventureBlockFade = state.clearing && state.mode === 'adventure'
+    ? clamp((now - state.clearing.start) / 34, 0, 1)
+    : 0;
 
-  boardContext.fillStyle = state.mode === 'adventure' ? '#202c56' : '#1d223e';
+  boardContext.fillStyle = state.mode === 'adventure' ? '#20264b' : '#1d223e';
   boardContext.fillRect(0, 0, rect.width, rect.height);
   boardContext.beginPath();
   for (let index = 1; index < size; index += 1) {
@@ -358,8 +414,12 @@ function drawBoard(now) {
       const y = row * cell + gap / 2;
       const side = cell - gap;
       const clearing = isClearingCell(row, col);
-      const scale = clearing ? 1 - clearingProgress * .35 : 1;
-      const alpha = clearing ? 1 - clearingProgress * .88 : 1;
+      const scale = clearing
+        ? 1 - (state.mode === 'adventure' ? adventureBlockFade * .28 : clearingProgress * .35)
+        : 1;
+      const alpha = clearing
+        ? 1 - (state.mode === 'adventure' ? adventureBlockFade : clearingProgress * .88)
+        : 1;
       const value = state.board[row][col];
 
       if (value) {
@@ -376,15 +436,8 @@ function drawBoard(now) {
     if (state.mode === 'classic') {
       state.clearing.cols.forEach((col) => drawClassicClearBeam(boardContext, rect, cell, 'column', col, clearingProgress, state.clearing.beam));
       state.clearing.rows.forEach((row) => drawClassicClearBeam(boardContext, rect, cell, 'row', row, clearingProgress, state.clearing.beam));
-    } else if (clearingProgress < .76) {
-      const glow = Math.sin(clearingProgress * Math.PI / .76) * .24;
-      boardContext.save();
-      boardContext.fillStyle = 'rgba(255, 62, 66, ' + Math.max(0, glow * 1.8) + ')';
-      boardContext.shadowColor = 'rgba(255, 50, 60, .9)';
-      boardContext.shadowBlur = cell * .32;
-      state.clearing.rows.forEach((row) => boardContext.fillRect(0, row * cell, rect.width, cell));
-      state.clearing.cols.forEach((col) => boardContext.fillRect(col * cell, 0, cell, rect.height));
-      boardContext.restore();
+    } else {
+      drawAdventureClearEffect(boardContext, rect, cell, state.clearing.rows, state.clearing.cols, clearingProgress);
     }
   }
 
@@ -732,19 +785,25 @@ function finishPiece(slotIndex, row, col) {
       rows: fullLines.rows,
       cols: fullLines.cols,
       beam: piecePalette(piece.color),
-      duration: state.mode === 'adventure' ? 380 : 250,
+      duration: state.mode === 'adventure' ? 600 : 250,
       start: performance.now(),
       bonus: bonus,
       streak: state.combo,
-      lines: lineCount
+      lines: lineCount,
+      feedbackComplete: false
     };
     if (state.mode === 'adventure') {
-      updateScore(piece.shape.cells.length + bonus, 210);
+      updateScore(piece.shape.cells.length + bonus, 160);
       state.clearing.scoreAwarded = true;
       const clearing = state.clearing;
       window.setTimeout(() => {
         if (state.clearing === clearing) showAdventureReward(bonus, lineCount, false);
-      }, 190);
+      }, 160);
+      window.setTimeout(() => {
+        if (state.clearing !== clearing) return;
+        showAdventureReward(bonus, lineCount, true);
+        clearing.feedbackComplete = true;
+      }, 360);
     }
     spawnClearParticles(clearCells);
     if (state.mode === 'classic') floatScore(bonus);
@@ -752,7 +811,7 @@ function finishPiece(slotIndex, row, col) {
       boardFrame.classList.add('glow');
       window.setTimeout(() => boardFrame.classList.remove('glow'), 310);
     }
-    if (lineCount >= 2) shakeBoard();
+    if (lineCount >= 2 && state.mode === 'classic') shakeBoard();
     audio.playClear(lineCount, state.combo);
     if (state.combo >= 2) window.setTimeout(() => audio.playCombo(state.combo), 130);
     startAnimationLoop();
@@ -792,7 +851,7 @@ function completeClear() {
     renderAdventureObjective();
   }
   if (state.mode === 'adventure') {
-    showAdventureReward(completed.bonus, completed.lines, true);
+    if (!completed.feedbackComplete) showAdventureReward(completed.bonus, completed.lines, true);
   } else if (completed.streak < 2 && completed.lines >= 2) {
     showFeedback('NICE CLEAR', 'Good!');
   }
@@ -987,6 +1046,13 @@ function showAdventureReward(points, lines, complete) {
     thumbs.appendChild(icon);
   }
   ui.feedback.appendChild(thumbs);
+  if (complete) {
+    const sparkles = document.createElement('span');
+    sparkles.className = 'feedback-sparkles';
+    sparkles.setAttribute('aria-hidden', 'true');
+    sparkles.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2.2 14.7 8.8 22 9.3 16.5 14.1 18.1 21 12 17.1 5.9 21 7.5 14.1 2 9.3 9.3 8.8Z"/><path d="m12 5 1.6 4.5 5 .3-3.8 3.3 1.1 4.7-3.9-2.6-3.9 2.6 1.1-4.7-3.8-3.3 5-.3Z" class="feedback-sparkle-core"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.2 14.7 8.8 22 9.3 16.5 14.1 18.1 21 12 17.1 5.9 21 7.5 14.1 2 9.3 9.3 8.8Z"/><path d="m12 5 1.6 4.5 5 .3-3.8 3.3 1.1 4.7-3.9-2.6-3.9 2.6 1.1-4.7-3.8-3.3 5-.3Z" class="feedback-sparkle-core"/></svg>';
+    ui.feedback.appendChild(sparkles);
+  }
   ui.feedback.classList.remove('show');
   void ui.feedback.offsetWidth;
   ui.feedback.classList.add('show');
@@ -1028,7 +1094,8 @@ function spawnClearParticles(cells) {
     const color = value ? PALETTE[value.color].light : '#fff';
     const originX = rect.left + (col + .5) * cell;
     const originY = rect.top + (row + .5) * cell;
-    for (let i = 0; i < 2; i += 1) {
+    const particleCount = state.mode === 'adventure' ? 1 : 2;
+    for (let i = 0; i < particleCount; i += 1) {
       const angle = Math.random() * Math.PI * 2;
       const speed = 38 + Math.random() * 130;
       state.particles.push({

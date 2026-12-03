@@ -1,0 +1,739 @@
+{
+  "capturedAtLocal": "2026-12-03T06:27:32.924Z",
+  "runtime": {
+    "browser": "Chrome/158.0.8127.91",
+    "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+    "viewportCssPx": [
+      390,
+      844
+    ],
+    "deviceScaleFactor": 1,
+    "mobileTouchEmulation": true,
+    "physicalAndroidChrome": false
+  },
+  "source": {
+    "url": "https://www.youtube.com/watch?v=xVpOH2LS8yM",
+    "videoSha256": "d9dc229c8edd709cdc39789532a7177df177bf541cdde271f9a8e6b4a9c50b58",
+    "triggerFrameActualSeconds": 20.811758811,
+    "progressRewardFrameActualSeconds": 20.978787373,
+    "goodRewardFrameActualSeconds": 21.179221647,
+    "postClearFrameActualSeconds": 21.413061634,
+    "correspondingClearOffsetsMs": [
+      0,
+      167,
+      367,
+      601
+    ],
+    "framePngSha256": {
+      "trigger": "a242c56588e77354701af60ff3e2bb10ff21896961c3aa70c1e513f33493b8de",
+      "progressReward": "f04769823b45d4a0300b4f5d0ab2a986a10bf2c8e5ab50b98dfdddabe7dcb1e7",
+      "goodReward": "ac140810fd7e442fb14b6784f30ab0c13984b3dba423e10d4d6bf0e31ed09795",
+      "postClear": "8176db508a2035573acf23861f4f3e8d03b43eb0fc14afe3fecec0175170ebc2"
+    },
+    "note": "Frame digests above are checked against the committed 30 fps source-frame ledger; the source video is a third-party walkthrough, not an official capture."
+  },
+  "fixture": {
+    "note": "A source-derived board snapshot and a three-cell corner piece were seeded through a test-only hook in the local HTTP response; the actual piece placement used emulated CDP touch events."
+  },
+  "opening": {
+    "now": 950.6000000089407,
+    "progress": "20",
+    "reward": "",
+    "clearElapsedMs": null,
+    "clearDurationMs": null,
+    "rows": [],
+    "cols": [],
+    "board": [
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    ],
+    "boardRect": {
+      "x": 65.34375,
+      "y": 268.84375,
+      "width": 259.296875,
+      "height": 259.296875
+    },
+    "tray": [
+      "Block 1: corner, red",
+      "Block 2: single, red",
+      "Block 3: single, red"
+    ],
+    "feedbackClasses": "board-feedback"
+  },
+  "touch": {
+    "start": {
+      "x": 101.6875,
+      "y": 761.5
+    },
+    "end": {
+      "x": 276.0224609375,
+      "y": 479.5224609375
+    },
+    "destinationRow": 6,
+    "destinationCol": 6,
+    "trace": [
+      {
+        "type": "pointerdown",
+        "pointerType": "touch",
+        "x": 101.69,
+        "y": 761.5
+      },
+      {
+        "type": "pointermove",
+        "pointerType": "touch",
+        "x": 188.85,
+        "y": 620.51
+      },
+      {
+        "type": "pointermove",
+        "pointerType": "touch",
+        "x": 276.02,
+        "y": 479.52
+      },
+      {
+        "type": "pointerup",
+        "pointerType": "touch",
+        "x": 276.02,
+        "y": 479.52
+      }
+    ]
+  },
+  "captures": [
+    {
+      "targetElapsedMs": 0,
+      "actualElapsedMs": 3.199999988079071,
+      "state": {
+        "now": 1224,
+        "progress": "20",
+        "reward": "",
+        "clearElapsedMs": 3.199999988079071,
+        "clearDurationMs": 600,
+        "rows": [
+          6,
+          7
+        ],
+        "cols": [],
+        "board": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "boardRect": {
+          "x": 65.34375,
+          "y": 268.84375,
+          "width": 259.296875,
+          "height": 259.296875
+        },
+        "tray": [
+          "Block 1 used",
+          "Block 2: single, red",
+          "Block 3: single, red"
+        ],
+        "feedbackClasses": "board-feedback"
+      },
+      "file": "clear-000ms-390x844.png",
+      "sha256": "db977964a2d13cd33c6356eec66a4d908ad10cb217cedbe1687b4174e7f8415f"
+    },
+    {
+      "targetElapsedMs": 167,
+      "actualElapsedMs": 170.5,
+      "state": {
+        "now": 1391.300000011921,
+        "progress": "53",
+        "reward": "30",
+        "clearElapsedMs": 170.5,
+        "clearDurationMs": 600,
+        "rows": [
+          6,
+          7
+        ],
+        "cols": [],
+        "board": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "boardRect": {
+          "x": 65.34375,
+          "y": 268.84375,
+          "width": 259.296875,
+          "height": 259.296875
+        },
+        "tray": [
+          "Block 1 used",
+          "Block 2: single, red",
+          "Block 3: single, red"
+        ],
+        "feedbackClasses": "board-feedback show"
+      },
+      "file": "clear-167ms-390x844.png",
+      "sha256": "3021fb21f23ecf7992f872be640499311e448c09b4ba102efceb28778014c0d5"
+    },
+    {
+      "targetElapsedMs": 367,
+      "actualElapsedMs": 370.09999999403954,
+      "state": {
+        "now": 1590.9000000059605,
+        "progress": "53",
+        "reward": "30Good!",
+        "clearElapsedMs": 370.09999999403954,
+        "clearDurationMs": 600,
+        "rows": [
+          6,
+          7
+        ],
+        "cols": [],
+        "board": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "boardRect": {
+          "x": 65.34375,
+          "y": 268.84375,
+          "width": 259.296875,
+          "height": 259.296875
+        },
+        "tray": [
+          "Block 1 used",
+          "Block 2: single, red",
+          "Block 3: single, red"
+        ],
+        "feedbackClasses": "board-feedback show"
+      },
+      "file": "clear-367ms-390x844.png",
+      "sha256": "a3565d42a750dd2b02f40f6c636afaf6f2407565279c482eb9babeb0ceba041b"
+    },
+    {
+      "targetElapsedMs": 610,
+      "actualElapsedMs": 611.5999999940395,
+      "state": {
+        "now": 1832.4000000059605,
+        "progress": "53",
+        "reward": "30Good!",
+        "clearElapsedMs": 611.5999999940395,
+        "clearDurationMs": 600,
+        "rows": [
+          6,
+          7
+        ],
+        "cols": [],
+        "board": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "boardRect": {
+          "x": 65.34375,
+          "y": 268.84375,
+          "width": 259.296875,
+          "height": 259.296875
+        },
+        "tray": [
+          "Block 1 used",
+          "Block 2: single, red",
+          "Block 3: single, red"
+        ],
+        "feedbackClasses": "board-feedback show"
+      },
+      "file": "clear-610ms-390x844.png",
+      "sha256": "c2e6cc93523ad2bfd6620456fb659007620beb6965770d1e2ff51288cb5d96e9"
+    }
+  ],
+  "finalState": {
+    "now": 1871.1000000089407,
+    "progress": "53",
+    "reward": "30Good!",
+    "clearElapsedMs": null,
+    "clearDurationMs": null,
+    "rows": [],
+    "cols": [],
+    "board": [
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    ],
+    "boardRect": {
+      "x": 65.34375,
+      "y": 268.84375,
+      "width": 259.296875,
+      "height": 259.296875
+    },
+    "tray": [
+      "Block 1 used",
+      "Block 2: single, red",
+      "Block 3: single, red"
+    ],
+    "feedbackClasses": "board-feedback show"
+  },
+  "runtimeErrors": [],
+  "screenshots": {
+    "beforeTouch": {
+      "file": "clear-before-touch-390x844.png",
+      "sha256": "b81c0c058e1b91fc6365286f2dc84129fc99ccd75c025ccea1936de94eb45d1b"
+    }
+  }
+}
