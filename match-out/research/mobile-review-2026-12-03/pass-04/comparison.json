@@ -1,0 +1,52 @@
+{
+  "source": {
+    "file": "source-level-2-25.9853.png",
+    "sha256": "6c29c2e9bba430f4e3f96c2363fb2309ecd79e98ad6b114fc0f4b982f856f04c",
+    "actualDecodedTimeSeconds": 25.9853039412,
+    "dimensions": [
+      294,
+      640
+    ],
+    "origin": "third-party gameplay video frame, Match Out at 00:25.9853"
+  },
+  "local": {
+    "file": "level-2-local-board-390x844.png",
+    "sha256": "5d7281779560cb9bbf772ea7a9172a57039bf1726f71bfd3964eb9bf1008bccf",
+    "originalDimensions": [
+      390,
+      844
+    ],
+    "resizedDimensions": [
+      294,
+      640
+    ],
+    "resize": "Pillow Lanczos; full-frame resize to source dimensions, no crop or registration"
+  },
+  "comparison": {
+    "fullFrame": {
+      "rgbMae": 39.9377,
+      "pixelsWithin16MaxChannel": 44.09
+    },
+    "headerAndGoal": {
+      "rgbMae": 9.4213,
+      "pixelsWithin16MaxChannel": 89.56
+    },
+    "boardAndCollection": {
+      "rgbMae": 53.4436,
+      "pixelsWithin16MaxChannel": 25.93
+    },
+    "boosters": {
+      "rgbMae": 33.8314,
+      "pixelsWithin16MaxChannel": 41.19
+    },
+    "bottomInset": {
+      "rgbMae": 11.7745,
+      "pixelsWithin16MaxChannel": 87.45
+    },
+    "interpretation": "Raw pixel-error statistics only; not a similarity percentage."
+  },
+  "artifacts": [
+    "aligned-local-level-2-294x640.png",
+    "absolute-difference-x3.png"
+  ]
+}

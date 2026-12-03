@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03T08:55:19.326Z",
+  "date": "2026-12-03T09:14:35.935Z",
   "browser": "Chrome/158.0.8127.91",
   "viewportCssPx": [
     390,
@@ -9,11 +9,12 @@
   "input": "CDP Input.dispatchTouchEvent touchStart/touchEnd",
   "serviceWorker": {
     "controlled": true,
-    "state": "activated"
+    "state": "activated",
+    "scriptURL": "http://127.0.0.1:4241/match-out/sw.js"
   },
   "assetCache": {
     "cacheNames": [
-      "match-out-v13"
+      "match-out-v14"
     ],
     "requiredEntries": [
       {
@@ -25,11 +26,11 @@
         "cached": true
       },
       {
-        "path": "/match-out/styles.css?v=12",
+        "path": "/match-out/styles.css?v=13",
         "cached": true
       },
       {
-        "path": "/match-out/game.js?v=12",
+        "path": "/match-out/game.js?v=13",
         "cached": true
       },
       {
@@ -55,10 +56,10 @@
       "Bunny: 18 left"
     ],
     "board": {
-      "x": 15,
-      "y": 303.984375,
-      "width": 360,
-      "height": 351.765625
+      "x": 5,
+      "y": 303.890625,
+      "width": 380,
+      "height": 371.25
     },
     "orangeArt": [
       {
@@ -139,18 +140,18 @@
   "screenshots": [
     {
       "file": "level-2-local-board-390x844.png",
-      "sha256": "9176a33fa7898de62a8aa9b3f812603130513bad2957095647fefd2927ea8a13",
-      "bytes": 263585
+      "sha256": "5d7281779560cb9bbf772ea7a9172a57039bf1726f71bfd3964eb9bf1008bccf",
+      "bytes": 293984
     },
     {
       "file": "level-2-after-exposed-triple-390x844.png",
-      "sha256": "6fa2f799a9ede62c82a608caf787a066c5f1cee60cec2f58cceb16ed8ad5333b",
-      "bytes": 260682
+      "sha256": "3c091fc77727f5b6a71527fe0629f6082b49530d0904b0db0ba52e0a881cfd87",
+      "bytes": 291517
     },
     {
       "file": "level-2-offline-assets-390x844.png",
-      "sha256": "4283b0ae0ecd2df02188d780254f27a54bf46c79c034bc0f316e97572237ed4d",
-      "bytes": 262941
+      "sha256": "ea0442f84fa84acc0c3d27182860d31e7b52b497f26dd9fae2b3ab01ae1aec7f",
+      "bytes": 295266
     }
   ],
   "exceptions": [],
@@ -158,9 +159,34 @@
     "appStore": "https://apps.apple.com/us/app/match-out/id6503449621",
     "googlePlay": "https://play.google.com/store/apps/details?id=com.hungrystudio.matchout.match3d",
     "gameplayVideo": "https://www.youtube.com/watch?v=LTIpQTqAdgE",
-    "videoFrameSeconds": 25.9853,
-    "savedSourcePngSha256": "6c29c2e9bba430f4e3f96f2363fb2309ecd79e98ad6b114fc0f4b982f856f04c"
+    "requestedFrameSeconds": 26,
+    "actualDecodedFrameSeconds": 25.9853039412,
+    "frameFile": "source-level-2-25.9853.png",
+    "frameSha256": "6c29c2e9bba430f4e3f96c2363fb2309ecd79e98ad6b114fc0f4b982f856f04c"
   },
-  "sourcePixelsAvailable": false,
-  "fidelityStatus": "not passed; Level 2 emoji fallbacks are replaced, but original 3D models and a fresh source/local pixel comparison remain unavailable"
+  "sourcePixelsAvailable": true,
+  "fidelityStatus": "not passed; source pixels are now available, but the Level 2 board remains a vector approximation to the original detailed 3D objects",
+  "pixelComparison": {
+    "fullFrame": {
+      "rgbMae": 39.9377,
+      "pixelsWithin16MaxChannel": 44.09
+    },
+    "headerAndGoal": {
+      "rgbMae": 9.4213,
+      "pixelsWithin16MaxChannel": 89.56
+    },
+    "boardAndCollection": {
+      "rgbMae": 53.4436,
+      "pixelsWithin16MaxChannel": 25.93
+    },
+    "boosters": {
+      "rgbMae": 33.8314,
+      "pixelsWithin16MaxChannel": 41.19
+    },
+    "bottomInset": {
+      "rgbMae": 11.7745,
+      "pixelsWithin16MaxChannel": 87.45
+    },
+    "interpretation": "Raw pixel-error statistics only; not a similarity percentage."
+  }
 }

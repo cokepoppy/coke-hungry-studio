@@ -159,6 +159,7 @@ function beginLevel() {
   state.highlighted = [];
   state.goals = levelGoals(state.level);
   state.shape = boardShape(state.level);
+  ui.game.classList.toggle('level-two-mode', state.level === 2);
   let cells = createCells(state.shape);
   if (state.level > 1) {
     const surface = shuffle(cells.filter((cell) => cell.layer === 1));
@@ -167,9 +168,9 @@ function beginLevel() {
   const pieces = createPieces(state.goals, cells.length, state.level);
   state.objects = cells.map((cell, index) => ({
     id: index, ...cell, typeId: pieces[index], taken: false, gone: false,
-    tilt: Math.round((Math.random() - .5) * 14),
-    jitterX: state.level > 1 ? (Math.random() - .5) * .14 : 0,
-    jitterY: state.level > 1 ? (Math.random() - .5) * .12 : 0
+    tilt: Math.round((Math.random() - .5) * (state.level === 2 ? 44 : 14)),
+    jitterX: state.level === 2 ? (Math.random() - .5) * .38 : state.level > 1 ? (Math.random() - .5) * .14 : 0,
+    jitterY: state.level === 2 ? (Math.random() - .5) * .34 : state.level > 1 ? (Math.random() - .5) * .12 : 0
   }));
   ui.home.hidden = true;
   ui.game.hidden = false;
@@ -241,7 +242,8 @@ function renderBoard() {
   const levelOneGrid = state.level === 1 && state.shape.rows === 3 && state.shape.cols === 3;
   const spacingX = levelOneGrid ? 2.4 : .86;
   const spacingY = levelOneGrid ? 2.44 : 1;
-  const widthLimit = (rect.width - (levelOneGrid ? 60 : 30) - maxLayer * 5) / ((state.shape.cols - 1) * spacingX + 1);
+  const widthInset = levelOneGrid ? 60 : state.level === 2 ? 10 : 30;
+  const widthLimit = (rect.width - widthInset - maxLayer * 5) / ((state.shape.cols - 1) * spacingX + 1);
   const heightLimit = (rect.height - 28 - maxLayer * 6) / ((state.shape.rows - 1) * spacingY + 1);
   const tileWidth = Math.min(levelOneGrid ? 52 : 64, widthLimit, heightLimit);
   const stepX = tileWidth * spacingX;
@@ -252,6 +254,7 @@ function renderBoard() {
   ui.pile.style.width = `${width}px`;
   ui.pile.style.height = `${height}px`;
   ui.pile.classList.toggle('level-one-pile', levelOneGrid);
+  ui.pile.classList.toggle('level-two-pile', state.level === 2);
   ui.pile.replaceChildren();
   const shown = state.objects.filter((object) => !object.gone);
   for (const object of shown) {

@@ -77,10 +77,11 @@ await until("location.href === 'about:blank'");
 await wait(100);
 await send('Page.navigate', { url: baseUrl });
 await until("document.readyState === 'complete' && document.querySelector('#playButton')");
+await until(`(async()=>{const registration=await navigator.serviceWorker.getRegistration();if(!registration||registration.installing||registration.waiting||registration.active?.state!=='activated')return false;const cache=await caches.open('match-out-v14');const files=['./','./index.html','./styles.css?v=13','./game.js?v=13','./audio.js','./assets/items/orange.svg','./assets/items/pear.svg'].map((file)=>new URL(file,location.href));return (await Promise.all(files.map((file)=>cache.match(file)))).every(Boolean)})()`, 15000);
 await until('navigator.serviceWorker.controller', 10000);
-const workerState = await evaluate("navigator.serviceWorker.getRegistration().then((registration)=>({controlled:!!navigator.serviceWorker.controller,state:registration?.active?.state||'none'}))");
-const assetCache = await evaluate(`(async()=>{const cache=await caches.open('match-out-v13');const urls=['./','./index.html','./styles.css?v=12','./game.js?v=12','./audio.js','./assets/items/orange.svg','./assets/items/pear.svg'].map((file)=>new URL(file,location.href));const entries=await Promise.all(urls.map(async(url)=>({path:url.pathname+url.search,cached:!!await cache.match(url)})));return {cacheNames:await caches.keys(),requiredEntries:entries,allCached:entries.every((entry)=>entry.cached)}})()`);
-if (!workerState.controlled || workerState.state !== 'activated' || !assetCache.allCached) throw new Error('The active v13 worker or required app assets are not ready in CacheStorage');
+const workerState = await evaluate("navigator.serviceWorker.getRegistration().then((registration)=>({controlled:!!navigator.serviceWorker.controller,state:registration?.active?.state||'none',scriptURL:registration?.active?.scriptURL||null}))");
+const assetCache = await evaluate(`(async()=>{const cache=await caches.open('match-out-v14');const urls=['./','./index.html','./styles.css?v=13','./game.js?v=13','./audio.js','./assets/items/orange.svg','./assets/items/pear.svg'].map((file)=>new URL(file,location.href));const entries=await Promise.all(urls.map(async(url)=>({path:url.pathname+url.search,cached:!!await cache.match(url)})));return {cacheNames:await caches.keys(),requiredEntries:entries,allCached:entries.every((entry)=>entry.cached)}})()`);
+if (!workerState.controlled || workerState.state !== 'activated' || !workerState.scriptURL?.endsWith('/sw.js') || !assetCache.allCached) throw new Error('The active v14 worker or required app assets are not ready in CacheStorage');
 const playPoint = await evaluate("(()=>{const r=document.querySelector('#playButton').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})()");
 await touch(playPoint.x, playPoint.y);
 await until("!document.querySelector('#gameScreen').hidden && document.querySelectorAll('.object-item').length === 63");
@@ -115,9 +116,9 @@ const result = {
   serviceWorker: workerState, assetCache,
   levelTwo, groupTouched: { label: group[0], ids: group[1].slice(0, 3).map((item) => item.id) }, afterTriple,
   offlineAssets, screenshots: [boardScreenshot, afterTripleScreenshot, offlineScreenshot], exceptions,
-  source: { appStore: 'https://apps.apple.com/us/app/match-out/id6503449621', googlePlay: 'https://play.google.com/store/apps/details?id=com.hungrystudio.matchout.match3d', gameplayVideo: 'https://www.youtube.com/watch?v=LTIpQTqAdgE', videoFrameSeconds: 25.9853, savedSourcePngSha256: '6c29c2e9bba430f4e3f96f2363fb2309ecd79e98ad6b114fc0f4b982f856f04c' },
-  sourcePixelsAvailable: false,
-  fidelityStatus: 'not passed; Level 2 emoji fallbacks are replaced, but original 3D models and a fresh source/local pixel comparison remain unavailable'
+  source: { appStore: 'https://apps.apple.com/us/app/match-out/id6503449621', googlePlay: 'https://play.google.com/store/apps/details?id=com.hungrystudio.matchout.match3d', gameplayVideo: 'https://www.youtube.com/watch?v=LTIpQTqAdgE', requestedFrameSeconds: 26, actualDecodedFrameSeconds: 25.9853039412, frameFile: 'source-level-2-25.9853.png', frameSha256: '6c29c2e9bba430f4e3f96c2363fb2309ecd79e98ad6b114fc0f4b982f856f04c' },
+  sourcePixelsAvailable: true,
+  fidelityStatus: 'not passed; source pixels are now available, but the Level 2 board remains a vector approximation to the original detailed 3D objects'
 };
 fs.writeFileSync(path.join(outputDir, 'review.json'), JSON.stringify(result, null, 2) + '\n');
 console.log(JSON.stringify(result, null, 2));
