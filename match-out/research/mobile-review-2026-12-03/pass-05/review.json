@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-03T11:01:52.005Z",
+  "browser": "Chrome/158.0.8127.91",
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "deviceScaleFactor": 1,
+  "input": "CDP Input.dispatchTouchEvent touchStart/touchEnd",
+  "serviceWorker": {
+    "controlled": true,
+    "state": "activated",
+    "scriptURL": "http://127.0.0.1:4241/match-out/sw.js"
+  },
+  "assetCache": {
+    "cacheNames": [
+      "match-out-v16"
+    ],
+    "requiredEntries": [
+      {
+        "path": "/match-out/",
+        "cached": true
+      },
+      {
+        "path": "/match-out/index.html",
+        "cached": true
+      },
+      {
+        "path": "/match-out/styles.css?v=13",
+        "cached": true
+      },
+      {
+        "path": "/match-out/game.js?v=14",
+        "cached": true
+      },
+      {
+        "path": "/match-out/audio.js",
+        "cached": true
+      },
+      {
+        "path": "/match-out/assets/items/bunny.svg",
+        "cached": true
+      },
+      {
+        "path": "/match-out/assets/items/carrot.svg",
+        "cached": true
+      },
+      {
+        "path": "/match-out/assets/items/corn.svg",
+        "cached": true
+      },
+      {
+        "path": "/match-out/assets/items/broccoli.svg",
+        "cached": true
+      },
+      {
+        "path": "/match-out/assets/items/egg.svg",
+        "cached": true
+      }
+    ],
+    "allCached": true
+  },
+  "levelTwo": {
+    "level": "2",
+    "timer": "05:00",
+    "itemCount": 63,
+    "goals": [
+      "Bunny: 18 left"
+    ],
+    "board": {
+      "x": 5,
+      "y": 303.890625,
+      "width": 380,
+      "height": 371.25
+    },
+    "typeCounts": {
+      "Bunny": 18,
+      "Broccoli": 12,
+      "Corn": 12,
+      "Carrot": 12,
+      "Egg": 9
+    },
+    "brokenImages": []
+  },
+  "groupTouched": {
+    "label": "Bunny",
+    "ids": [
+      "0",
+      "1",
+      "2"
+    ]
+  },
+  "afterTriple": {
+    "itemCount": 60,
+    "filledSlots": 0,
+    "goals": [
+      "Bunny: 15 left"
+    ],
+    "overflow": false
+  },
+  "offlineAssets": {
+    "controlled": true,
+    "bunny": true,
+    "carrot": true,
+    "corn": true,
+    "broccoli": true,
+    "egg": true,
+    "allImagesLoaded": true
+  },
+  "screenshots": [
+    {
+      "file": "level-2-reference-pool-opening-390x844.png",
+      "sha256": "cf2f8577186700ef870728bbaed175b270a09355e35bb0ee44aa5968be67797b",
+      "bytes": 299194
+    },
+    {
+      "file": "level-2-after-exposed-triple-390x844.png",
+      "sha256": "a05a47656ee97fa0e31970e4a794b068af9f2418bf9e0850e748a6fb7fab2863",
+      "bytes": 296338
+    },
+    {
+      "file": "level-2-reference-pool-offline-390x844.png",
+      "sha256": "cf2f8577186700ef870728bbaed175b270a09355e35bb0ee44aa5968be67797b",
+      "bytes": 299194
+    }
+  ],
+  "exceptions": [],
+  "source": {
+    "appStore": "https://apps.apple.com/us/app/match-out/id6503449621",
+    "googlePlay": "https://play.google.com/store/apps/details?id=com.hungrystudio.matchout.match3d",
+    "gameplayVideo": "https://www.youtube.com/watch?v=LTIpQTqAdgE",
+    "requestedFrameSeconds": 26,
+    "actualDecodedFrameSeconds": 25.9853039412,
+    "frameFile": "source-level-2-25.9853.png",
+    "frameSha256": "6c29c2e9bba430f4e3f96c2363fb2309ecd79e98ad6b114fc0f4b982f856f04c"
+  },
+  "sourcePixelsAvailable": true,
+  "fidelityStatus": "not passed; the visible Level 2 object families and a repeatable board mix are source-calibrated, but the rendered pieces remain SVG approximations to the original detailed 3D models",
+  "pixelComparison": {
+    "fullFrame": {
+      "rgbMae": 38.8762,
+      "pixelsWithin16MaxChannel": 44.32
+    },
+    "headerAndGoal": {
+      "rgbMae": 9.4213,
+      "pixelsWithin16MaxChannel": 89.56
+    },
+    "boardAndCollection": {
+      "rgbMae": 51.7621,
+      "pixelsWithin16MaxChannel": 26.29
+    },
+    "boosters": {
+      "rgbMae": 33.8314,
+      "pixelsWithin16MaxChannel": 41.19
+    },
+    "bottomInset": {
+      "rgbMae": 11.7745,
+      "pixelsWithin16MaxChannel": 87.45
+    },
+    "interpretation": "Raw pixel-error statistics only; not a similarity percentage."
+  }
+}

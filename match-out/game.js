@@ -6,7 +6,7 @@ const ITEM_TYPES = [
   { id: 'robot', label: 'Robot', emoji: '🤖' }, { id: 'bear', label: 'Teddy Bear', emoji: '🧸' },
   { id: 'bunny', label: 'Bunny', emoji: '🐰' },
   { id: 'corn', label: 'Corn', emoji: '🌽' }, { id: 'carrot', label: 'Carrot', emoji: '🥕' },
-  { id: 'egg', label: 'Egg', emoji: '🥚' },
+  { id: 'broccoli', label: 'Broccoli', emoji: '🥦' }, { id: 'egg', label: 'Egg', emoji: '🥚' },
   { id: 'pineapple', label: 'Pineapple', emoji: '🍍' }, { id: 'banana', label: 'Banana', emoji: '🍌' },
   { id: 'grape', label: 'Grapes', emoji: '🍇' }, { id: 'apple', label: 'Apple', emoji: '🍎' },
   { id: 'orange', label: 'Orange', emoji: '🍊' }, { id: 'pear', label: 'Pear', emoji: '🍐' },
@@ -17,7 +17,7 @@ const ITEM_TYPES = [
   { id: 'cupcake', label: 'Cupcake', emoji: '🧁' }, { id: 'cookie', label: 'Cookie', emoji: '🍪' }
 ];
 const TYPE_BY_ID = Object.fromEntries(ITEM_TYPES.map((type) => [type.id, type]));
-const ART_ITEMS = new Set(['strawberry', 'avocado', 'robot', 'bear', 'bunny', 'corn', 'carrot', 'egg', 'donut', 'pineapple', 'apple', 'orange', 'pear']);
+const ART_ITEMS = new Set(['strawberry', 'avocado', 'robot', 'bear', 'bunny', 'corn', 'carrot', 'broccoli', 'egg', 'donut', 'pineapple', 'apple', 'orange', 'pear']);
 
 const ui = {
   home: document.getElementById('homeScreen'), game: document.getElementById('gameScreen'),
@@ -45,6 +45,16 @@ const state = {
 };
 
 function type(id) { return TYPE_BY_ID[id]; }
+function seededRandom(seed) {
+  let value = seed >>> 0;
+  return () => {
+    value = (value + 0x6D2B79F5) >>> 0;
+    let n = value;
+    n = Math.imul(n ^ (n >>> 15), n | 1);
+    n ^= n + Math.imul(n ^ (n >>> 7), n | 61);
+    return ((n ^ (n >>> 14)) >>> 0) / 4294967296;
+  };
+}
 function itemVisual(typeId, className) {
   const item = type(typeId);
   if (ART_ITEMS.has(typeId)) {
@@ -62,9 +72,9 @@ function itemVisual(typeId, className) {
   emoji.setAttribute('aria-hidden', 'true');
   return emoji;
 }
-function shuffle(items) {
+function shuffle(items, random = Math.random) {
   for (let index = items.length - 1; index > 0; index -= 1) {
-    const swap = Math.floor(Math.random() * (index + 1));
+    const swap = Math.floor(random() * (index + 1));
     [items[index], items[swap]] = [items[swap], items[index]];
   }
   return items;
@@ -128,13 +138,16 @@ function createCells(shape) {
   return cells;
 }
 
-function createPieces(goals, total, level) {
+function createPieces(goals, total, level, random = Math.random) {
   const goalIds = new Set(goals.map((goal) => goal.id));
   const groups = [];
   for (const goal of goals) {
     for (let count = 0; count < goal.remaining; count += 3) groups.push([goal.id, goal.id, goal.id]);
   }
-  const levelTwoSet = ['carrot', 'corn', 'egg', 'orange', 'avocado', 'pear'];
+  // The source Level 2 frame shows bunny, carrot, corn, broccoli, and egg-like
+  // toy pieces. Their exact source counts are unpublished; this pool balances
+  // four filler families against the 18-piece Bunny objective.
+  const levelTwoSet = ['carrot', 'corn', 'broccoli', 'egg'];
   const fillers = (level === 2 ? levelTwoSet : ITEM_TYPES.map((item) => item.id)).filter((id) => !goalIds.has(id));
   const fillerGroups = (total - groups.length * 3) / 3;
   for (let index = 0; index < fillerGroups; index += 1) {
@@ -142,7 +155,7 @@ function createPieces(goals, total, level) {
     groups.push([id, id, id]);
   }
   const leading = groups.slice(0, 2).flat();
-  const remainder = shuffle(groups.slice(2).flat());
+  const remainder = shuffle(groups.slice(2).flat(), random);
   return [...leading, ...remainder];
 }
 
@@ -157,20 +170,21 @@ function beginLevel() {
   state.lastMatchAt = 0;
   state.timeLeft = 300;
   state.highlighted = [];
+  const random = state.level === 2 ? seededRandom(0x4D4F5532) : Math.random;
   state.goals = levelGoals(state.level);
   state.shape = boardShape(state.level);
   ui.game.classList.toggle('level-two-mode', state.level === 2);
   let cells = createCells(state.shape);
   if (state.level > 1) {
-    const surface = shuffle(cells.filter((cell) => cell.layer === 1));
+    const surface = shuffle(cells.filter((cell) => cell.layer === 1), random);
     cells = [...surface, ...cells.filter((cell) => cell.layer !== 1)];
   }
-  const pieces = createPieces(state.goals, cells.length, state.level);
+  const pieces = createPieces(state.goals, cells.length, state.level, random);
   state.objects = cells.map((cell, index) => ({
     id: index, ...cell, typeId: pieces[index], taken: false, gone: false,
-    tilt: Math.round((Math.random() - .5) * (state.level === 2 ? 44 : 14)),
-    jitterX: state.level === 2 ? (Math.random() - .5) * .38 : state.level > 1 ? (Math.random() - .5) * .14 : 0,
-    jitterY: state.level === 2 ? (Math.random() - .5) * .34 : state.level > 1 ? (Math.random() - .5) * .12 : 0
+    tilt: Math.round((random() - .5) * (state.level === 2 ? 44 : 14)),
+    jitterX: state.level === 2 ? (random() - .5) * .38 : state.level > 1 ? (random() - .5) * .14 : 0,
+    jitterY: state.level === 2 ? (random() - .5) * .34 : state.level > 1 ? (random() - .5) * .12 : 0
   }));
   ui.home.hidden = true;
   ui.game.hidden = false;

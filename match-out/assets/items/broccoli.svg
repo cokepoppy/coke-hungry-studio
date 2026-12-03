@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="stem" x1=".18" y1="0" x2=".85" y2="1"><stop stop-color="#d2f19a"/><stop offset=".52" stop-color="#88c952"/><stop offset="1" stop-color="#4a9a42"/></linearGradient>
+    <radialGradient id="floret" cx=".31" cy=".22" r=".9"><stop stop-color="#b9ee4c"/><stop offset=".4" stop-color="#55bf39"/><stop offset=".78" stop-color="#279340"/><stop offset="1" stop-color="#176a38"/></radialGradient>
+    <filter id="shadow" x="-30%" y="-25%" width="160%" height="175%"><feGaussianBlur in="SourceAlpha" stdDeviation="3.5"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".23"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <ellipse cx="64" cy="113" rx="34" ry="6" fill="#30284a" opacity=".2"/>
+  <g filter="url(#shadow)" stroke-linejoin="round">
+    <path d="M48 70c2 14 1 27-8 39 13 8 35 9 49 0-8-12-10-24-8-39Z" fill="url(#stem)" stroke="#438c48" stroke-width="3"/>
+    <path d="M25 72c-10-8-9-23 1-30 0-16 16-25 29-18 8-17 31-17 39-1 16-7 33 5 30 22 13 9 11 27-2 34-1 13-14 20-26 14-12 13-31 11-40-1-15 8-32-2-31-20Z" fill="url(#floret)" stroke="#328448" stroke-width="3"/>
+    <circle cx="35" cy="44" r="16" fill="url(#floret)" stroke="#328448" stroke-width="2.5"/>
+    <circle cx="61" cy="32" r="18" fill="url(#floret)" stroke="#328448" stroke-width="2.5"/>
+    <circle cx="88" cy="42" r="18" fill="url(#floret)" stroke="#328448" stroke-width="2.5"/>
+    <circle cx="34" cy="68" r="17" fill="url(#floret)" stroke="#328448" stroke-width="2.5"/>
+    <circle cx="61" cy="63" r="20" fill="url(#floret)" stroke="#328448" stroke-width="2.5"/>
+    <circle cx="91" cy="66" r="17" fill="url(#floret)" stroke="#328448" stroke-width="2.5"/>
+    <path d="M38 37q7-10 16-11m16 4q7 2 11 7M25 59q3-8 9-11" fill="none" stroke="#d0f68b" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+  </g>
+</svg>

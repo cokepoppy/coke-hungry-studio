@@ -1,0 +1,10 @@
+6454e3e0569c2b7807422f7ebb262832068fb8859c173bfb6fd4f6b8c3258478  match-out/research/mobile-review-2026-12-03/pass-05/README.md
+19cd67a3304046911748bdcb68cafc1485e716ec27eabd0cd0cb19d6d834f119  match-out/research/mobile-review-2026-12-03/pass-05/absolute-difference-reference-pool-x3.png
+707c413597dea25bf02cc40cf3556968f20f30425c9452c14fb3c782a729fb4f  match-out/research/mobile-review-2026-12-03/pass-05/aligned-local-reference-pool-294x640.png
+2d9fa7de582ef7dc928fe488b02d98bc2899d11349b4d59d5664ab7fe6990096  match-out/research/mobile-review-2026-12-03/pass-05/compare_frames.py
+1aabdb5ceb3cfe6cf71e7087efb545d75a559ad78c334a4824c0ac76915d84aa  match-out/research/mobile-review-2026-12-03/pass-05/comparison.json
+a05a47656ee97fa0e31970e4a794b068af9f2418bf9e0850e748a6fb7fab2863  match-out/research/mobile-review-2026-12-03/pass-05/level-2-after-exposed-triple-390x844.png
+cf2f8577186700ef870728bbaed175b270a09355e35bb0ee44aa5968be67797b  match-out/research/mobile-review-2026-12-03/pass-05/level-2-reference-pool-offline-390x844.png
+cf2f8577186700ef870728bbaed175b270a09355e35bb0ee44aa5968be67797b  match-out/research/mobile-review-2026-12-03/pass-05/level-2-reference-pool-opening-390x844.png
+b5effce70b5ae1ce59bb6d7ceea62ccbada9f6677dce5edf4e296d487650d72f  match-out/research/mobile-review-2026-12-03/pass-05/review.json
+f95e70fec31386393cba0697b145cc19ba6a8415bbbefa9839ece9f8e73bb50f  match-out/research/mobile-review-2026-12-03/pass-05/review.mjs

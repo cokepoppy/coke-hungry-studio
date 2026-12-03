@@ -1,0 +1,52 @@
+{
+  "source": {
+    "file": "../pass-04/source-level-2-25.9853.png",
+    "sha256": "6c29c2e9bba430f4e3f96c2363fb2309ecd79e98ad6b114fc0f4b982f856f04c",
+    "actualDecodedTimeSeconds": 25.9853039412,
+    "dimensions": [
+      294,
+      640
+    ],
+    "origin": "third-party gameplay video frame, Match Out at 00:25.9853; source PNG retained in pass-04"
+  },
+  "local": {
+    "file": "level-2-reference-pool-opening-390x844.png",
+    "sha256": "cf2f8577186700ef870728bbaed175b270a09355e35bb0ee44aa5968be67797b",
+    "originalDimensions": [
+      390,
+      844
+    ],
+    "resizedDimensions": [
+      294,
+      640
+    ],
+    "resize": "Pillow Lanczos; full-frame resize to source dimensions, no crop or registration"
+  },
+  "comparison": {
+    "fullFrame": {
+      "rgbMae": 38.8762,
+      "pixelsWithin16MaxChannel": 44.32
+    },
+    "headerAndGoal": {
+      "rgbMae": 9.4213,
+      "pixelsWithin16MaxChannel": 89.56
+    },
+    "boardAndCollection": {
+      "rgbMae": 51.7621,
+      "pixelsWithin16MaxChannel": 26.29
+    },
+    "boosters": {
+      "rgbMae": 33.8314,
+      "pixelsWithin16MaxChannel": 41.19
+    },
+    "bottomInset": {
+      "rgbMae": 11.7745,
+      "pixelsWithin16MaxChannel": 87.45
+    },
+    "interpretation": "Raw pixel-error statistics only; not a similarity percentage."
+  },
+  "artifacts": [
+    "aligned-local-reference-pool-294x640.png",
+    "absolute-difference-reference-pool-x3.png"
+  ]
+}
