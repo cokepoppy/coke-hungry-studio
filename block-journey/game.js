@@ -1,5 +1,5 @@
 import { GameAudio } from './audio.js?v=13';
-import { JourneyMode } from './journey.js?v=18';
+import { JourneyMode } from './journey.js?v=20';
 
 const SIZE = 8;
 const STORAGE_KEY = 'hungry-studio-block-journey-v1';
@@ -1001,6 +1001,9 @@ function boot() {
     onSettings: () => { audio.unlock(); showModal('settingsModal'); },
     onToast: showToast
   });
+  if (new URLSearchParams(window.location.search).has('fidelityReplay')) {
+    window.__journeyModeForReview = journeyMode;
+  }
   bindEvents();
   state.dpr = Math.min(2, window.devicePixelRatio || 1);
   state.effectDpr = state.dpr;

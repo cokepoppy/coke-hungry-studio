@@ -1,0 +1,94 @@
+{
+  "video": "https://www.youtube.com/watch?v=H10hwYY9xy0",
+  "videoSha256": "b5438280f1fbb9400510ecbcc8c56b459527cb4e4fc30ba40af57f4c9e9bbc45",
+  "frameSize": [
+    720,
+    1280
+  ],
+  "boardAtSourceFrame64": {
+    "x": 69,
+    "y": 339,
+    "width": 582,
+    "height": 582
+  },
+  "frames": [
+    {
+      "seconds": 90,
+      "sourcePts": 3423431,
+      "filename": "frame-00000-req-090.000000-pts-3423431.png",
+      "sha256": "a68976ffebe2fac06266b247fcbd74c89f8676e6a031ce7d21fb305972e5c7de"
+    },
+    {
+      "seconds": 92,
+      "sourcePts": 3499881,
+      "filename": "frame-00060-req-092.000000-pts-3499881.png",
+      "sha256": "db7cdb17f6781cd7bba5237623ee3ab8482ae1d72b80c2fd022be9b0c577032f"
+    },
+    {
+      "seconds": 92.4,
+      "sourcePts": 3515171,
+      "filename": "frame-00072-req-092.400000-pts-3515171.png",
+      "sha256": "a03af127367b8e95266fb684291ca81e1ba13708dabe20d2926e147a66b24ab5"
+    },
+    {
+      "seconds": 93.6,
+      "sourcePts": 3561041,
+      "filename": "frame-00108-req-093.600000-pts-3561041.png",
+      "sha256": "1b895e18c50e9957e36c1c78f6c9311d07aa33c13a03b25ddbf259158c08360d"
+    },
+    {
+      "seconds": 94.4,
+      "sourcePts": 3591621,
+      "filename": "frame-00132-req-094.400000-pts-3591621.png",
+      "sha256": "49852fbe70cf9120e30a13410632cbe2e0dcebc252c3aa9862de2054dc03acb1"
+    },
+    {
+      "seconds": 95,
+      "sourcePts": 3614556,
+      "filename": "frame-00150-req-095.000000-pts-3614556.png",
+      "sha256": "ee9da448fed4ebe462751dd7803e092227e70b5c73ac4ba25abdc9a22d8f2297"
+    },
+    {
+      "seconds": 96.4,
+      "sourcePts": 3666542,
+      "filename": "frame-00192-req-096.400000-pts-3666542.png",
+      "sha256": "e1b224742e41483e151edfa0bb975bf65950a4e0e44dfd445c8950435ba6ef00"
+    },
+    {
+      "seconds": 96.8,
+      "sourcePts": 3681832,
+      "filename": "frame-00204-req-096.800000-pts-3681832.png",
+      "sha256": "9dbc6cdcf212ab9972e25e3810b3b75c1dc7809c13636104fdc88aed3618e9ed"
+    },
+    {
+      "seconds": 97.5,
+      "sourcePts": 3709354,
+      "filename": "frame-00225-req-097.500000-pts-3709354.png",
+      "sha256": "2e38bc12d78b315fa5088bc052b75732871473cf6e595e91bb5824bf25a88254"
+    },
+    {
+      "seconds": 98,
+      "sourcePts": 3727702,
+      "filename": "frame-00240-req-098.000000-pts-3727702.png",
+      "sha256": "461118b4fb576c424a84f41a443ab6f016ae5b83e6b7fb8304e7b5ac752961fb"
+    },
+    {
+      "seconds": 99,
+      "sourcePts": 3765927,
+      "filename": "frame-00001-req-099.000000-pts-3765927.png",
+      "sha256": "7234b0ed019713bf05a2e78fa927c5227e324f4aead0e34d4e093b748d8b0278"
+    },
+    {
+      "seconds": 100,
+      "sourcePts": 3804152,
+      "filename": "frame-00002-req-100.000000-pts-3804152.png",
+      "sha256": "b7bd107678e67b7591cbaf5159a265eb232bfbfde04d5c47c54f59c98b416f9c"
+    },
+    {
+      "seconds": 105,
+      "sourcePts": 3993748,
+      "filename": "frame-00007-req-105.000000-pts-3993748.png",
+      "sha256": "43ddcd0bb752c520080f181f6915776af1b60ad8e030340ca56b90453e1676c3"
+    }
+  ]
+}

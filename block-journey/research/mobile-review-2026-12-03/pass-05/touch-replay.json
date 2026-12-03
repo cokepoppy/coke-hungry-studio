@@ -1,0 +1,533 @@
+{
+  "runtime": {
+    "chrome": "Headless Chrome 158.0.8127.91",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "viewportCss": [
+      390,
+      844
+    ],
+    "deviceScaleFactor": 1,
+    "maxTouchPoints": 1,
+    "note": "Chromium touch emulation on macOS; this is not a physical Android Chrome device."
+  },
+  "sourceAnchor": {
+    "video": "https://www.youtube.com/watch?v=H10hwYY9xy0",
+    "videoSha256": "b5438280f1fbb9400510ecbcc8c56b459527cb4e4fc30ba40af57f4c9e9bbc45",
+    "frameSize": [
+      720,
+      1280
+    ],
+    "boardAtSourceFrame64": {
+      "x": 69,
+      "y": 339,
+      "width": 582,
+      "height": 582
+    },
+    "sourceFrames": [
+      {
+        "seconds": 90,
+        "sourcePts": 3423431,
+        "filename": "frame-00000-req-090.000000-pts-3423431.png",
+        "sha256": "a68976ffebe2fac06266b247fcbd74c89f8676e6a031ce7d21fb305972e5c7de"
+      },
+      {
+        "seconds": 92,
+        "sourcePts": 3499881,
+        "filename": "frame-00060-req-092.000000-pts-3499881.png",
+        "sha256": "db7cdb17f6781cd7bba5237623ee3ab8482ae1d72b80c2fd022be9b0c577032f"
+      },
+      {
+        "seconds": 92.4,
+        "sourcePts": 3515171,
+        "filename": "frame-00072-req-092.400000-pts-3515171.png",
+        "sha256": "a03af127367b8e95266fb684291ca81e1ba13708dabe20d2926e147a66b24ab5"
+      },
+      {
+        "seconds": 93.6,
+        "sourcePts": 3561041,
+        "filename": "frame-00108-req-093.600000-pts-3561041.png",
+        "sha256": "1b895e18c50e9957e36c1c78f6c9311d07aa33c13a03b25ddbf259158c08360d"
+      },
+      {
+        "seconds": 94.4,
+        "sourcePts": 3591621,
+        "filename": "frame-00132-req-094.400000-pts-3591621.png",
+        "sha256": "49852fbe70cf9120e30a13410632cbe2e0dcebc252c3aa9862de2054dc03acb1"
+      },
+      {
+        "seconds": 95,
+        "sourcePts": 3614556,
+        "filename": "frame-00150-req-095.000000-pts-3614556.png",
+        "sha256": "ee9da448fed4ebe462751dd7803e092227e70b5c73ac4ba25abdc9a22d8f2297"
+      },
+      {
+        "seconds": 96.4,
+        "sourcePts": 3666542,
+        "filename": "frame-00192-req-096.400000-pts-3666542.png",
+        "sha256": "e1b224742e41483e151edfa0bb975bf65950a4e0e44dfd445c8950435ba6ef00"
+      },
+      {
+        "seconds": 96.8,
+        "sourcePts": 3681832,
+        "filename": "frame-00204-req-096.800000-pts-3681832.png",
+        "sha256": "9dbc6cdcf212ab9972e25e3810b3b75c1dc7809c13636104fdc88aed3618e9ed"
+      },
+      {
+        "seconds": 97.5,
+        "sourcePts": 3709354,
+        "filename": "frame-00225-req-097.500000-pts-3709354.png",
+        "sha256": "2e38bc12d78b315fa5088bc052b75732871473cf6e595e91bb5824bf25a88254"
+      },
+      {
+        "seconds": 98,
+        "sourcePts": 3727702,
+        "filename": "frame-00240-req-098.000000-pts-3727702.png",
+        "sha256": "461118b4fb576c424a84f41a443ab6f016ae5b83e6b7fb8304e7b5ac752961fb"
+      },
+      {
+        "seconds": 99,
+        "sourcePts": 3765927,
+        "filename": "frame-00001-req-099.000000-pts-3765927.png",
+        "sha256": "7234b0ed019713bf05a2e78fa927c5227e324f4aead0e34d4e093b748d8b0278"
+      },
+      {
+        "seconds": 100,
+        "sourcePts": 3804152,
+        "filename": "frame-00002-req-100.000000-pts-3804152.png",
+        "sha256": "b7bd107678e67b7591cbaf5159a265eb232bfbfde04d5c47c54f59c98b416f9c"
+      },
+      {
+        "seconds": 105,
+        "sourcePts": 3993748,
+        "filename": "frame-00007-req-105.000000-pts-3993748.png",
+        "sha256": "43ddcd0bb752c520080f181f6915776af1b60ad8e030340ca56b90453e1676c3"
+      }
+    ],
+    "note": "The final-column replay seeds the source-informed 92.0 s board immediately before the last red T placement; it is not a complete replay of all preceding moves."
+  },
+  "journeyHubTitle": "Heart of Light",
+  "levelTwoOpening": {
+    "level": 2,
+    "board": {
+      "x": 37.046875,
+      "y": 183.40625,
+      "width": 315.890625,
+      "height": 315.890625
+    },
+    "target": "35",
+    "heartCells": 4,
+    "pieces": [
+      "Block 1: L block, marked block",
+      "Block 2: diagonal pair",
+      "Block 3: three block line"
+    ]
+  },
+  "seededState": {
+    "target": "1",
+    "filled": 26,
+    "board": {
+      "x": 37.046875,
+      "y": 183.40625,
+      "width": 315.890625,
+      "height": 315.890625
+    },
+    "rows": [
+      "heart,-,-,-,-,-,-,blue",
+      "red,-,-,blue,red,-,red,-",
+      "heart,-,-,-,yellow,-,-,-",
+      "heart,red,-,blue,-,-,red,-",
+      "heart,red,red,-,-,-,-,-",
+      "red,heart,red,red,red,yellow,-,-",
+      "-,-,-,-,-,-,-,-",
+      "-,red,-,red,red,-,red,red"
+    ]
+  },
+  "touchPlacement": {
+    "from": {
+      "x": 288.65625,
+      "y": 574.71875
+    },
+    "to": {
+      "x": 56.7900390625,
+      "y": 440.0673828125
+    },
+    "sourceBoardCell": [
+      6,
+      0
+    ],
+    "sourceInference": "The seeded board is the 92.0 s source state with the final red T placement cells (6,0), (6,1), (7,0) left open."
+  },
+  "captures": [
+    {
+      "file": "final-column-clearing-390x844.png",
+      "sha256": "e78c0eec91c11e3e0d2f09a6a00650b6169761e12fb966ed58cd5ef6e7ca9971",
+      "state": {
+        "offsetMs": 122.30000001192093,
+        "target": "1",
+        "targetLabel": "1 hearts left to collect",
+        "flyers": 0,
+        "clearingCells": 8,
+        "resultHidden": true,
+        "resultClasses": "journey-result-shade",
+        "introHidden": true,
+        "completionHidden": true,
+        "confettiPieces": 0,
+        "rewardMarkHidden": true,
+        "nextHidden": true
+      }
+    },
+    {
+      "file": "heart-flight-390x844.png",
+      "sha256": "d1d7418b53cb779571541c76c208fca76ccfe42fee5690184dc980263d1cea0f",
+      "state": {
+        "offsetMs": 852,
+        "target": "1",
+        "targetLabel": "1 hearts left to collect",
+        "flyers": 4,
+        "clearingCells": 8,
+        "resultHidden": true,
+        "resultClasses": "journey-result-shade",
+        "introHidden": true,
+        "completionHidden": true,
+        "confettiPieces": 0,
+        "rewardMarkHidden": true,
+        "nextHidden": true
+      }
+    },
+    {
+      "file": "goal-check-390x844.png",
+      "sha256": "4d7ffd4ebc70f524b5c3c4908e3f1162da4fa668965367e3a301032df3c0a034",
+      "state": {
+        "offsetMs": 2252,
+        "target": "✓",
+        "targetLabel": "0 hearts left to collect",
+        "flyers": 0,
+        "clearingCells": 0,
+        "resultHidden": false,
+        "resultClasses": "journey-result-shade journey-win-pending",
+        "introHidden": true,
+        "completionHidden": true,
+        "confettiPieces": 0,
+        "rewardMarkHidden": true,
+        "nextHidden": true
+      }
+    },
+    {
+      "file": "well-done-intro-390x844.png",
+      "sha256": "c1cc4fcb08599ac510758b03828d74e3bfaa412d3716d1e98d4ddfb6ed6e74b7",
+      "state": {
+        "offsetMs": 2752.2000000029802,
+        "target": "✓",
+        "targetLabel": "0 hearts left to collect",
+        "flyers": 0,
+        "clearingCells": 0,
+        "resultHidden": false,
+        "resultClasses": "journey-result-shade journey-win-intro-stage",
+        "introHidden": false,
+        "completionHidden": true,
+        "confettiPieces": 0,
+        "rewardMarkHidden": true,
+        "nextHidden": true
+      }
+    },
+    {
+      "file": "well-done-full-390x844.png",
+      "sha256": "020be647f6508e4550f9e71f36c2c28cf0f46b7056449cd6ab78d972c15a1ffb",
+      "state": {
+        "offsetMs": 3101.7000000029802,
+        "target": "✓",
+        "targetLabel": "0 hearts left to collect",
+        "flyers": 0,
+        "clearingCells": 0,
+        "resultHidden": false,
+        "resultClasses": "journey-result-shade journey-win-intro-stage",
+        "introHidden": false,
+        "completionHidden": true,
+        "confettiPieces": 0,
+        "rewardMarkHidden": true,
+        "nextHidden": true
+      }
+    },
+    {
+      "file": "level-flash-390x844.png",
+      "sha256": "9cdd90ea0a69c16d8a0def649ad0f12d6071eb820a0fc299c00ddf08b015985f",
+      "state": {
+        "offsetMs": 4453,
+        "target": "✓",
+        "targetLabel": "0 hearts left to collect",
+        "flyers": 0,
+        "clearingCells": 0,
+        "resultHidden": false,
+        "resultClasses": "journey-result-shade journey-win-flash-stage",
+        "introHidden": true,
+        "completionHidden": true,
+        "confettiPieces": 48,
+        "rewardMarkHidden": true,
+        "nextHidden": true
+      }
+    },
+    {
+      "file": "level-completed-390x844.png",
+      "sha256": "d10b797ac66cf7cd0ccb89eedd1c0f26cece829fdd586a367def9d3e51e32f44",
+      "state": {
+        "offsetMs": 4902.600000008941,
+        "target": "✓",
+        "targetLabel": "0 hearts left to collect",
+        "flyers": 0,
+        "clearingCells": 0,
+        "resultHidden": false,
+        "resultClasses": "journey-result-shade journey-win-complete-stage",
+        "introHidden": true,
+        "completionHidden": false,
+        "confettiPieces": 48,
+        "rewardMarkHidden": true,
+        "nextHidden": true
+      }
+    },
+    {
+      "file": "level-completed-source-97-5-390x844.png",
+      "sha256": "630a89f2037f926d828dcefbf6c5ce992324e20d23f5b3a4b462e607c80e732c",
+      "state": {
+        "offsetMs": 5702.70000000298,
+        "target": "✓",
+        "targetLabel": "0 hearts left to collect",
+        "flyers": 0,
+        "clearingCells": 0,
+        "resultHidden": false,
+        "resultClasses": "journey-result-shade journey-win-complete-stage",
+        "introHidden": true,
+        "completionHidden": false,
+        "confettiPieces": 48,
+        "rewardMarkHidden": true,
+        "nextHidden": true
+      }
+    },
+    {
+      "file": "next-button-390x844.png",
+      "sha256": "bdd431fe1882ca87ded35ca20aac206d7e3c018df2d2a239be7c2728fe322265",
+      "state": {
+        "offsetMs": 7352.9000000059605,
+        "target": "✓",
+        "targetLabel": "0 hearts left to collect",
+        "flyers": 0,
+        "clearingCells": 0,
+        "resultHidden": false,
+        "resultClasses": "journey-result-shade journey-win-complete-stage",
+        "introHidden": true,
+        "completionHidden": false,
+        "confettiPieces": 48,
+        "rewardMarkHidden": false,
+        "nextHidden": false
+      }
+    }
+  ],
+  "nextButton": {
+    "x": 109.203125,
+    "y": 520.296875,
+    "width": 171.59375,
+    "height": 38,
+    "top": 520.296875,
+    "right": 280.796875,
+    "bottom": 558.296875,
+    "left": 109.203125
+  },
+  "levelThreeOpening": {
+    "level": 3,
+    "board": {
+      "x": 37.046875,
+      "y": 183.40625,
+      "width": 315.890625,
+      "height": 315.890625
+    },
+    "goals": [
+      "28",
+      "27"
+    ],
+    "heartCells": 2,
+    "leafCells": 2,
+    "pieces": [
+      "Block 1: vertical pair",
+      "Block 2: two by three block",
+      "Block 3: four block line, marked block"
+    ]
+  },
+  "screenshots": {
+    "levelTwoOpening": {
+      "file": "level2-opening-390x844.png",
+      "sha256": "1042160cd1073d33d5347b9bfc02d9e7b26ff3035ce845ce3c964e2c78eaac93"
+    },
+    "beforeFinalMove": {
+      "file": "level2-final-column-before-touch-390x844.png",
+      "sha256": "52e4317c3175270d2e86fab4e2b0c0b7dd73dc84fa44d41cd0241543035743bc"
+    },
+    "captures": [
+      {
+        "file": "final-column-clearing-390x844.png",
+        "sha256": "e78c0eec91c11e3e0d2f09a6a00650b6169761e12fb966ed58cd5ef6e7ca9971",
+        "state": {
+          "offsetMs": 122.30000001192093,
+          "target": "1",
+          "targetLabel": "1 hearts left to collect",
+          "flyers": 0,
+          "clearingCells": 8,
+          "resultHidden": true,
+          "resultClasses": "journey-result-shade",
+          "introHidden": true,
+          "completionHidden": true,
+          "confettiPieces": 0,
+          "rewardMarkHidden": true,
+          "nextHidden": true
+        }
+      },
+      {
+        "file": "heart-flight-390x844.png",
+        "sha256": "d1d7418b53cb779571541c76c208fca76ccfe42fee5690184dc980263d1cea0f",
+        "state": {
+          "offsetMs": 852,
+          "target": "1",
+          "targetLabel": "1 hearts left to collect",
+          "flyers": 4,
+          "clearingCells": 8,
+          "resultHidden": true,
+          "resultClasses": "journey-result-shade",
+          "introHidden": true,
+          "completionHidden": true,
+          "confettiPieces": 0,
+          "rewardMarkHidden": true,
+          "nextHidden": true
+        }
+      },
+      {
+        "file": "goal-check-390x844.png",
+        "sha256": "4d7ffd4ebc70f524b5c3c4908e3f1162da4fa668965367e3a301032df3c0a034",
+        "state": {
+          "offsetMs": 2252,
+          "target": "✓",
+          "targetLabel": "0 hearts left to collect",
+          "flyers": 0,
+          "clearingCells": 0,
+          "resultHidden": false,
+          "resultClasses": "journey-result-shade journey-win-pending",
+          "introHidden": true,
+          "completionHidden": true,
+          "confettiPieces": 0,
+          "rewardMarkHidden": true,
+          "nextHidden": true
+        }
+      },
+      {
+        "file": "well-done-intro-390x844.png",
+        "sha256": "c1cc4fcb08599ac510758b03828d74e3bfaa412d3716d1e98d4ddfb6ed6e74b7",
+        "state": {
+          "offsetMs": 2752.2000000029802,
+          "target": "✓",
+          "targetLabel": "0 hearts left to collect",
+          "flyers": 0,
+          "clearingCells": 0,
+          "resultHidden": false,
+          "resultClasses": "journey-result-shade journey-win-intro-stage",
+          "introHidden": false,
+          "completionHidden": true,
+          "confettiPieces": 0,
+          "rewardMarkHidden": true,
+          "nextHidden": true
+        }
+      },
+      {
+        "file": "well-done-full-390x844.png",
+        "sha256": "020be647f6508e4550f9e71f36c2c28cf0f46b7056449cd6ab78d972c15a1ffb",
+        "state": {
+          "offsetMs": 3101.7000000029802,
+          "target": "✓",
+          "targetLabel": "0 hearts left to collect",
+          "flyers": 0,
+          "clearingCells": 0,
+          "resultHidden": false,
+          "resultClasses": "journey-result-shade journey-win-intro-stage",
+          "introHidden": false,
+          "completionHidden": true,
+          "confettiPieces": 0,
+          "rewardMarkHidden": true,
+          "nextHidden": true
+        }
+      },
+      {
+        "file": "level-flash-390x844.png",
+        "sha256": "9cdd90ea0a69c16d8a0def649ad0f12d6071eb820a0fc299c00ddf08b015985f",
+        "state": {
+          "offsetMs": 4453,
+          "target": "✓",
+          "targetLabel": "0 hearts left to collect",
+          "flyers": 0,
+          "clearingCells": 0,
+          "resultHidden": false,
+          "resultClasses": "journey-result-shade journey-win-flash-stage",
+          "introHidden": true,
+          "completionHidden": true,
+          "confettiPieces": 48,
+          "rewardMarkHidden": true,
+          "nextHidden": true
+        }
+      },
+      {
+        "file": "level-completed-390x844.png",
+        "sha256": "d10b797ac66cf7cd0ccb89eedd1c0f26cece829fdd586a367def9d3e51e32f44",
+        "state": {
+          "offsetMs": 4902.600000008941,
+          "target": "✓",
+          "targetLabel": "0 hearts left to collect",
+          "flyers": 0,
+          "clearingCells": 0,
+          "resultHidden": false,
+          "resultClasses": "journey-result-shade journey-win-complete-stage",
+          "introHidden": true,
+          "completionHidden": false,
+          "confettiPieces": 48,
+          "rewardMarkHidden": true,
+          "nextHidden": true
+        }
+      },
+      {
+        "file": "level-completed-source-97-5-390x844.png",
+        "sha256": "630a89f2037f926d828dcefbf6c5ce992324e20d23f5b3a4b462e607c80e732c",
+        "state": {
+          "offsetMs": 5702.70000000298,
+          "target": "✓",
+          "targetLabel": "0 hearts left to collect",
+          "flyers": 0,
+          "clearingCells": 0,
+          "resultHidden": false,
+          "resultClasses": "journey-result-shade journey-win-complete-stage",
+          "introHidden": true,
+          "completionHidden": false,
+          "confettiPieces": 48,
+          "rewardMarkHidden": true,
+          "nextHidden": true
+        }
+      },
+      {
+        "file": "next-button-390x844.png",
+        "sha256": "bdd431fe1882ca87ded35ca20aac206d7e3c018df2d2a239be7c2728fe322265",
+        "state": {
+          "offsetMs": 7352.9000000059605,
+          "target": "✓",
+          "targetLabel": "0 hearts left to collect",
+          "flyers": 0,
+          "clearingCells": 0,
+          "resultHidden": false,
+          "resultClasses": "journey-result-shade journey-win-complete-stage",
+          "introHidden": true,
+          "completionHidden": false,
+          "confettiPieces": 48,
+          "rewardMarkHidden": false,
+          "nextHidden": false
+        }
+      }
+    ],
+    "levelThree": {
+      "file": "level3-next-390x844.png",
+      "sha256": "b129b26f0aa12dce7154fd69d9867c34e5d72dbb1b8a9ffed33dc2396e0746d8"
+    }
+  },
+  "runtimeErrors": []
+}

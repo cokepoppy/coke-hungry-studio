@@ -79,6 +79,12 @@ export class JourneyMode {
     this.resultTitle = document.getElementById('journeyResultTitle');
     this.resultCopy = document.getElementById('journeyResultCopy');
     this.resultReward = document.getElementById('journeyResultReward');
+    this.resultCard = document.getElementById('journeyResultCard');
+    this.winIntro = document.getElementById('journeyWinIntro');
+    this.winConfetti = document.getElementById('journeyWinConfetti');
+    this.winLevelFlash = document.getElementById('journeyWinLevelFlash');
+    this.winRewardMark = document.getElementById('journeyWinRewardMark');
+    this.resultTimers = [];
     this.selectedSlot = null;
     this.drag = null;
     this.suppressPieceClick = false;
@@ -134,12 +140,14 @@ export class JourneyMode {
   }
 
   returnToHub() {
+    this.cancelResultSequence();
     this.result.hidden = true;
     this.screen.hidden = true;
     this.openHub();
   }
 
   startLevel() {
+    this.cancelResultSequence();
     this.audio.unlock();
     this.audio.playTap();
     this.hub.hidden = true;
@@ -180,6 +188,12 @@ export class JourneyMode {
     this.drag = null;
     this.locked = false;
     this.clearing.clear();
+    this.result.classList.remove('journey-loss', 'journey-win-pending', 'journey-win-intro-stage', 'journey-win-flash-stage', 'journey-win-complete-stage');
+    this.resultCard.hidden = true;
+    this.winIntro.hidden = true;
+    this.winLevelFlash.hidden = true;
+    this.winRewardMark.hidden = true;
+    this.winConfetti.replaceChildren();
     this.result.hidden = true;
     this.updateTarget();
     this.render();
@@ -197,7 +211,8 @@ export class JourneyMode {
       icon.innerHTML = collectibleMarkup(goal.type);
       const count = document.createElement('strong');
       if (index === 0) count.id = 'journeyTargetCount';
-      count.textContent = String(goal.remaining);
+      count.classList.toggle('is-complete', goal.remaining === 0);
+      count.textContent = goal.remaining === 0 ? '✓' : String(goal.remaining);
       item.append(icon, count);
       this.targetElement.appendChild(item);
     });
@@ -386,7 +401,7 @@ export class JourneyMode {
       this.clearing = full.cells;
       this.audio.playClear(full.rows.length + full.cols.length, 1);
       this.render();
-      window.setTimeout(() => this.finishClear(full), 360);
+      window.setTimeout(() => this.finishClear(full), 520);
     } else {
       this.afterMove();
     }
@@ -431,7 +446,14 @@ export class JourneyMode {
     };
     if (collected.length) {
       this.spawnCollectibleFlights(collected);
-      window.setTimeout(settle, 620 + Math.min(collected.length, 8) * 24);
+      const completesAllGoals = this.goals.every((goal) => goal.remaining <= collected.filter((item) => item.type === goal.type).length);
+      if (completesAllGoals) {
+        this.scheduleResultSequence(() => {
+          this.result.classList.add('journey-win-pending');
+          this.result.hidden = false;
+        }, 1420);
+      }
+      window.setTimeout(settle, 1520 + Math.min(collected.length, 8) * 24);
     } else {
       settle();
     }
@@ -448,15 +470,15 @@ export class JourneyMode {
       const flyer = document.createElement('span');
       flyer.className = 'journey-heart-flyer';
       flyer.innerHTML = collectibleMarkup(type);
-      flyer.style.left = (boardRect.left + (col + .5) * cellSize - 8) + 'px';
-      flyer.style.top = (boardRect.top + (row + .5) * cellSize - 8) + 'px';
+      flyer.style.left = (boardRect.left + (col + .5) * cellSize - 22) + 'px';
+      flyer.style.top = (boardRect.top + (row + .5) * cellSize - 22) + 'px';
       document.body.appendChild(flyer);
       window.setTimeout(() => {
-        flyer.style.left = (goalRect.left + goalRect.width / 2 - 8) + 'px';
-        flyer.style.top = (goalRect.top + goalRect.height / 2 - 8) + 'px';
+        flyer.style.left = (goalRect.left + goalRect.width / 2 - 22) + 'px';
+        flyer.style.top = (goalRect.top + goalRect.height / 2 - 22) + 'px';
         flyer.classList.add('flying');
       }, 20 + index * 24);
-      window.setTimeout(() => flyer.remove(), 620 + index * 24);
+      window.setTimeout(() => flyer.remove(), 1120 + index * 24);
     });
   }
 
@@ -492,19 +514,66 @@ export class JourneyMode {
   }
 
   showWin() {
+    this.cancelResultSequence();
     this.locked = true;
-    this.result.classList.remove('journey-loss');
-    this.resultTitle.textContent = 'Well Done!';
-    this.resultCopy.textContent = 'Level ' + this.level + ' Completed!';
+    this.result.classList.remove('journey-loss', 'journey-win-intro-stage', 'journey-win-flash-stage', 'journey-win-complete-stage');
+    this.result.classList.add('journey-win-pending');
+    this.resultTitle.textContent = 'Level ' + this.level;
+    this.resultCopy.textContent = 'Completed!';
     this.resultReward.textContent = 'Collection';
-    document.getElementById('journeyClaimButton').hidden = false;
-    document.getElementById('journeyClaimButton').textContent = 'Continue';
+    const nextButton = document.getElementById('journeyClaimButton');
+    nextButton.hidden = true;
+    nextButton.innerHTML = '<span class="journey-next-play" aria-hidden="true"></span><span>Next</span>';
+    nextButton.classList.remove('is-ready');
     document.getElementById('journeyRetryButton').hidden = true;
+    document.getElementById('journeyLeaveResult').hidden = true;
+    this.resultCard.hidden = true;
+    this.winIntro.hidden = true;
+    this.winLevelFlash.hidden = true;
+    this.winRewardMark.hidden = true;
+    this.winConfetti.replaceChildren();
+    const boardRect = this.boardElement.getBoundingClientRect();
+    const screenRect = this.screen.getBoundingClientRect();
+    const boardTop = boardRect.top - screenRect.top;
+    this.result.style.setProperty('--journey-win-diamond-y', (boardTop + boardRect.height * .37) + 'px');
+    this.result.style.setProperty('--journey-win-message-y', (boardTop + boardRect.height * .64) + 'px');
+    this.result.style.setProperty('--journey-win-flash-y', (boardTop + boardRect.height * .04) + 'px');
+    this.result.style.setProperty('--journey-win-complete-y', (boardTop + boardRect.height * .015) + 'px');
+    this.result.style.setProperty('--journey-win-reward-y', (boardTop + boardRect.height * .58) + 'px');
+    this.result.style.setProperty('--journey-win-next-y', (boardTop + boardRect.height + 21) + 'px');
+    this.result.hidden = false;
     this.options.saveProgress({ level: this.level, coins: 0 });
-    window.setTimeout(() => { this.result.hidden = false; }, 250);
+    this.scheduleResultSequence(() => {
+      this.result.classList.remove('journey-win-pending');
+      this.result.classList.add('journey-win-intro-stage');
+      this.result.hidden = false;
+      this.winIntro.hidden = false;
+      this.winIntro.classList.remove('is-entering');
+      requestAnimationFrame(() => this.winIntro.classList.add('is-entering'));
+    }, 250);
+    this.scheduleResultSequence(() => {
+      this.winIntro.hidden = true;
+      this.result.classList.remove('journey-win-intro-stage');
+      this.result.classList.add('journey-win-flash-stage');
+      this.winLevelFlash.hidden = false;
+      this.startWinConfetti();
+    }, 2300);
+    this.scheduleResultSequence(() => {
+      this.winLevelFlash.hidden = true;
+      this.result.classList.remove('journey-win-flash-stage');
+      this.result.classList.add('journey-win-complete-stage');
+      this.resultCard.hidden = false;
+    }, 2650);
+    this.scheduleResultSequence(() => {
+      nextButton.hidden = false;
+      this.winRewardMark.hidden = false;
+      requestAnimationFrame(() => nextButton.classList.add('is-ready'));
+    }, 5000);
   }
 
   showLoss() {
+    this.cancelResultSequence();
+    this.result.classList.remove('journey-win-pending', 'journey-win-intro-stage', 'journey-win-flash-stage', 'journey-win-complete-stage');
     this.locked = true;
     this.result.classList.add('journey-loss');
     this.resultTitle.textContent = 'No Space Left';
@@ -512,11 +581,46 @@ export class JourneyMode {
     this.resultReward.textContent = '';
     document.getElementById('journeyClaimButton').hidden = true;
     document.getElementById('journeyRetryButton').hidden = false;
+    document.getElementById('journeyLeaveResult').hidden = false;
+    this.winIntro.hidden = true;
+    this.winLevelFlash.hidden = true;
+    this.winRewardMark.hidden = true;
+    this.resultCard.hidden = false;
     this.result.hidden = false;
   }
 
   continueAfterWin() {
     this.result.hidden = true;
-    this.openHub();
+    this.startLevel();
+  }
+
+  scheduleResultSequence(callback, delay) {
+    const timer = window.setTimeout(() => {
+      this.resultTimers = this.resultTimers.filter((item) => item !== timer);
+      callback();
+    }, delay);
+    this.resultTimers.push(timer);
+  }
+
+  cancelResultSequence() {
+    this.resultTimers.forEach((timer) => window.clearTimeout(timer));
+    this.resultTimers = [];
+  }
+
+  startWinConfetti() {
+    this.winConfetti.replaceChildren();
+    const colors = ['#25d0cf', '#ffd230', '#f46b67', '#46d463', '#bf73f4', '#438fff'];
+    for (let index = 0; index < 48; index += 1) {
+      const piece = document.createElement('span');
+      const ribbon = index === 23;
+      piece.className = ribbon ? 'journey-confetti-piece is-ribbon' : 'journey-confetti-piece';
+      piece.style.left = ((index * 47 + 11) % 100) + '%';
+      piece.style.setProperty('--confetti-color', colors[index % colors.length]);
+      piece.style.setProperty('--confetti-drift', (((index * 29) % 141) - 70) + 'px');
+      piece.style.setProperty('--confetti-spin', ((index * 97) % 780 + 360) + 'deg');
+      piece.style.setProperty('--confetti-duration', (4.2 + ((index * 13) % 15) / 10) + 's');
+      piece.style.setProperty('--confetti-delay', (-((index * 7) % 6) / 10) + 's');
+      this.winConfetti.appendChild(piece);
+    }
   }
 }

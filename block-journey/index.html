@@ -10,7 +10,7 @@
     <title>Block Journey — Block Puzzle</title>
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./styles.css?v=20">
+    <link rel="stylesheet" href="./styles.css?v=23">
   </head>
   <body>
     <section class="home-screen" id="homeScreen" aria-label="Block Journey home">
@@ -60,12 +60,28 @@
         <div class="journey-piece-tray" id="journeyPieceTray" aria-label="Available block pieces"></div>
         <p class="journey-play-hint" aria-hidden="true">Place blocks to complete rows and columns</p>
         <div class="journey-result-shade" id="journeyResultShade" hidden>
-          <section class="journey-result-card" role="dialog" aria-modal="true" aria-labelledby="journeyResultTitle">
-            <div class="journey-result-spark">♥</div>
-            <h2 id="journeyResultTitle">WELL DONE!</h2>
-            <p id="journeyResultCopy">Level 2 Completed!</p>
+          <div class="journey-win-confetti" id="journeyWinConfetti" aria-hidden="true"></div>
+          <div class="journey-win-level-flash" id="journeyWinLevelFlash" aria-hidden="true">Level 2</div>
+          <div class="journey-win-reward-mark" id="journeyWinRewardMark" hidden aria-hidden="true">
+            <span class="journey-win-reward-tile">
+              <svg viewBox="0 0 20 18"><path d="M10 17 1 8 0 5 2 1 6 0 10 4 14 0 18 1 20 5 19 8Z" fill="#cf3949"/><path d="M10 14 3 8 2 5 4 2 7 2 10 5 13 2 16 2 18 5 17 8Z" fill="#ff6b70"/><path d="M4 4 6 3 8 5 6 7 4 6Z" fill="#ffaaa0"/></svg>
+            </span>
+            <span class="journey-win-reward-check">✓</span>
+          </div>
+          <div class="journey-win-intro" id="journeyWinIntro" hidden aria-hidden="true">
+            <div class="journey-win-diamond" aria-hidden="true">
+              <span class="journey-win-tile">
+                <svg viewBox="0 0 20 18"><path d="M10 17 1 8 0 5 2 1 6 0 10 4 14 0 18 1 20 5 19 8Z" fill="#cf3949"/><path d="M10 14 3 8 2 5 4 2 7 2 10 5 13 2 16 2 18 5 17 8Z" fill="#ff6b70"/><path d="M4 4 6 3 8 5 6 7 4 6Z" fill="#ffaaa0"/></svg>
+              </span>
+            </div>
+            <h2 id="journeyWinMessage">Well Done!</h2>
+          </div>
+          <section class="journey-result-card" id="journeyResultCard" role="dialog" aria-modal="true" aria-labelledby="journeyResultTitle" hidden>
+            <div class="journey-result-spark" aria-hidden="true">♥</div>
+            <h2 id="journeyResultTitle">Level 2</h2>
+            <p id="journeyResultCopy">Completed!</p>
             <div class="journey-reward" id="journeyResultReward">Collection</div>
-            <button class="journey-result-button" id="journeyClaimButton" type="button">Continue</button>
+            <button class="journey-result-button" id="journeyClaimButton" type="button" hidden>Next</button>
             <button class="journey-result-button" id="journeyRetryButton" type="button" hidden>Retry</button>
             <button class="journey-result-link" id="journeyLeaveResult" type="button">Back to Journey</button>
           </section>
@@ -178,6 +194,6 @@
       </section>
     </div>
 
-      <script type="module" src="./game.js?v=19"></script>
+      <script type="module" src="./game.js?v=21"></script>
   </body>
 </html>

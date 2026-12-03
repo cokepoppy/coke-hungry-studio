@@ -10,7 +10,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 |---|---|---|---|
 | 1 | Block Blast! | [block-blast/](block-blast/) | Classic first playable slice |
 | 2 | Block Blast Lite | [block-blast-lite/](block-blast-lite/) | Classic with Beta skin; first playable slice |
-| 3 | Block Journey! | [block-journey/](block-journey/) | Classic and inferred Journey; first playable slice |
+| 3 | Block Journey! | [block-journey/](block-journey/) | Classic plus sampled Journey result/Level 3 checkpoints; not at fidelity target |
 | 4 | Double Tile! Mahjong Puzzle | double-tile-mahjong/ | Queued |
 | 5 | GOGO! Blast | gogo-blast/ | Queued |
 | 6 | Mahjong Blast — Wonders Solitaire | mahjong-blast-wonders/ | Queued |
