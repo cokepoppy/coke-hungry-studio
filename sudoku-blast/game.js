@@ -178,7 +178,11 @@
     return map;
   }
 
-  const stats = loadJson(STATS_KEY, { solved: 0, streak: 0, lastDaily: '', bestSeconds: 0, hints: 0 });
+  const stats = loadJson(STATS_KEY, { solved: 0, streak: 0, lastDaily: '', bestSeconds: 0, hints: 0, miniGamesUnlocked: false });
+  if (typeof stats.miniGamesUnlocked !== 'boolean') {
+    stats.miniGamesUnlocked = (stats.solved || 0) > 0;
+    safeSet(STATS_KEY, stats);
+  }
   const prefs = Object.assign({ music: true, effects: true, autoNotes: true }, loadJson(PREF_KEY, {}));
   let selectedDifficulty = 0;
   let selectedMode = 'classic';
@@ -215,6 +219,8 @@
     updateDailyCard();
     el.continue.hidden = !(savedGame && !savedGame.finished);
     const solved = stats.solved || 0;
+    $('#miniGameSection').hidden = !stats.miniGamesUnlocked;
+    el.home.classList.toggle('has-mini-games', Boolean(stats.miniGamesUnlocked));
     $('#statSolved').textContent = solved;
     $('#statStreak').textContent = stats.streak || 0;
     $('#statBest').textContent = stats.bestSeconds ? formatTime(stats.bestSeconds) : '—';
@@ -492,13 +498,17 @@
     game.finished = true; window.clearInterval(clockTimer); audio && audio.stopMusic();
     const title = $('#resultTitle'); const kicker = $('#resultKicker'); const copy = $('#resultCopy'); const next = $('#nextPuzzleButton');
     if (won) {
+      const firstMiniGameUnlock = !stats.miniGamesUnlocked && !game.isDaily;
       kicker.textContent = game.isDaily ? 'DAILY CHALLENGE COMPLETE' : 'PUZZLE COMPLETE';
       title.textContent = game.hintUsed ? 'Nicely solved!' : 'Beautifully done!';
-      copy.textContent = game.hintUsed ? 'A little help, and every number found its place.' : 'Every number found its place.';
+      copy.textContent = firstMiniGameUnlock
+        ? 'Arrow Master and One Line are now unlocked on the home screen.'
+        : game.hintUsed ? 'A little help, and every number found its place.' : 'Every number found its place.';
       $('#resultTime').textContent = formatTime(game.seconds);
       next.textContent = game.isDaily ? 'Choose another puzzle' : 'Next puzzle';
       next.dataset.action = game.isDaily ? 'home' : 'next';
       stats.solved = (stats.solved || 0) + 1;
+      if (firstMiniGameUnlock) stats.miniGamesUnlocked = true;
       if (!stats.bestSeconds || game.seconds < stats.bestSeconds) stats.bestSeconds = game.seconds;
       updateStreak(); safeSet(STATS_KEY, stats); localStorage.removeItem(SAVE_KEY); savedGame = null;
       audio && audio.playWin();

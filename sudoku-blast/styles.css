@@ -29,6 +29,9 @@ button:focus-visible { outline: 3px solid rgba(80,105,219,.45); outline-offset: 
 .brand-small strong { color: var(--blue); }
 .brand-mark { display: grid; width: 23px; height: 23px; place-items: center; border-radius: 7px; background: #edf0ff; color: var(--blue); font-size: 14px; }
 .home-content { width: min(100%, 440px); margin: 0 auto; }
+.home-card-strip { display: grid; gap: 0; }
+.home-screen.has-mini-games .home-card-strip { display: flex; gap: 7px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.home-screen.has-mini-games .home-card-strip::-webkit-scrollbar { display: none; }
 .welcome-copy { padding: 18px 0 14px; }
 .eyebrow { display: flex; align-items: center; gap: 7px; margin: 0 0 10px; color: #8790a1; font-size: 9px; font-weight: 900; letter-spacing: .16em; }
 .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(240,187,80,.16); }
@@ -45,6 +48,27 @@ h1 span { color: var(--blue); }
 .daily-copy strong { color: #594728; font-size: 13px; font-weight: 850; }
 .daily-copy > span { color: #a18c67; font-size: 9px; }
 .daily-arrow { color: #c6a967; font-size: 26px; font-weight: 300; }
+.mini-game-section { display: contents; }
+.mini-game-card { display: flex; min-width: 0; min-height: 116px; flex: 0 0 104px; flex-direction: column; align-items: stretch; gap: 3px; padding: 7px; overflow: hidden; border: 1px solid rgba(81,112,164,.16); border-radius: 9px; text-align: left; }
+.arrow-master-card { background: #dceaff; color: #4166ad; }
+.one-line-card { border-color: rgba(84,150,98,.18); background: #e5f3dc; color: #527443; }
+.mini-game-preview { display: grid; height: 66px; place-items: center; border-radius: 6px; }
+.arrow-preview { grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(3,1fr); padding: 5px; background: #c7dcff; color: #3974ce; font-size: 17px; font-weight: 800; line-height: 1; text-align: center; }
+.arrow-preview i { font-style: normal; }
+.line-preview { background: #cfe8c1; }
+.line-preview svg { width: 77px; height: 50px; fill: none; stroke: #e65e6e; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.line-preview circle { fill: #fff; stroke: #e65e6e; stroke-width: 2; }
+.mini-game-card strong { overflow: hidden; color: #334d78; font-size: 9px; font-weight: 850; text-overflow: ellipsis; white-space: nowrap; }
+.one-line-card strong { color: #48673c; }
+.mini-game-card small { color: #6682b0; font-size: 6px; font-weight: 900; letter-spacing: .1em; }
+.one-line-card small { color: #72925f; }
+.home-screen.has-mini-games .daily-card { display: flex; min-width: 0; min-height: 116px; flex: 0 0 104px; flex-direction: column; align-items: stretch; gap: 3px; padding: 7px; border-color: #f1e7d1; border-radius: 9px; }
+.home-screen.has-mini-games .daily-icon { width: 66px; height: 66px; align-self: center; border-radius: 6px; }
+.home-screen.has-mini-games .daily-copy { gap: 2px; }
+.home-screen.has-mini-games .daily-copy small { display: block; overflow: hidden; font-size: 6px; letter-spacing: .06em; text-overflow: ellipsis; white-space: nowrap; }
+.home-screen.has-mini-games .daily-copy small b { display: none; }
+.home-screen.has-mini-games .daily-copy strong { overflow: hidden; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.home-screen.has-mini-games #streakLabel, .home-screen.has-mini-games .daily-arrow { display: none; }
 .difficulty-section { margin-top: 18px; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; color: #838ca0; font-size: 9px; font-weight: 900; letter-spacing: .12em; }
 .section-heading button { display: grid; width: 22px; height: 22px; place-items: center; border: 0; border-radius: 50%; background: #f2f3f6; color: #97a0b2; font-size: 12px; cursor: pointer; }
@@ -194,6 +218,7 @@ h1 span { color: var(--blue); }
   h1 { font-size: clamp(32px, 8vw, 38px); }
   .welcome-description { margin-top: 6px; font-size: 11px; }
   .daily-card { min-height: 64px; }
+  .home-screen.has-mini-games .daily-card, .mini-game-card { min-height: 116px; }
   .difficulty-section { margin-top: 12px; }
   .difficulty-chip { min-height: 45px; padding-top: 5px; }
   .mode-section { margin-top: 10px; }

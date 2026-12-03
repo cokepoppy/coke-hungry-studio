@@ -29,11 +29,25 @@
             <p class="welcome-description">A little logic, a little calm.<br>One number at a time.</p>
           </div>
 
-          <button class="daily-card" id="dailyButton" type="button">
-            <span class="daily-icon" aria-hidden="true"><span>✦</span></span>
-            <span class="daily-copy"><small>DAILY SUDOKU <b id="dailyDate">TODAY</b></small><strong id="dailyStatus">Your daily challenge</strong><span id="streakLabel">Build a streak, one grid at a time</span></span>
-            <span class="daily-arrow" aria-hidden="true">›</span>
-          </button>
+          <div class="home-card-strip" id="homeCardStrip">
+            <button class="daily-card" id="dailyButton" type="button">
+              <span class="daily-icon" aria-hidden="true"><span>✦</span></span>
+              <span class="daily-copy"><small>DAILY SUDOKU <b id="dailyDate">TODAY</b></small><strong id="dailyStatus">Your daily challenge</strong><span id="streakLabel">Build a streak, one grid at a time</span></span>
+              <span class="daily-arrow" aria-hidden="true">›</span>
+            </button>
+            <section class="mini-game-section" id="miniGameSection" aria-label="Unlocked mini-games" hidden>
+              <article class="mini-game-card arrow-master-card" aria-label="Arrow Master unlocked: directional arrow puzzles">
+                <span class="mini-game-preview arrow-preview" aria-hidden="true">
+                  <i>↗</i><i>↓</i><i>←</i><i>↘</i><i>↑</i><i>→</i><i>↙</i><i>←</i><i>↗</i>
+                </span>
+                <strong>Arrow Master</strong><small>UNLOCKED</small>
+              </article>
+              <article class="mini-game-card one-line-card" aria-label="One Line unlocked: one-line logic puzzles">
+                <span class="mini-game-preview line-preview" aria-hidden="true"><svg viewBox="0 0 70 44"><path d="M8 34V10h18v12h18V10h18v24H44V22H26v12H8Z"/><circle cx="8" cy="34" r="3"/><circle cx="62" cy="34" r="3"/></svg></span>
+                <strong>One Line</strong><small>UNLOCKED</small>
+              </article>
+            </section>
+          </div>
 
           <section class="difficulty-section" aria-label="Choose difficulty">
             <div class="section-heading"><span>CHOOSE YOUR LEVEL</span><button id="difficultyInfo" type="button" aria-label="Difficulty information">ⓘ</button></div>

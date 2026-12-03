@@ -1,11 +1,11 @@
 # Sudoku Blast! reference notes
 
-Research date: 2026-11-30; comparison pass: 2026-12-02. This slice is on branch `codex/sudoku-blast` under the project's maximum-two-day-per-game limit.
+Research date: 2026-11-30; updated 2026-12-03. This slice is on branch `codex/sudoku-blast` under the project's maximum-two-day-per-game limit.
 
 ## First-party sources
 
 - [Google Play — Sudoku Blast!](https://play.google.com/store/apps/details?id=com.mathbrain.sudoku), publisher shown as HungryStudio; package `com.mathbrain.sudoku`. The listing says 40,000+ puzzles, six difficulty levels, a partially filled 9×9 grid, numbers 1–9 in each row, column, and 3×3 sub-grid, and a unique solution. It names Classic, Killer Sudoku, and Super Sudoku modes. The page showed “Updated on Nov 25, 2026” when checked on 2026-11-30.
-- [Apple App Store — Sudoku Blast!](https://apps.apple.com/us/app/sudoku-blast/id1618041797), developer Hungry Studio. The description calls out hints, pencil notes, daily challenges, a clean layout, and easy-to-advanced progression. It says completing the first Sudoku level unlocks Arrow Master and One Line mini-games.
+- [Apple App Store — Sudoku Blast!](https://apps.apple.com/us/app/sudoku-blast/id1618041797), developer Hungry Studio. The description calls out hints, pencil notes, daily challenges, a clean layout, and easy-to-advanced progression. It describes Arrow Master as observation/directional-reasoning arrow puzzles and One Line as spatial-reasoning one-line puzzles, and says both unlock after completing the first Sudoku level.
 - [Hungry Studio](https://www.hungrystudio.com/). The official home page is script-rendered and returned no readable text in the page fetch; the two store listings supplied the game-specific evidence.
 
 ## Video and frame review
@@ -29,9 +29,9 @@ The frame workflow is reproducible: keep the source outside the repo; record ID/
 | Google Play | Six difficulty tiers; listing names Quick/Easy and Expert/Master at the ends. | Quick, Easy, Medium, Hard, Expert, Master, with progressively fewer starting clues. |
 | Apple App Store | Daily puzzle, hints, pencil notes, level progression. | Deterministic local-date Daily seed; on-device continuation; 3 hints; notes, undo, erase, and a next-puzzle loop. |
 | Google Play | Killer Sudoku and Super Sudoku are listed, with no precise rules on the listing. | Killer uses connected, non-repeating cages with sum labels. Super is interpreted as the common 9×9 hyper-region variant with four extra 3×3 regions. The Super interpretation is an inference, not a verified source rule. |
-| Apple App Store | Arrow Master and One Line unlock after the first Sudoku level. | Not implemented here: their exact rules and presentation were not visible in the supplied listing or the short trailer, and the two-day scope is focused on the Sudoku board and named Sudoku modes. |
+| Apple App Store description and iPhone screenshot 5 | Arrow Master and One Line unlock after the first Sudoku level; both appear as home-screen cards. The copy characterizes their puzzle themes but does not give rules. | This pass adds persistent first-level unlock state, a completion message, and home cards. Exact mini-game boards, input, progression and outcomes remain unimplemented because no playable footage or rules were available. |
 
-The broad UI cues from the visible phone mock-up are reflected in the grid: white cells, black rules and clues, blue entries, pale-blue selection, and a horizontal keypad. The home and support screens are original layouts because the trailer gives no useful home-screen sequence.
+The broad UI cues from the visible phone mock-up are reflected in the grid: white cells, black rules and clues, blue entries, pale-blue selection, and a horizontal keypad. Most home and support details remain unverified; the unlocked mini-game card strip is calibrated to current App Store screenshot 5.
 
 ## Audio
 
@@ -66,7 +66,7 @@ This follow-up still does **not** establish the requested 80–90% whole-game fi
 - Exact in-app home, difficulty selection, hint cost, undo policy, timer pause/resume behavior, star scoring, and completion flow.
 - The exact “Super Sudoku” constraint and the actual Killer cage-generation rules.
 - Whether background music is used during ordinary play, and the clean sound/timing of number entry, errors, and wins.
-- Arrow Master and One Line rules/screens.
+- Exact Arrow Master and One Line boards, gestures, puzzle progression and outcomes. The App Store screenshot shows their home cards only; the listing gives broad puzzle themes but no playable rules.
 
 
 ## Mobile regression and source recheck — 2026-12-03
@@ -76,3 +76,13 @@ The [Google Play listing](https://play.google.com/store/apps/details?id=com.math
 A fresh current-build Chrome 158 touch replay was run on 2026-12-03 with an isolated profile, 392×854 CSS viewport, DPR 1, and `Input.dispatchTouchEvent`. It repeated pause/resume, correct keypad entry, candidate note plus undo, wrong entry plus undo/life restoration, hint use, and a complete 81-cell solve. All checks passed; 30 correct entries after the hint completed the board and showed `Nicely solved!`. The run, new screenshots, hashes, and replay script are stored in [`mobile-review-2026-12-03/pass-02`](mobile-review-2026-12-03/pass-02/README.md). This is emulated mobile input, not a physical Android check.
 
 No gameplay code changed in this pass because the refreshed replay found no new touch/logic mismatch backed by source. We did not re-extract the video or redo a physical-device test. The previous source frame-level comparison remains the visual anchor. The short promo mix does not isolate game sounds; the original synthesized soundtrack and effects remain unverified against source. The full home/mode flow, exact variant rules, post-win progression, and the iOS-listed Arrow Master/One Line mini-games still lack source-level reproduction. Sudoku Blast remains **not passed** at 80–90%.
+
+## First-level unlock and home cards — 2026-12-03
+
+The current [Apple App Store listing](https://apps.apple.com/us/app/sudoku-blast/id1618041797) is version 2.6.8 (released 2026-11-26 in the Apple lookup metadata). Its description says Arrow Master uses arrow puzzles for observation/directional reasoning, One Line uses one-line puzzles for spatial reasoning, and both unlock after the first Sudoku level. The current iPhone screenshot 5 shows a horizontal row of Daily Challenge, Arrow Master, and One Line cards, with Start labels on the two mini-games. The official screenshot asset URL is `https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9f/31/a0/9f31a01e-d3dc-6d0b-22cc-0862cc33d7be/5.png/320x480bb.jpg`; its retrieved temporary copy SHA-256 is `2201af146f7b9ea573886644e0efb1a1bfa83449bf7e5a461f2de559c6711e4c`.
+
+This pass adds a persisted unlock flag, first-win copy, and a three-card home row after the first non-daily Sudoku solve. The mini-game cards reproduce the visible titles and blue/green distinction with lightweight local vector previews. They are informational cards, not working Start buttons: the available screenshot and store description do not show gameplay rules or screens, so no mini-game input or outcomes are invented. A fresh profile derives the flag from an existing solved-puzzle count for backward compatibility.
+
+The [pass-03 replay record](mobile-review-2026-12-03/pass-03/touch-replay-2026-12-03.json) and [replay harness](mobile-review-2026-12-03/pass-03/replay.cjs) use Chrome 158, a 392×854 CSS viewport at DPR 1, and CDP touch events. It verifies that the cards are absent before the first solve, repeats correct input, pause/resume, notes/undo, error/life restoration, and hint use, completes the board, waits for the win flourish/result dialog, and returns to the visible home. The unlock copy appears and both mini-game cards persist. Captures and SHA-256 values are in the pass-03 folder. This remains mobile emulation, not a physical Android test.
+
+The YouTube source is still only the six-second promotional edit; the temporary video and AAC files are absent from this worktree. The mix cannot isolate gameplay cues, and there is no Arrow Master or One Line recording. Local synthesized music/SFX remain unverified approximations. The source screenshot shows Start labels while this build has no playable mini-game starts, the broader home remains different, and the exact Sudoku variants and whole-game flow are still incomplete. No overall 80–90% claim is supported; Sudoku Blast remains **not passed**.
