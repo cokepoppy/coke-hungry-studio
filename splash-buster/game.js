@@ -42,11 +42,21 @@ const LEVELS = {
     body('top-right', 'ice', 220, 239, 36, 38, true, 'cans', ['top-beam'], 'yellow'),
     body('crown', 'ice', 200, 202, 30, 40, false, 'cans', ['top-left', 'top-right'], 'purple'),
   ] },
-  2: { name: 'Glass Garden', shots: 6, threeAt: 4, twoAt: 2, bodies: [
-    body('box-left', 'wood', 224, 489, 58, 30, false, 'tower'), body('box-right', 'wood', 282, 489, 58, 30, false, 'tower'),
-    body('beam', 'wood', 253, 451, 112, 21, false, 'tower', ['box-left', 'box-right']), body('jar-left', 'glass', 228, 416, 27, 44, true, 'tower', ['beam']),
-    body('jar-mid', 'glass', 255, 416, 27, 44, true, 'tower', ['beam']), body('jar-right', 'glass', 282, 416, 27, 44, true, 'tower', ['beam']),
-    body('cap', 'wood', 255, 380, 72, 18, false, 'tower', ['jar-mid']),
+  2: { name: 'Candy Columns', shots: 20, threeAt: 16, twoAt: 10, bodies: [
+    body('plinth', 'wood', 200, 437, 282, 23, false, 'candy'),
+    body('foot-left', 'can', 101, 413, 48, 34, false, 'candy', ['plinth'], 'purple'),
+    body('foot-center', 'can', 200, 413, 48, 34, false, 'candy', ['plinth'], 'purple'),
+    body('foot-right', 'can', 299, 413, 48, 34, false, 'candy', ['plinth'], 'purple'),
+    body('lower-beam', 'can', 200, 382, 282, 32, false, 'candy', ['foot-left', 'foot-center', 'foot-right'], 'purple'),
+    body('pillar-left', 'can', 102, 320, 48, 103, true, 'candy', ['lower-beam'], 'purple'),
+    body('pillar-center', 'can', 200, 320, 48, 103, true, 'candy', ['lower-beam'], 'purple'),
+    body('pillar-right', 'can', 298, 320, 48, 103, true, 'candy', ['lower-beam'], 'purple'),
+    body('upper-beam', 'can', 200, 254, 282, 39, false, 'candy', ['pillar-left', 'pillar-center', 'pillar-right'], 'purple'),
+    body('top-row-left', 'can', 151, 213, 46, 39, true, 'candy', ['upper-beam'], 'purple'),
+    body('top-row-center', 'can', 200, 213, 46, 39, true, 'candy', ['upper-beam'], 'purple'),
+    body('top-row-right', 'can', 249, 213, 46, 39, true, 'candy', ['upper-beam'], 'purple'),
+    body('crown-left', 'can', 176, 171, 45, 40, true, 'candy', ['top-row-center'], 'purple'),
+    body('crown-right', 'can', 224, 171, 45, 40, true, 'candy', ['top-row-center'], 'purple'),
   ] },
   3: { name: 'Barrel Bounce', shots: 6, threeAt: 4, twoAt: 2, bodies: [
     body('base-left', 'stone', 211, 496, 50, 28, false, 'stack'), body('base-right', 'stone', 283, 496, 50, 28, false, 'stack'),
@@ -105,7 +115,7 @@ function makeLevel(number) {
       if (index % 5 === number % 5 && item.material === 'wood') { item.material = 'ice'; item.hp = 2; }
     });
   }
-  if (number > 1) {
+  if (number > 2) {
     level.shots *= 4;
     level.threeAt *= 4;
     level.twoAt *= 4;
@@ -120,7 +130,7 @@ function makeLevel(number) {
 }
 
 const ui = {
-  shell: $('#gameShell'), canvas: $('#playfield'), ctx: $('#playfield').getContext('2d'), level: $('#levelValue'), name: $('#levelName'),
+  shell: $('#gameShell'), canvas: $('#playfield'), ctx: $('#playfield').getContext('2d'), level: $('#levelValue'), name: $('#levelName'), timer: $('#timerValue'),
   targets: $('#targetsValue'), goalFill: $('#goalFill'), ammo: $('#ammoValue'), ammoDots: $('#ammoDots'), coins: $('#coinValue'),
   aim: $('#aimReadout'), toast: $('#toast'), floatLayer: $('#floatLayer'), modal: $('#modalLayer'),
   sourceTip: $('#sourceTip'),
@@ -133,7 +143,7 @@ const state = {
   bodies: [], levelData: null, targetsTotal: 0, targetsLeft: 0, ammoLeft: 0, aim: { angle: 1.52, power: 1.22, direction: 1, target: { x: 200, y: 330 } },
   pointer: null, projectile: null, particles: [], stars: 0, busyUntil: 0, toastTimer: 0, hintUntil: 0,
   lastAimSound: 0, lastFrame: 0, raf: 0, coinsBefore: 120, won: false, failQueued: false, muzzleFlashUntil: 0,
-  runId: 0, winTimer: 0, resultTimer: 0, failTimer: 0,
+  runId: 0, winTimer: 0, resultTimer: 0, transitionTimer: 0, failTimer: 0, stageStartedAt: 0, shownElapsedSecond: -1,
 };
 
 function safeLoad() {
@@ -156,8 +166,11 @@ function setupLevel() {
   state.runId += 1;
   window.clearTimeout(state.winTimer);
   window.clearTimeout(state.resultTimer);
+  window.clearTimeout(state.transitionTimer);
   window.clearTimeout(state.failTimer);
   state.levelData = makeLevel(state.level);
+  if (!state.stageStartedAt) state.stageStartedAt = performance.now();
+  state.shownElapsedSecond = -1;
   state.bodies = state.levelData.bodies.map((item) => ({ ...item, angle: 0, vx: 0, vy: 0, va: 0, falling: false, hit: false, cleared: false, clearAt: 0, glow: false, landed: false }));
   state.targetsTotal = state.bodies.filter((item) => item.target).length;
   state.targetsLeft = state.targetsTotal;
@@ -183,6 +196,7 @@ function updateHud() {
   const cleared = state.targetsTotal - state.targetsLeft;
   if (ui.goalFill) ui.goalFill.style.width = `${state.targetsTotal ? cleared / state.targetsTotal * 100 : 100}%`;
   ui.ammo.textContent = String(state.ammoLeft);
+  if (ui.timer) ui.timer.textContent = formatElapsed(state.timerElapsed || 0);
   if (ui.ammoDots) ui.ammoDots.replaceChildren(...Array.from({ length: state.levelData.shots }, (_, index) => {
     const dot = document.createElement('i');
     if (index >= state.ammoLeft) dot.classList.add('is-used');
@@ -191,6 +205,11 @@ function updateHud() {
   const angle = Math.round(state.aim.angle * 180 / Math.PI);
   if (ui.aim) ui.aim.innerHTML = `ANGLE ${angle}° <span>•</span> POWER ${Math.round(state.aim.power * 100)}%`;
   if (ui.fire) ui.fire.disabled = Boolean(state.projectile) || performance.now() < state.busyUntil || state.ammoLeft <= 0 || state.paused || state.won;
+}
+
+function formatElapsed(seconds) {
+  const safeSeconds = Math.max(0, Math.floor(seconds));
+  return `${String(Math.floor(safeSeconds / 60)).padStart(2, '0')}:${String(safeSeconds % 60).padStart(2, '0')}`;
 }
 
 function openDialog(dialog) {
@@ -402,7 +421,7 @@ function destroyTarget(item) {
   updateHud();
   if (state.targetsLeft === 0) {
     const runId = state.runId;
-    state.winTimer = window.setTimeout(() => { if (runId === state.runId) finishLevel(); }, 1500);
+    state.winTimer = window.setTimeout(() => { if (runId === state.runId) finishLevel(); }, 2200);
   }
 }
 
@@ -498,6 +517,16 @@ function updatePhysics(dt, now) {
 function finishLevel() {
   if (state.won) return;
   state.won = true;
+  state.projectile = null;
+  state.particles = [];
+  const platform = state.levelData.bodies.find((item) => item.id === 'plinth');
+  state.bodies.forEach((item) => {
+    if (item.id === 'plinth' && platform) {
+      item.x = platform.x; item.y = platform.y; item.w = platform.w; item.h = platform.h; item.angle = 0;
+      item.vx = 0; item.vy = 0; item.va = 0; item.cleared = false;
+    } else item.cleared = true;
+    item.falling = false;
+  });
   state.stars = state.ammoLeft >= state.levelData.threeAt ? 3 : state.ammoLeft >= state.levelData.twoAt ? 2 : 1;
   const reward = 20 + state.stars * 10;
   state.coins += reward;
@@ -509,20 +538,35 @@ function finishLevel() {
   navigator.vibrate?.([15, 25, 45]);
   save();
   const runId = state.runId;
-  state.resultTimer = window.setTimeout(() => { if (runId === state.runId) openDialog(ui.result); }, 650);
+  state.resultTimer = window.setTimeout(() => {
+    if (runId !== state.runId) return;
+    openDialog(ui.result);
+    state.transitionTimer = window.setTimeout(() => {
+      ui.modal.classList.add('is-fading');
+      state.transitionTimer = window.setTimeout(() => {
+        closeDialog();
+        ui.modal.classList.remove('is-fading');
+        state.transitionTimer = window.setTimeout(() => {
+          if (runId === state.runId) nextLevel({ silent: true });
+        }, 1350);
+      }, 360);
+    }, 2550);
+  }, 650);
 }
 
 function restartLevel() {
   closeDialog();
+  state.stageStartedAt = performance.now();
+  state.timerElapsed = 0;
   setupLevel();
   toast('Stage reset');
 }
 
-function nextLevel() {
+function nextLevel({ silent = false } = {}) {
   state.level += 1;
   closeDialog();
   setupLevel();
-  toast(`Stage ${state.level} — ${state.levelData.name}`);
+  if (!silent) toast(`Stage ${state.level} — ${state.levelData.name}`);
 }
 
 function showHint() {
@@ -547,6 +591,10 @@ function showHint() {
 }
 
 function drawBackground(ctx, now) {
+  if (state.level === 2) {
+    drawCandyBackground(ctx, now);
+    return;
+  }
   if (carnivalBackground.complete && carnivalBackground.naturalWidth) {
     ctx.drawImage(carnivalBackground, 0, 0, W, H);
     return;
@@ -594,6 +642,47 @@ function drawBackground(ctx, now) {
     const x = (index * 47 + 18) % 400; const y = 483 + ((index * 61) % 245);
     ctx.fillStyle = index % 2 ? '#fff79a' : '#fff'; ctx.beginPath(); ctx.arc(x, y, 2.2, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#f5a93b'; ctx.beginPath(); ctx.arc(x, y, .9, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+function drawCandyBackground(ctx, now) {
+  const sky = ctx.createLinearGradient(0, 0, 0, 330);
+  sky.addColorStop(0, '#18a4fb'); sky.addColorStop(.64, '#6ed2fa'); sky.addColorStop(1, '#b3e9f2');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#fff5f4';
+  cloud(ctx, 50, 100 + Math.sin(now / 4800) * 2, .95);
+  cloud(ctx, 356, 166 + Math.sin(now / 5600) * 2, .5);
+
+  ctx.fillStyle = '#f3a4a4'; ctx.beginPath(); ctx.moveTo(0, 276); ctx.bezierCurveTo(52, 245, 85, 260, 120, 283); ctx.bezierCurveTo(181, 237, 222, 267, 266, 281); ctx.bezierCurveTo(317, 247, 360, 257, 400, 277); ctx.lineTo(400, 354); ctx.lineTo(0, 354); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ffd9ca'; ctx.beginPath(); ctx.moveTo(0, 306); ctx.bezierCurveTo(68, 279, 106, 296, 152, 317); ctx.bezierCurveTo(228, 279, 274, 298, 337, 316); ctx.lineTo(400, 291); ctx.lineTo(400, 760); ctx.lineTo(0, 760); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#fff0d9'; ctx.beginPath(); ctx.moveTo(0, 338); ctx.bezierCurveTo(110, 305, 248, 327, 400, 314); ctx.lineTo(400, 760); ctx.lineTo(0, 760); ctx.closePath(); ctx.fill();
+
+  const colors = ['#f6c5a9', '#f9d9b8', '#efbaa9', '#ffe6c5'];
+  for (let row = 0; row < 16; row += 1) {
+    const y = 328 + row * row * 1.65;
+    if (y > H + 16) break;
+    const spacing = 35 + row * 3.2;
+    const offset = row % 2 ? spacing * .5 : 0;
+    for (let x = -spacing + offset; x < W + spacing; x += spacing) {
+      const rx = 17 + row * 1.25; const ry = 7 + row * .62;
+      ctx.fillStyle = 'rgba(177,111,93,.12)'; ctx.beginPath(); ctx.ellipse(x + 1, y + 3, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = colors[(row + Math.floor(x / spacing) + 4) % colors.length]; ctx.strokeStyle = 'rgba(215,150,130,.34)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,250,236,.68)'; ctx.beginPath(); ctx.ellipse(x - rx * .15, y - ry * .28, rx * .61, ry * .4, 0, Math.PI, Math.PI * 2); ctx.stroke();
+    }
+  }
+  // Candy lollipops and striped cane frame the puzzle on the second stage.
+  ctx.save(); ctx.translate(367, 265); ctx.fillStyle = '#ef8997'; ctx.fillRect(-3, 14, 6, 66);
+  ctx.fillStyle = '#ffd1ce'; ctx.strokeStyle = '#f28b9c'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  for (let i = 0; i < 6; i += 1) { ctx.strokeStyle = i % 2 ? '#e65778' : '#ffe57c'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, 5 + i * 3, i * Math.PI / 3, i * Math.PI / 3 + Math.PI / 2); ctx.stroke(); }
+  ctx.restore();
+  ctx.save(); ctx.translate(32, 282); ctx.fillStyle = '#f5a4b6'; ctx.beginPath(); ctx.ellipse(0, 0, 24, 14, -.2, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff3e6'; ctx.beginPath(); ctx.arc(0, -10, 12, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.arc(12, -8, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ffcd5c'; ctx.beginPath(); ctx.arc(4, 1, 3, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  ctx.fillStyle = '#80d5e8';
+  for (let i = 0; i < 26; i += 1) {
+    const x = (i * 83 + 27) % W; const y = 352 + ((i * 97) % 375); const angle = (i % 6 - 2.5) * .28;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.fillStyle = i % 3 ? '#82cee0' : '#f18bab'; ctx.beginPath(); ctx.ellipse(0, 0, 4 + i % 3, 2, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   }
 }
 
@@ -856,6 +945,14 @@ function render(now) {
 function frame(now) {
   const dt = Math.min(.032, Math.max(0, (now - (state.lastFrame || now)) / 1000));
   state.lastFrame = now;
+  if (state.stageStartedAt) {
+    const elapsedSecond = Math.floor(Math.max(0, now - state.stageStartedAt) / 1000);
+    if (elapsedSecond !== state.shownElapsedSecond) {
+      state.shownElapsedSecond = elapsedSecond;
+      state.timerElapsed = elapsedSecond;
+      if (ui.timer) ui.timer.textContent = formatElapsed(elapsedSecond);
+    }
+  }
   if (!state.paused) updatePhysics(dt, now);
   render(now);
   state.raf = window.requestAnimationFrame(frame);

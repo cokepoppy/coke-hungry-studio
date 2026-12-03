@@ -82,3 +82,21 @@ The carousel, background, lights and garden shapes are still generated or CSS ap
 ## Fidelity status after pass 03
 
 The first-stage touch sequence remains consistent with the available recording, and the victory scene now follows more of its observed park-and-carousel composition. The stored local captures cover tutorial setup, first-shot cascade, clear reveal and delayed navigation. This game remains **not passed** toward the 80–90% target: the core 3D physics, source meshes/materials, exact tower/level data, later layouts, full settings/progression UI and original soundtrack/effects remain unverified or approximate.
+
+## Mobile source-aligned replay pass 04 (2026-12-03)
+
+This pass reopened dense source frames from the same third-party [YouTube gameplay recording](https://www.youtube.com/watch?v=PgVV58heLI4) and added the 19–22 s transition window to [`source-frame-manifests/transition.json`](source-frame-manifests/transition.json). The recording is 288×640 at 30 fps with a 15,360 time scale. Source PNGs and the video remain outside the repository; the manifest retains exact timestamps, PTS, and PNG hashes.
+
+The new recording resolved progression behavior that pass 03 had left uncertain: after the two-shot clear, the celebration fades to an empty playfield around 19.5 s; Stage 2 appears at 20.8 s with 20 balls and the timer continuing at `00:20`. Pass 04 now mirrors that interval, removes the web-only stars/continue controls, resets the empty platform, preserves the run timer, and automatically loads the observed purple tower/candy backdrop as Stage 2. The older pass-03 manual-next/24-ball behavior is historical and superseded.
+
+Chrome 158 mobile emulation (390×844 CSS px, DPR 1) replayed real CDP touch taps. The first tap spent ball 20→19 at local 3.733 s (source cue 3.433 s; roughly 0.3 s harness delay); the second spent 19→18 at 12.835 s (source cue 12.833 s). The clear result appeared at 16.503 s, the comparison capture was at 17.603 s, the empty field at 19.504 s, and Stage 2 at 20.811 s. The final Stage 2 state was level 2 / timer `00:20` / 20 balls / 8 targets. There were no browser exceptions or viewport overflow. The v8 service-worker cache also reloaded Stage 2 while network emulation was offline with no exceptions. See the [pass-04 review](mobile-review-2026-12-03/pass-04/README.md), [touch trace](mobile-review-2026-12-03/pass-04/touch-trace.json), [offline check](mobile-review-2026-12-03/pass-04/offline-check.json), and [local screenshot hash ledger](mobile-review-2026-12-03/pass-04/SHA256SUMS.txt).
+
+The first-shot tip is dimmed and resized against the 3.4 s source frame. The clear-scene logo, HUD visibility, fireworks, carousel width, timing, empty return, and automatic transition were tuned from the new frame sequence. Stage 2 was rebuilt from the 20.8 s frame with 20 balls and a continuous timer.
+
+Full-frame RGB error was measured after resizing each 390×844 local capture to 288×640 with Lanczos, without further registration: tutorial 43.26/255 MAE, clear scene 41.12/255, empty transition 48.18/255, Stage 2 60.19/255. These raw errors are not similarity percentages; they confirm substantial artwork differences and do not establish the 80–90% target.
+
+Audio check: the AAC reference decodes to zero-valued PCM (the prior full-track decode and this pass's 3–19 s sample both had zero peak/RMS). With touch activation, the local AudioContext reached `running` at 48 kHz and generated 103 oscillator / 12 buffer-source nodes with both music and effects enabled. This verifies the web audio path only. The source music and effect timbres remain unverifiable because the available recording is silent and no original stems were found.
+
+### Decision after pass 04
+
+The mobile touch flow and the first two level transitions now have replayable evidence, but **Splash Buster is still not passed**. The source uses richer rendered 3D art, full physics and collapse poses differ, only two levels have been audited, and source audio is unavailable. The [scorecard](../FIDELITY_SCORECARD.md) records the current differences without claiming 80–90% fidelity.

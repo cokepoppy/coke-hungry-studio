@@ -28,7 +28,7 @@ The first stage starts with 20 balls, following the tutorial walkthrough. It is 
 - [HURELAX / Nebula Studio](https://www.hurelax.com/)
 - [Lim Shi San gameplay walkthrough, 2026-09-24](https://www.youtube.com/watch?v=PgVV58heLI4) — third-party capture, decoded frame audit.
 - [Bamsi Gaming walkthrough](https://www.youtube.com/watch?v=SbghO7Bgf7k) — third-party source; descriptions only, not used as frame evidence.
-- See [reference notes](research/REFERENCE_NOTES.md) for the frame ledger, audio limitations, touch check, and unresolved gaps. The [`research/mobile-review-2026-12-02/`](research/mobile-review-2026-12-02/) folder contains three official store screenshots and local captures; the [pass-02 manifest](research/mobile-review-2026-12-02/pass-02/manifest.json) records viewport, touch coordinates, counters, and matching source timing. [`research/source-frame-manifests/`](research/source-frame-manifests/) contains sampled source frame timestamps, PTS values, and hashes.
+- See [reference notes](research/REFERENCE_NOTES.md) and the [fidelity scorecard](FIDELITY_SCORECARD.md) for the frame ledger, audio limitations, current status, and unresolved gaps. The [`research/mobile-review-2026-12-02/`](research/mobile-review-2026-12-02/) folder contains official store screenshots and earlier local captures; the [pass-04 review](research/mobile-review-2026-12-03/pass-04/README.md) adds same-time 3.4/17.6/19.5/20.8 s source comparisons, mobile touch trace, and screenshot hashes. [`research/source-frame-manifests/`](research/source-frame-manifests/) contains sampled source timestamps, PTS values, and hashes.
 
 ## Fidelity limits
 

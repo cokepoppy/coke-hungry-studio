@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-03T04:36:47.335Z",
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "deviceScaleFactor": 1,
+  "controlled": {
+    "controller": null,
+    "caches": [
+      "splash-buster-shell-v8"
+    ],
+    "level": "2",
+    "ammo": "20",
+    "timer": "00:00"
+  },
+  "offlineState": {
+    "online": false,
+    "controller": "http://127.0.0.1:4242/splash-buster/sw.js",
+    "level": "2",
+    "ammo": "20",
+    "timer": "00:00",
+    "canvas": true
+  },
+  "screenshot": {
+    "file": "offline-stage-two-390x844.png",
+    "sha256": "5595dae99aa2beef8b6f489305b1112124553632d714fa628667dced094580d3",
+    "bytes": 152547
+  },
+  "exceptions": []
+}

@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-03T04:20:58.634Z",
+  "browser": "Chrome/158.0.8127.91",
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "deviceScaleFactor": 1,
+  "input": "CDP Input.dispatchTouchEvent touchStart/touchEnd taps",
+  "source": {
+    "video": "https://www.youtube.com/watch?v=PgVV58heLI4",
+    "sha256": "09a4926f50e6aaaa5cd5a5e437cb79060876739f87f71ec85448139e8154f6e3",
+    "sourceSize": [
+      288,
+      640
+    ],
+    "fps": 30,
+    "sourceTimeScale": 15360,
+    "framePngsStoredOutsideRepository": true
+  },
+  "eventTimeline": [
+    {
+      "name": "runClockStarts",
+      "elapsedMs": 0
+    },
+    {
+      "name": "sourceFirstShotCue-3.4s",
+      "elapsedMs": 3517
+    },
+    {
+      "name": "firstShot-19balls",
+      "elapsedMs": 3733
+    },
+    {
+      "name": "firstImpactPlus500ms",
+      "elapsedMs": 4345
+    },
+    {
+      "name": "sourceSecondShotCue-12.833s",
+      "elapsedMs": 12835
+    },
+    {
+      "name": "clearResultBegan",
+      "elapsedMs": 16503
+    },
+    {
+      "name": "sourceClearScene-17.6s",
+      "elapsedMs": 17603
+    },
+    {
+      "name": "sourceEmptyTransition-19.5s",
+      "elapsedMs": 19504
+    },
+    {
+      "name": "sourceLevelTwo-20.8s",
+      "elapsedMs": 20802
+    }
+  ],
+  "state": {
+    "fresh": {
+      "level": "1",
+      "timer": "00:00",
+      "ammo": "20",
+      "targets": "8",
+      "resultVisible": false,
+      "overflow": false
+    },
+    "at3400ms": {
+      "level": "1",
+      "timer": "00:03",
+      "ammo": "20",
+      "targets": "8",
+      "resultVisible": false,
+      "overflow": false
+    },
+    "firstShot": {
+      "level": "1",
+      "timer": "00:03",
+      "ammo": "19",
+      "targets": "8",
+      "resultVisible": false,
+      "overflow": false
+    },
+    "firstSettled": {
+      "level": "1",
+      "timer": "00:06",
+      "ammo": "19",
+      "targets": "3",
+      "resultVisible": false,
+      "overflow": false
+    },
+    "secondShot": {
+      "level": "1",
+      "timer": "00:12",
+      "ammo": "18",
+      "targets": "3",
+      "resultVisible": false,
+      "overflow": false
+    },
+    "clearReveal": {
+      "level": "1",
+      "timer": "00:17",
+      "ammo": "18",
+      "targets": "0",
+      "resultVisible": true,
+      "overflow": false
+    },
+    "emptyTransition": {
+      "level": "1",
+      "timer": "00:19",
+      "ammo": "18",
+      "targets": "0",
+      "resultVisible": false,
+      "overflow": false
+    },
+    "levelTwo": {
+      "level": "2",
+      "timer": "00:20",
+      "ammo": "20",
+      "targets": "8",
+      "resultVisible": false,
+      "overflow": false
+    },
+    "resultShell": {
+      "shellBackground": "linear-gradient(rgb(1, 2, 7) 0%, rgb(2, 4, 10) 54%, rgba(2, 5, 10, 0.66) 69%, rgba(4, 8, 12, 0.12) 100%), url(\"http://127.0.0.1:4242/splash-buster/assets/carnival-background.jpg\")",
+      "hudOpacity": "1",
+      "timerOpacity": "1",
+      "ammoOpacity": "0.2",
+      "gearOpacity": "0.2",
+      "starsDisplay": "none",
+      "nextDisplay": "none"
+    },
+    "audioNodesAtLaunch": {
+      "oscillators": 3,
+      "bufferSources": 1,
+      "sourceToggles": {
+        "level": 1,
+        "coins": 120,
+        "musicOn": true,
+        "effectsOn": true,
+        "tutorialSeen": true
+      }
+    },
+    "audioCheck": {
+      "contextState": "running",
+      "hasBeenActive": true,
+      "sampleRate": 48000,
+      "oscillators": 103,
+      "bufferSources": 12,
+      "musicOn": true,
+      "effectsOn": true
+    }
+  },
+  "captures": [
+    {
+      "file": "stage-start-390x844.png",
+      "sha256": "0e42187a2593c1dec59ef2738f119cf4e37f166f95c90e20d2cc8e8646c8f8ba",
+      "bytes": 454462
+    },
+    {
+      "file": "tutorial-before-first-shot-390x844.png",
+      "sha256": "59dbcbe562547740e03608a94478c7157adadafcd7806510384613f7a3496cd0",
+      "bytes": 454472
+    },
+    {
+      "file": "first-shot-launched-390x844.png",
+      "sha256": "8d9d70c176b71e53a3da5cf1d476d7560ef3602e1ed01eb247504a51b2f90073",
+      "bytes": 543735
+    },
+    {
+      "file": "first-impact-plus-500ms-390x844.png",
+      "sha256": "4a527a698b82c7afe0783154afb1fbb11d895f5ff54a60c8562e10b6099a9468",
+      "bytes": 554581
+    },
+    {
+      "file": "first-shot-settled-390x844.png",
+      "sha256": "f93c032c889fb09be99ee34eb45b5f63a96d34e62d85026df4fe8b446429e4d8",
+      "bytes": 558901
+    },
+    {
+      "file": "second-shot-launched-390x844.png",
+      "sha256": "fe3309d18b798cce60164823c32473b8ffe744d77e4f212fea0bcfd38fcc4dab",
+      "bytes": 558836
+    },
+    {
+      "file": "source-clear-scene-17600ms-390x844.png",
+      "sha256": "18117de5d7e52de4abd0a2ac2ec5e4210e326405384c76f6f0b359cdaf49a866",
+      "bytes": 311572
+    },
+    {
+      "file": "empty-transition-19500ms-390x844.png",
+      "sha256": "9f031c7ffb6944795af40a7c21f3ae7f5dc1e7f658e49db98cd75183660644eb",
+      "bytes": 552353
+    },
+    {
+      "file": "level-two-20800ms-390x844.png",
+      "sha256": "13b195635c26ff7bd0959a7e5a9fadfcc5dc7027c44c030e57548d7a79947147",
+      "bytes": 152570
+    }
+  ],
+  "exceptions": [],
+  "offlineTest": "see offline-check.json: shell v8 loaded Stage 2 at 390x844 after a network-offline reload",
+  "fidelityDecision": "not passed; key HUD, first two level compositions, clear scene, and transition timing are source-tuned; 3D art/physics, levels after 2, and exact soundtrack/effects remain approximate or unresolved"
+}
