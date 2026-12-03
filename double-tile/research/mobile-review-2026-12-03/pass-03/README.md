@@ -27,7 +27,7 @@ The full Level 1 tutorial path returned `Well Done`, score 720, and advanced to 
 
 The 360 intermediate score is local reconstruction only. Runtime exception count was 0. Full coordinates, states, and local screenshot hashes are in [`touch-trace.json`](touch-trace.json); [`replay.mjs`](replay.mjs) reproduces this local touch sequence when the local page and CDP port are available. File hashes are independently checked in [`SHA256SUMS.txt`](SHA256SUMS.txt).
 
-The Combo 3 capture request was made 235 ms, 600 ms, and 1,009 ms after the second touch ended. The banner was visible in the first two captures and hidden in the last. The five local screenshots and their SHA-256 hashes are indexed in `source-frame-index.json`.
+The original Combo 3 capture request was made 235 ms, 600 ms, and 1,009 ms after the second touch ended. The banner was visible in the first two captures and hidden in the last. The later [pass-05 replay](../pass-05/README.md) corrects a stale-availability race in this harness and stores a fresh set of local screenshots and hashes; use pass 05 for current replay timing.
 
 ## Visual comparison and unresolved gaps
 

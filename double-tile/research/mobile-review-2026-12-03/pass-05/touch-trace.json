@@ -1,0 +1,961 @@
+{
+  "date": "2026-12-03T03:12:39.268Z",
+  "browser": "Chrome/158.0.8127.91",
+  "viewport": {
+    "width": 346,
+    "height": 640,
+    "deviceScaleFactor": 1,
+    "mobile": true,
+    "input": "CDP Input.dispatchTouchEvent touchStart/touchEnd"
+  },
+  "localStorage": "fresh deterministic Level 1 start; music/sound disabled for this visual replay",
+  "serviceWorker": "bypassed and HTTP cache disabled so the current local source loaded; offline behavior was not part of this pass",
+  "level2ReplayFixture": {
+    "seed": 15729,
+    "seedStatus": "local deterministic reconstruction only; not a recovered source seed or board map",
+    "selectedPairs": [
+      [
+        "reindeer",
+        0,
+        14
+      ],
+      [
+        "snowflake",
+        1,
+        30
+      ],
+      [
+        "tree",
+        2,
+        4
+      ]
+    ],
+    "sourceAnchoredTotals": {
+      "firstPair": 240,
+      "thirdPair": 520
+    },
+    "unobservedIntermediateTotal": 360
+  },
+  "level1Result": {
+    "title": "Well Done",
+    "score": "720",
+    "next": "Level 2"
+  },
+  "level2Initial": {
+    "level": "2",
+    "score": "0",
+    "matches": "0",
+    "board": {
+      "x": 50,
+      "y": 94.81900024414062,
+      "width": 246,
+      "height": 508.2343444824219,
+      "right": 296,
+      "bottom": 603.0533447265625
+    },
+    "tileCount": 56,
+    "availableCount": 26,
+    "tiles": [
+      {
+        "id": "0",
+        "aria": "reindeer tile, available",
+        "rect": {
+          "x": 50,
+          "y": 94.81900024414062,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "1",
+        "aria": "snowflake tile, covered by an upper tile",
+        "rect": {
+          "x": 92,
+          "y": 94.81900024414062,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "2",
+        "aria": "tree tile, covered by an upper tile",
+        "rect": {
+          "x": 134,
+          "y": 94.81900024414062,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "3",
+        "aria": "snowman tile, covered by an upper tile",
+        "rect": {
+          "x": 176,
+          "y": 94.81900024414062,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "4",
+        "aria": "tree tile, available",
+        "rect": {
+          "x": 218,
+          "y": 94.81900024414062,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "5",
+        "aria": "bell tile, available",
+        "rect": {
+          "x": 50,
+          "y": 154.33462524414062,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "6",
+        "aria": "snowman tile, covered by an upper tile",
+        "rect": {
+          "x": 92,
+          "y": 154.33462524414062,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "7",
+        "aria": "ornament tile, covered by an upper tile",
+        "rect": {
+          "x": 134,
+          "y": 154.33462524414062,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "8",
+        "aria": "gift tile, covered by an upper tile",
+        "rect": {
+          "x": 176,
+          "y": 154.33462524414062,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "9",
+        "aria": "bell tile, available",
+        "rect": {
+          "x": 218,
+          "y": 154.33462524414062,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "10",
+        "aria": "V tile, available",
+        "rect": {
+          "x": 50,
+          "y": 213.85025024414062,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "11",
+        "aria": "gift tile, covered by an upper tile",
+        "rect": {
+          "x": 92,
+          "y": 213.85025024414062,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "12",
+        "aria": "snowman tile, covered by an upper tile",
+        "rect": {
+          "x": 134,
+          "y": 213.85025024414062,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "13",
+        "aria": "ornament tile, covered by an upper tile",
+        "rect": {
+          "x": 176,
+          "y": 213.85025024414062,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "14",
+        "aria": "reindeer tile, available",
+        "rect": {
+          "x": 218,
+          "y": 213.85025024414062,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "15",
+        "aria": "candy tile, available",
+        "rect": {
+          "x": 50,
+          "y": 273.3658752441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "16",
+        "aria": "gift tile, covered by an upper tile",
+        "rect": {
+          "x": 92,
+          "y": 273.3658752441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "17",
+        "aria": "tree tile, covered by an upper tile",
+        "rect": {
+          "x": 134,
+          "y": 273.3658752441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "18",
+        "aria": "ornament tile, covered by an upper tile",
+        "rect": {
+          "x": 176,
+          "y": 273.3658752441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "19",
+        "aria": "snowflake tile, available",
+        "rect": {
+          "x": 218,
+          "y": 273.3658752441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "20",
+        "aria": "candy tile, available",
+        "rect": {
+          "x": 50,
+          "y": 332.8971252441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "21",
+        "aria": "reindeer tile, covered by an upper tile",
+        "rect": {
+          "x": 92,
+          "y": 332.8971252441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "22",
+        "aria": "snowman tile, covered by an upper tile",
+        "rect": {
+          "x": 134,
+          "y": 332.8971252441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "23",
+        "aria": "Y tile, covered by an upper tile",
+        "rect": {
+          "x": 176,
+          "y": 332.8971252441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "24",
+        "aria": "tree tile, available",
+        "rect": {
+          "x": 218,
+          "y": 332.8971252441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "25",
+        "aria": "ornament tile, available",
+        "rect": {
+          "x": 50,
+          "y": 392.4127502441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "26",
+        "aria": "snowflake tile, covered by an upper tile",
+        "rect": {
+          "x": 92,
+          "y": 392.4127502441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "27",
+        "aria": "P tile, covered by an upper tile",
+        "rect": {
+          "x": 134,
+          "y": 392.4127502441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "28",
+        "aria": "H tile, covered by an upper tile",
+        "rect": {
+          "x": 176,
+          "y": 392.4127502441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "29",
+        "aria": "P tile, available",
+        "rect": {
+          "x": 218,
+          "y": 392.4127502441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "30",
+        "aria": "snowflake tile, available",
+        "rect": {
+          "x": 50,
+          "y": 451.9283752441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "31",
+        "aria": "candy tile, covered by an upper tile",
+        "rect": {
+          "x": 92,
+          "y": 451.9283752441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "32",
+        "aria": "candy tile, covered by an upper tile",
+        "rect": {
+          "x": 134,
+          "y": 451.9283752441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "33",
+        "aria": "bell tile, covered by an upper tile",
+        "rect": {
+          "x": 176,
+          "y": 451.9283752441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "34",
+        "aria": "V tile, available",
+        "rect": {
+          "x": 218,
+          "y": 451.9283752441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "35",
+        "aria": "Y tile, available",
+        "rect": {
+          "x": 50,
+          "y": 511.4440002441406,
+          "width": 48,
+          "height": 57.593719482421875
+        }
+      },
+      {
+        "id": "36",
+        "aria": "bell tile, covered by an upper tile",
+        "rect": {
+          "x": 92,
+          "y": 511.4440002441406,
+          "width": 48,
+          "height": 57.593719482421875
+        }
+      },
+      {
+        "id": "37",
+        "aria": "gift tile, covered by an upper tile",
+        "rect": {
+          "x": 134,
+          "y": 511.4440002441406,
+          "width": 48,
+          "height": 57.593719482421875
+        }
+      },
+      {
+        "id": "38",
+        "aria": "H tile, covered by an upper tile",
+        "rect": {
+          "x": 176,
+          "y": 511.4440002441406,
+          "width": 48,
+          "height": 57.593719482421875
+        }
+      },
+      {
+        "id": "39",
+        "aria": "reindeer tile, available",
+        "rect": {
+          "x": 218,
+          "y": 511.4440002441406,
+          "width": 48,
+          "height": 57.593719482421875
+        }
+      },
+      {
+        "id": "40",
+        "aria": "tree tile, available",
+        "rect": {
+          "x": 100,
+          "y": 203.85025024414062,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "41",
+        "aria": "ornament tile, covered by an upper tile",
+        "rect": {
+          "x": 142,
+          "y": 203.85025024414062,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "42",
+        "aria": "candy tile, available",
+        "rect": {
+          "x": 184,
+          "y": 203.85025024414062,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "43",
+        "aria": "ornament tile, available",
+        "rect": {
+          "x": 100,
+          "y": 263.3658752441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "44",
+        "aria": "snowman tile, covered by an upper tile",
+        "rect": {
+          "x": 142,
+          "y": 263.3658752441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "45",
+        "aria": "tree tile, covered by an upper tile",
+        "rect": {
+          "x": 184,
+          "y": 263.3658752441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "46",
+        "aria": "bell tile, available",
+        "rect": {
+          "x": 100,
+          "y": 322.8971252441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "47",
+        "aria": "bell tile, covered by an upper tile",
+        "rect": {
+          "x": 142,
+          "y": 322.8971252441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "48",
+        "aria": "candy tile, covered by an upper tile",
+        "rect": {
+          "x": 184,
+          "y": 322.8971252441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "49",
+        "aria": "snowflake tile, available",
+        "rect": {
+          "x": 100,
+          "y": 382.4127502441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "50",
+        "aria": "snowman tile, covered by an upper tile",
+        "rect": {
+          "x": 142,
+          "y": 382.4127502441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "51",
+        "aria": "snowflake tile, available",
+        "rect": {
+          "x": 184,
+          "y": 382.4127502441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "52",
+        "aria": "snowman tile, available",
+        "rect": {
+          "x": 150,
+          "y": 253.36587524414062,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "53",
+        "aria": "snowman tile, available",
+        "rect": {
+          "x": 192,
+          "y": 253.36587524414062,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "54",
+        "aria": "snowflake tile, available",
+        "rect": {
+          "x": 150,
+          "y": 312.8971252441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      },
+      {
+        "id": "55",
+        "aria": "snowflake tile, available",
+        "rect": {
+          "x": 192,
+          "y": 312.8971252441406,
+          "width": 48,
+          "height": 57.59375
+        }
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "start Level 1",
+      "point": [
+        173,
+        524
+      ]
+    },
+    {
+      "action": "clear Level 1 pair",
+      "tiles": [
+        {
+          "id": 4,
+          "aria": "lotus tile, available",
+          "point": [
+            93,
+            326
+          ]
+        },
+        {
+          "id": 5,
+          "aria": "lotus tile, available",
+          "point": [
+            240,
+            321
+          ]
+        }
+      ],
+      "state": {
+        "level": "1",
+        "score": "240",
+        "matches": "1",
+        "board": {
+          "x": 12,
+          "y": 272.5,
+          "width": 322,
+          "height": 126,
+          "right": 334,
+          "bottom": 398.5
+        },
+        "tileCount": 4,
+        "availableCount": 2,
+        "tiles": [
+          {
+            "id": "0",
+            "aria": "T tile, available",
+            "rect": {
+              "x": 13,
+              "y": 272.5,
+              "width": 92,
+              "height": 112
+            }
+          },
+          {
+            "id": "1",
+            "aria": "butterfly tile, covered by an upper tile",
+            "rect": {
+              "x": 104,
+              "y": 284.5,
+              "width": 68,
+              "height": 96
+            }
+          },
+          {
+            "id": "2",
+            "aria": "butterfly tile, covered by an upper tile",
+            "rect": {
+              "x": 171,
+              "y": 284.5,
+              "width": 68,
+              "height": 96
+            }
+          },
+          {
+            "id": "3",
+            "aria": "T tile, available",
+            "rect": {
+              "x": 238,
+              "y": 272.5,
+              "width": 96,
+              "height": 112
+            }
+          }
+        ]
+      }
+    },
+    {
+      "action": "clear Level 1 pair",
+      "tiles": [
+        {
+          "id": 0,
+          "aria": "T tile, available",
+          "point": [
+            59,
+            329
+          ]
+        },
+        {
+          "id": 3,
+          "aria": "T tile, available",
+          "point": [
+            286,
+            329
+          ]
+        }
+      ],
+      "state": {
+        "level": "1",
+        "score": "398",
+        "matches": "1",
+        "board": {
+          "x": 12,
+          "y": 272.5,
+          "width": 322,
+          "height": 126,
+          "right": 334,
+          "bottom": 398.5
+        },
+        "tileCount": 2,
+        "availableCount": 2,
+        "tiles": [
+          {
+            "id": "1",
+            "aria": "butterfly tile, available",
+            "rect": {
+              "x": 12,
+              "y": 272.5,
+              "width": 92,
+              "height": 112
+            }
+          },
+          {
+            "id": "2",
+            "aria": "butterfly tile, available",
+            "rect": {
+              "x": 242,
+              "y": 272.5,
+              "width": 92,
+              "height": 112
+            }
+          }
+        ]
+      }
+    },
+    {
+      "action": "clear Level 1 pair",
+      "tiles": [
+        {
+          "id": 1,
+          "aria": "butterfly tile, available",
+          "point": [
+            58,
+            329
+          ]
+        },
+        {
+          "id": 2,
+          "aria": "butterfly tile, available",
+          "point": [
+            288,
+            329
+          ]
+        }
+      ],
+      "state": {
+        "level": "2",
+        "score": "720",
+        "matches": "3",
+        "board": {
+          "x": 12,
+          "y": 272.5,
+          "width": 322,
+          "height": 126,
+          "right": 334,
+          "bottom": 398.5
+        },
+        "tileCount": 0,
+        "availableCount": 0,
+        "tiles": []
+      }
+    },
+    {
+      "action": "continue to Level 2",
+      "result": {
+        "title": "Well Done",
+        "score": "720",
+        "next": "Level 2"
+      },
+      "point": [
+        173,
+        478
+      ]
+    },
+    {
+      "action": "Level 2 pair 1",
+      "elapsedMs": 858,
+      "tiles": [
+        {
+          "id": 0,
+          "aria": "reindeer tile, available",
+          "point": [
+            74,
+            124
+          ]
+        },
+        {
+          "id": 14,
+          "aria": "reindeer tile, available",
+          "point": [
+            242,
+            243
+          ]
+        }
+      ],
+      "before": {
+        "score": "0",
+        "matches": "0"
+      },
+      "after": {
+        "score": "240",
+        "matches": "1",
+        "comboVisible": false
+      },
+      "comboSamples": []
+    },
+    {
+      "action": "Level 2 pair 2",
+      "elapsedMs": 757,
+      "tiles": [
+        {
+          "id": 1,
+          "aria": "snowflake tile, available",
+          "point": [
+            116,
+            124
+          ]
+        },
+        {
+          "id": 30,
+          "aria": "snowflake tile, available",
+          "point": [
+            74,
+            481
+          ]
+        }
+      ],
+      "before": {
+        "score": "240",
+        "matches": "1"
+      },
+      "after": {
+        "score": "360",
+        "matches": "2",
+        "comboVisible": false
+      },
+      "comboSamples": []
+    },
+    {
+      "action": "Level 2 pair 3",
+      "elapsedMs": 1345,
+      "tiles": [
+        {
+          "id": 2,
+          "aria": "tree tile, available",
+          "point": [
+            158,
+            124
+          ]
+        },
+        {
+          "id": 4,
+          "aria": "tree tile, available",
+          "point": [
+            242,
+            124
+          ]
+        }
+      ],
+      "before": {
+        "score": "360",
+        "matches": "2"
+      },
+      "after": {
+        "score": "520",
+        "matches": "3",
+        "comboVisible": true
+      },
+      "comboSamples": [
+        {
+          "targetOffsetMs": 220,
+          "captureRequestOffsetMs": 223,
+          "captureReturnOffsetMs": 332,
+          "visible": true,
+          "capture": "level2-combo3-plus-220ms.png"
+        },
+        {
+          "targetOffsetMs": 600,
+          "captureRequestOffsetMs": 602,
+          "captureReturnOffsetMs": 719,
+          "visible": true,
+          "capture": "level2-combo3-plus-600ms.png"
+        },
+        {
+          "targetOffsetMs": 1000,
+          "captureRequestOffsetMs": 1003,
+          "captureReturnOffsetMs": 1103,
+          "visible": false,
+          "capture": "level2-combo3-plus-1000ms.png"
+        }
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "file": "level2-initial.png",
+      "sha256": "7f4850135beff24a313122bc053a72210d618a3179caa9145cbe5e29540cc87e",
+      "bytes": 156633
+    },
+    {
+      "file": "level2-after-pair1.png",
+      "sha256": "c13a6f184cb844f1c400b36c53409077fbf84c22748f85327b2ae89b7c12678e",
+      "bytes": 157640
+    },
+    {
+      "file": "level2-combo3-plus-220ms.png",
+      "sha256": "ec3b9ef7bd5ba7522a98210d45df16556d957fcfb4eb34f232f689846c494e75",
+      "bytes": 164926
+    },
+    {
+      "file": "level2-combo3-plus-600ms.png",
+      "sha256": "c67c4691fb6623c74d36aca9f1f6e1d8494bac44f36b86e7c4dd468289d9def6",
+      "bytes": 164316
+    },
+    {
+      "file": "level2-combo3-plus-1000ms.png",
+      "sha256": "bf6feaa39d34c071a16a6b3f3dc874750460d5fefb3f148140ceff9b59c0ebad",
+      "bytes": 157741
+    }
+  ],
+  "uncaughtExceptions": []
+}

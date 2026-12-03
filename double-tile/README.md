@@ -23,6 +23,8 @@ The store listing confirms pair matching, level progression, and Hint/Shuffle bo
 
 **Fidelity status: Not passed for the requested 80–90% target.** The first-level flow and key screen layouts now track sampled footage more closely. Holiday tile faces are original SVG approximations; later level data, exact tile positions, and source-matched audio remain incomplete.
 
+See [FIDELITY_SCORECARD.md](FIDELITY_SCORECARD.md) for the current evidence-backed gap ledger and pass criteria. The Dec 3 [pass-05 replay](research/mobile-review-2026-12-03/pass-05/README.md) reruns the Level 1 → Level 2 mobile-touch slice and corrects a timing race in the replay harness; it does not add new source-frame pixels or establish whole-game fidelity.
+
 ## Research
 
 See [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for first-party references, sampled video timestamps, SHA-256 records, gameplay observations, audio limits, and the two-day scope boundary. The second-pass mixed-source audio check is documented in [research/audio-review-2026-12-02/](research/audio-review-2026-12-02/README.md).

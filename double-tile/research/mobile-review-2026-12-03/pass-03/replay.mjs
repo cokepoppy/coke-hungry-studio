@@ -119,34 +119,29 @@ for (let index = 0; index < expectedPairs.length; index += 1) {
   for (const id of pair) { tiles.push(await tapTile(id)); lastTouchEndMs = Date.now(); await wait(90); }
   const settledDeadline = Date.now() + 1800;
   while (Date.now() < settledDeadline && (await evaluate("document.querySelector('#scoreValue').textContent")) === before.score) await wait(50);
-  await wait(index === 2 ? 140 : 180);
-  const early = await inspect();
   const comboSamples = [];
+  if (index === 2) {
+    // Keep source comparison offsets relative to the second touch. Captures
+    // happen during the clear animation; the next-pair availability check waits
+    // for the board reflow below.
+    for (const targetOffsetMs of [220, 600, 1000]) {
+      const elapsed = Date.now() - lastTouchEndMs;
+      if (elapsed < targetOffsetMs) await wait(targetOffsetMs - elapsed);
+      const requestAt = Date.now();
+      const frame = await screenshot(`level2-combo3-plus-${targetOffsetMs}ms.png`);
+      const returnedAt = Date.now();
+      const visible = await evaluate("document.querySelector('#comboBanner').classList.contains('show') && getComputedStyle(document.querySelector('#comboBanner')).opacity !== '0'");
+      captures.push(frame);
+      comboSamples.push({ targetOffsetMs, captureRequestOffsetMs: requestAt - lastTouchEndMs, captureReturnOffsetMs: returnedAt - lastTouchEndMs, visible, capture: frame.file });
+    }
+  }
+  // Score changes when a match begins; wait for the 280 ms tile clear/reflow
+  // before reading availability or tapping the next pair. Otherwise this
+  // replay can inspect stale aria-labels during the clear animation.
+  await until("document.querySelectorAll('#board .tile.is-clearing').length === 0", 1200);
+  if (index !== 2) await wait(180);
+  const early = await inspect();
   if (index === 0) captures.push(await screenshot('level2-after-pair1.png'));
-  if (index === 2) {
-    const requestAt = Date.now();
-    const frame = await screenshot('level2-combo3-plus-220ms.png');
-    const returnedAt = Date.now();
-    const visible = await evaluate("document.querySelector('#comboBanner').classList.contains('show') && getComputedStyle(document.querySelector('#comboBanner')).opacity !== '0'");
-    captures.push(frame);
-    comboSamples.push({ targetOffsetMs: 220, captureRequestOffsetMs: requestAt - lastTouchEndMs, captureReturnOffsetMs: returnedAt - lastTouchEndMs, visible, capture: frame.file });
-  }
-  if (index === 2) {
-    await wait(260);
-    const requestAt = Date.now();
-    const frame = await screenshot('level2-combo3-plus-600ms.png');
-    const returnedAt = Date.now();
-    const visible = await evaluate("document.querySelector('#comboBanner').classList.contains('show') && getComputedStyle(document.querySelector('#comboBanner')).opacity !== '0'");
-    captures.push(frame);
-    comboSamples.push({ targetOffsetMs: 600, captureRequestOffsetMs: requestAt - lastTouchEndMs, captureReturnOffsetMs: returnedAt - lastTouchEndMs, visible, capture: frame.file });
-    await wait(295);
-    const endRequestAt = Date.now();
-    const endFrame = await screenshot('level2-combo3-plus-1000ms.png');
-    const endReturnedAt = Date.now();
-    const stillVisible = await evaluate("document.querySelector('#comboBanner').classList.contains('show') && getComputedStyle(document.querySelector('#comboBanner')).opacity !== '0'");
-    captures.push(endFrame);
-    comboSamples.push({ targetOffsetMs: 1000, captureRequestOffsetMs: endRequestAt - lastTouchEndMs, captureReturnOffsetMs: endReturnedAt - lastTouchEndMs, visible: stillVisible, capture: endFrame.file });
-  }
   steps.push({ action: `Level 2 pair ${index + 1}`, elapsedMs: Date.now() - comboStart, tiles, before: { score: before.score, matches: before.matches }, after: { score: early.score, matches: early.matches, combo: early.combo, comboVisible: await evaluate("document.querySelector('#comboBanner').classList.contains('show')") }, comboSamples });
 }
 const browser = await send('Browser.getVersion');
