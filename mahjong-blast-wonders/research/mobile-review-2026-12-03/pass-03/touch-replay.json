@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-03T01:58:30.060Z",
+  "url": "http://127.0.0.1:4244/mahjong-blast-wonders/",
+  "browser": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "cdpPort": 19254,
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "maxTouchPoints": 1
+    },
+    "touchInput": true,
+    "physicalHandset": false
+  },
+  "opening": {
+    "level": "2",
+    "score": "0",
+    "matches": "0",
+    "tileCount": 96,
+    "freeCount": 24,
+    "board": {
+      "x": 63.484375,
+      "y": 173.703125,
+      "width": 263.015625,
+      "height": 487.59375
+    }
+  },
+  "pairs": [
+    {
+      "tileIds": [
+        "24",
+        "25"
+      ],
+      "face": "White Dragon",
+      "score": 30,
+      "matches": 2,
+      "remainingTiles": 94,
+      "combo": "",
+      "openTiles": 24
+    },
+    {
+      "tileIds": [
+        "26",
+        "0"
+      ],
+      "face": "West Wind",
+      "score": 70,
+      "matches": 4,
+      "remainingTiles": 92,
+      "combo": "",
+      "openTiles": 25
+    },
+    {
+      "tileIds": [
+        "28",
+        "88"
+      ],
+      "face": "9 Dots",
+      "score": 120,
+      "matches": 6,
+      "remainingTiles": 90,
+      "combo": "Combo 3",
+      "openTiles": 25
+    }
+  ],
+  "runtimeErrors": [],
+  "status": "score-check-passed"
+}

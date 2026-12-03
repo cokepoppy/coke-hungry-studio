@@ -32,6 +32,10 @@ The main 2025 capture was re-downloaded with the same SHA-256 and reviewed aroun
 
 Six screenshots and the touch trace are in [the second-pass evidence folder](research/mobile-review-2026-12-03/pass-02/). The 2025 gameplay capture has visibly raised tiles and more dimensional face art than the local board; a separate 2026 Level 113–114 third-party video shows a green play surface and dense 3D tile layers. The later-level clip is not verified as the same app build or official footage. Original art and clean game-only music/effects are unavailable; the available YouTube AAC mixes music and effects. This review is **not passed** for 80–90% overall fidelity.
 
+## Level 2 score recheck, 2026-12-03
+
+A third mobile touch replay confirmed three legal Level 2 pairs score 30, 70, and 120, matching the three settled totals sampled in the 2025 capture. The run opened the 96-tile board at 390×844, DPR 2, and recorded no runtime errors. This closes the pending browser check on those three score checkpoints only; the `Matches` counter, exact source action timing, third-pair animation, dense 3D tile treatment, later levels, and original sound remain unverified. See the [pass-03 touch trace and screenshots](research/mobile-review-2026-12-03/pass-03/README.md). Overall fidelity remains **not passed**.
+
 ## Reference and limits
 
 The project keeps the directory title `Mahjong Blast — Wonders Solitaire`. The current Google Play listing is `Mahjong Blast` by Nebula Studio (package `com.nebula.mahjongtile`); the iOS-era title and sampled gameplay video use `Mahjong Wonders`. The Hungry Studio collection name remains the user's catalogue label; these publisher names are not represented as the same studio.
