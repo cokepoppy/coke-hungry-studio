@@ -1,0 +1,17 @@
+0fb43a5950743561be2eaa2a117c4e56ae75a11feda7a2c61dc32be23da7db71  mahjong-blast-wonders/research/mobile-review-2026-12-03/pass-05/README.md
+d56e7635d44f7632b28fe581eb795be2f983f9061c7f471978bcafe26b87bcbc  mahjong-blast-wonders/research/mobile-review-2026-12-03/pass-05/absolute-difference-opening-x3.png
+498f94e438ea3fcc6d9973c90859538d707fcf4794bbe28c5d1fa6224e0f5781  mahjong-blast-wonders/research/mobile-review-2026-12-03/pass-05/aligned-local-opening-294x640.png
+9131d5f85b11da76a16c0ff183957df089160180f8efb93de42d672384b2777b  mahjong-blast-wonders/research/mobile-review-2026-12-03/pass-05/compare_frames.py
+21cea297e34f09d93ae7f1df0654ea0aa396a7a37b93fa0583bbe21bc8ead7df  mahjong-blast-wonders/research/mobile-review-2026-12-03/pass-05/comparison.json
+ab863f835d0835f14a2a54ad127f3ae50ff0e1de27167d5192a2830b6414dd77  mahjong-blast-wonders/research/mobile-review-2026-12-03/pass-05/level-2-source-counter-after-first-390x844.png
+05cb3132b1e68c38b6b9c182854b78d7cf0c8f923c595c7153ce14094a8dcc10  mahjong-blast-wonders/research/mobile-review-2026-12-03/pass-05/level-2-source-counter-after-second-390x844.png
+5274d0b9bb3aa822a9bff8df0d066c68f2259ffe8a4139abde078d418bf4f2a4  mahjong-blast-wonders/research/mobile-review-2026-12-03/pass-05/level-2-source-counter-after-third-390x844.png
+b07ea0cb86c249b8b040e29b5c8c3e2e1c5c5929bda2e6305579b65f8439377a  mahjong-blast-wonders/research/mobile-review-2026-12-03/pass-05/level-2-source-counter-opening-390x844.png
+714b9cd2a31be01b393b13767892b9cd50c4ca8cc0d32d0b1c9c55cbc708c798  mahjong-blast-wonders/research/mobile-review-2026-12-03/pass-05/level-2-source-counter-third-tween-390x844.png
+b0a63cf3aa5acf3b229a24ed5537e936d11edcd6eeb63033b7f6ffc06f08ba63  mahjong-blast-wonders/research/mobile-review-2026-12-03/pass-05/source-39.000s.png
+bb7a0b4ba335e4209925dce1417e79d41cd845f35c3e1006c3f3522a76bb772f  mahjong-blast-wonders/research/mobile-review-2026-12-03/pass-05/source-40.281907s.png
+4bc44e7747af2176f853651a17e23b1b2268780aa114f6f74e0a9d005c53dedd  mahjong-blast-wonders/research/mobile-review-2026-12-03/pass-05/source-41.484352s.png
+726ff8fa479d31e9861a76a045ee6dbf7c50a1f030d28a5da7f493e9ec0ae2a2  mahjong-blast-wonders/research/mobile-review-2026-12-03/pass-05/source-42.486389s.png
+5f8f644a0d48d618ca7e0a1a09c53aa5474e4f4e69d99c75a30e71c82a2e7336  mahjong-blast-wonders/research/mobile-review-2026-12-03/pass-05/source-43.989445s.png
+d53e1df0555c24e29f90f73ca794e8fd40ac5d2286e5a33b673cdc9d0525d018  mahjong-blast-wonders/research/mobile-review-2026-12-03/pass-05/source-counter-touch-replay.json
+6e20267aae448542d45f81cee08b371216e883098ddbaca53434c02b9028e77f  mahjong-blast-wonders/research/mobile-review-2026-12-03/pass-05/source-counter-touch-replay.mjs

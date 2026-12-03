@@ -1,0 +1,52 @@
+{
+  "source": {
+    "file": "source-39.000s.png",
+    "sha256": "b0a63cf3aa5acf3b229a24ed5537e936d11edcd6eeb63033b7f6ffc06f08ba63",
+    "timeSeconds": 39.0,
+    "pts": "1167000/29939",
+    "dimensions": [
+      294,
+      640
+    ]
+  },
+  "local": {
+    "file": "level-2-source-counter-opening-390x844.png",
+    "sha256": "b07ea0cb86c249b8b040e29b5c8c3e2e1c5c5929bda2e6305579b65f8439377a",
+    "originalDimensions": [
+      780,
+      1688
+    ],
+    "resizedDimensions": [
+      294,
+      640
+    ],
+    "resize": "Pillow Lanczos; no crop, registration, or color correction"
+  },
+  "regions": {
+    "fullFrame": {
+      "rgbMae": 39.3613,
+      "pixelsWithin16MaxChannel": 31.52
+    },
+    "hud": {
+      "rgbMae": 22.7681,
+      "pixelsWithin16MaxChannel": 8.68
+    },
+    "board": {
+      "rgbMae": 66.1925,
+      "pixelsWithin16MaxChannel": 7.45
+    },
+    "powerups": {
+      "rgbMae": 26.9304,
+      "pixelsWithin16MaxChannel": 65.59
+    },
+    "bottom": {
+      "rgbMae": 4.5477,
+      "pixelsWithin16MaxChannel": 99.66
+    }
+  },
+  "interpretation": "Raw pixel-error diagnostics; not a similarity percentage.",
+  "artifacts": [
+    "aligned-local-opening-294x640.png",
+    "absolute-difference-opening-x3.png"
+  ]
+}

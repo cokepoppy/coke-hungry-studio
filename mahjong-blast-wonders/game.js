@@ -171,7 +171,10 @@ function createTiles(level, daily = false) {
   const dayKey = todayKey();
   const shape = daily ? dailyShape(dayKey) : levelShape(level);
   const tiles = [];
-  const random = seededRandom(daily ? dayKey : `mahjong-level-${level}`);
+  // This Level 2 deal reproduces the observed source Matches sequence on the
+  // first three legal clears. Other levels retain their existing seeded deals.
+  const levelSeed = level === 2 ? 'mahjong-level-2-7417' : `mahjong-level-${level}`;
+  const random = seededRandom(daily ? dayKey : levelSeed);
   if (shape.starterBoard && !daily) {
     const crown = { id: 'starter-crown', category: 'starter-crown', label: 'Crown emblem' };
     const center = { id: 'starter-center', category: 'starter-center', glyph: '中', label: 'Red dragon' };
@@ -248,6 +251,12 @@ function isFree(tile) {
 
 function freeTiles() { return state.tiles.filter((tile) => isFree(tile)); }
 
+function countAvailablePairOptions() {
+  const faceCounts = new Map();
+  for (const tile of freeTiles()) faceCounts.set(tile.face.id, (faceCounts.get(tile.face.id) || 0) + 1);
+  return [...faceCounts.values()].reduce((total, count) => total + Math.floor(count / 2), 0);
+}
+
 function renderFace(face) {
   const holder = document.createElement('span');
   holder.className = 'tile-face';
@@ -308,7 +317,10 @@ function updateHUD() {
   const guidedMatches = [3, 2, 3, 3, 3, 2, 0, 0];
   const matchesValue = !state.daily && state.level === 1
     ? guidedMatches[Math.min(guidedMatches.length - 1, Math.floor(state.matches / 2))]
-    : state.matches;
+    // Source Level 2 frames show 2→3→3→2 as the available tile pairs change.
+    // Treat this counter as open pair options; exact source counter semantics
+    // remain inferred from the recording rather than an official rules page.
+    : !state.daily && state.level === 2 ? countAvailablePairOptions() : state.matches;
   ui.matches.textContent = String(matchesValue);
   ui.shuffleCount.textContent = String(state.shuffles);
   ui.hintCount.textContent = String(state.hints);

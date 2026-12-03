@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-03T11:35:24.829Z",
+  "url": "http://127.0.0.1:4244/mahjong-blast-wonders/",
+  "browser": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "cdpPort": 19254,
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "maxTouchPoints": 1
+    },
+    "touchInput": true,
+    "physicalHandset": false
+  },
+  "opening": {
+    "level": "2",
+    "score": "0",
+    "matches": "2",
+    "tileCount": 96,
+    "freeCount": 22,
+    "board": {
+      "x": 57.703125,
+      "y": 164.453125,
+      "width": 274.59375,
+      "height": 506.078125
+    },
+    "screenshot": {
+      "file": "level-2-source-counter-opening-390x844.png",
+      "sha256": "b07ea0cb86c249b8b040e29b5c8c3e2e1c5c5929bda2e6305579b65f8439377a"
+    }
+  },
+  "sourceCounterCheckpoints": [
+    {
+      "time": 39,
+      "matches": 2
+    },
+    {
+      "time": 40.281907,
+      "matches": 3
+    },
+    {
+      "time": 41.484352,
+      "matches": 3
+    },
+    {
+      "time": 42.486389,
+      "matches": 2
+    },
+    {
+      "time": 43.989445,
+      "matches": 2
+    }
+  ],
+  "serviceWorker": {
+    "controlled": true,
+    "state": "activated",
+    "scriptURL": "http://127.0.0.1:4244/mahjong-blast-wonders/sw.js",
+    "cacheNames": [
+      "mahjong-blast-wonders-v12"
+    ]
+  },
+  "offline": {
+    "controlled": true,
+    "level": "2",
+    "matches": "2",
+    "tileCount": 96
+  },
+  "pairs": [
+    {
+      "tileIds": [
+        "52",
+        "41"
+      ],
+      "face": "4 Dots",
+      "score": 30,
+      "matches": 3,
+      "remainingTiles": 94,
+      "combo": "",
+      "comboVisible": false,
+      "openTiles": 23,
+      "availablePairs": 3,
+      "screenshot": {
+        "file": "level-2-source-counter-after-first-390x844.png",
+        "sha256": "ab863f835d0835f14a2a54ad127f3ae50ff0e1de27167d5192a2830b6414dd77"
+      }
+    },
+    {
+      "tileIds": [
+        "54",
+        "21"
+      ],
+      "face": "1 Dots",
+      "score": 70,
+      "matches": 3,
+      "remainingTiles": 92,
+      "combo": "",
+      "comboVisible": false,
+      "openTiles": 23,
+      "availablePairs": 3,
+      "screenshot": {
+        "file": "level-2-source-counter-after-second-390x844.png",
+        "sha256": "05cb3132b1e68c38b6b9c182854b78d7cf0c8f923c595c7153ce14094a8dcc10"
+      }
+    },
+    {
+      "tileIds": [
+        "61",
+        "26"
+      ],
+      "face": "2 Characters",
+      "score": 120,
+      "matches": 2,
+      "remainingTiles": 90,
+      "combo": "Combo 3",
+      "comboVisible": false,
+      "openTiles": 22,
+      "availablePairs": 2,
+      "tweenScreenshot": {
+        "file": "level-2-source-counter-third-tween-390x844.png",
+        "sha256": "714b9cd2a31be01b393b13767892b9cd50c4ca8cc0d32d0b1c9c55cbc708c798"
+      },
+      "tweenCaptureWaitMs": 555,
+      "screenshot": {
+        "file": "level-2-source-counter-after-third-390x844.png",
+        "sha256": "5274d0b9bb3aa822a9bff8df0d066c68f2259ffe8a4139abde078d418bf4f2a4"
+      }
+    }
+  ],
+  "runtimeErrors": [],
+  "status": "source-counter-and-score-check-passed"
+}

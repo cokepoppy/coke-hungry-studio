@@ -40,6 +40,10 @@ A third mobile touch replay confirmed three legal Level 2 pairs score 30, 70, an
 
 The Level 2 board now uses a five-column, three-layer 96-tile silhouette sized close to the source recording, and its third-pair score tween reaches a screenshot checkpoint of 94 before settling at 120. CDP mobile touch replay still records no runtime errors. The source and local `Matches` values differ, and the local face distribution and tapped pairs do not match the video. Home/settings/daily screens and clean original audio remain unverified. See the [pass-04 frame comparison and replay](research/mobile-review-2026-12-03/pass-04/README.md). This remains a partial pass and **not passed** at the requested 80–90% threshold.
 
+## Level 2 available-pair counter pass, 2026-12-03
+
+The Level 2 `Matches` HUD now counts currently free equal-face pairs, an interpretation inferred from five source frames where the count changes `2→3→3→2`. Seed `mahjong-level-2-7417` makes that counter sequence repeatable while the first three legal pairs score `30→70→120`. The source and local counter values align at the sampled checkpoints, although the local score has settled to 120 by the time the source frame at 42.486s still shows 70. See the [pass-05 source frames and touch trace](research/mobile-review-2026-12-03/pass-05/README.md). The 3D board art/deal, complete progression, physical-device behavior, and original audio remain open; **not passed** at 80–90%.
+
 ## Reference and limits
 
 The project keeps the directory title `Mahjong Blast — Wonders Solitaire`. The current Google Play listing is `Mahjong Blast` by Nebula Studio (package `com.nebula.mahjongtile`); the iOS-era title and sampled gameplay video use `Mahjong Wonders`. The Hungry Studio collection name remains the user's catalogue label; these publisher names are not represented as the same studio.
