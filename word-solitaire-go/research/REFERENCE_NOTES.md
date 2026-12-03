@@ -29,6 +29,8 @@ Searches on 2026-11-30 included the exact title with “Nebula Studio gameplay�
 
 The exact-title search was repeated on 2026-12-02 with `site:youtube.com/watch "Word Solitaire Go" "Nebula Studio"`, `site:youtube.com/shorts "Word Solitaire Go"`, and the package name. The results again returned a different product, *Word Solitaire Now!*, rather than a verified source capture. No official channel upload or attributable gameplay recording was identified.
 
+The exact-title/package search was repeated on 2026-12-03 against YouTube-indexed results. It again surfaced no attributable source gameplay capture; no assumption is made that an unindexed or private upload does not exist.
+
 Because there is no verified gameplay video, there is no per-frame action timeline for this title. No animation start/settle time, frame rate, card travel path, or level transition timing is claimed as observed. The Google Play image links above are retained as first-party screenshot references. They resolve to 526×296 (16:9) assets; that URL dimension is recorded, but without a successfully rendered image it is not treated as proof that the live game is landscape-only.
 
 ### Reproducible screenshot/frame gap ledger (2026-12-02)
@@ -80,3 +82,22 @@ The local build was replayed in Chrome 158.0.8127.91 with CDP mobile emulation s
 The replay exposed a narrow-card layout issue: a six-letter word could wrap in the 48px waste slot. `styles.css` now keeps waste-card words on one line. At 390×844, a temporary DOM text probe for VIOLIN measured a 32px text box and a 32px scroll width at 8.97px type; the temporary text was restored immediately. This is a local layout check, not a source-derived font measurement. The shell could not reach the Google Play image CDN, and the web tool rejected opening the direct image URL, so no official screenshot pixels were compared. Do not count these local captures as pixel-frame evidence.
 
 **Status remains below the 80–90% target.** The exact board composition, original card art, source animations, full level progression, booster/result flows, and original music/effects still lack a verified screenshot/video/audio comparison. No physical phone check has been done.
+
+## Reproducible level deal and mobile touch replay — 2026-12-03
+
+The current [Google Play listing](https://play.google.com/store/apps/details?id=com.nebula.wordsolitaire) was re-opened on 2026-12-03. It still identifies Word Solitaire Go by Nebula Studio and describes a partially revealed board, group cards placed into foundations, drawing word cards into play, matching words to sets, and limited moves. The page shows an update date of Nov 16, 2026. These rules do not provide the board/deck order for a named level.
+
+The previous web build shuffled the cards on every call to `startLevel()`. This pass now seeds that shuffle from the level number and the ordered category IDs. Replaying Level 1 therefore yields the same opening cards, stock, and visible group placement, making the local recreation repeatable for review. The listing does not say whether source deals are fixed or randomized, so deterministic deals are a reviewability choice, not evidence of source behavior; this remains authored approximation, not source level data. The service-worker cache was advanced to `word-solitaire-go-shell-v3` so an installed mobile build loads the updated `game.js`.
+
+### Mobile Chrome verification
+
+- Chrome 158.0.8127.91, headless mobile emulation at 390×844 CSS px / DPR 2; CDP touch events were used. This is not a physical Android phone.
+- Two fresh Level 1 screenshots were pixel-identical: both are 780×1688 PNGs with SHA-256 `b1392b2d630cc25844770adf59de02fa0f7aadba389d5d130986551d08307ab7`. The opening was Level 1, 26 moves, stock 5, six face-down cards, visible FLUTE/TIDE/SHARK/MUSIC cards.
+- Touching MUSIC and an empty foundation changed moves 26→25 and opened MUSIC. Touching the visible FLUTE card and the MUSIC foundation changed moves 25→24 and the foundation to 1/4. No runtime error was recorded.
+- The normal worker activated v3 and cached `/`, `index.html`, `styles.css`, `game.js`, `audio.js`, the manifest, and the icon. The first page was not controlled until the next navigation; after that the controlled page remained on Level 1. With CDP network emulation set offline, a second navigation loaded Level 1 with the tableau present. `sw-check.json` records the states.
+- The local music/effects are synthesized with Web Audio. No attributable source game-audio sample was available, so there is no source audio hash, timestamp, waveform, or spectrogram comparison.
+- Screenshots, touch/seed trace, and the cache check are in [`mobile-review-2026-12-03/pass-03/`](mobile-review-2026-12-03/pass-03/).
+
+### Remaining gaps
+
+This pass improves repeatability and confirms the first foundation/matching-word loop; it does not validate the original level deal. Google Play still exposes six 526×296 screenshot assets, but requests to the image CDN timed out in this environment, so no source pixels or pixel-difference measurement are available. The exact-title/package YouTube searches found similarly named but unrelated games; no attributable source gameplay recording or separable source audio was identified. Group vocabulary, deck ordering, cards per group, tableau rules, booster behavior, art, progression, animation timing, and original music/effects remain unverified. Word Solitaire Go remains **not passed** at the requested 80–90% threshold.

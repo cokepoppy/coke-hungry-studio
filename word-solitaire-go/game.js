@@ -45,13 +45,29 @@ const state = {
   music: true, sound: true, autoHints: true, hintSource: null, toastTimer: 0, hintTimer: 0, idleHintTimer: 0, animateCardIds: new Set(), flippedCardIds: new Set(), animateFoundation: -1, animationTimer: 0
 };
 
-function shuffle(items) {
+function shuffle(items, random = Math.random) {
   const result = [...items];
   for (let index = result.length - 1; index > 0; index -= 1) {
-    const swap = Math.floor(Math.random() * (index + 1));
+    const swap = Math.floor(random() * (index + 1));
     [result[index], result[swap]] = [result[swap], result[index]];
   }
   return result;
+}
+
+function levelRandom(level, groups) {
+  let seed = 2166136261 ^ level;
+  for (const character of groups.join('|')) {
+    seed ^= character.charCodeAt(0);
+    seed = Math.imul(seed, 16777619);
+  }
+  let value = seed >>> 0;
+  return () => {
+    value = (value + 0x6d2b79f5) >>> 0;
+    let mixed = value;
+    mixed = Math.imul(mixed ^ (mixed >>> 15), mixed | 1);
+    mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61);
+    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
 function copyCard(card) { return { ...card }; }
@@ -87,14 +103,14 @@ function levelRules(level) {
   return { groups, moves: groups.length === 3 ? 26 : 36, columnCounts: groups.length === 3 ? [2, 3, 3, 2] : [3, 3, 3, 3] };
 }
 
-function makeDeck(groups) {
+function makeDeck(groups, level) {
   const cards = [];
   let id = 1;
   for (const group of groups) {
     cards.push({ id: id++, groupId: group, isGroup: true, text: group, faceUp: false });
     for (const word of CATEGORY_BY_ID[group].words) cards.push({ id: id++, groupId: group, isGroup: false, text: word, faceUp: false });
   }
-  return shuffle(cards);
+  return shuffle(cards, levelRandom(level, groups));
 }
 
 function startLevel(level = state.level) {
@@ -116,7 +132,7 @@ function startLevel(level = state.level) {
   state.history = [];
   state.foundations = rules.groups.map(() => ({ groupId: null, words: [] }));
 
-  const deck = makeDeck(rules.groups);
+  const deck = makeDeck(rules.groups, level);
   let cursor = 0;
   state.tableau = rules.columnCounts.map((count) => {
     const column = deck.slice(cursor, cursor + count);

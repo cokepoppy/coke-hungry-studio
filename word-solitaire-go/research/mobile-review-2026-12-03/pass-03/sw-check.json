@@ -1,0 +1,29 @@
+{
+  "serviceWorker": {
+    "activeScript": "http://127.0.0.1:8125/sw.js",
+    "controlled": false,
+    "caches": [
+      "word-solitaire-go-shell-v3"
+    ],
+    "cachedPaths": [
+      "/",
+      "/index.html",
+      "/styles.css",
+      "/game.js",
+      "/audio.js",
+      "/manifest.webmanifest",
+      "/assets/icon.svg"
+    ],
+    "gameJsCached": true
+  },
+  "controlled": {
+    "controller": true,
+    "level": "LEVEL 1"
+  },
+  "offline": {
+    "bodyReady": true,
+    "controller": true,
+    "level": "LEVEL 1",
+    "tableau": true
+  }
+}

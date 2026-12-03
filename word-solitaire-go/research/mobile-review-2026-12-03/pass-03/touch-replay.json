@@ -1,0 +1,390 @@
+{
+  "source": {
+    "officialGooglePlay": "https://play.google.com/store/apps/details?id=com.nebula.wordsolitaire",
+    "sourceCopy": "The current listing describes a partially revealed layout, group cards establishing foundations, drawing word cards, matching set placement, and a move-limited strategy game.",
+    "youtube": "No attributable Word Solitaire Go gameplay upload identified in the 2026-11-30 and 2026-12-02 exact-title/package searches; similarly named apps excluded.",
+    "screenshotLimitation": "The six official 526x296 store screenshot URLs remain indexed in REFERENCE_NOTES.md; Google image CDN requests timed out, so source pixels could not be compared."
+  },
+  "local": {
+    "browser": "Chrome 158.0.8127.91 headless",
+    "viewportCssPx": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "deterministicLevel1Check": {
+      "first": {
+        "viewport": [
+          390,
+          844
+        ],
+        "dpr": 2,
+        "level": "LEVEL 1",
+        "moves": 26,
+        "stock": "5",
+        "faceDown": 6,
+        "faceUp": [
+          {
+            "label": "Word FLUTE",
+            "column": "0",
+            "index": "1",
+            "rect": [
+              15,
+              202,
+              79.5,
+              48
+            ]
+          },
+          {
+            "label": "Word TIDE",
+            "column": "1",
+            "index": "2",
+            "rect": [
+              108.5,
+              215,
+              79.5,
+              48
+            ]
+          },
+          {
+            "label": "Word SHARK",
+            "column": "2",
+            "index": "2",
+            "rect": [
+              202,
+              215,
+              79.5,
+              48
+            ]
+          },
+          {
+            "label": "Group MUSIC",
+            "column": "3",
+            "index": "1",
+            "rect": [
+              295.5,
+              202,
+              79.5,
+              47
+            ]
+          }
+        ],
+        "foundations": [
+          {
+            "label": "Empty group slot 1",
+            "rect": [
+              118,
+              57,
+              84.328125,
+              75
+            ]
+          },
+          {
+            "label": "Empty group slot 2",
+            "rect": [
+              206.328125,
+              57,
+              84.328125,
+              75
+            ]
+          },
+          {
+            "label": "Empty group slot 3",
+            "rect": [
+              294.65625,
+              57,
+              84.34375,
+              75
+            ]
+          }
+        ],
+        "modalHidden": true
+      },
+      "repeat": {
+        "viewport": [
+          390,
+          844
+        ],
+        "dpr": 2,
+        "level": "LEVEL 1",
+        "moves": 26,
+        "stock": "5",
+        "faceDown": 6,
+        "faceUp": [
+          {
+            "label": "Word FLUTE",
+            "column": "0",
+            "index": "1",
+            "rect": [
+              15,
+              202,
+              79.5,
+              48
+            ]
+          },
+          {
+            "label": "Word TIDE",
+            "column": "1",
+            "index": "2",
+            "rect": [
+              108.5,
+              215,
+              79.5,
+              48
+            ]
+          },
+          {
+            "label": "Word SHARK",
+            "column": "2",
+            "index": "2",
+            "rect": [
+              202,
+              215,
+              79.5,
+              48
+            ]
+          },
+          {
+            "label": "Group MUSIC",
+            "column": "3",
+            "index": "1",
+            "rect": [
+              295.5,
+              202,
+              79.5,
+              47
+            ]
+          }
+        ],
+        "foundations": [
+          {
+            "label": "Empty group slot 1",
+            "rect": [
+              118,
+              57,
+              84.328125,
+              75
+            ]
+          },
+          {
+            "label": "Empty group slot 2",
+            "rect": [
+              206.328125,
+              57,
+              84.328125,
+              75
+            ]
+          },
+          {
+            "label": "Empty group slot 3",
+            "rect": [
+              294.65625,
+              57,
+              84.34375,
+              75
+            ]
+          }
+        ],
+        "modalHidden": true
+      },
+      "screenshots": [
+        {
+          "file": "level-1-first-load-390x844.png",
+          "bytes": 675751,
+          "sha256": "b1392b2d630cc25844770adf59de02fa0f7aadba389d5d130986551d08307ab7"
+        },
+        {
+          "file": "level-1-repeat-390x844.png",
+          "bytes": 675751,
+          "sha256": "b1392b2d630cc25844770adf59de02fa0f7aadba389d5d130986551d08307ab7"
+        }
+      ],
+      "byteIdentical": true
+    },
+    "touch": {
+      "input": "CDP Input.dispatchTouchEvent touch taps",
+      "exposedGroup": "Group MUSIC",
+      "afterGroup": {
+        "viewport": [
+          390,
+          844
+        ],
+        "dpr": 2,
+        "level": "LEVEL 1",
+        "moves": 25,
+        "stock": "5",
+        "faceDown": 5,
+        "faceUp": [
+          {
+            "label": "Word FLUTE",
+            "column": "0",
+            "index": "1",
+            "rect": [
+              15,
+              202,
+              79.5,
+              48
+            ]
+          },
+          {
+            "label": "Word TIDE",
+            "column": "1",
+            "index": "2",
+            "rect": [
+              108.5,
+              215,
+              79.5,
+              48
+            ]
+          },
+          {
+            "label": "Word SHARK",
+            "column": "2",
+            "index": "2",
+            "rect": [
+              202,
+              215,
+              79.5,
+              48
+            ]
+          },
+          {
+            "label": "Word CORAL",
+            "column": "3",
+            "index": "0",
+            "rect": [
+              295.07135009765625,
+              188.48876953125,
+              80.76510620117188,
+              49.0224609375
+            ]
+          }
+        ],
+        "foundations": [
+          {
+            "label": "MUSIC, 0 of 4 words",
+            "rect": [
+              116.54598236083984,
+              55.70682144165039,
+              87.23615264892578,
+              77.58636474609375
+            ]
+          },
+          {
+            "label": "Empty group slot 2",
+            "rect": [
+              206.328125,
+              57,
+              84.328125,
+              75
+            ]
+          },
+          {
+            "label": "Empty group slot 3",
+            "rect": [
+              294.65625,
+              57,
+              84.34375,
+              75
+            ]
+          }
+        ],
+        "modalHidden": true
+      },
+      "screenshot": {
+        "file": "after-group-placement-390x844.png",
+        "bytes": 688979,
+        "sha256": "08125222d65f147d645f6d7552c8136c94a32895afe3085f7940664837bf409d"
+      },
+      "visibleMatchingWord": "Word FLUTE",
+      "afterFirstWord": {
+        "viewport": [
+          390,
+          844
+        ],
+        "dpr": 2,
+        "level": "LEVEL 1",
+        "moves": 24,
+        "stock": "5",
+        "faceDown": 4,
+        "faceUp": [
+          {
+            "label": "Word KIWI",
+            "column": "0",
+            "index": "0",
+            "rect": [
+              14.893769264221191,
+              188.2139434814453,
+              80.8304443359375,
+              49.572113037109375
+            ]
+          },
+          {
+            "label": "Word TIDE",
+            "column": "1",
+            "index": "2",
+            "rect": [
+              108.5,
+              215,
+              79.5,
+              48
+            ]
+          },
+          {
+            "label": "Word SHARK",
+            "column": "2",
+            "index": "2",
+            "rect": [
+              202,
+              215,
+              79.5,
+              48
+            ]
+          },
+          {
+            "label": "Word CORAL",
+            "column": "3",
+            "index": "0",
+            "rect": [
+              295.5,
+              189,
+              79.5,
+              48
+            ]
+          }
+        ],
+        "foundations": [
+          {
+            "label": "MUSIC, 1 of 4 words",
+            "rect": [
+              116.69784545898438,
+              55.84188461303711,
+              86.93243408203125,
+              77.31622314453125
+            ]
+          },
+          {
+            "label": "Empty group slot 2",
+            "rect": [
+              206.328125,
+              57,
+              84.328125,
+              75
+            ]
+          },
+          {
+            "label": "Empty group slot 3",
+            "rect": [
+              294.65625,
+              57,
+              84.34375,
+              75
+            ]
+          }
+        ],
+        "modalHidden": true
+      }
+    }
+  },
+  "runtimeErrors": []
+}
