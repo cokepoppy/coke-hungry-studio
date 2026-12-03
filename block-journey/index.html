@@ -10,7 +10,7 @@
     <title>Block Journey — Block Puzzle</title>
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./styles.css?v=18">
+    <link rel="stylesheet" href="./styles.css?v=20">
   </head>
   <body>
     <section class="home-screen" id="homeScreen" aria-label="Block Journey home">
@@ -53,10 +53,7 @@
           <span></span>
           <button class="journey-game-settings" id="journeyGameSettings" type="button" aria-label="Settings">⚙</button>
         </header>
-        <div class="journey-goal" aria-label="Hearts left to collect">
-          <span class="journey-goal-icon" aria-hidden="true"><svg viewBox="0 0 20 18"><path d="M10 17 2 9C-2 4 5-2 10 3c5-5 12 1 8 6Z" fill="#ef5d64"/><path d="M4 7 7 4l3 2 3-2 3 3-6 8Z" fill="#ff9b91"/></svg></span>
-          <strong id="journeyTargetCount">35</strong>
-        </div>
+        <div class="journey-goal" id="journeyGoals" aria-label="Hearts left to collect"></div>
         <div class="journey-board-wrap">
           <div class="journey-board" id="journeyBoard" role="grid" aria-label="Eight by eight block puzzle board"></div>
         </div>
@@ -181,6 +178,6 @@
       </section>
     </div>
 
-      <script type="module" src="./game.js?v=17"></script>
+      <script type="module" src="./game.js?v=19"></script>
   </body>
 </html>

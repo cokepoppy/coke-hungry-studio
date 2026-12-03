@@ -1,5 +1,6 @@
 const SIZE = 8;
 const HEART_MARKUP = '<svg viewBox="0 0 20 18" aria-hidden="true"><path d="M10 17 1 8 0 5 2 1 6 0 10 4 14 0 18 1 20 5 19 8Z" fill="#cf3949"/><path d="M10 14 3 8 2 5 4 2 7 2 10 5 13 2 16 2 18 5 17 8Z" fill="#ff6b70"/><path d="M4 4 6 3 8 5 6 7 4 6Z" fill="#ffaaa0"/></svg>';
+const LEAF_MARKUP = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 4 7 5 15 10 19 15 15 16 7Z" fill="#07842e" stroke="#075b2b" stroke-width="1.5"/><path d="M10 3.5 6 8 7 14 10 17Z" fill="#29cb43"/><path d="M10 3.5 14 8 13 14 10 17Z" fill="#0c9c34"/><path d="M10 3.5 8.5 7 10 8 12 7Z" fill="#72e967"/></svg>';
 const COLORS = {
   red: '#f05e67',
   blue: '#4488ee',
@@ -15,6 +16,25 @@ const SOURCE_OPENING = [
   { shape: makeShape('diagonal pair', [[0, 0], [1, 1]]), color: 'yellow', heart: null },
   { shape: makeShape('three block line', [[0, 0], [0, 1], [0, 2]]), color: 'blue', heart: null }
 ];
+
+const SOURCE_LEVEL_THREE = {
+  goals: [{ type: 'heart', remaining: 28 }, { type: 'leaf', remaining: 27 }],
+  collectibles: [
+    { row: 3, col: 1, type: 'heart' },
+    { row: 3, col: 6, type: 'heart' },
+    { row: 7, col: 2, type: 'leaf' },
+    { row: 7, col: 5, type: 'leaf' }
+  ],
+  pieces: [
+    { shape: makeShape('vertical pair', [[0, 0], [1, 0]]), color: 'red' },
+    { shape: makeShape('two by three block', [[0, 0], [0, 1], [1, 0], [1, 1], [2, 0], [2, 1]]), color: 'blue' },
+    {
+      shape: makeShape('four block line', [[0, 0], [0, 1], [0, 2], [0, 3]]),
+      color: 'blue',
+      collectible: { cell: [0, 0], type: 'heart' }
+    }
+  ]
+};
 
 const SHAPES = [
   makeShape('single', [[0, 0]]),
@@ -32,6 +52,19 @@ function sameCell(a, b) {
   return Boolean(a && b && a[0] === b[0] && a[1] === b[1]);
 }
 
+function pieceCollectible(piece, row, col) {
+  if (piece.collectible && piece.collectible.type && sameCell(piece.collectible.cell, [row, col])) return piece.collectible.type;
+  return sameCell(piece.heart, [row, col]) ? 'heart' : null;
+}
+
+function collectibleType(value) {
+  return value && (value.collectible || (value.heart ? 'heart' : null));
+}
+
+function collectibleMarkup(type) {
+  return type === 'leaf' ? LEAF_MARKUP : HEART_MARKUP;
+}
+
 export class JourneyMode {
   constructor(options) {
     this.options = options;
@@ -41,7 +74,7 @@ export class JourneyMode {
     this.screen = document.getElementById('journeyPlayScreen');
     this.boardElement = document.getElementById('journeyBoard');
     this.trayElement = document.getElementById('journeyPieceTray');
-    this.targetElement = document.getElementById('journeyTargetCount');
+    this.targetElement = document.getElementById('journeyGoals');
     this.result = document.getElementById('journeyResultShade');
     this.resultTitle = document.getElementById('journeyResultTitle');
     this.resultCopy = document.getElementById('journeyResultCopy');
@@ -52,6 +85,7 @@ export class JourneyMode {
     this.locked = false;
     this.level = 1;
     this.remaining = 35;
+    this.goals = [{ type: 'heart', remaining: 35 }];
     this.board = [];
     this.pieces = [];
     this.clearing = new Set();
@@ -113,7 +147,11 @@ export class JourneyMode {
     this.screen.hidden = false;
     const progress = this.options.getProgress();
     this.level = Math.max(1, Math.floor(progress.level || 0) + 1);
-    this.remaining = 35;
+    this.screen.classList.toggle('journey-level-three', this.level === 3);
+    this.goals = this.level === 3
+      ? SOURCE_LEVEL_THREE.goals.map((goal) => ({ ...goal }))
+      : [{ type: 'heart', remaining: 35 }];
+    this.remaining = this.goals[0].remaining;
     this.board = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
     if (this.level === 2) {
       // The four tan heart cells and the tray pieces are read from the
@@ -126,6 +164,13 @@ export class JourneyMode {
         color: piece.color,
         heart: piece.heart
       }));
+    } else if (this.level === 3) {
+      // The 105 s source frame shows two heart goals, two leaf goals, and the
+      // four fixed markers on this 8×8 opening board.
+      SOURCE_LEVEL_THREE.collectibles.forEach(({ row, col, type }) => {
+        this.board[row][col] = { color: null, collectible: type, heart: type === 'heart' };
+      });
+      this.pieces = SOURCE_LEVEL_THREE.pieces.map((piece) => ({ ...piece }));
     } else {
       // Level 1 and later layouts are generated approximations: no source
       // footage exposes their complete board seeds or piece order.
@@ -141,8 +186,23 @@ export class JourneyMode {
   }
 
   updateTarget() {
-    this.targetElement.textContent = String(this.remaining);
-    this.targetElement.setAttribute('aria-label', this.remaining + ' hearts left to collect');
+    this.targetElement.replaceChildren();
+    this.goals.forEach((goal, index) => {
+      const item = document.createElement('span');
+      item.className = 'journey-goal-item';
+      item.dataset.goalType = goal.type;
+      const icon = document.createElement('span');
+      icon.className = 'journey-goal-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.innerHTML = collectibleMarkup(goal.type);
+      const count = document.createElement('strong');
+      if (index === 0) count.id = 'journeyTargetCount';
+      count.textContent = String(goal.remaining);
+      item.append(icon, count);
+      this.targetElement.appendChild(item);
+    });
+    this.remaining = this.goals[0] ? this.goals[0].remaining : 0;
+    this.targetElement.setAttribute('aria-label', this.goals.map((goal) => goal.remaining + ' ' + (goal.type === 'leaf' ? 'leaves' : 'hearts')).join(', ') + ' left to collect');
   }
 
   render() {
@@ -163,8 +223,9 @@ export class JourneyMode {
       cell.disabled = this.locked;
       if (value) {
         const block = document.createElement('span');
-        block.className = value.heart ? 'journey-heart-block' : 'journey-block journey-block-' + value.color;
-        if (value.heart) block.innerHTML = HEART_MARKUP;
+        const type = collectibleType(value);
+        block.className = type ? 'journey-collectible-block journey-' + type + '-block' : 'journey-block journey-block-' + value.color;
+        if (type) block.innerHTML = collectibleMarkup(type);
         cell.appendChild(block);
       }
     }
@@ -201,16 +262,18 @@ export class JourneyMode {
       shape.style.gridTemplateRows = 'repeat(' + rows + ', var(--piece-size))';
       piece.shape.cells.forEach(([row, col]) => {
         const block = document.createElement('span');
-        block.className = sameCell(piece.heart, [row, col]) ? 'journey-piece-cell journey-piece-heart' : 'journey-piece-cell journey-block-' + piece.color;
+        const type = pieceCollectible(piece, row, col);
+        block.className = type ? 'journey-piece-cell journey-piece-' + type : 'journey-piece-cell journey-block-' + piece.color;
         block.style.gridRow = String(row + 1);
         block.style.gridColumn = String(col + 1);
-        if (sameCell(piece.heart, [row, col])) {
-          block.innerHTML = HEART_MARKUP;
+        if (type) {
+          block.innerHTML = collectibleMarkup(type);
         }
         shape.appendChild(block);
       });
       button.appendChild(shape);
-      button.setAttribute('aria-label', 'Block ' + (slot + 1) + ': ' + piece.shape.name + (piece.heart ? ', heart block' : ''));
+      const hasCollectible = piece.heart || piece.collectible;
+      button.setAttribute('aria-label', 'Block ' + (slot + 1) + ': ' + piece.shape.name + (hasCollectible ? ', marked block' : ''));
       button.addEventListener('click', () => {
         if (this.suppressPieceClick) {
           this.suppressPieceClick = false;
@@ -311,8 +374,8 @@ export class JourneyMode {
     const piece = this.pieces[slot];
     if (!this.canPlace(piece, row, col)) return;
     piece.shape.cells.forEach(([pieceRow, pieceCol]) => {
-      const isHeart = sameCell(piece.heart, [pieceRow, pieceCol]);
-      this.board[row + pieceRow][col + pieceCol] = { color: piece.color, heart: isHeart };
+      const type = pieceCollectible(piece, pieceRow, pieceCol);
+      this.board[row + pieceRow][col + pieceCol] = { color: piece.color, collectible: type, heart: type === 'heart' };
     });
     this.pieces[slot] = null;
     this.selectedSlot = null;
@@ -342,9 +405,10 @@ export class JourneyMode {
   }
 
   finishClear(full) {
-    const collectedHearts = Array.from(full.cells).filter((key) => {
+    const collected = Array.from(full.cells).flatMap((key) => {
       const [row, col] = key.split(',').map(Number);
-      return this.board[row][col] && this.board[row][col].heart;
+      const type = collectibleType(this.board[row][col]);
+      return type ? [{ key, type }] : [];
     });
     full.cells.forEach((key) => {
       const [row, col] = key.split(',').map(Number);
@@ -352,34 +416,38 @@ export class JourneyMode {
     });
     this.clearing.clear();
     const settle = () => {
-      this.remaining = Math.max(0, this.remaining - collectedHearts.length);
+      this.goals.forEach((goal) => {
+        const count = collected.filter((item) => item.type === goal.type).length;
+        goal.remaining = Math.max(0, goal.remaining - count);
+      });
       this.updateTarget();
       this.locked = false;
-      if (this.remaining === 0) {
+      if (this.goals.every((goal) => goal.remaining === 0)) {
         this.render();
         this.showWin();
         return;
       }
       this.afterMove();
     };
-    if (collectedHearts.length) {
-      this.spawnHeartFlights(collectedHearts);
-      window.setTimeout(settle, 620 + Math.min(collectedHearts.length, 8) * 24);
+    if (collected.length) {
+      this.spawnCollectibleFlights(collected);
+      window.setTimeout(settle, 620 + Math.min(collected.length, 8) * 24);
     } else {
       settle();
     }
   }
 
-  spawnHeartFlights(cells) {
-    const icon = document.querySelector('.journey-goal-icon');
-    const goalRect = icon.getBoundingClientRect();
+  spawnCollectibleFlights(items) {
     const boardRect = this.boardElement.getBoundingClientRect();
     const cellSize = boardRect.width / SIZE;
-    Array.from(cells).slice(0, 8).forEach((key, index) => {
+    items.slice(0, 8).forEach(({ key, type }, index) => {
       const [row, col] = key.split(',').map(Number);
+      const icon = this.targetElement.querySelector('[data-goal-type="' + type + '"] .journey-goal-icon');
+      if (!icon) return;
+      const goalRect = icon.getBoundingClientRect();
       const flyer = document.createElement('span');
       flyer.className = 'journey-heart-flyer';
-      flyer.innerHTML = HEART_MARKUP;
+      flyer.innerHTML = collectibleMarkup(type);
       flyer.style.left = (boardRect.left + (col + .5) * cellSize - 8) + 'px';
       flyer.style.top = (boardRect.top + (row + .5) * cellSize - 8) + 'px';
       document.body.appendChild(flyer);

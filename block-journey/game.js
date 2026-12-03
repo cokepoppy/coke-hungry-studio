@@ -1,5 +1,5 @@
 import { GameAudio } from './audio.js?v=13';
-import { JourneyMode } from './journey.js?v=16';
+import { JourneyMode } from './journey.js?v=18';
 
 const SIZE = 8;
 const STORAGE_KEY = 'hungry-studio-block-journey-v1';

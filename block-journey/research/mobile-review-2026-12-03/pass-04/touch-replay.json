@@ -1,0 +1,82 @@
+{
+  "game": "Block Journey",
+  "branch": "codex/block-journey",
+  "source": {
+    "url": "https://www.youtube.com/watch?v=H10hwYY9xy0",
+    "second": 105,
+    "frameSize": [720, 1280],
+    "videoSha256": "b5438280f1fbb9400510ecbcc8c56b459527cb4e4fc30ba40af57f4c9e9bbc45",
+    "pngExportSha256": "00683182dd46389373dab072f0f84e03b1fe2292edd577437678e5e543c8b90a",
+    "pngSourcePath": "/private/tmp/blockjourney-keyframes/105.png"
+  },
+  "runtime": {
+    "browser": "Headless Chrome 158.0.8127.91",
+    "viewportCssPx": [390, 844],
+    "deviceScaleFactor": 1,
+    "maxTouchPoints": 1,
+    "input": "CDP emulated touch",
+    "serviceWorkerBypassed": true,
+    "cacheDisabled": true,
+    "stylesheet": "styles.css?v=20",
+    "appScript": "game.js?v=19",
+    "journeyModule": "journey.js?v=18",
+    "physicalAndroidDevice": false
+  },
+  "sourceOpening": {
+    "level": 3,
+    "goals": {"heart": 28, "leaf": 27},
+    "markers": [
+      {"row": 3, "col": 1, "type": "heart"},
+      {"row": 3, "col": 6, "type": "heart"},
+      {"row": 7, "col": 2, "type": "leaf"},
+      {"row": 7, "col": 5, "type": "leaf"}
+    ],
+    "pieces": [
+      {"name": "vertical pair", "color": "red", "cells": 2},
+      {"name": "2x3 rectangle", "color": "blue", "cells": 6},
+      {"name": "four block line", "color": "blue", "cells": 4, "collectible": "heart at first block"}
+    ]
+  },
+  "localCapture": {
+    "file": "level3-opening-390x844.png",
+    "sha256": "b129b26f0aa12dce7154fd69d9867c34e5d72dbb1b8a9ffed33dc2396e0746d8",
+    "board": {"x": 37.046875, "y": 183.40625, "width": 315.890625, "height": 315.890625},
+    "boardSourceWidthScaledExpected": {"x": 37.375, "y": 183.083333, "width": 315.25, "height": 315.791667},
+    "goalsAndMarkersMatchSource": true
+  },
+  "touchAction": {
+    "from": "first cell of red vertical pair",
+    "to": {"row": 0, "col": 0},
+    "placed": true,
+    "pieceConsumed": true,
+    "consoleErrors": []
+  },
+  "dualCollectibleIntegrationProbe": {
+    "method": "Instantiated production JourneyMode in browser, injected a full test row with one heart and one leaf, then called finishClear.",
+    "before": {"heart": 28, "leaf": 27},
+    "after": {"heart": 27, "leaf": 26},
+    "allRowCellsCleared": true,
+    "winShown": false,
+    "note": "The seeded full row verifies independent goal accounting and is not a source-observed Level 3 player sequence."
+  },
+  "levelTwoRegression": {
+    "replay": "mobile-review-2026-12-03/pass-03/touch-replay.mjs",
+    "clearedCells": 8,
+    "heartsCollected": 2,
+    "targetDuringFlight": 35,
+    "targetAfterFlight": 33,
+    "invalidEdgePreservedPiece": true,
+    "pointerCancelPreservedState": true,
+    "consoleErrors": []
+  },
+  "offlineReplay": {
+    "navigatorOnLine": false,
+    "serviceWorkerControlled": true,
+    "cache": "block-journey-shell-v20",
+    "levelThreeOpened": true,
+    "pieceCellSize": "18px",
+    "screenshotSha256MatchesLocalCapture": true
+  },
+  "wholeScreenPixelScore": null,
+  "wholeGameFidelityPassed": false
+}
