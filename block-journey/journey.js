@@ -1,434 +1,454 @@
-const TILE_SETS = [
-  ['apple', 'orange', 'banana', 'flower'],
-  ['banana', 'flower', 'leaf'],
-  ['apple', 'orange', 'leaf', 'acorn'],
-  ['apple', 'mushroom', 'banana', 'flower', 'shell', 'gem']
-];
-
-const TILE_LABELS = {
-  apple: 'apple', orange: 'orange', banana: 'banana', flower: 'flower',
-  leaf: 'leaf', acorn: 'acorn', mushroom: 'mushroom', shell: 'shell', gem: 'gem'
+const SIZE = 8;
+const HEART_MARKUP = '<svg viewBox="0 0 20 18" aria-hidden="true"><path d="M10 17 1 8 0 5 2 1 6 0 10 4 14 0 18 1 20 5 19 8Z" fill="#cf3949"/><path d="M10 14 3 8 2 5 4 2 7 2 10 5 13 2 16 2 18 5 17 8Z" fill="#ff6b70"/><path d="M4 4 6 3 8 5 6 7 4 6Z" fill="#ffaaa0"/></svg>';
+const COLORS = {
+  red: '#f05e67',
+  blue: '#4488ee',
+  yellow: '#ffbd16'
 };
 
-function makeTileIcon(kind, className) {
-  const icon = document.createElement('img');
-  icon.className = className;
-  icon.src = 'assets/journey/' + kind + '.svg';
-  icon.alt = TILE_LABELS[kind] || '';
-  icon.draggable = false;
-  return icon;
+function makeShape(name, cells) {
+  return { name: name, cells: cells };
 }
 
-function rect(rows, columns, omit) {
-  const skip = new Set((omit || []).map(([x, y]) => x + ',' + y));
-  const result = [];
-  for (let y = 0; y < rows; y += 1) {
-    for (let x = 0; x < columns; x += 1) {
-      if (!skip.has(x + ',' + y)) result.push([x, y]);
-    }
-  }
-  return result;
-}
+const SOURCE_OPENING = [
+  { shape: makeShape('L block', [[0, 0], [1, 0], [2, 0], [2, 1], [2, 2]]), color: 'red', heart: [0, 0] },
+  { shape: makeShape('diagonal pair', [[0, 0], [1, 1]]), color: 'yellow', heart: null },
+  { shape: makeShape('three block line', [[0, 0], [0, 1], [0, 2]]), color: 'blue', heart: null }
+];
 
-function levelBoardLayout(levelIndex, boardIndex) {
-  if (levelIndex === 0) {
-    return boardIndex === 0
-      ? { columns: 4, rows: 4, cells: rect(4, 4), tileCount: 16, caseSpecs: [] }
-      : { columns: 5, rows: 5, cells: [...rect(4, 2).map(([x, y]) => [x, y]), ...rect(4, 2).map(([x, y]) => [x + 3, y]), ...Array.from({ length: 5 }, (_, x) => [x, 4])], tileCount: 20, caseSpecs: [] };
-  }
-  if (levelIndex === 1) {
-    return boardIndex === 0
-      ? { columns: 5, rows: 4, cells: [[0, 0], [2, 0], [4, 0], [0, 1], [2, 1], [4, 1], [0, 2], [2, 2], [4, 2], [0, 3], [1, 3], [2, 3], [3, 3], [4, 3]], tileCount: 15, caseSpecs: [] }
-      : { columns: 6, rows: 4, cells: [...rect(3, 3).map(([x, y]) => [x, y]), ...rect(3, 3).map(([x, y]) => [x + 3, y]), ...Array.from({ length: 6 }, (_, x) => [x, 3])], tileCount: 21, caseSpecs: [] };
-  }
-  if (levelIndex === 2) {
-    return boardIndex === 0
-      ? { columns: 4, rows: 4, cells: rect(4, 3, [[0, 0]]), tileCount: 11, caseSpecs: [{ x: 0, y: 0, count: 5 }] }
-      : { columns: 6, rows: 6, cells: rect(3, 4).map(([x, y]) => [x + 1, y + 1]), tileCount: 12, caseSpecs: [{ x: 1, y: 0, count: 4 }, { x: 4, y: 0, count: 4 }] };
-  }
-  if (boardIndex === 0) {
-    return { columns: 5, rows: 5, cells: rect(5, 5, [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]]), tileCount: 20, caseSpecs: [4, 5, 3, 4].map((count, x) => ({ x, y: 0, count })) };
-  }
-  return { columns: 5, rows: 5, cells: rect(5, 5, [[0, 2], [1, 2], [2, 2], [3, 2], [4, 4]]), tileCount: 20, caseSpecs: [4, 5, 3, 4].map((count, x) => ({ x, y: 2, count })) };
-}
+const SHAPES = [
+  makeShape('single', [[0, 0]]),
+  makeShape('two block line', [[0, 0], [0, 1]]),
+  makeShape('three block line', [[0, 0], [0, 1], [0, 2]]),
+  makeShape('vertical three', [[0, 0], [1, 0], [2, 0]]),
+  makeShape('square', [[0, 0], [0, 1], [1, 0], [1, 1]]),
+  makeShape('L block', [[0, 0], [1, 0], [2, 0], [2, 1], [2, 2]]),
+  makeShape('diagonal pair', [[0, 0], [1, 1]]),
+  makeShape('zigzag', [[0, 0], [0, 1], [1, 1], [1, 2]]),
+  makeShape('T block', [[0, 1], [1, 0], [1, 1], [1, 2]])
+];
 
-function distributeKinds(kinds, count, offset) {
-  const result = [];
-  const perKind = Math.floor(count / kinds.length);
-  const extra = count % kinds.length;
-  kinds.forEach((kind, kindIndex) => {
-    const amount = perKind + (kindIndex < extra ? 1 : 0);
-    for (let index = 0; index < amount; index += 1) result.push(kind);
-  });
-  // A fixed rotation keeps the reconstructed boards repeatable for review.
-  const shift = result.length ? (offset * 5) % result.length : 0;
-  return result.slice(shift).concat(result.slice(0, shift));
-}
-
-function buildBoard(levelIndex, boardIndex) {
-  const layout = levelBoardLayout(Math.min(levelIndex, 3), boardIndex);
-  const dropsTotal = layout.caseSpecs.reduce((sum, item) => sum + item.count, 0);
-  const total = layout.tileCount + dropsTotal;
-  const kinds = TILE_SETS[Math.min(levelIndex, 3)];
-  const allTiles = distributeKinds(kinds, total, levelIndex * 2 + boardIndex);
-  const baseTiles = allTiles.slice(0, layout.tileCount);
-  const dropTiles = allTiles.slice(layout.tileCount);
-  let dropOffset = 0;
-  const cases = layout.caseSpecs.map((spec) => {
-    const drops = dropTiles.slice(dropOffset, dropOffset + spec.count);
-    dropOffset += spec.count;
-    return { x: spec.x, y: spec.y, drops: drops, remaining: drops.length };
-  });
-
-  // Early boards show covered tiles stacked above lit tiles, matching the
-  // observed gray/available treatment while preserving the level's tile total.
-  const shouldStack = levelIndex > 0;
-  const cellCount = layout.caseSpecs.length || !shouldStack
-    ? Math.min(layout.cells.length, baseTiles.length)
-    : Math.min(layout.cells.length, Math.max(1, Math.floor(baseTiles.length * .78)));
-  const coords = cellCount === layout.cells.length
-    ? layout.cells
-    : Array.from({ length: cellCount }, (_, index) => layout.cells[Math.floor(index * layout.cells.length / cellCount)]);
-  const cells = coords.map(([x, y]) => ({ x: x, y: y, stack: [] }));
-  baseTiles.forEach((kind, index) => {
-    const targetIndex = index < cells.length ? index : ((index - cells.length) % cells.length);
-    const cell = cells[targetIndex] || cells[cells.length - 1];
-    cell.stack.push(kind);
-  });
-  if (levelIndex === 0 && boardIndex === 0) {
-    const center = cells.find((cell) => cell.x === 1 && cell.y === 1);
-    const orangeCell = cells.find((cell) => cell.stack[0] === 'orange');
-    if (center && orangeCell && center !== orangeCell) [center.stack[0], orangeCell.stack[0]] = [orangeCell.stack[0], center.stack[0]];
-    if (center) center.coveredBy = [[1, 0], [0, 1], [2, 1], [1, 2]];
-  }
-  return { columns: layout.columns, rows: layout.rows, cells: cells, cases: cases };
+function sameCell(a, b) {
+  return Boolean(a && b && a[0] === b[0] && a[1] === b[1]);
 }
 
 export class JourneyMode {
   constructor(options) {
+    this.options = options;
+    this.audio = options.audio;
     this.hub = document.getElementById('journeyHub');
-    this.app = document.querySelector('.app-shell');
+    this.home = document.getElementById('homeScreen');
     this.screen = document.getElementById('journeyPlayScreen');
     this.boardElement = document.getElementById('journeyBoard');
-    this.trayElement = document.getElementById('journeyTray');
-    this.progressElement = document.getElementById('boardProgress');
-    this.levelElement = document.getElementById('journeyGameLevel');
-    this.hintElement = document.getElementById('lastClickHint');
-    this.undoButton = document.getElementById('journeyUndoButton');
-    this.resultElement = document.getElementById('journeyResultShade');
+    this.trayElement = document.getElementById('journeyPieceTray');
+    this.targetElement = document.getElementById('journeyTargetCount');
+    this.result = document.getElementById('journeyResultShade');
     this.resultTitle = document.getElementById('journeyResultTitle');
     this.resultCopy = document.getElementById('journeyResultCopy');
     this.resultReward = document.getElementById('journeyResultReward');
-    this.retryButton = document.getElementById('journeyRetryButton');
-    this.claimButton = document.getElementById('journeyClaimButton');
-    this.options = options;
-    this.level = 0;
-    this.coins = 0;
-    this.boardIndex = 0;
-    this.board = null;
-    this.tray = [];
-    this.undoSnapshot = null;
+    this.selectedSlot = null;
+    this.drag = null;
+    this.suppressPieceClick = false;
     this.locked = false;
-    this.completed = false;
-    this.resultKind = '';
-    this.undoUsed = false;
+    this.level = 1;
+    this.remaining = 35;
+    this.board = [];
+    this.pieces = [];
+    this.clearing = new Set();
+    this.buildBoardCells();
 
     document.getElementById('journeyLevelButton').addEventListener('click', () => this.startLevel());
     document.getElementById('journeyHubBack').addEventListener('click', () => this.closeHub());
     document.getElementById('journeyExitButton').addEventListener('click', () => this.returnToHub());
-    document.getElementById('journeyHubSettings').addEventListener('click', options.onSettings);
     document.getElementById('journeyGameSettings').addEventListener('click', options.onSettings);
-    document.getElementById('journeyAddCoins').addEventListener('click', () => options.onToast('Coins are earned by completing a level'));
-    document.getElementById('journeyBagTab').addEventListener('click', () => options.onToast('Your travel bag is still locked'));
-    this.undoButton.addEventListener('click', () => this.undo());
-    this.retryButton.addEventListener('click', () => this.startLevel());
-    this.claimButton.addEventListener('click', () => this.claimReward());
+    document.getElementById('journeyClaimButton').addEventListener('click', () => this.continueAfterWin());
+    document.getElementById('journeyRetryButton').addEventListener('click', () => this.startLevel());
     document.getElementById('journeyLeaveResult').addEventListener('click', () => this.returnToHub());
-    this.loadProgress(options.getProgress());
-    this.bindAudioUnlock();
+    this.boardElement.addEventListener('click', (event) => this.onBoardClick(event));
+    this.trayElement.addEventListener('pointerdown', (event) => this.onPiecePointerDown(event));
+    window.addEventListener('pointermove', (event) => this.onPointerMove(event), { passive: false });
+    window.addEventListener('pointerup', (event) => this.onPointerUp(event), { passive: false });
+    window.addEventListener('pointercancel', () => this.cancelDrag(), { passive: true });
   }
 
-  bindAudioUnlock() {
-    [this.hub, this.screen].forEach((element) => element.addEventListener('pointerdown', () => this.options.audio.unlock(), { passive: true }));
-  }
-
-  loadProgress(progress) {
-    this.level = Math.max(0, progress.level || 0);
-    this.coins = Math.max(0, progress.coins || 0);
-    this.updateProgressLabels();
-  }
-
-  updateProgressLabels() {
-    document.getElementById('journeyCoins').textContent = String(this.coins);
-    document.getElementById('playCoins').textContent = String(this.coins);
-    document.getElementById('hubLevel').textContent = String(this.level + 1);
+  buildBoardCells() {
+    this.boardElement.replaceChildren();
+    for (let row = 0; row < SIZE; row += 1) {
+      for (let col = 0; col < SIZE; col += 1) {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'journey-cell';
+        cell.dataset.row = String(row);
+        cell.dataset.col = String(col);
+        cell.setAttribute('aria-label', 'Row ' + (row + 1) + ', column ' + (col + 1));
+        this.boardElement.appendChild(cell);
+      }
+    }
   }
 
   openHub() {
-    this.options.audio.playTap();
+    this.audio.playTap();
     this.screen.hidden = true;
-    this.app.classList.remove('journey-active');
     this.hub.hidden = false;
-    document.getElementById('homeScreen').classList.add('is-hidden');
-    this.updateProgressLabels();
+    this.home.classList.add('is-hidden');
   }
 
   closeHub() {
-    this.options.audio.playTap();
+    this.audio.playTap();
     this.hub.hidden = true;
-    document.getElementById('homeScreen').classList.remove('is-hidden');
-  }
-
-  startLevel() {
-    this.options.audio.unlock();
-    this.options.audio.playTap();
-    this.hub.hidden = true;
-    document.getElementById('homeScreen').classList.add('is-hidden');
-    this.app.classList.add('journey-active');
-    this.screen.hidden = false;
-    this.level = Math.max(0, this.options.getProgress().level || 0);
-    this.boardIndex = 0;
-    this.tray = [];
-    this.completed = false;
-    this.locked = false;
-    this.undoSnapshot = null;
-    this.undoUsed = false;
-    this.resultElement.hidden = true;
-    this.levelElement.textContent = 'LEVEL ' + (this.level + 1);
-    this.hintElement.textContent = this.level >= 3 ? 'Use undo to move back the last clicked tile' : 'Tap a lit tile to move it to the tray';
-    this.undoButton.classList.toggle('locked', this.level < 3);
-    this.undoButton.disabled = this.level < 3;
-    this.undoButton.querySelector('small').textContent = this.level >= 3 ? 'Free' : '🔒';
-    this.loadBoard(0);
-    this.renderTray();
-  }
-
-  loadBoard(index) {
-    this.boardIndex = index;
-    this.board = buildBoard(this.level, index);
-    this.progressElement.querySelectorAll('i').forEach((dot, dotIndex) => dot.classList.toggle('active', dotIndex <= index));
-    this.renderBoard();
-  }
-
-  renderBoard() {
-    if (!this.board) return;
-    const board = this.boardElement;
-    board.replaceChildren();
-    board.style.setProperty('--board-columns', this.board.columns);
-    board.style.setProperty('--board-rows', this.board.rows);
-    this.board.cases.forEach((caseItem) => {
-      const suitcase = document.createElement('div');
-      suitcase.className = 'journey-suitcase' + (!caseItem.remaining ? ' empty' : '') + (caseItem.justReleased ? ' unpacking' : '');
-      suitcase.style.gridColumn = String(caseItem.x + 1);
-      suitcase.style.gridRow = String(caseItem.y + 1);
-      suitcase.innerHTML = '<span class="case-handle"></span><b>' + (caseItem.remaining || '') + '</b>';
-      board.appendChild(suitcase);
-      if (caseItem.justReleased) {
-        caseItem.justReleased = false;
-        window.setTimeout(() => suitcase.classList.remove('unpacking'), 420);
-      }
-    });
-    this.board.cells.forEach((cell) => {
-      if (!cell.stack.length) return;
-      const pile = document.createElement('div');
-      pile.className = 'journey-pile';
-      pile.style.gridColumn = String(cell.x + 1);
-      pile.style.gridRow = String(cell.y + 1);
-      cell.stack.forEach((kind, layer) => {
-        const tile = document.createElement('button');
-        tile.type = 'button';
-        const unavailable = layer > 0 || (layer === 0 && this.isCovered(cell));
-        tile.className = 'journey-tile' + (unavailable ? ' covered' : '') + (cell.arriving && layer === 0 ? ' arriving' : '');
-        tile.style.setProperty('--tile-layer', layer);
-        tile.appendChild(makeTileIcon(kind, 'journey-tile-icon'));
-        tile.setAttribute('aria-label', unavailable ? 'Covered ' + TILE_LABELS[kind] + ' tile' : 'Available ' + TILE_LABELS[kind] + ' tile');
-        tile.disabled = unavailable;
-        if (!unavailable) tile.addEventListener('click', () => this.selectTile(cell, kind, tile));
-        pile.appendChild(tile);
-        if (cell.arriving && layer === 0) window.setTimeout(() => tile.classList.remove('arriving'), 420);
-      });
-      cell.arriving = false;
-      board.appendChild(pile);
-    });
-  }
-
-  isCovered(cell) {
-    if (!cell.coveredBy) return false;
-    return !cell.coveredBy.every(([x, y]) => {
-      const coveringCell = this.board.cells.find((entry) => entry.x === x && entry.y === y);
-      return !coveringCell || coveringCell.stack.length === 0;
-    });
-  }
-
-  renderTray() {
-    this.trayElement.replaceChildren();
-    for (let index = 0; index < 7; index += 1) {
-      const slot = document.createElement('div');
-      slot.className = 'journey-tray-slot';
-      const tile = this.tray[index];
-      if (tile) {
-        const icon = document.createElement('span');
-        icon.className = 'tray-tile';
-        icon.appendChild(makeTileIcon(tile.kind, 'tray-tile-icon'));
-        icon.dataset.tileId = String(tile.id);
-        slot.appendChild(icon);
-      }
-      this.trayElement.appendChild(slot);
-    }
-  }
-
-  selectTile(cell, kind, sourceElement) {
-    if (this.locked || this.completed) return;
-    this.locked = true;
-    const sourceRect = sourceElement.getBoundingClientRect();
-    const tileIndex = cell.stack.indexOf(kind);
-    if (tileIndex < 0) { this.locked = false; return; }
-    cell.stack.splice(tileIndex, 1);
-    const trayIndex = this.insertGrouped(kind);
-    this.undoSnapshot = { x: cell.x, y: cell.y, kind: kind, id: this.tray[trayIndex].id, release: null };
-    this.options.audio.playTileDrop();
-    this.renderBoard();
-    this.renderTray();
-    this.animateFlight(sourceRect, trayIndex, kind);
-    const release = this.releaseCaseTile(cell);
-    if (release && this.undoSnapshot) this.undoSnapshot.release = release;
-
-    const matches = this.tray.filter((tile) => tile.kind === kind);
-    if (matches.length >= 3) {
-      const matchedIds = new Set(matches.slice(0, 3).map((tile) => tile.id));
-      this.tray = this.tray.filter((tile) => !matchedIds.has(tile.id));
-      this.undoSnapshot = null;
-      this.options.audio.playTileMatch();
-      this.trayElement.classList.remove('match-pulse');
-      void this.trayElement.offsetWidth;
-      this.trayElement.classList.add('match-pulse');
-      window.setTimeout(() => this.trayElement.classList.remove('match-pulse'), 420);
-      this.hintElement.textContent = 'Nice match! Three ' + TILE_LABELS[kind] + ' tiles cleared';
-      this.renderTray();
-    }
-    if (this.tray.length >= 7) {
-      window.setTimeout(() => this.showResult('lost'), 250);
-      return;
-    }
-    window.setTimeout(() => {
-      this.locked = false;
-      if (this.isBoardClear()) this.advanceBoard();
-    }, 240);
-  }
-
-  insertGrouped(kind) {
-    const matching = this.tray.map((tile, index) => tile.kind === kind ? index : -1).filter((index) => index >= 0);
-    const insertAt = matching.length ? matching[matching.length - 1] + 1 : this.tray.length;
-    const newTile = { id: JourneyMode.nextTileId++, kind: kind };
-    this.tray.splice(insertAt, 0, newTile);
-    return insertAt;
-  }
-
-  releaseCaseTile(cell) {
-    if (cell.stack.length) return null;
-    const caseItem = this.board.cases.find((item) => item.x === cell.x && item.y + 1 === cell.y && item.drops.length);
-    if (!caseItem) return null;
-    const nextTile = caseItem.drops.shift();
-    caseItem.remaining = caseItem.drops.length;
-    caseItem.justReleased = true;
-    cell.stack.push(nextTile);
-    cell.arriving = true;
-    this.options.audio.playSuitcase();
-    this.hintElement.textContent = 'A suitcase released a new tile';
-    this.renderBoard();
-    return { caseItem: caseItem, kind: nextTile };
-  }
-
-  animateFlight(sourceRect, trayIndex, kind) {
-    const destination = this.trayElement.children[trayIndex];
-    if (!destination || !sourceRect.width) return;
-    const targetRect = destination.getBoundingClientRect();
-    const flyer = document.createElement('span');
-    flyer.className = 'journey-flyer';
-    flyer.appendChild(makeTileIcon(kind, 'flight-tile-icon'));
-    flyer.style.left = sourceRect.left + 'px';
-    flyer.style.top = sourceRect.top + 'px';
-    flyer.style.width = sourceRect.width + 'px';
-    flyer.style.height = sourceRect.height + 'px';
-    document.body.appendChild(flyer);
-    const dx = targetRect.left - sourceRect.left;
-    const dy = targetRect.top - sourceRect.top;
-    flyer.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.48)', opacity: .72 }], { duration: 310, easing: 'cubic-bezier(.2,.75,.22,1)' }).onfinish = () => flyer.remove();
-  }
-
-  isBoardClear() {
-    return this.board.cells.every((cell) => cell.stack.length === 0) && this.board.cases.every((item) => item.drops.length === 0);
-  }
-
-  advanceBoard() {
-    if (this.boardIndex === 0) {
-      this.loadBoard(1);
-      this.hintElement.textContent = 'Board 2 of 2 · your tray carries over';
-      return;
-    }
-    this.completed = true;
-    this.options.audio.playVictory();
-    this.showResult('won');
-  }
-
-  showResult(kind) {
-    this.completed = kind === 'won';
-    this.resultKind = kind;
-    this.resultElement.hidden = false;
-    this.resultElement.classList.toggle('is-win', kind === 'won');
-    this.resultElement.classList.toggle('is-loss', kind === 'lost');
-    this.resultTitle.textContent = kind === 'won' ? 'WELL DONE!' : 'No more moves';
-    this.resultCopy.textContent = kind === 'won' ? 'Level ' + (this.level + 1) + ' complete' : 'Your tray is full. Try this level again.';
-    this.resultReward.hidden = kind !== 'won';
-    this.retryButton.hidden = kind === 'won';
-    this.claimButton.hidden = kind !== 'won';
-    if (kind === 'lost') this.options.audio.playGameOver();
-  }
-
-  claimReward() {
-    this.options.audio.playTap();
-    this.coins += 10;
-    this.level += 1;
-    this.options.saveProgress({ level: this.level, coins: this.coins });
-    this.updateProgressLabels();
-    this.resultElement.hidden = true;
-    this.returnToHub();
-    this.options.onToast('+10 coins');
-  }
-
-  undo() {
-    if (this.level < 3 || this.undoUsed || !this.undoSnapshot || this.locked || this.completed) return;
-    const snapshot = this.undoSnapshot;
-    const index = this.tray.findIndex((tile) => tile.id === snapshot.id);
-    if (index < 0) return;
-    this.tray.splice(index, 1);
-    const cell = this.board.cells.find((entry) => entry.x === snapshot.x && entry.y === snapshot.y);
-    if (cell) {
-      if (snapshot.release) {
-        if (cell.stack[cell.stack.length - 1] === snapshot.release.kind) cell.stack.pop();
-        snapshot.release.caseItem.drops.unshift(snapshot.release.kind);
-        snapshot.release.caseItem.remaining = snapshot.release.caseItem.drops.length;
-      }
-      cell.stack.unshift(snapshot.kind);
-    }
-    this.undoSnapshot = null;
-    this.undoUsed = true;
-    this.undoButton.disabled = true;
-    this.undoButton.querySelector('small').textContent = '1';
-    this.options.audio.playTap();
-    this.renderBoard();
-    this.renderTray();
-    this.hintElement.textContent = 'Last tile returned to the board';
+    this.home.classList.remove('is-hidden');
   }
 
   returnToHub() {
-    this.options.audio.playTap();
-    this.resultElement.hidden = true;
+    this.result.hidden = true;
     this.screen.hidden = true;
-    this.app.classList.remove('journey-active');
-    this.hub.hidden = false;
-    this.updateProgressLabels();
+    this.openHub();
+  }
+
+  startLevel() {
+    this.audio.unlock();
+    this.audio.playTap();
+    this.hub.hidden = true;
+    this.home.classList.add('is-hidden');
+    this.screen.hidden = false;
+    const progress = this.options.getProgress();
+    this.level = Math.max(1, Math.floor(progress.level || 0) + 1);
+    this.remaining = 35;
+    this.board = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
+    if (this.level === 2) {
+      // The four tan heart cells and the tray pieces are read from the
+      // source's stable Level 2 opening at 64.0 s. The board and tray are 8×8.
+      [[0, 2], [0, 5], [5, 3], [5, 4]].forEach(([row, col]) => {
+        this.board[row][col] = { color: null, heart: true };
+      });
+      this.pieces = SOURCE_OPENING.map((piece) => ({
+        shape: piece.shape,
+        color: piece.color,
+        heart: piece.heart
+      }));
+    } else {
+      // Level 1 and later layouts are generated approximations: no source
+      // footage exposes their complete board seeds or piece order.
+      this.pieces = this.makePieces();
+    }
+    this.selectedSlot = null;
+    this.drag = null;
+    this.locked = false;
+    this.clearing.clear();
+    this.result.hidden = true;
+    this.updateTarget();
+    this.render();
+  }
+
+  updateTarget() {
+    this.targetElement.textContent = String(this.remaining);
+    this.targetElement.setAttribute('aria-label', this.remaining + ' hearts left to collect');
+  }
+
+  render() {
+    this.renderBoard();
+    this.renderPieces();
+  }
+
+  renderBoard() {
+    const cells = this.boardElement.children;
+    for (let index = 0; index < cells.length; index += 1) {
+      const cell = cells[index];
+      const row = Number(cell.dataset.row);
+      const col = Number(cell.dataset.col);
+      const value = this.board[row][col];
+      cell.replaceChildren();
+      cell.classList.toggle('is-clearing', this.clearing.has(row + ',' + col));
+      cell.classList.toggle('is-preview', this.isPreview(row, col));
+      cell.disabled = this.locked;
+      if (value) {
+        const block = document.createElement('span');
+        block.className = value.heart ? 'journey-heart-block' : 'journey-block journey-block-' + value.color;
+        if (value.heart) block.innerHTML = HEART_MARKUP;
+        cell.appendChild(block);
+      }
+    }
+  }
+
+  isPreview(row, col) {
+    if (!this.drag || !this.drag.hover) return false;
+    const piece = this.pieces[this.drag.slot];
+    if (!piece) return false;
+    return piece.shape.cells.some(([pieceRow, pieceCol]) =>
+      this.drag.hover.row + pieceRow === row && this.drag.hover.col + pieceCol === col
+    );
+  }
+
+  renderPieces() {
+    this.trayElement.replaceChildren();
+    this.pieces.forEach((piece, slot) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'journey-piece-slot';
+      button.dataset.slot = String(slot);
+      button.disabled = !piece || this.locked;
+      button.classList.toggle('selected', this.selectedSlot === slot);
+      if (!piece) {
+        button.setAttribute('aria-label', 'Block ' + (slot + 1) + ' placed');
+        this.trayElement.appendChild(button);
+        return;
+      }
+      const rows = Math.max(...piece.shape.cells.map((cell) => cell[0])) + 1;
+      const cols = Math.max(...piece.shape.cells.map((cell) => cell[1])) + 1;
+      const shape = document.createElement('span');
+      shape.className = 'journey-piece-shape';
+      shape.style.gridTemplateColumns = 'repeat(' + cols + ', var(--piece-size))';
+      shape.style.gridTemplateRows = 'repeat(' + rows + ', var(--piece-size))';
+      piece.shape.cells.forEach(([row, col]) => {
+        const block = document.createElement('span');
+        block.className = sameCell(piece.heart, [row, col]) ? 'journey-piece-cell journey-piece-heart' : 'journey-piece-cell journey-block-' + piece.color;
+        block.style.gridRow = String(row + 1);
+        block.style.gridColumn = String(col + 1);
+        if (sameCell(piece.heart, [row, col])) {
+          block.innerHTML = HEART_MARKUP;
+        }
+        shape.appendChild(block);
+      });
+      button.appendChild(shape);
+      button.setAttribute('aria-label', 'Block ' + (slot + 1) + ': ' + piece.shape.name + (piece.heart ? ', heart block' : ''));
+      button.addEventListener('click', () => {
+        if (this.suppressPieceClick) {
+          this.suppressPieceClick = false;
+          return;
+        }
+        if (this.drag && this.drag.moved) return;
+        this.selectedSlot = this.selectedSlot === slot ? null : slot;
+        this.renderPieces();
+      });
+      this.trayElement.appendChild(button);
+    });
+  }
+
+  onPiecePointerDown(event) {
+    const slotElement = event.target.closest('.journey-piece-slot');
+    if (!slotElement || slotElement.disabled || this.locked || event.button !== 0) return;
+    const slot = Number(slotElement.dataset.slot);
+    const piece = this.pieces[slot];
+    if (!piece) return;
+    event.preventDefault();
+    const targetCell = event.target.closest('.journey-piece-cell');
+    const offsetRow = targetCell ? Number(targetCell.style.gridRow) - 1 : 0;
+    const offsetCol = targetCell ? Number(targetCell.style.gridColumn) - 1 : 0;
+    this.selectedSlot = slot;
+    this.drag = {
+      slot: slot,
+      pointerId: event.pointerId,
+      pointerType: event.pointerType,
+      startX: event.clientX,
+      startY: event.clientY,
+      offsetRow: offsetRow,
+      offsetCol: offsetCol,
+      moved: false,
+      hover: null
+    };
+    slotElement.setPointerCapture(event.pointerId);
+  }
+
+  onPointerMove(event) {
+    if (!this.drag || (event.pointerId !== undefined && event.pointerId !== this.drag.pointerId)) return;
+    const drag = this.drag;
+    if (!drag.moved && Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) > 7) drag.moved = true;
+    if (!drag.moved) return;
+    event.preventDefault();
+    const rect = this.boardElement.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX >= rect.right || event.clientY < rect.top || event.clientY >= rect.bottom) {
+      drag.hover = null;
+    } else {
+      const row = Math.floor((event.clientY - rect.top) / (rect.height / SIZE)) - drag.offsetRow;
+      const col = Math.floor((event.clientX - rect.left) / (rect.width / SIZE)) - drag.offsetCol;
+      drag.hover = this.canPlace(this.pieces[drag.slot], row, col) ? { row: row, col: col } : null;
+    }
+    this.renderBoard();
+  }
+
+  onPointerUp(event) {
+    if (!this.drag || (event.pointerId !== undefined && event.pointerId !== this.drag.pointerId)) return;
+    const drag = this.drag;
+    this.drag = null;
+    if (drag.moved && drag.hover) {
+      this.suppressPieceClick = true;
+      window.setTimeout(() => { this.suppressPieceClick = false; }, 0);
+      this.place(drag.slot, drag.hover.row, drag.hover.col);
+    } else {
+      this.render();
+    }
+  }
+
+  cancelDrag() {
+    this.drag = null;
+    this.render();
+  }
+
+  onBoardClick(event) {
+    if (this.selectedSlot === null || this.locked) return;
+    const cell = event.target.closest('.journey-cell');
+    if (!cell) return;
+    const piece = this.pieces[this.selectedSlot];
+    const row = Number(cell.dataset.row) - Math.floor((this.getShapeRows(piece.shape) - 1) / 2);
+    const col = Number(cell.dataset.col) - Math.floor((this.getShapeCols(piece.shape) - 1) / 2);
+    this.place(this.selectedSlot, row, col);
+  }
+
+  getShapeRows(shape) { return Math.max(...shape.cells.map((cell) => cell[0])) + 1; }
+  getShapeCols(shape) { return Math.max(...shape.cells.map((cell) => cell[1])) + 1; }
+
+  canPlace(piece, row, col) {
+    if (!piece) return false;
+    return piece.shape.cells.every(([pieceRow, pieceCol]) => {
+      const targetRow = row + pieceRow;
+      const targetCol = col + pieceCol;
+      return targetRow >= 0 && targetRow < SIZE && targetCol >= 0 && targetCol < SIZE && !this.board[targetRow][targetCol];
+    });
+  }
+
+  place(slot, row, col) {
+    if (this.locked) return;
+    const piece = this.pieces[slot];
+    if (!this.canPlace(piece, row, col)) return;
+    piece.shape.cells.forEach(([pieceRow, pieceCol]) => {
+      const isHeart = sameCell(piece.heart, [pieceRow, pieceCol]);
+      this.board[row + pieceRow][col + pieceCol] = { color: piece.color, heart: isHeart };
+    });
+    this.pieces[slot] = null;
+    this.selectedSlot = null;
+    this.audio.playPlace();
+    const full = this.findFullLines();
+    if (full.cells.size) {
+      this.locked = true;
+      this.clearing = full.cells;
+      this.audio.playClear(full.rows.length + full.cols.length, 1);
+      this.render();
+      window.setTimeout(() => this.finishClear(full), 360);
+    } else {
+      this.afterMove();
+    }
+    this.render();
+  }
+
+  findFullLines() {
+    const rows = [];
+    const cols = [];
+    for (let row = 0; row < SIZE; row += 1) if (this.board[row].every(Boolean)) rows.push(row);
+    for (let col = 0; col < SIZE; col += 1) if (this.board.every((row) => row[col])) cols.push(col);
+    const cells = new Set();
+    rows.forEach((row) => { for (let col = 0; col < SIZE; col += 1) cells.add(row + ',' + col); });
+    cols.forEach((col) => { for (let row = 0; row < SIZE; row += 1) cells.add(row + ',' + col); });
+    return { rows: rows, cols: cols, cells: cells };
+  }
+
+  finishClear(full) {
+    const collectedHearts = Array.from(full.cells).filter((key) => {
+      const [row, col] = key.split(',').map(Number);
+      return this.board[row][col] && this.board[row][col].heart;
+    });
+    full.cells.forEach((key) => {
+      const [row, col] = key.split(',').map(Number);
+      this.board[row][col] = null;
+    });
+    this.clearing.clear();
+    const settle = () => {
+      this.remaining = Math.max(0, this.remaining - collectedHearts.length);
+      this.updateTarget();
+      this.locked = false;
+      if (this.remaining === 0) {
+        this.render();
+        this.showWin();
+        return;
+      }
+      this.afterMove();
+    };
+    if (collectedHearts.length) {
+      this.spawnHeartFlights(collectedHearts);
+      window.setTimeout(settle, 620 + Math.min(collectedHearts.length, 8) * 24);
+    } else {
+      settle();
+    }
+  }
+
+  spawnHeartFlights(cells) {
+    const icon = document.querySelector('.journey-goal-icon');
+    const goalRect = icon.getBoundingClientRect();
+    const boardRect = this.boardElement.getBoundingClientRect();
+    const cellSize = boardRect.width / SIZE;
+    Array.from(cells).slice(0, 8).forEach((key, index) => {
+      const [row, col] = key.split(',').map(Number);
+      const flyer = document.createElement('span');
+      flyer.className = 'journey-heart-flyer';
+      flyer.innerHTML = HEART_MARKUP;
+      flyer.style.left = (boardRect.left + (col + .5) * cellSize - 8) + 'px';
+      flyer.style.top = (boardRect.top + (row + .5) * cellSize - 8) + 'px';
+      document.body.appendChild(flyer);
+      window.setTimeout(() => {
+        flyer.style.left = (goalRect.left + goalRect.width / 2 - 8) + 'px';
+        flyer.style.top = (goalRect.top + goalRect.height / 2 - 8) + 'px';
+        flyer.classList.add('flying');
+      }, 20 + index * 24);
+      window.setTimeout(() => flyer.remove(), 620 + index * 24);
+    });
+  }
+
+  afterMove() {
+    if (this.pieces.every((piece) => !piece)) this.pieces = this.makePieces();
+    this.locked = false;
+    if (!this.hasMove()) {
+      this.showLoss();
+      return;
+    }
+    this.render();
+  }
+
+  makePieces() {
+    return Array.from({ length: 3 }, (_, index) => {
+      const selected = SHAPES[Math.floor(Math.random() * SHAPES.length)];
+      const color = ['red', 'blue', 'yellow'][Math.floor(Math.random() * 3)];
+      const heart = index === 0 && Math.random() < .7
+        ? selected.cells[Math.floor(Math.random() * selected.cells.length)]
+        : null;
+      return { shape: selected, color: color, heart: heart };
+    });
+  }
+
+  hasMove() {
+    return this.pieces.some((piece) => {
+      if (!piece) return false;
+      for (let row = 0; row < SIZE; row += 1) {
+        for (let col = 0; col < SIZE; col += 1) if (this.canPlace(piece, row, col)) return true;
+      }
+      return false;
+    });
+  }
+
+  showWin() {
+    this.locked = true;
+    this.result.classList.remove('journey-loss');
+    this.resultTitle.textContent = 'Well Done!';
+    this.resultCopy.textContent = 'Level ' + this.level + ' Completed!';
+    this.resultReward.textContent = 'Collection';
+    document.getElementById('journeyClaimButton').hidden = false;
+    document.getElementById('journeyClaimButton').textContent = 'Continue';
+    document.getElementById('journeyRetryButton').hidden = true;
+    this.options.saveProgress({ level: this.level, coins: 0 });
+    window.setTimeout(() => { this.result.hidden = false; }, 250);
+  }
+
+  showLoss() {
+    this.locked = true;
+    this.result.classList.add('journey-loss');
+    this.resultTitle.textContent = 'No Space Left';
+    this.resultCopy.textContent = 'Try again';
+    this.resultReward.textContent = '';
+    document.getElementById('journeyClaimButton').hidden = true;
+    document.getElementById('journeyRetryButton').hidden = false;
+    this.result.hidden = false;
+  }
+
+  continueAfterWin() {
+    this.result.hidden = true;
+    this.openHub();
   }
 }
-
-JourneyMode.nextTileId = 1;

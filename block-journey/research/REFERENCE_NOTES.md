@@ -1,8 +1,8 @@
 # Block Journey reference notes
 
-Research date: 2026-12-01
+Research date: 2026-12-03
 Implementation branch: `codex/block-journey`
-Fidelity status: **Not passed**. Classic has a source-matched visual revision; Journey and audio remain unverified.
+Fidelity status: **Not passed**. Classic has one source-matched visual revision. Journey has a close Level 2 opening comparison and one verified collection rule; broader progression, current-version matching, and audio remain open.
 
 ## First-party reference
 
@@ -11,11 +11,21 @@ Fidelity status: **Not passed**. Classic has a source-matched visual revision; J
 - No official HungryStudio gameplay video with frame-level footage was found in the reviewed YouTube results. The Google Play listing is the first-party source for mode names and broad descriptions; the detailed Classic observations below come from a third-party recording and are labeled as such.
 - An App Store result for the name “Block Journey” belongs to Stickhero Limited (`com.puzzlegame.block.puzzle.free`), not HungryStudio; it was excluded as a gameplay reference.
 
-## Recent Journey evidence and identity caveat
+## Historical same-package Journey gameplay — 2026-12-03
+
+- [Block Journey — gameplay](https://www.youtube.com/watch?v=H10hwYY9xy0) is a third-party YouTube recording. Its description links the HungryStudio Google Play package and App Store product ID `6471839085`; an Apple lookup on 2026-12-03 returned no current product for that ID, so the iOS identity is unconfirmed. The Settings screen around 56 s displays version `1.1.1.12`.
+- Source MP4 SHA-256: `b5438280f1fbb9400510ecbcc8c56b459527cb4e4fc30ba40af57f4c9e9bbc45`. The video is not committed. Selected whole-second frame hashes, source observations, and local touch evidence are in the [pass-03 review](mobile-review-2026-12-03/pass-03/REVIEW.md).
+- The recording's YouTube description links the same package name as the current HungryStudio Google Play listing, providing a strong historical package association for version 1.1.1.12. Journey is an 8×8 colored-block puzzle with row/column clears and heart-marked collection cells. It does not prove that the current store build still uses the same Journey screens or rules.
+- At 60–61 s the mode hub shows `Heart of Light`, a layered sunset-and-water scene, a seated kayaker, and a round play control. At 63–64 s Level 2 shows target 35, four fixed heart cells, and a red heart L, yellow diagonal pair, and blue horizontal three-block tray.
+- At 92–93 s heart-marked cells fly toward the target icon after a line clear while the target remains at 1; ordinary colored cells clear without reducing that target. `Well Done!` appears at 95 s and `Level 2 Completed!` / `Collection` by 97 s. At 105 s the next level has two targets, heart 28 and leaf 27; this multi-target level is not implemented locally.
+- Source frame 64 is 720×1280. Scaling its full width to 390 px gives board bounds `(37.38, 183.63)`, size `315.25×315.25`. The local 390×844 board measures `(37.05,183.41)`, size `315.89×315.89`. This is a close geometry match for one screen; no whole-screen pixel metric was calculated.
+- The local hub is a CSS/SVG composition based on the source frame, not the original background or character art. The source video audio is mixed; no isolated Journey stems were available.
+
+## Other same-title review (not used for current mechanics)
 
 - [PlayTruffle: Block Journey Review — Suitcases That Unpack New Tiles](https://playtruffle.com/reviews/block-journey-review/), published Nov 23, 2026, describes its own hands-on play: tap-three matching, a seven-slot tray, two boards per level with tray carry-over, covered tiles, numbered cases that release tiles into the empty cell beneath, a 10-coin level reward, and a free undo booster introduced after Level 3. It reports examples of one case with 5 drops on Level 3 board 1, two cases with 4 drops on board 2, and four cases marked 4/5/3/4 in Level 4.
 - The review uses the same title but does not identify the package name or publisher. Its tap-match rules conflict with the official Google Play description of Journey as a cube-block jigsaw mode. They may describe a later variant, a redesigned mode, or a different same-title product. Treat this as recent same-title evidence, not first-party confirmation.
-- The local Journey implementation follows the tile-matcher mechanics as a working reconstruction. Level layouts, tile sequences, exact board shapes, home art, colors, animation timing, and post-Level-4 progression are inferred. The implementation is not labeled source-accurate until the Android package/version and corresponding first-party gameplay can be matched.
+- The article's package identity is unknown and its tile-triple rules are not the ones shown in the same-package historical gameplay above. The 2026-12-03 implementation removed that tile-matcher prototype and does not use this article as a rules source.
 
 ## Video review and frame ledger
 
@@ -39,9 +49,9 @@ Fidelity status: **Not passed**. Classic has a source-matched visual revision; J
 ## Implementation decisions and limits
 
 - Classic follows the first-party row/column rules and sampled 8×8 board. Placement adds the number of cells in the piece; line-clear awards use the observed +60 and +120 examples. The exact score schedule and piece-generation sequence have not been recovered from the source.
-- Journey now implements the PlayTruffle-observed tile loop: bottom-accessible tiles enter a seven-slot grouped tray, triples clear, two boards share one tray, cases release tiles below, and a win awards 10 coins. The Android package/version was not established from that review, so these mechanics remain a source identity assumption.
-- Journey's level maps, exact tile sequence, case release sequence, board art, tropical home art, lives behavior, booster effects, loss recovery, and progression beyond Level 4 are reconstructed. The “bag”, “ADS”, and locked tab are visual-only affordances; lives are displayed but not spent.
-- The Journey UI is a CSS and custom SVG approximation. The tile icons now render consistently across Android browsers, but they are not recovered source art. No source-frame pixel comparison exists for its home, gameplay, board transition, case animation, reward, loss, settings, or boosters.
+- Journey's Level 2 source opening and heart-collection row-clear rule follow the same-package video. The local implementation reduces the target by the count of heart-marked cells in the cleared row/column union and updates the counter after their flight.
+- Level 1 starts from a generated empty board because the video begins at Level 2. Levels after 2 are approximations; source Level 3 shows both heart and leaf targets, which the local code does not implement. Piece generation outside the opening seed remains inferred.
+- The Journey hub, heart sprites, clear animation, win overlay, colors, and block shading are CSS/SVG approximations. One Level 2 board geometry is measured; the entire hub or screen has not been pixel-scored.
 - Original music and effects remain open. The current Web Audio is synthesized placeholder audio; it is not a transcription of the game mix.
 - The initial mode screen and settings flow also need source comparison before this game can be marked 80–90% faithful.
 
@@ -55,9 +65,9 @@ Fidelity status: **Not passed**. Classic has a source-matched visual revision; J
 - Roboto variable font is bundled for Android-consistent numerals; its SIL Open Font License is in `../assets/fonts/OFL.txt`.
 - Chrome mobile emulation at 384×854 and DPR 1 accepted a touch drag of a seeded vertical four-block piece into the top-left board cell. Score changed from 0 to 4 and the tray slot cleared. Responsive board bounds at 384×854, 390×844, 360×800, and 412×915 were respectively `[22,198,340]`, `[22,190,346]`, `[22,183,316]`, and `[22,214.5,368]` for x, y, and width.
 
-## Journey mode reconstruction and mobile interaction check — 2026-12-01
+## Superseded tile-matcher prototype and mobile check — 2026-12-01
 
-- The initial screen now opens on a tropical beach-style Journey hub with coins, lives, a level button, a settings button, and a three-item bottom bar. The board screen has two progress dots, a responsive tile field, seven tray slots, and three turquoise booster buttons; the first undo is enabled from Level 4. This arrangement follows the PlayTruffle descriptions but has not been pixel-compared with its screenshots.
+- This initial implementation followed the package-unknown PlayTruffle review. It used a seven-slot tile matcher and tropical hub. Those Journey mechanics and assets were removed on 2026-12-03 after the same-package historical block-puzzle recording was identified.
 - On the 384×854 mobile viewport, Level 1 opened with a covered center tile. Three apple taps cleared from the grouped tray. A UI-driven playthrough cleared both boards in 36 tile taps total (three manual taps plus 33 further taps), displayed `WELL DONE!` and `+10`, then returned to the hub at Level 2 with 10 coins. Level 2 cleared in 36 taps. Level 3, including both case boards, cleared in 36 taps total (one direct case test plus 35 further taps).
 - A direct tap beneath a Level 3 case changed its count from 5 to 4 and replaced the selected tile with a newly released tile. Level 4 showed cases `4, 5, 3, 4` and a `Free` undo. Tapping under the first case changed 4 to 3; undo restored the original tile and count 4, emptied the tray, and changed the booster badge to `1`.
 - Seven non-matching tiles filled the tray and opened the inferred “No more moves” retry result. The reference reviewer explicitly could not confirm the original full-tray recovery flow, so this screen is an implementation choice. These touch checks verify the local mechanics, not source equivalence. No Journey source-frame pixel comparison or original audio comparison exists, so they do not establish 80–90% fidelity.
@@ -68,17 +78,16 @@ Fidelity status: **Not passed**. Classic has a source-matched visual revision; J
 - The 30 fps frame audit now records the 139–141 s `Combo` pop and the 559–560 s `Combo 2` pop, including decoded PTS and PNG hashes: [classic combo frame audit](classic-combo-frame-audit-2026-12-02.md). The source is the same third-party Classic gameplay recording; it provides no Journey footage.
 - Classic's row banner now fills the exact board width with a vertical color ramp. `Combo` and `Combo 2` use separate horizontal anchors, then reveal `+20` and `+30` after the main word exits; at the 384×854 preview, manually staged text bounds are within about 1–2 px of the selected source frames. The source does not disclose the score formula, so the mapping is visual. This is a sampled animation improvement, not a full-screen fidelity pass.
 
-## Journey tile art consistency pass — 2026-12-02
+## Superseded Journey tile art prototype — 2026-12-02
 
-- Replaced Unicode emoji tile symbols with nine local SVG illustrations (apple, orange, banana, flower, leaf, acorn, mushroom, shell, and gem) for the board, tray, and tile-flight animation. This avoids OS and emoji-font changes on mobile Chrome and makes the art scale consistently with the tile size.
-- These vector icons are drawn approximations based on the travel/fruit theme described by the PlayTruffle article. The article does not confirm the HungryStudio package, and the official Google Play page describes Journey as a cube-block jigsaw instead. The SVGs are not source assets and do not resolve that identity conflict.
-- No Journey screenshot was pixel-aligned in this pass. Do not treat the visual improvement as evidence of 80–90% fidelity; the mode remains **not verified**.
+- This pass applied to the tile-matcher prototype. Its nine travel-themed SVGs were removed when Journey changed to the same-package 8×8 heart-collection mode on 2026-12-03.
 
-## Second-pass source and touch recheck — 2026-12-03
+## Level 2 source-frame and touch pass — 2026-12-03
 
-- Rechecked the first-party [Google Play listing](https://play.google.com/store/apps/details?id=com.hungrystudio.block.puzzle.fun.brain.free): the HungryStudio package describes Classic and Journey and calls Journey a cube-block jigsaw. The official [HungryStudio games page](https://www.hungrystudio.com/en/games) exposed no detailed mode instructions or title-specific playthrough. No official gameplay video was confirmed.
-- The third-party [PlayTruffle review](https://playtruffle.com/reviews/block-journey-review/) still describes a tile-triple tray and numbered suitcase loop but does not identify package/publisher. This cannot establish that its version is the HungryStudio package. Keep the local Journey tile-matcher mechanics marked as an unverified same-title assumption.
-- No new code change was justified. The repository's existing Classic 00:12 source-frame comparison remains the only quantified screen match: 384×854, 97.4% within per-channel RGB tolerance 16 after recorder-only masks, with manually seeded local score/tray. This is a single static Classic screen and does not establish full-game fidelity. The source MP4 has expired from `/tmp`; this pass reused the checked-in frame ledger and prior comparison measurements rather than asserting a new decode.
-- A fresh Chrome 158 emulated-touch test at 390×844 CSS px / DPR 1 cleared local storage, started Classic in the harness, and dragged a four-cell yellow L piece into the top-left cell. Score changed 0→4, the tray slot was consumed, and the opening hint disappeared. Screenshot, coordinates, and result are in [`mobile-review-2026-12-03/pass-02`](mobile-review-2026-12-03/pass-02/README.md). This pass rechecked one placement only; the earlier line-clear and Journey progression touch checks remain in the 2026-12-01 entry above.
-- No new acoustic test was run. The previous WAV activity scan remains inconclusive because music, possible voice, game events and recording treatment are mixed. The local sound is still synthesized placeholder audio.
-- **Not passed.** The official Journey description and recent same-title review conflict without package identity; Journey source frames, whole-game progression, original art and isolated audio remain missing or unverified.
+- First-run mobile Chrome touch enters a generated Level 1 with three pieces on an empty board. The recording does not show Level 1, so its board seed is an implementation approximation.
+- At saved progress 1, Level 2 opens with the four fixed hearts and three source-observed pieces. On a 390×844 CSS px viewport, the local board measures `(37.05,183.41)`, size `315.89×315.89`; source frame 64 scaled from 720 px to 390 px predicts `(37.38,183.63)`, size `315.25×315.25`.
+- Touch dragging the red L to row 3, column 0 and the blue three-piece to row 5, column 5 completes row 5. Eight cells clear, including two heart cells. At 430 ms, the counter still reads 35 with two heart flyers active; after the flight it reads 33. This matches the source-observed heart-only collection rule. A bottom-right invalid placement leaves the diagonal piece intact; `touchCancel` produces one `pointercancel` and preserves the board and tray. No JavaScript errors were captured.
+- Chrome version, viewport, source coordinates, touch trace, and local screenshot hashes are in [`mobile-review-2026-12-03/pass-03`](mobile-review-2026-12-03/pass-03/REVIEW.md). This was Headless Chrome 158 touch emulation on macOS, not a physical Android Chrome device.
+- Source frames 92–97 show the heart flight and Level 2 win result. The local flow has the same target timing and result copy, but its heart animation, confetti, and result timing were not synchronized frame-by-frame. At 105 s the source's next level has heart 28 and leaf 27; that multi-target level is not implemented.
+- No clean source audio stems were available. The local Web Audio remains synthesized placeholder music and effects.
+- **Not passed.** Evidence supports one tightly aligned Level 2 board and one core interaction only. Level 1, the next multi-target level, current-build equivalence, full-screen art, and audio remain unverified.

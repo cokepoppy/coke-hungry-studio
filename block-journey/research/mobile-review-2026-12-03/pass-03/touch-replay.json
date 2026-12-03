@@ -1,0 +1,243 @@
+{
+  "runtime": {
+    "chrome": "Headless Chrome 158.0.8127.91",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "viewportCss": [
+      390,
+      844
+    ],
+    "deviceScaleFactor": 1,
+    "maxTouchPoints": 1,
+    "note": "Chromium touch emulation on macOS; this is not a physical Android Chrome device."
+  },
+  "sourceAnchor": {
+    "video": "https://www.youtube.com/watch?v=H10hwYY9xy0",
+    "frameSeconds": 64,
+    "frameSize": [
+      720,
+      1280
+    ],
+    "sourceBoardPx": {
+      "x": 69,
+      "y": 339,
+      "width": 582,
+      "height": 582
+    },
+    "widthScaleTo390": 0.5416666666666666,
+    "sourceBoardAt390": {
+      "x": 37.375,
+      "y": 183.625,
+      "width": 315.25,
+      "height": 315.25
+    }
+  },
+  "freshInstall": {
+    "home": {
+      "level": "1",
+      "viewport": [
+        390,
+        844,
+        1,
+        1
+      ]
+    },
+    "levelOne": {
+      "target": "35",
+      "occupied": 0,
+      "pieces": 3
+    }
+  },
+  "journeyHubTitle": "Heart of Light",
+  "levelTwoOpening": {
+    "board": {
+      "x": 37.046875,
+      "y": 183.40625,
+      "width": 315.890625,
+      "height": 315.890625
+    },
+    "target": "35",
+    "heartCells": 4,
+    "pieces": [
+      "Block 1: L block, heart block",
+      "Block 2: diagonal pair",
+      "Block 3: three block line"
+    ]
+  },
+  "touchSequence": {
+    "redLDrop": {
+      "from": {
+        "x": 68.328125,
+        "y": 563.71875
+      },
+      "to": {
+        "x": 56.7900390625,
+        "y": 321.6083984375
+      }
+    },
+    "afterRedL": {
+      "target": "35",
+      "occupied": 9,
+      "slot": "Block 1 placed"
+    },
+    "blueLineDrop": {
+      "from": {
+        "x": 277.65625,
+        "y": 585.71875
+      },
+      "to": {
+        "x": 254.2216796875,
+        "y": 400.5810546875
+      }
+    },
+    "duringHeartFlight": {
+      "target": "35",
+      "flyers": 2,
+      "clearingCells": 8
+    },
+    "afterClear": {
+      "target": "33",
+      "aria": "33 hearts left to collect",
+      "occupied": 4
+    },
+    "afterInvalidEdge": {
+      "target": "33",
+      "occupied": 4,
+      "slot": "Block 2: diagonal pair"
+    },
+    "afterPointerCancel": {
+      "target": "33",
+      "occupied": 4,
+      "slot": "Block 2: diagonal pair",
+      "pointerCancelEvents": 1,
+      "inputTrace": [
+        {
+          "type": "pointerdown",
+          "pointerType": "touch",
+          "x": 195,
+          "y": 457
+        },
+        {
+          "type": "pointerup",
+          "pointerType": "touch",
+          "x": 195,
+          "y": 457
+        },
+        {
+          "type": "pointerdown",
+          "pointerType": "touch",
+          "x": 195,
+          "y": 768
+        },
+        {
+          "type": "pointerup",
+          "pointerType": "touch",
+          "x": 195,
+          "y": 768
+        },
+        {
+          "type": "pointerdown",
+          "pointerType": "touch",
+          "x": 68,
+          "y": 564
+        },
+        {
+          "type": "pointermove",
+          "pointerType": "touch",
+          "x": 63,
+          "y": 443
+        },
+        {
+          "type": "pointermove",
+          "pointerType": "touch",
+          "x": 57,
+          "y": 322
+        },
+        {
+          "type": "pointerup",
+          "pointerType": "touch",
+          "x": 57,
+          "y": 322
+        },
+        {
+          "type": "pointerdown",
+          "pointerType": "touch",
+          "x": 278,
+          "y": 586
+        },
+        {
+          "type": "pointermove",
+          "pointerType": "touch",
+          "x": 266,
+          "y": 493
+        },
+        {
+          "type": "pointermove",
+          "pointerType": "touch",
+          "x": 254,
+          "y": 401
+        },
+        {
+          "type": "pointerup",
+          "pointerType": "touch",
+          "x": 254,
+          "y": 401
+        },
+        {
+          "type": "pointerdown",
+          "pointerType": "touch",
+          "x": 184,
+          "y": 575
+        },
+        {
+          "type": "pointermove",
+          "pointerType": "touch",
+          "x": 333,
+          "y": 480
+        },
+        {
+          "type": "pointerup",
+          "pointerType": "touch",
+          "x": 333,
+          "y": 480
+        },
+        {
+          "type": "pointerdown",
+          "pointerType": "touch",
+          "x": 184,
+          "y": 575
+        },
+        {
+          "type": "pointermove",
+          "pointerType": "touch",
+          "x": 195,
+          "y": 341
+        },
+        {
+          "type": "pointercancel",
+          "pointerType": "touch",
+          "x": 195,
+          "y": 341
+        }
+      ]
+    }
+  },
+  "runtimeErrors": [],
+  "screenshots": {
+    "hub": {
+      "file": "journey-hub-390x844.png",
+      "sha256": "6a1f25f8296de167a04ca8a65e04f804dec3332ddfb92a0ff5c63c61ac350cbc"
+    },
+    "levelTwoOpening": {
+      "file": "level2-opening-390x844.png",
+      "sha256": "4d5a5471385ea33fc5583765f50632dccd6445af3feec5e04f18a1dfc7cb2fb2"
+    },
+    "heartFlight": {
+      "file": "heart-flight-390x844.png",
+      "sha256": "aaecc770102fdc10bedb07e144edbd41f06a19fb22f8c808dee97f9f6fadff60"
+    },
+    "afterHeartClear": {
+      "file": "after-heart-clear-390x844.png",
+      "sha256": "be8e5b31e14398563c2b302c3ae47ad6e2072fed210354ad7579a80ad2facc7d"
+    }
+  }
+}

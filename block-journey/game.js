@@ -1,5 +1,5 @@
 import { GameAudio } from './audio.js?v=13';
-import { JourneyMode } from './journey.js?v=14';
+import { JourneyMode } from './journey.js?v=16';
 
 const SIZE = 8;
 const STORAGE_KEY = 'hungry-studio-block-journey-v1';
@@ -1006,7 +1006,6 @@ function boot() {
   state.effectDpr = state.dpr;
   startNewGame(true);
   resizeCanvases();
-  journeyMode.openHub();
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
   }
