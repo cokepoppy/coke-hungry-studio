@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-03T11:17:06.097Z",
+  "browser": "Chrome/158.0.8127.91",
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "deviceScaleFactor": 1,
+  "input": "CDP Input.dispatchTouchEvent touchStart/touchEnd",
+  "serviceWorker": {
+    "controlled": true,
+    "state": "activated",
+    "scriptURL": "http://127.0.0.1:4241/match-out/sw.js"
+  },
+  "assetCache": {
+    "cacheNames": [
+      "match-out-v19"
+    ],
+    "requiredEntries": [
+      {
+        "path": "/match-out/",
+        "cached": true
+      },
+      {
+        "path": "/match-out/index.html",
+        "cached": true
+      },
+      {
+        "path": "/match-out/styles.css?v=16",
+        "cached": true
+      },
+      {
+        "path": "/match-out/game.js?v=16",
+        "cached": true
+      },
+      {
+        "path": "/match-out/audio.js",
+        "cached": true
+      },
+      {
+        "path": "/match-out/assets/items/bunny.svg",
+        "cached": true
+      },
+      {
+        "path": "/match-out/assets/items/carrot.svg",
+        "cached": true
+      },
+      {
+        "path": "/match-out/assets/items/corn.svg",
+        "cached": true
+      },
+      {
+        "path": "/match-out/assets/items/broccoli.svg",
+        "cached": true
+      },
+      {
+        "path": "/match-out/assets/items/egg.svg",
+        "cached": true
+      }
+    ],
+    "allCached": true
+  },
+  "levelTwo": {
+    "level": "2",
+    "timer": "05:00",
+    "itemCount": 63,
+    "goals": [
+      "Bunny: 18 left"
+    ],
+    "board": {
+      "x": 5,
+      "y": 303.890625,
+      "width": 380,
+      "height": 371.25
+    },
+    "stage": {
+      "x": 0,
+      "y": 184,
+      "width": 390,
+      "height": 540.15625
+    },
+    "boosterRegion": {
+      "x": 0,
+      "y": 724.15625,
+      "width": 390,
+      "height": 119.84375
+    },
+    "firstBooster": {
+      "x": 44.25,
+      "y": 737.578125,
+      "width": 45,
+      "height": 45
+    },
+    "typeCounts": {
+      "Bunny": 18,
+      "Broccoli": 12,
+      "Corn": 12,
+      "Carrot": 12,
+      "Egg": 9
+    },
+    "brokenImages": []
+  },
+  "groupTouched": {
+    "label": "Bunny",
+    "ids": [
+      "0",
+      "1",
+      "2"
+    ]
+  },
+  "afterTriple": {
+    "itemCount": 60,
+    "filledSlots": 0,
+    "goals": [
+      "Bunny: 15 left"
+    ],
+    "overflow": false
+  },
+  "offlineAssets": {
+    "controlled": true,
+    "bunny": true,
+    "carrot": true,
+    "corn": true,
+    "broccoli": true,
+    "egg": true,
+    "allImagesLoaded": true
+  },
+  "screenshots": [
+    {
+      "file": "level-2-opening-geometry-390x844.png",
+      "sha256": "f1a1fd5085c7a6ded0e3d8796d32ec18d6c01a06e597eae018a027c2b5bcce2e",
+      "bytes": 294879
+    },
+    {
+      "file": "level-2-after-bunny-triple-390x844.png",
+      "sha256": "83fdd429904732a2ab372628a1658d5cc9717dae849249f62e0f3041f0459315",
+      "bytes": 292320
+    },
+    {
+      "file": "level-2-offline-geometry-390x844.png",
+      "sha256": "f1a1fd5085c7a6ded0e3d8796d32ec18d6c01a06e597eae018a027c2b5bcce2e",
+      "bytes": 294879
+    }
+  ],
+  "exceptions": [],
+  "source": {
+    "appStore": "https://apps.apple.com/us/app/match-out/id6503449621",
+    "googlePlay": "https://play.google.com/store/apps/details?id=com.hungrystudio.matchout.match3d",
+    "gameplayVideo": "https://www.youtube.com/watch?v=LTIpQTqAdgE",
+    "requestedFrameSeconds": 26,
+    "actualDecodedFrameSeconds": 25.9853039412,
+    "frameFile": "source-level-2-25.9853.png",
+    "frameSha256": "6c29c2e9bba430f4e3f96c2363fb2309ecd79e98ad6b114fc0f4b982f856f04c"
+  },
+  "sourcePixelsAvailable": true,
+  "fidelityStatus": "not passed; the Level 2 board bounds and lower control scale are calibrated to one source frame, but object placement and 3D art remain approximate",
+  "pixelComparison": {
+    "fullFrame": {
+      "rgbMae": 38.3528,
+      "pixelsWithin16MaxChannel": 45.04
+    },
+    "headerAndGoal": {
+      "rgbMae": 9.4213,
+      "pixelsWithin16MaxChannel": 89.56
+    },
+    "boardAndCollection": {
+      "rgbMae": 51.7621,
+      "pixelsWithin16MaxChannel": 26.29
+    },
+    "boosters": {
+      "rgbMae": 29.6326,
+      "pixelsWithin16MaxChannel": 46.5
+    },
+    "bottomInset": {
+      "rgbMae": 10.0323,
+      "pixelsWithin16MaxChannel": 91.12
+    },
+    "interpretation": "Raw pixel-error statistics only; not a similarity percentage."
+  },
+  "artifacts": {
+    "aligned": "aligned-local-geometry-294x640.png",
+    "alignedSha256": "63284ef4789f76436d4b73dba872224a8f6fe4ab025b036a9e2110f778938487",
+    "difference": "absolute-difference-geometry-x3.png",
+    "differenceSha256": "3e1b293fdfa64a83b0afda22edae572f7afff8ed01c57da5089d94072e22e861"
+  }
+}
