@@ -13,14 +13,14 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 3 | Block Journey! | [block-journey/](block-journey/) | Classic plus sampled Journey result/Level 3 checkpoints; not at fidelity target |
 | 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | Level 1→2 touch path and gap ledger; not yet at fidelity target |
 | 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | Pass 05 aligns Level 1/3 win-ray gating and a source-specific touch-completion frame; whole game remains below target |
-| 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | Pass 04 aligns the Level 2 stack silhouette and sampled score tween; exact deal, Matches HUD, store media and audio remain open |
+| 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | Pass 06 improves Level 2 tile depth; source/frame match and whole-game fidelity remain far below target |
 | 7 | Match Out! — Triple 3D Puzzle | [match-out/](match-out/) | Pass 04 compares a recovered Level 2 frame and replays touch/offline loading; board art remains below fidelity target |
 | 8 | MathCross Master! | [mathcross-master/](mathcross-master/) | First playable cross-math slice with touch placement, progression, hints, and audio |
 | 9 | Nut Sort GO! | [nut-sort-go/](nut-sort-go/) | First playable nut-and-bolt sort slice with room building, moves, boosters, and rewards |
 | 10 | Rotate Rings | [rotate-rings/](rotate-rings/) | First playable interlocked-ring slice with drag rotation, release order, score, and clear loop |
 | 11 | Splash Buster — Cannon Smash 3D | [splash-buster/](splash-buster/) | Pass 05 covers the Stage 6 wood tutorial, six ammo spends, empty scene and clear reveal; full 3D fidelity remains open |
 | 12 | Sudoku Blast! — Classic 9×9 Puzzle | [sudoku-blast/](sudoku-blast/) | First playable 9×9 slice with six difficulties, daily puzzles, notes, hints, Killer, and Super variant |
-| 13 | Tap Tile! | [tap-tile/](tap-tile/) | First playable layered triple-match slice with 7-slot tray, level progression, boosters, harbor UI, animation, and original Web Audio |
+| 13 | Tap Tile! | [tap-tile/](tap-tile/) | Pass 04 aligns one triple-clear burst; whole-game art, rules coverage and original audio remain open |
 | 14 | Word Solitaire Go | [word-solitaire-go/](word-solitaire-go/) | First playable word-group solitaire slice with stock/waste, foundations, move limit, undo, hints, jokers, progression, and original audio |
 | 15 | Zoodoku! | [zoodoku/](zoodoku/) | Mobile first-playable slice with verified 4×4 tutorial board, animal placement, X marking, daily puzzle, hints, progression, original Web Audio and offline shell |
 
