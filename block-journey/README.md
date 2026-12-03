@@ -16,14 +16,15 @@ Open `http://localhost:4173/block-journey/` in mobile Chrome. The service worker
 
 - **Classic:** drag one of three pieces onto an 8×8 board, clear complete rows and columns, and continue until none of the current pieces fit.
 - **Journey:** drag three colored block pieces onto an 8×8 board. Full rows and columns clear; only heart-marked cells reduce the collection target. A captured Level 2 opening has four fixed heart cells and a 35-heart target.
-- A fresh local profile starts Level 1. Its seed is generated because the source recording begins at Level 2. Level 2 uses the observed opening; other level layouts, later piece sequences, and multi-target levels remain approximations.
+- A fresh local profile starts Level 1. Its seed is generated because the source recording begins at Level 2. Level 2 uses the observed opening; Level 3 uses the observed opening and the next hand visible after its first three placements. Later piece sequences and other levels remain approximations.
 - Best score, level progress, and audio preferences persist locally. Both modes accept touch and pointer input at mobile widths.
 
 ## Source and verification status
 
 - [Research notes](research/REFERENCE_NOTES.md) document the first-party store listing, the historical same-package gameplay recording, exact frame hashes, and version limits. [The fidelity scorecard](research/FIDELITY_SCORECARD.md) keeps Classic and Journey evidence separate.
 - The [Level 2 mobile review](research/mobile-review-2026-12-03/pass-03/REVIEW.md) includes source-frame dimensions, a local opening screenshot, and a repeatable Chrome DevTools Protocol touch replay. The local Level 2 board bounds at 390×844 differ by less than 1 px from the source frame scaled to 390 px wide; this is a board-geometry match, not a whole-screen pixel score.
-- The source recording’s Level 3 screen has two goals (heart 28 and leaf 27), which the local game does not yet reproduce. The first-run Level 1 layout is also not source-verified.
+- The source recording’s Level 3 opening has two goals (heart 28 and leaf 27); the local game reproduces that checkpoint and one subsequent hand, while later progression remains unverified. The first-run Level 1 layout is also not source-verified.
+- Level 3 now reproduces the second tray shown after the source-observed opening moves: yellow diagonal pair, blue L with a leaf marker, and red vertical four. Source PTS/PNG hashes and a before/after mobile touch replay are in the [pass 06 review](research/mobile-review-2026-12-03/pass-06/REVIEW.md); subsequent hands remain unverified.
 - The Classic static benchmark reaches 97.4% of one seeded frame within a max per-channel RGB delta of 16. That measurement does not transfer to Journey or the full app.
 - Journey hub art is drawn in CSS/SVG from observed composition. It is not a recovered asset match. The source recording has mixed game audio and music; the local Web Audio is synthesized placeholder audio and has not been acoustically matched.
 - **Overall status: Not passed.** We have not established 80–90% similarity across home, levels, transitions, all animations, touch behavior, and audio. See [the shared fidelity gate](../RESEARCH_PLAYBOOK.md#6-fidelity-acceptance-gate).

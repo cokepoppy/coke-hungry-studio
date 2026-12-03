@@ -1,0 +1,70 @@
+{
+  "video": "https://www.youtube.com/watch?v=H10hwYY9xy0",
+  "videoSha256": "b5438280f1fbb9400510ecbcc8c56b459527cb4e4fc30ba40af57f4c9e9bbc45",
+  "frameSize": [
+    720,
+    1280
+  ],
+  "extraction": {
+    "tool": "AVFoundation AVAssetImageGenerator",
+    "requestedTimeToleranceBefore": 0,
+    "requestedTimeToleranceAfter": 0,
+    "hash": "SHA-256 of the decoded PNG export, not of a cropped or resized image",
+    "note": "The source video and extracted source PNGs are not committed."
+  },
+  "frames": [
+    {
+      "requestedSeconds": 105,
+      "actualSeconds": 104.960525624,
+      "sourcePts": 3993748,
+      "timescale": 38050,
+      "sha256": "43ddcd0bb752c520080f181f6915776af1b60ad8e030340ca56b90453e1676c3",
+      "observation": "Level 3 opens at heart 28 / leaf 27 with fixed hearts at row 3 columns 1 and 6, fixed leaves at row 7 columns 2 and 5, and a red vertical pair, blue 2x3 rectangle, then blue horizontal four-line marked with a heart on its first cell."
+    },
+    {
+      "requestedSeconds": 106.5,
+      "actualSeconds": 106.487516426,
+      "sourcePts": 4051850,
+      "timescale": 38050,
+      "sha256": "dcbd299e7de59cb36edd1e23d71f60e1771d9b3354cad32623eac8e56d00337a",
+      "observation": "The blue 2x3 rectangle is placed at board row 3, column 4; both goals remain unchanged."
+    },
+    {
+      "requestedSeconds": 109.5,
+      "actualSeconds": 109.461130092,
+      "sourcePts": 4164996,
+      "timescale": 38050,
+      "sha256": "bfca9b557c4db0852e647c2efdb03cd2bef77456c917bb883333e27a35900bf8",
+      "observation": "The marked blue four-line has been placed horizontally at row 6, column 4, with its heart marker at the first cell."
+    },
+    {
+      "requestedSeconds": 111.5,
+      "actualSeconds": 111.470328515,
+      "sourcePts": 4241446,
+      "timescale": 38050,
+      "sha256": "cd92b12fa536e4f035dc5553f9f1156b0234a3225e7fe0b44b6fc58fa964d7bd",
+      "observation": "The red vertical pair is placed at row 6, column 3. The board has 16 occupied/marker cells, both goals remain 28 / 27, and the next hand is visible: yellow diagonal pair, blue L with a leaf at its top-left cell, red vertical four."
+    },
+    {
+      "requestedSeconds": 112.5,
+      "actualSeconds": 112.474927727,
+      "sourcePts": 4279671,
+      "timescale": 38050,
+      "sha256": "0554a5b8dd0886bab4294d66541cc8be8fbe649e6a8e48a19c19011c3f0a0845",
+      "observation": "The same second hand and board remain stable in the last selected gameplay frame before the footage changes screens."
+    }
+  ],
+  "measuredBoardAt105Seconds": {
+    "x": 69,
+    "y": 339,
+    "width": 582,
+    "height": 582,
+    "size": 8,
+    "cellSize": 72.75
+  },
+  "sourceLimits": [
+    "This is third-party historical footage associated with HungryStudio's package; the settings screen identifies version 1.1.1.12.",
+    "The recording does not reveal the current Play Store build's sequence or RNG.",
+    "The video audio is mixed and no isolated game sound or music stem was available."
+  ]
+}

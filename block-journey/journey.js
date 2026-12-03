@@ -36,6 +36,16 @@ const SOURCE_LEVEL_THREE = {
   ]
 };
 
+const SOURCE_LEVEL_THREE_SECOND_HAND = [
+  { shape: makeShape('diagonal pair', [[0, 0], [1, 1]]), color: 'yellow' },
+  {
+    shape: makeShape('L block', [[0, 0], [1, 0], [2, 0], [2, 1], [2, 2]]),
+    color: 'blue',
+    collectible: { cell: [0, 0], type: 'leaf' }
+  },
+  { shape: makeShape('vertical four', [[0, 0], [1, 0], [2, 0], [3, 0]]), color: 'red' }
+];
+
 const SHAPES = [
   makeShape('single', [[0, 0]]),
   makeShape('two block line', [[0, 0], [0, 1]]),
@@ -90,6 +100,7 @@ export class JourneyMode {
     this.suppressPieceClick = false;
     this.locked = false;
     this.level = 1;
+    this.levelThreeHandIndex = 0;
     this.remaining = 35;
     this.goals = [{ type: 'heart', remaining: 35 }];
     this.board = [];
@@ -155,6 +166,7 @@ export class JourneyMode {
     this.screen.hidden = false;
     const progress = this.options.getProgress();
     this.level = Math.max(1, Math.floor(progress.level || 0) + 1);
+    this.levelThreeHandIndex = 0;
     this.screen.classList.toggle('journey-level-three', this.level === 3);
     this.goals = this.level === 3
       ? SOURCE_LEVEL_THREE.goals.map((goal) => ({ ...goal }))
@@ -483,7 +495,14 @@ export class JourneyMode {
   }
 
   afterMove() {
-    if (this.pieces.every((piece) => !piece)) this.pieces = this.makePieces();
+    if (this.pieces.every((piece) => !piece)) {
+      if (this.level === 3 && this.levelThreeHandIndex === 0) {
+        this.levelThreeHandIndex = 1;
+        this.pieces = SOURCE_LEVEL_THREE_SECOND_HAND.map((piece) => ({ ...piece }));
+      } else {
+        this.pieces = this.makePieces();
+      }
+    }
     this.locked = false;
     if (!this.hasMove()) {
       this.showLoss();

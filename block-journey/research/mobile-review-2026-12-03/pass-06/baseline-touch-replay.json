@@ -1,0 +1,1176 @@
+{
+  "capturedAt": "2026-12-03T11:45:32.993Z",
+  "prefix": "baseline",
+  "runtime": {
+    "browser": "Chrome/158.0.8127.91",
+    "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+    "viewportCssPx": [
+      390,
+      844
+    ],
+    "deviceScaleFactor": 1,
+    "touchEmulation": true,
+    "physicalAndroidChrome": false,
+    "serviceWorkerBypassed": false,
+    "deterministicRandom": "Math.random returns 0.25 for reproducible baseline; source RNG is unknown."
+  },
+  "serviceWorker": {
+    "controller": false,
+    "controllerScriptURL": null,
+    "registrations": [
+      {
+        "scope": "http://127.0.0.1:4175/block-journey/",
+        "activeState": "activated",
+        "waitingState": null,
+        "installingState": null
+      }
+    ],
+    "cacheNames": [
+      "block-journey-shell-v24"
+    ]
+  },
+  "source": {
+    "video": "https://www.youtube.com/watch?v=H10hwYY9xy0",
+    "videoSha256": "b5438280f1fbb9400510ecbcc8c56b459527cb4e4fc30ba40af57f4c9e9bbc45",
+    "sourceFrameLedger": "source-level3-continuation-frames.json",
+    "sourceObservation": "The video shows the initial Level 3 hand placed in this order: blue 2x3 at row 3 col 4; marked blue four-line at row 6 col 4; red vertical pair at row 6 col 3. After those three placements, the next tray is a yellow diagonal pair, a blue L with a leaf at its first cell, and a red vertical four."
+  },
+  "opening": {
+    "level": 3,
+    "boardRect": {
+      "x": 37.046875,
+      "y": 183.40625,
+      "width": 315.890625,
+      "height": 315.890625
+    },
+    "goals": [
+      {
+        "type": "heart",
+        "remaining": 28
+      },
+      {
+        "type": "leaf",
+        "remaining": 27
+      }
+    ],
+    "board": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        {
+          "color": null,
+          "collectible": "heart"
+        },
+        null,
+        null,
+        null,
+        null,
+        {
+          "color": null,
+          "collectible": "heart"
+        },
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        {
+          "color": null,
+          "collectible": "leaf"
+        },
+        null,
+        null,
+        {
+          "color": null,
+          "collectible": "leaf"
+        },
+        null,
+        null
+      ]
+    ],
+    "pieces": [
+      {
+        "name": "vertical pair",
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "color": "red",
+        "heart": null,
+        "collectible": null
+      },
+      {
+        "name": "two by three block",
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "color": "blue",
+        "heart": null,
+        "collectible": null
+      },
+      {
+        "name": "four block line",
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "color": "blue",
+        "heart": null,
+        "collectible": {
+          "cell": [
+            0,
+            0
+          ],
+          "type": "heart"
+        }
+      }
+    ],
+    "filledCells": 4,
+    "pointerTrace": [
+      {
+        "type": "pointerdown",
+        "pointerType": "touch",
+        "x": 195,
+        "y": 456.89
+      },
+      {
+        "type": "pointerup",
+        "pointerType": "touch",
+        "x": 195,
+        "y": 456.89
+      },
+      {
+        "type": "pointerdown",
+        "pointerType": "touch",
+        "x": 195,
+        "y": 768
+      },
+      {
+        "type": "pointerup",
+        "pointerType": "touch",
+        "x": 195,
+        "y": 768
+      }
+    ],
+    "screenshot": {
+      "file": "baseline-level3-opening-390x844.png",
+      "sha256": "b129b26f0aa12dce7154fd69d9867c34e5d72dbb1b8a9ffed33dc2396e0746d8"
+    }
+  },
+  "moves": [
+    {
+      "slot": 1,
+      "from": {
+        "x": 185.984375,
+        "y": 563.71875
+      },
+      "to": {
+        "x": 214.7353515625,
+        "y": 321.6083984375
+      },
+      "row": 3,
+      "col": 4
+    },
+    {
+      "slot": 2,
+      "from": {
+        "x": 272.65625,
+        "y": 581.71875
+      },
+      "to": {
+        "x": 214.7353515625,
+        "y": 440.0673828125
+      },
+      "row": 6,
+      "col": 4
+    },
+    {
+      "slot": 0,
+      "from": {
+        "x": 90.328125,
+        "y": 572.71875
+      },
+      "to": {
+        "x": 175.2490234375,
+        "y": 440.0673828125
+      },
+      "row": 6,
+      "col": 3
+    }
+  ],
+  "afterBlueRectangle": {
+    "level": 3,
+    "boardRect": {
+      "x": 37.046875,
+      "y": 183.40625,
+      "width": 315.890625,
+      "height": 315.890625
+    },
+    "goals": [
+      {
+        "type": "heart",
+        "remaining": 28
+      },
+      {
+        "type": "leaf",
+        "remaining": 27
+      }
+    ],
+    "board": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        {
+          "color": null,
+          "collectible": "heart"
+        },
+        null,
+        null,
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        {
+          "color": null,
+          "collectible": "heart"
+        },
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        {
+          "color": null,
+          "collectible": "leaf"
+        },
+        null,
+        null,
+        {
+          "color": null,
+          "collectible": "leaf"
+        },
+        null,
+        null
+      ]
+    ],
+    "pieces": [
+      {
+        "name": "vertical pair",
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "color": "red",
+        "heart": null,
+        "collectible": null
+      },
+      null,
+      {
+        "name": "four block line",
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "color": "blue",
+        "heart": null,
+        "collectible": {
+          "cell": [
+            0,
+            0
+          ],
+          "type": "heart"
+        }
+      }
+    ],
+    "filledCells": 10,
+    "pointerTrace": [
+      {
+        "type": "pointerdown",
+        "pointerType": "touch",
+        "x": 195,
+        "y": 456.89
+      },
+      {
+        "type": "pointerup",
+        "pointerType": "touch",
+        "x": 195,
+        "y": 456.89
+      },
+      {
+        "type": "pointerdown",
+        "pointerType": "touch",
+        "x": 195,
+        "y": 768
+      },
+      {
+        "type": "pointerup",
+        "pointerType": "touch",
+        "x": 195,
+        "y": 768
+      },
+      {
+        "type": "pointerdown",
+        "pointerType": "touch",
+        "x": 185.98,
+        "y": 563.72
+      },
+      {
+        "type": "pointermove",
+        "pointerType": "touch",
+        "x": 200.36,
+        "y": 442.66
+      },
+      {
+        "type": "pointermove",
+        "pointerType": "touch",
+        "x": 214.74,
+        "y": 321.61
+      },
+      {
+        "type": "pointerup",
+        "pointerType": "touch",
+        "x": 214.74,
+        "y": 321.61
+      }
+    ],
+    "screenshot": {
+      "file": "baseline-level3-after-blue-rectangle-390x844.png",
+      "sha256": "dee9e6090f0e921328ef862381ea428f7e3c94ef0962a513d07defa22dcda5bb"
+    }
+  },
+  "afterMarkedLine": {
+    "level": 3,
+    "boardRect": {
+      "x": 37.046875,
+      "y": 183.40625,
+      "width": 315.890625,
+      "height": 315.890625
+    },
+    "goals": [
+      {
+        "type": "heart",
+        "remaining": 28
+      },
+      {
+        "type": "leaf",
+        "remaining": 27
+      }
+    ],
+    "board": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        {
+          "color": null,
+          "collectible": "heart"
+        },
+        null,
+        null,
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        {
+          "color": null,
+          "collectible": "heart"
+        },
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        {
+          "color": "blue",
+          "collectible": "heart"
+        },
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        {
+          "color": "blue",
+          "collectible": null
+        }
+      ],
+      [
+        null,
+        null,
+        {
+          "color": null,
+          "collectible": "leaf"
+        },
+        null,
+        null,
+        {
+          "color": null,
+          "collectible": "leaf"
+        },
+        null,
+        null
+      ]
+    ],
+    "pieces": [
+      {
+        "name": "vertical pair",
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "color": "red",
+        "heart": null,
+        "collectible": null
+      },
+      null,
+      null
+    ],
+    "filledCells": 14,
+    "pointerTrace": [
+      {
+        "type": "pointerdown",
+        "pointerType": "touch",
+        "x": 195,
+        "y": 456.89
+      },
+      {
+        "type": "pointerup",
+        "pointerType": "touch",
+        "x": 195,
+        "y": 456.89
+      },
+      {
+        "type": "pointerdown",
+        "pointerType": "touch",
+        "x": 195,
+        "y": 768
+      },
+      {
+        "type": "pointerup",
+        "pointerType": "touch",
+        "x": 195,
+        "y": 768
+      },
+      {
+        "type": "pointerdown",
+        "pointerType": "touch",
+        "x": 185.98,
+        "y": 563.72
+      },
+      {
+        "type": "pointermove",
+        "pointerType": "touch",
+        "x": 200.36,
+        "y": 442.66
+      },
+      {
+        "type": "pointermove",
+        "pointerType": "touch",
+        "x": 214.74,
+        "y": 321.61
+      },
+      {
+        "type": "pointerup",
+        "pointerType": "touch",
+        "x": 214.74,
+        "y": 321.61
+      },
+      {
+        "type": "pointerdown",
+        "pointerType": "touch",
+        "x": 272.66,
+        "y": 581.72
+      },
+      {
+        "type": "pointermove",
+        "pointerType": "touch",
+        "x": 243.7,
+        "y": 510.89
+      },
+      {
+        "type": "pointermove",
+        "pointerType": "touch",
+        "x": 214.74,
+        "y": 440.07
+      },
+      {
+        "type": "pointerup",
+        "pointerType": "touch",
+        "x": 214.74,
+        "y": 440.07
+      }
+    ],
+    "screenshot": {
+      "file": "baseline-level3-after-heart-line-390x844.png",
+      "sha256": "2ac3b5a54b0513988fe76a60bda1d77c223723af031c7eb77bd0869e53d59c1c"
+    }
+  },
+  "afterOpeningHand": {
+    "level": 3,
+    "boardRect": {
+      "x": 37.046875,
+      "y": 183.40625,
+      "width": 315.890625,
+      "height": 315.890625
+    },
+    "goals": [
+      {
+        "type": "heart",
+        "remaining": 28
+      },
+      {
+        "type": "leaf",
+        "remaining": 27
+      }
+    ],
+    "board": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        {
+          "color": null,
+          "collectible": "heart"
+        },
+        null,
+        null,
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        {
+          "color": null,
+          "collectible": "heart"
+        },
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        {
+          "color": "red",
+          "collectible": null
+        },
+        {
+          "color": "blue",
+          "collectible": "heart"
+        },
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        {
+          "color": "blue",
+          "collectible": null
+        },
+        {
+          "color": "blue",
+          "collectible": null
+        }
+      ],
+      [
+        null,
+        null,
+        {
+          "color": null,
+          "collectible": "leaf"
+        },
+        {
+          "color": "red",
+          "collectible": null
+        },
+        null,
+        {
+          "color": null,
+          "collectible": "leaf"
+        },
+        null,
+        null
+      ]
+    ],
+    "pieces": [
+      {
+        "name": "three block line",
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "color": "red",
+        "heart": [
+          0,
+          0
+        ],
+        "collectible": null
+      },
+      {
+        "name": "three block line",
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "color": "red",
+        "heart": null,
+        "collectible": null
+      },
+      {
+        "name": "three block line",
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "color": "red",
+        "heart": null,
+        "collectible": null
+      }
+    ],
+    "filledCells": 16,
+    "pointerTrace": [
+      {
+        "type": "pointerdown",
+        "pointerType": "touch",
+        "x": 195,
+        "y": 456.89
+      },
+      {
+        "type": "pointerup",
+        "pointerType": "touch",
+        "x": 195,
+        "y": 456.89
+      },
+      {
+        "type": "pointerdown",
+        "pointerType": "touch",
+        "x": 195,
+        "y": 768
+      },
+      {
+        "type": "pointerup",
+        "pointerType": "touch",
+        "x": 195,
+        "y": 768
+      },
+      {
+        "type": "pointerdown",
+        "pointerType": "touch",
+        "x": 185.98,
+        "y": 563.72
+      },
+      {
+        "type": "pointermove",
+        "pointerType": "touch",
+        "x": 200.36,
+        "y": 442.66
+      },
+      {
+        "type": "pointermove",
+        "pointerType": "touch",
+        "x": 214.74,
+        "y": 321.61
+      },
+      {
+        "type": "pointerup",
+        "pointerType": "touch",
+        "x": 214.74,
+        "y": 321.61
+      },
+      {
+        "type": "pointerdown",
+        "pointerType": "touch",
+        "x": 272.66,
+        "y": 581.72
+      },
+      {
+        "type": "pointermove",
+        "pointerType": "touch",
+        "x": 243.7,
+        "y": 510.89
+      },
+      {
+        "type": "pointermove",
+        "pointerType": "touch",
+        "x": 214.74,
+        "y": 440.07
+      },
+      {
+        "type": "pointerup",
+        "pointerType": "touch",
+        "x": 214.74,
+        "y": 440.07
+      },
+      {
+        "type": "pointerdown",
+        "pointerType": "touch",
+        "x": 90.33,
+        "y": 572.72
+      },
+      {
+        "type": "pointermove",
+        "pointerType": "touch",
+        "x": 132.79,
+        "y": 506.39
+      },
+      {
+        "type": "pointermove",
+        "pointerType": "touch",
+        "x": 175.25,
+        "y": 440.07
+      },
+      {
+        "type": "pointerup",
+        "pointerType": "touch",
+        "x": 175.25,
+        "y": 440.07
+      }
+    ],
+    "boardMatchesSource": true,
+    "handMatchesSource": false,
+    "expectedSourceHand": [
+      {
+        "name": "diagonal pair",
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "color": "yellow",
+        "heart": null,
+        "collectible": null
+      },
+      {
+        "name": "L block",
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "color": "blue",
+        "heart": null,
+        "collectible": {
+          "cell": [
+            0,
+            0
+          ],
+          "type": "leaf"
+        }
+      },
+      {
+        "name": "vertical four",
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "color": "red",
+        "heart": null,
+        "collectible": null
+      }
+    ],
+    "screenshot": {
+      "file": "baseline-level3-after-opening-hand-390x844.png",
+      "sha256": "c7180042a9a818df9c0cb006c4fa5d86982519e20346ef259b5895552012d59b"
+    }
+  },
+  "runtimeErrors": []
+}

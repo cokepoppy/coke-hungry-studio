@@ -1,10 +1,10 @@
-const CACHE = 'block-journey-shell-v23';
+const CACHE = 'block-journey-shell-v24';
 const SHELL = [
   './',
   './index.html',
   './styles.css?v=23',
-  './game.js?v=21',
-  './journey.js?v=20',
+  './game.js?v=22',
+  './journey.js?v=21',
   './audio.js?v=13',
   './manifest.webmanifest',
   './assets/icon.svg',
