@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-03T03:31:44.609Z",
+  "browser": "Chrome/158.0.8127.91",
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "beforeOffline": {
+    "controller": false,
+    "caches": [
+      "match-out-v11"
+    ],
+    "cachedStylesheet": true,
+    "cachedHtml": true
+  },
+  "splash": {
+    "title": "Match Out! — Triple 3D Puzzle",
+    "home": true,
+    "gameHidden": true,
+    "controller": true,
+    "cache": [
+      "match-out-v11"
+    ]
+  },
+  "offlineGame": {
+    "level": "1",
+    "timer": "05:00",
+    "goals": [
+      "Strawberry: 3 left",
+      "Avocado: 3 left",
+      "Robot: 3 left"
+    ],
+    "overlay": "rgba(19, 21, 34, 0.9)",
+    "controller": true
+  },
+  "objectTouches": [
+    {
+      "id": 0,
+      "aria": "Strawberry, available"
+    },
+    {
+      "id": 1,
+      "aria": "Strawberry, available"
+    },
+    {
+      "id": 2,
+      "aria": "Strawberry, available"
+    }
+  ],
+  "offlineTriple": {
+    "goals": [
+      "Strawberry: 0 left",
+      "Avocado: 3 left",
+      "Robot: 3 left"
+    ],
+    "slots": 0,
+    "remaining": 6
+  },
+  "exceptions": [],
+  "method": "service-worker-controlled reload, game start, and first triple after Chrome network offline emulation"
+}

@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-03T03:27:10.507Z",
+  "browser": "Chrome/158.0.8127.91",
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "deviceScaleFactor": 1,
+  "input": "CDP Input.dispatchTouchEvent touchStart/touchEnd",
+  "sourceProbe": {
+    "video": "YouTube source at 6.98 s",
+    "recordedSourceRgb": [
+      32,
+      33,
+      50
+    ],
+    "priorLocalRgb": [
+      44,
+      47,
+      83
+    ],
+    "probePointCssPx": [
+      195,
+      352
+    ],
+    "probePointStatus": "selected as the reproducible blank-field point corresponding to the prior color note; original source pixel coordinates/PNG are unavailable",
+    "currentLocalRgb": [
+      31,
+      34,
+      50
+    ],
+    "absoluteChannelDeltaFromRecordedSourceRgb": [
+      1,
+      1,
+      0
+    ],
+    "localSamplingMethod": "Pillow Image.getpixel on the saved 390x844 DPR-1 Chrome screenshot",
+    "coordinateCaveat": "The old source/local color note omitted coordinates and the source PNG is unavailable; (195,352) is a documented candidate local point, not a newly verified source coordinate."
+  },
+  "splashState": {
+    "visible": true,
+    "gameHidden": true
+  },
+  "startPoint": [
+    195,
+    756
+  ],
+  "tutorial": {
+    "level": "1",
+    "timer": "05:00",
+    "coach": "Collect 3 identical items\nto eliminate.",
+    "goals": [
+      "Strawberry: 3 left",
+      "Avocado: 3 left",
+      "Robot: 3 left"
+    ],
+    "items": 9,
+    "fieldOverlay": "rgba(19, 21, 34, 0.9)",
+    "fieldBounds": {
+      "x": 0,
+      "y": 184,
+      "width": 390,
+      "height": 558
+    }
+  },
+  "touches": [
+    {
+      "id": 0,
+      "point": [
+        70,
+        424
+      ],
+      "aria": "Strawberry, available"
+    },
+    {
+      "id": 1,
+      "point": [
+        195,
+        424
+      ],
+      "aria": "Strawberry, available"
+    },
+    {
+      "id": 2,
+      "point": [
+        320,
+        424
+      ],
+      "aria": "Strawberry, available"
+    }
+  ],
+  "afterTriple": {
+    "goals": [
+      "Strawberry: 0 left",
+      "Avocado: 3 left",
+      "Robot: 3 left"
+    ],
+    "filledSlots": 0,
+    "remainingItems": 6,
+    "coach": "Collect every goal item before\ntime runs out.",
+    "overflow": false
+  },
+  "exceptions": [],
+  "screenshots": [
+    {
+      "file": "match-out-splash-390x844.png",
+      "sha256": "775cb08635c1831cee09b235818ace45fbe0f578ed24ad5431d3ffd419d629d0",
+      "bytes": 245754
+    },
+    {
+      "file": "match-out-level1-tutorial-390x844.png",
+      "sha256": "850beb3814f12cb5e5417225a344ee563e08552ea96b56cf8211278e3ca06770",
+      "bytes": 95632
+    },
+    {
+      "file": "match-out-after-triple-390x844.png",
+      "sha256": "e2604a5b4baba5888649f0b53d2ece164d1ad993a53abc7f584e7ca62c2297c6",
+      "bytes": 87954
+    }
+  ],
+  "sourceFramePixelsAvailable": false,
+  "offlineCacheTested": false,
+  "fidelityStatus": "not passed; one tutorial-overlay color probe and a first-triple touch path are not whole-game fidelity"
+}
