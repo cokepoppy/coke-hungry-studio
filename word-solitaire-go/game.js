@@ -72,6 +72,10 @@ function levelRandom(level, groups) {
 
 function copyCard(card) { return { ...card }; }
 
+function displayText(text) {
+  return String(text).toLocaleLowerCase('en-US').replace(/(^|\s)\S/g, (character) => character.toLocaleUpperCase('en-US'));
+}
+
 function loadPreferences() {
   try {
     const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}');
@@ -537,7 +541,7 @@ function renderCard(card, source) {
     button.disabled = true;
     button.setAttribute('aria-label', 'Face-down word card');
     const mark = document.createElement('span');
-    mark.className = 'card-back-mark'; mark.textContent = '✦'; mark.setAttribute('aria-hidden', 'true'); button.append(mark);
+    mark.className = 'card-back-mark'; mark.textContent = '🎓'; mark.setAttribute('aria-hidden', 'true'); button.append(mark);
     return button;
   }
   button.setAttribute('aria-label', `${card.isGroup ? 'Group' : 'Word'} ${card.text}`);
@@ -551,9 +555,9 @@ function renderCard(card, source) {
   if (state.animateCardIds.has(card.id)) button.classList.add('arriving');
   if (state.flippedCardIds.has(card.id)) button.classList.add('revealed');
   if (card.isGroup) {
-    const tag = document.createElement('span'); tag.className = 'card-tag'; tag.textContent = 'GROUP'; button.append(tag);
+    const tag = document.createElement('span'); tag.className = 'card-tag'; tag.textContent = 'Group'; button.append(tag);
   }
-  const word = document.createElement('span'); word.className = 'card-word'; word.textContent = card.text; button.append(word);
+  const word = document.createElement('span'); word.className = 'card-word'; word.textContent = displayText(card.text); button.append(word);
   if (source.loc === 'waste') button.dataset.wasteCard = 'true';
   return button;
 }
@@ -577,16 +581,23 @@ function renderFoundations() {
     if (state.hintedFoundation === index) slot.classList.add('hinted');
     if (state.animateFoundation === index) slot.classList.add('changed');
     if (!foundation.groupId) {
-      const label = document.createElement('span'); label.className = 'foundation-empty-label'; label.textContent = 'GROUP'; slot.append(label);
-      slot.setAttribute('aria-label', `Empty group slot ${index + 1}`);
+      slot.classList.add('empty');
+      const groupId = levelRules(state.level).groups[index];
+      const groupName = displayText(groupId);
+      const total = CATEGORY_BY_ID[groupId].words.length;
+      const label = document.createElement('span'); label.className = 'foundation-empty-label'; label.textContent = groupName;
+      const progress = document.createElement('span'); progress.className = 'found-prog'; progress.textContent = `0/${total}`;
+      slot.append(label,progress);
+      slot.setAttribute('aria-label', `${groupName}, 0 of ${total} words; group slot ${index + 1}`);
     } else {
-      if (foundation.words.length === 4) slot.classList.add('done');
+      const total = CATEGORY_BY_ID[foundation.groupId].words.length;
+      if (foundation.words.length === total) slot.classList.add('done');
       const group = document.createElement('span'); group.className = 'card group-card-face';
-      const tag = document.createElement('span'); tag.className = 'card-tag'; tag.textContent = foundation.words.length === 4 ? '✓ DONE' : 'GROUP';
-      const name = document.createElement('span'); name.className = 'card-word'; name.textContent = foundation.groupId;
-      const progress = document.createElement('span'); progress.className = 'found-prog'; progress.textContent = `${foundation.words.length}/4`;
+      const tag = document.createElement('span'); tag.className = 'card-tag'; tag.textContent = displayText(foundation.groupId);
+      const name = document.createElement('span'); name.className = 'card-word'; name.textContent = foundation.words.length ? displayText(foundation.words.at(-1)) : '';
+      const progress = document.createElement('span'); progress.className = 'found-prog'; progress.textContent = `${foundation.words.length}/${total}`;
       group.append(tag,name,progress); slot.append(group);
-      slot.setAttribute('aria-label', `${foundation.groupId}, ${foundation.words.length} of 4 words`);
+      slot.setAttribute('aria-label', `${displayText(foundation.groupId)}, ${foundation.words.length} of ${total} words`);
     }
     slot.disabled = state.ended;
     ui.foundations.append(slot);

@@ -1,0 +1,310 @@
+{
+  "capturedAt": "2026-12-04T06:23:50.734Z",
+  "reference": "Official Google Play listing, six unique screenshots linked under the current listing; no verified attributable gameplay video or source audio capture found.",
+  "environment": {
+    "browser": "Chrome 158 headless via CDP",
+    "viewportCssPx": [
+      390,
+      844
+    ],
+    "dpr": 3,
+    "input": "CDP touchStart/touchEnd; simulated mobile viewport, not physical Android"
+  },
+  "screenshots": [
+    {
+      "file": "opening-390x844-dpr3.png",
+      "bytes": 727078,
+      "sha256": "5f9e5e696dcb75b688cb8311514f350494648c58c8f8249174f6f59d6fc59888"
+    },
+    {
+      "file": "after-group-390x844-dpr3.png",
+      "bytes": 723565,
+      "sha256": "deadf05e5148ca65bbc1201aafb2e3ea373c99f8d67eb955ad3234c46f7c135c"
+    },
+    {
+      "file": "after-word-390x844-dpr3.png",
+      "bytes": 684916,
+      "sha256": "aa529a9221d14755d39232505374c10a16bb56e35e6140d5d00caee4a177c125"
+    },
+    {
+      "file": "after-draw-390x844-dpr3.png",
+      "bytes": 669060,
+      "sha256": "a22e4d0ab8c3d9009511682b9b7086dab08c7e5f4ed2e06d3af487a50d9a8f24"
+    }
+  ],
+  "steps": [
+    {
+      "action": "Fresh deterministic Level 1",
+      "state": {
+        "viewport": [
+          390,
+          844
+        ],
+        "dpr": 3,
+        "level": "LEVEL 1",
+        "moves": 26,
+        "stock": 5,
+        "hud": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 54
+        },
+        "foundationsRect": {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 110
+        },
+        "tableauRect": {
+          "x": 24.953125,
+          "y": 172,
+          "width": 340.078125,
+          "height": 450
+        },
+        "trayRect": {
+          "x": 0,
+          "y": 626,
+          "width": 390,
+          "height": 114
+        },
+        "toolbar": {
+          "x": 0,
+          "y": 744,
+          "width": 390,
+          "height": 50
+        },
+        "foundations": [
+          {
+            "label": "Fruits, 0 of 4 words; group slot 1",
+            "text": "Fruits\n0/4",
+            "empty": true
+          },
+          {
+            "label": "Music, 0 of 4 words; group slot 2",
+            "text": "Music\n0/4",
+            "empty": true
+          },
+          {
+            "label": "Ocean, 0 of 4 words; group slot 3",
+            "text": "Ocean\n0/4",
+            "empty": true
+          }
+        ],
+        "faceDown": 6,
+        "faceUp": [
+          "Word FLUTE",
+          "Word TIDE",
+          "Word SHARK",
+          "Group MUSIC"
+        ],
+        "bodyBackground": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "action": "Touch Group MUSIC group card and first empty foundation",
+      "state": {
+        "viewport": [
+          390,
+          844
+        ],
+        "dpr": 3,
+        "level": "LEVEL 1",
+        "moves": 25,
+        "stock": 5,
+        "hud": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 54
+        },
+        "foundationsRect": {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 110
+        },
+        "tableauRect": {
+          "x": 24.953125,
+          "y": 172,
+          "width": 340.078125,
+          "height": 450
+        },
+        "trayRect": {
+          "x": 0,
+          "y": 626,
+          "width": 390,
+          "height": 114
+        },
+        "toolbar": {
+          "x": 0,
+          "y": 744,
+          "width": 390,
+          "height": 50
+        },
+        "foundations": [
+          {
+            "label": "Music, 0 of 4 words",
+            "text": "Music\n0/4",
+            "empty": false
+          },
+          {
+            "label": "Music, 0 of 4 words; group slot 2",
+            "text": "Music\n0/4",
+            "empty": true
+          },
+          {
+            "label": "Ocean, 0 of 4 words; group slot 3",
+            "text": "Ocean\n0/4",
+            "empty": true
+          }
+        ],
+        "faceDown": 5,
+        "faceUp": [
+          "Word FLUTE",
+          "Word TIDE",
+          "Word SHARK",
+          "Word CORAL"
+        ],
+        "bodyBackground": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "action": "Touch Word FLUTE and active foundation",
+      "state": {
+        "viewport": [
+          390,
+          844
+        ],
+        "dpr": 3,
+        "level": "LEVEL 1",
+        "moves": 24,
+        "stock": 5,
+        "hud": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 54
+        },
+        "foundationsRect": {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 110
+        },
+        "tableauRect": {
+          "x": 24.953125,
+          "y": 172,
+          "width": 340.078125,
+          "height": 450
+        },
+        "trayRect": {
+          "x": 0,
+          "y": 626,
+          "width": 390,
+          "height": 114
+        },
+        "toolbar": {
+          "x": 0,
+          "y": 744,
+          "width": 390,
+          "height": 50
+        },
+        "foundations": [
+          {
+            "label": "Music, 1 of 4 words",
+            "text": "Music\nFlute\n1/4",
+            "empty": false
+          },
+          {
+            "label": "Music, 0 of 4 words; group slot 2",
+            "text": "Music\n0/4",
+            "empty": true
+          },
+          {
+            "label": "Ocean, 0 of 4 words; group slot 3",
+            "text": "Ocean\n0/4",
+            "empty": true
+          }
+        ],
+        "faceDown": 4,
+        "faceUp": [
+          "Word KIWI",
+          "Word TIDE",
+          "Word SHARK",
+          "Word CORAL"
+        ],
+        "bodyBackground": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "action": "Touch stock draw pile",
+      "state": {
+        "viewport": [
+          390,
+          844
+        ],
+        "dpr": 3,
+        "level": "LEVEL 1",
+        "moves": 23,
+        "stock": 4,
+        "hud": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 54
+        },
+        "foundationsRect": {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 110
+        },
+        "tableauRect": {
+          "x": 24.953125,
+          "y": 172,
+          "width": 340.078125,
+          "height": 450
+        },
+        "trayRect": {
+          "x": 0,
+          "y": 626,
+          "width": 390,
+          "height": 114
+        },
+        "toolbar": {
+          "x": 0,
+          "y": 744,
+          "width": 390,
+          "height": 50
+        },
+        "foundations": [
+          {
+            "label": "Music, 1 of 4 words",
+            "text": "Music\nFlute\n1/4",
+            "empty": false
+          },
+          {
+            "label": "Music, 0 of 4 words; group slot 2",
+            "text": "Music\n0/4",
+            "empty": true
+          },
+          {
+            "label": "Ocean, 0 of 4 words; group slot 3",
+            "text": "Ocean\n0/4",
+            "empty": true
+          }
+        ],
+        "faceDown": 4,
+        "faceUp": [
+          "Word KIWI",
+          "Word TIDE",
+          "Word SHARK",
+          "Word CORAL"
+        ],
+        "bodyBackground": "rgba(0, 0, 0, 0)"
+      }
+    }
+  ],
+  "errors": []
+}
