@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-12-04",
+  "source": {
+    "officialGooglePlay": "https://play.google.com/store/apps/details?hl=en-US&id=com.blockblast.lite",
+    "offlineClaim": "Official screenshot card 05 says OFFLINE! no wifi needed; the listing also describes offline play.",
+    "image": "../pass-02/google-play-05-offline.png",
+    "imageDimensions": [1080, 1920],
+    "imageSha256": "541bb02705ed4a2e87d4ae69d4012b91324d65ec985a700ce1e42673e2ddf4ad",
+    "video": "No Lite-specific gameplay recording with verifiable screen/audio was found; the shared official challenge clip is cross-mode and edited."
+  },
+  "environment": {
+    "browser": "Chrome 158 headless via CDP",
+    "viewportCssPx": [390, 844],
+    "dpr": 2,
+    "touchInput": "Input.dispatchTouchEvent touchStart/touchMove/touchEnd",
+    "physicalAndroidDevice": false
+  },
+  "steps": [
+    "Load the app while online in a fresh Chrome profile.",
+    "Wait for service worker v10 to activate and cache all nine shell URLs.",
+    "Navigate to about:blank, switch the browser network offline, then navigate back to the app URL.",
+    "Verify app board, three pieces, score 0, and active controller with navigator.onLine false.",
+    "Touch-drag the deterministic single-cell first piece to board cell 0,0 while offline."
+  ],
+  "result": {
+    "offlineColdNavigation": true,
+    "offlineBoardVisible": true,
+    "touchPlacementAccepted": true,
+    "score": "0→1",
+    "oneTrayPieceConsumed": true,
+    "remainingTrayPieces": 2,
+    "runtimeErrors": [],
+    "consoleErrors": [],
+    "pass": true
+  },
+  "sourceAudio": "Unavailable; no isolated Lite music/effects source exists in the inspected material."
+}

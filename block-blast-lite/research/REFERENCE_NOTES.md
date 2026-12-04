@@ -123,3 +123,10 @@ The web version schedules original short Web Audio cues and a quiet ambient loop
 - Audio was unchanged: the only YouTube copy has mixed audio (SHA-256 `e082a79027501f5ec67ee8274ffa4eb7ee16a0138de78dcecc96349412a3da72`), and no clean Lite music/effects source was available. Procedural Web Audio remains an approximation.
 
 **Fidelity remains not passed.** The patch covers one timed clear/combo sequence only. Direct Lite video, natural full-session spawn/scoring/game-over parity, static-to-live UI parity, physical Android Chrome, and source-isolated audio remain unverified. No 80–90% whole-game claim is supported.
+
+## Sixth pass: official offline claim smoke — 2026-12-04
+
+- The official Google Play screenshot card 05 says “OFFLINE! no wifi needed.” Pass 02 recorded a complete shell cache but could not confirm an offline reopen because that Chrome page reported no controller.
+- Pass 03 uses a fresh Chrome profile to load the app online, wait for the v10 worker and its nine cached shell URLs, switch to offline on an `about:blank` tab, and cold-navigate back to the app. The board opened under the worker while `navigator.onLine` was false; an actual touch drag placed a single block at `[0,0]`, changed score 0→1, and consumed one tray piece. No runtime or console errors occurred.
+- The online page returned after reload was not controlled in this Chrome run; the subsequent offline top-level navigation was controlled and playable. This nuance is retained rather than treating the worker as controller on every transition. See [`mobile-review-2026-12-04/pass-03/`](mobile-review-2026-12-04/pass-03/).
+- This validates the offline smoke path only. It does not compare full app visuals to the promo composite, establish natural piece weights/scoring, or supply original audio. Fidelity remains not passed.
