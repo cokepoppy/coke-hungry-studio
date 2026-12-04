@@ -335,7 +335,7 @@ function renderBoard() {
   $('#levelTitle').textContent = levelLabel(state.level);
   $('#levelTitle').hidden = !levelLabel(state.level);
   $('#levelTitle').parentElement.classList.toggle('is-title-hidden', !levelLabel(state.level));
-  $('#progressCount').textContent = String(state.screws);
+  $('#progressCount').textContent = String(state.level === 4 ? state.runScrews : state.screws);
   for (let index = 0; index < state.tubes.length; index += 1) {
     const tube = state.tubes[index];
     const position = layout.positions[index];
@@ -356,7 +356,7 @@ function renderBoard() {
     tube.forEach((color, nutIndex) => {
       const nut = document.createElement('span');
       nut.className = 'nut color-' + color + (state.lastMovedTo === index && nutIndex === tube.length - 1 ? ' just-moved' : '');
-      nut.style.bottom = (nutIndex * 24) + 'px';
+      nut.style.bottom = (nutIndex * 25) + 'px';
       nut.setAttribute('aria-hidden', 'true');
       stack.appendChild(nut);
     });
@@ -426,7 +426,7 @@ function moveNut(from, to) {
   }
   if (state.tubes[to].length === CAPACITY && sameColor(state.tubes[to])) {
     audio.playSort(solvedTubeCount());
-    if (state.tutorialStep !== 2) callout('Color sorted!');
+    if (state.tutorialStep !== 2 && !isWon()) callout('Color sorted!');
     vibrate([8, 16, 8]);
   }
   if (isWon()) window.setTimeout(completeLevel, 260);

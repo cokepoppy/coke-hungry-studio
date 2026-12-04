@@ -1,0 +1,25 @@
+{
+  "method": "Unscaled RGB mean absolute error per channel; source and local are both 392\u00d7854 DPR 1; no alignment/crop/color correction. Diagnostic only; not a similarity percentage.",
+  "sourceFrame": "opening-46.3-pts-1384000.png",
+  "sourceFrameSha256": "e17c169e6cb0a0df6e19ba91c910a27f122ffee8e6f0f14e0d78afd2229cf513",
+  "pass04": "level4-opening-local-392x854.png",
+  "pass05": "level4-opening-local-392x854.png",
+  "regions": {
+    "full": {
+      "pass04_mae_rgb_0_255": 18.223,
+      "pass05_mae_rgb_0_255": 12.259
+    },
+    "hardware": {
+      "pass04_mae_rgb_0_255": 56.417,
+      "pass05_mae_rgb_0_255": 32.998
+    },
+    "hud": {
+      "pass04_mae_rgb_0_255": 30.209,
+      "pass05_mae_rgb_0_255": 18.286
+    },
+    "controls": {
+      "pass04_mae_rgb_0_255": 27.297,
+      "pass05_mae_rgb_0_255": 18.084
+    }
+  }
+}

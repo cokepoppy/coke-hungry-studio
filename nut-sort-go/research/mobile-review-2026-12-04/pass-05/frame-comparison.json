@@ -1,0 +1,111 @@
+{
+  "method": "Unscaled RGB mean absolute error per channel on same-size 392x854 PNGs. Diagnostic only; not a similarity percentage.",
+  "source": {
+    "youtube_url": "https://www.youtube.com/watch?v=IMDGCcRem4s",
+    "proxy_sha256": "31b8e31b5959a0096927fd99e47e4c1c61464f28909e470625652c67ef826fb0",
+    "viewport_px": [
+      392,
+      854
+    ]
+  },
+  "states": [
+    {
+      "source_seconds": 46.3,
+      "source_pts": 1384000,
+      "timescale": 29909,
+      "state": "opening",
+      "source_png": "opening-46.3-pts-1384000.png",
+      "source_png_sha256": "e17c169e6cb0a0df6e19ba91c910a27f122ffee8e6f0f14e0d78afd2229cf513",
+      "local_png": "level4-opening-local-392x854.png",
+      "local_png_sha256": "da2475dbd3e53466c3b6bd7d5d6c32f4a461f1cd3a0937686ddba113d569bdd3",
+      "dimensions_px": [
+        392,
+        854
+      ],
+      "full_frame_rgb_mae_0_255": 12.259
+    },
+    {
+      "source_seconds": 52.0,
+      "source_pts": 1555000,
+      "timescale": 29909,
+      "state": "first stack",
+      "source_png": "first-stack-52.0-pts-1555000.png",
+      "source_png_sha256": "96fee9df0c08aa96b01743154906db1dfe91689797fbc5d72f3c814ab725b491",
+      "local_png": "level4-first-stack-local-392x854.png",
+      "local_png_sha256": "5e0e28a3ef2a89dc9307fd27271258836d0f3775c75e60b39adf84aef1237a38",
+      "dimensions_px": [
+        392,
+        854
+      ],
+      "full_frame_rgb_mae_0_255": 26.0991
+    },
+    {
+      "source_seconds": 54.1,
+      "source_pts": 1618000,
+      "timescale": 29909,
+      "state": "second stack",
+      "source_png": "second-stack-54.1-pts-1618000.png",
+      "source_png_sha256": "631cbd765bd7394e97a773d5f836637e4cafcb3e13e8ab46133fffb74814193f",
+      "local_png": "level4-second-stack-local-392x854.png",
+      "local_png_sha256": "054f0a8d38343f14bf6926c4effe9ec91debab3cda39844688ac6c10b8ef1367",
+      "dimensions_px": [
+        392,
+        854
+      ],
+      "full_frame_rgb_mae_0_255": 26.9339
+    },
+    {
+      "source_seconds": 57.1,
+      "source_pts": 1707000,
+      "timescale": 29909,
+      "state": "clear banner",
+      "source_png": "clear-57.1-pts-1707000.png",
+      "source_png_sha256": "7859814dd8f3d859611f034533470b7f9ff99a85d831da32d471d65f8a40b765",
+      "local_png": "level4-clear-local-392x854.png",
+      "local_png_sha256": "1512c2acdad3e5cafd4ee77c3a37e5af41a27e3b682e387a6e54c407aa7ac4f7",
+      "dimensions_px": [
+        392,
+        854
+      ],
+      "full_frame_rgb_mae_0_255": 27.8409
+    },
+    {
+      "source_seconds": 58.1,
+      "source_pts": 1737000,
+      "timescale": 29909,
+      "state": "wallet 12 / x16",
+      "source_png": "result-wallet12-58.1-pts-1737000.png",
+      "source_png_sha256": "92df3cc3fa8562d9bdfcaa53bfd622549abd8482adce7b717b0599a435376826",
+      "local_png": "level4-result-wallet12-local-392x854.png",
+      "local_png_sha256": "cb6f1c3a5e8a602e9abfe436344622695a9819f58a8ad6b5652f3956f96bf5e0",
+      "dimensions_px": [
+        392,
+        854
+      ],
+      "full_frame_rgb_mae_0_255": 41.9584
+    },
+    {
+      "source_seconds": 60.0,
+      "source_pts": 1794000,
+      "timescale": 29909,
+      "state": "wallet 28 settled",
+      "source_png": "settled-wallet28-60.0-pts-1794000.png",
+      "source_png_sha256": "36a6f4f2cddbae6f32761f7c18225c02e7ca82311168dbe6f08fe9d1f222d8d3",
+      "local_png": "level4-result-wallet28-local-392x854.png",
+      "local_png_sha256": "7a3fa2897c5ad7231f63690867ef455c965b9eee76240240fe10aeb211f60ec3",
+      "dimensions_px": [
+        392,
+        854
+      ],
+      "full_frame_rgb_mae_0_255": 40.4744
+    }
+  ],
+  "opening_before_after": {
+    "source_seconds": 46.3,
+    "source_png_sha256": "e17c169e6cb0a0df6e19ba91c910a27f122ffee8e6f0f14e0d78afd2229cf513",
+    "pass04_local_png_sha256": "77caf0cd8ebf0d80639267845aa4c1a80e9fe37e5d9e5eb5dc184db622c6154b",
+    "pass05_local_png_sha256": "da2475dbd3e53466c3b6bd7d5d6c32f4a461f1cd3a0937686ddba113d569bdd3",
+    "pass04_full_frame_rgb_mae_0_255": 18.2226,
+    "pass05_full_frame_rgb_mae_0_255": 12.259
+  }
+}
