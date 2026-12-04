@@ -15,8 +15,8 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | Pass 05 aligns Level 1/3 win-ray gating and a source-specific touch-completion frame; whole game remains below target |
 | 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | Pass 07 aligns Level 2 board footprint and tools; source art, deal and whole-game fidelity remain open |
 | 7 | Match Out! — Triple 3D Puzzle | [match-out/](match-out/) | Pass 04 compares a recovered Level 2 frame and replays touch/offline loading; board art remains below fidelity target |
-| 8 | MathCross Master! | [mathcross-master/](mathcross-master/) | First playable cross-math slice with touch placement, progression, hints, and audio |
-| 9 | Nut Sort GO! | [nut-sort-go/](nut-sort-go/) | First playable nut-and-bolt sort slice with room building, moves, boosters, and rewards |
+| 8 | MathCross Master! | [mathcross-master/](mathcross-master/) | Pass 05 aligns the Level 5 tile bank to the native source layout and verifies touch drag plus offline launch; whole-game art/audio remain below target |
+| 9 | Nut Sort GO! | [nut-sort-go/](nut-sort-go/) | Pass 04 matches the staged Level 4 reward/wallet sequence with a 13-step touch replay; 3D art and audio remain below target |
 | 10 | Rotate Rings | [rotate-rings/](rotate-rings/) | First playable interlocked-ring slice with drag rotation, release order, score, and clear loop |
 | 11 | Splash Buster — Cannon Smash 3D | [splash-buster/](splash-buster/) | Pass 05 covers the Stage 6 wood tutorial, six ammo spends, empty scene and clear reveal; full 3D fidelity remains open |
 | 12 | Sudoku Blast! — Classic 9×9 Puzzle | [sudoku-blast/](sudoku-blast/) | First playable 9×9 slice with six difficulties, daily puzzles, notes, hints, Killer, and Super variant |
