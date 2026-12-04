@@ -36,16 +36,16 @@
               <span class="daily-arrow" aria-hidden="true">›</span>
             </button>
             <section class="mini-game-section" id="miniGameSection" aria-label="Unlocked mini-games" hidden>
-              <article class="mini-game-card arrow-master-card" aria-label="Arrow Master unlocked: directional arrow puzzles">
+              <button class="mini-game-card arrow-master-card" type="button" data-mini-game="arrow" aria-label="Start Arrow Master">
                 <span class="mini-game-preview arrow-preview" aria-hidden="true">
                   <i>↗</i><i>↓</i><i>←</i><i>↘</i><i>↑</i><i>→</i><i>↙</i><i>←</i><i>↗</i>
                 </span>
-                <strong>Arrow Master</strong><small>UNLOCKED</small>
-              </article>
-              <article class="mini-game-card one-line-card" aria-label="One Line unlocked: one-line logic puzzles">
+                <strong>Arrow Master</strong><small>START</small>
+              </button>
+              <button class="mini-game-card one-line-card" type="button" data-mini-game="line" aria-label="Start One Line">
                 <span class="mini-game-preview line-preview" aria-hidden="true"><svg viewBox="0 0 70 44"><path d="M8 34V10h18v12h18V10h18v24H44V22H26v12H8Z"/><circle cx="8" cy="34" r="3"/><circle cx="62" cy="34" r="3"/></svg></span>
-                <strong>One Line</strong><small>UNLOCKED</small>
-              </article>
+                <strong>One Line</strong><small>START</small>
+              </button>
             </section>
           </div>
 
@@ -118,6 +118,19 @@
         </div>
         <div class="number-pad" id="numberPad" aria-label="Number pad"></div>
         <p class="game-footnote" id="gameFootnote">Rows, columns and boxes each need 1–9.</p>
+      </section>
+
+      <section class="mini-game-screen" id="miniGameScreen" hidden aria-label="Mini-game">
+        <header class="mini-game-header">
+          <button class="back-button" id="miniGameBack" type="button" aria-label="Back to home">‹</button>
+          <div class="mini-game-heading"><small>PUZZLE ROOM</small><h2 id="miniGameTitle">Arrow Master</h2></div>
+          <span class="mini-level-pill" id="miniGameLevel">LEVEL 1</span>
+        </header>
+        <p class="mini-game-instructions" id="miniGameInstructions">Clear each arrow when its path to the edge is open.</p>
+        <div class="mini-game-status" id="miniGameStatus" role="status" aria-live="polite">Choose an arrow to begin.</div>
+        <div class="mini-game-board" id="miniGameBoard"></div>
+        <button class="green-button full-width mini-next-button" id="miniGameNext" type="button" hidden>Next level</button>
+        <button class="text-button mini-reset-button" id="miniGameReset" type="button">Reset level</button>
       </section>
 
       <div class="toast" id="toast" role="status" aria-live="polite"></div>

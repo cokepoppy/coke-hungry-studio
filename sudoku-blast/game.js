@@ -11,6 +11,15 @@
   const SAVE_KEY = 'sudokuBlastSaveV1';
   const PREF_KEY = 'sudokuBlastPrefsV1';
   const STATS_KEY = 'sudokuBlastStatsV1';
+  const MINI_PROGRESS_KEY = 'sudokuBlastMiniProgressV1';
+  const MINI_LEVELS = {
+    arrow: [
+      [{ row: 0, col: 1, dir: '→' }, { row: 1, col: 1, dir: '↑' }, { row: 1, col: 0, dir: '↓' }, { row: 2, col: 0, dir: '←' }],
+      [{ row: 0, col: 0, dir: '→' }, { row: 0, col: 2, dir: '↓' }, { row: 1, col: 1, dir: '↓' }, { row: 2, col: 1, dir: '→' }, { row: 3, col: 3, dir: '←' }],
+      [{ row: 0, col: 1, dir: '↓' }, { row: 1, col: 1, dir: '←' }, { row: 1, col: 0, dir: '↓' }, { row: 3, col: 0, dir: '→' }, { row: 3, col: 2, dir: '↑' }, { row: 2, col: 2, dir: '→' }],
+    ],
+    line: [{ start: 0, finish: 8 }, { start: 2, finish: 6 }, { start: 6, finish: 2 }],
+  };
   const HYPER_REGIONS = [
     [1, 1], [1, 5], [5, 1], [5, 5],
   ].map(([top, left]) => Array.from({ length: 9 }, (_, index) => (top + Math.floor(index / 3)) * 9 + left + index % 3));
@@ -187,12 +196,14 @@
   let selectedDifficulty = 0;
   let selectedMode = 'classic';
   let game = null;
+  let miniGame = null;
+  let miniProgress = Object.assign({ arrow: 1, line: 1 }, loadJson(MINI_PROGRESS_KEY, {}));
   let savedGame = loadJson(SAVE_KEY, null);
   let toastTimer = 0;
   let clockTimer = 0;
 
   const el = {
-    home: $('#homeScreen'), game: $('#gameScreen'), board: $('#sudokuBoard'), numberPad: $('#numberPad'),
+    home: $('#homeScreen'), game: $('#gameScreen'), mini: $('#miniGameScreen'), board: $('#sudokuBoard'), numberPad: $('#numberPad'),
     timer: $('#timerValue'), mistakes: $('#mistakeValue'), filled: $('#filledCount'),
     dailyDate: $('#dailyDate'), dailyStatus: $('#dailyStatus'), streak: $('#streakLabel'),
     continue: $('#continueButton'), modal: $('#modalLayer'), toast: $('#toast'),
@@ -225,6 +236,156 @@
     $('#statStreak').textContent = stats.streak || 0;
     $('#statBest').textContent = stats.bestSeconds ? formatTime(stats.bestSeconds) : '—';
     $('#statHints').textContent = stats.hints || 0;
+  }
+
+  function startMiniGame(kind, level = Number(miniProgress[kind] || 1)) {
+    if (!stats.miniGamesUnlocked || !MINI_LEVELS[kind]) return;
+    window.clearInterval(clockTimer);
+    audio && audio.unlock(); audio && audio.stopMusic();
+    miniGame = { kind, level: Math.min(MINI_LEVELS[kind].length, Math.max(1, level)), arrows: [], path: [], pointerActive: false, complete: false };
+    el.home.hidden = true; el.game.hidden = true; el.mini.hidden = false;
+    renderMiniGame();
+  }
+
+  function renderMiniGame() {
+    if (!miniGame) return;
+    const isArrow = miniGame.kind === 'arrow';
+    $('#miniGameTitle').textContent = isArrow ? 'Arrow Master' : 'One Line';
+    $('#miniGameLevel').textContent = `LEVEL ${miniGame.level} / ${MINI_LEVELS[miniGame.kind].length}`;
+    $('#miniGameInstructions').textContent = isArrow
+      ? 'Clear every arrow when its path to the edge is open.'
+      : 'Draw one path from blue to green. Visit every dot without lifting.';
+    $('#miniGameStatus').textContent = isArrow ? 'Choose an arrow to begin.' : 'Start on the blue dot.';
+    $('#miniGameNext').hidden = true;
+    const board = $('#miniGameBoard'); board.replaceChildren();
+    board.className = `mini-game-board ${isArrow ? 'arrow-board' : 'line-board'}`;
+    if (isArrow) {
+      miniGame.arrows = MINI_LEVELS.arrow[miniGame.level - 1].map((arrow, index) => ({ ...arrow, id: index }));
+      for (let cell = 0; cell < 16; cell += 1) {
+        const row = Math.floor(cell / 4); const col = cell % 4;
+        const arrow = miniGame.arrows.find((item) => item.row === row && item.col === col);
+        const tile = document.createElement('button');
+        tile.type = 'button'; tile.className = `arrow-tile${arrow ? '' : ' empty'}`;
+        if (arrow) { tile.dataset.arrowId = String(arrow.id); tile.dataset.row = String(row); tile.dataset.col = String(col); tile.dataset.direction = arrow.dir; tile.textContent = arrow.dir; tile.setAttribute('aria-label', `Arrow pointing ${arrow.dir}`); tile.addEventListener('click', () => tapArrow(arrow.id)); }
+        else { tile.tabIndex = -1; tile.setAttribute('aria-hidden', 'true'); }
+        board.append(tile);
+      }
+    } else {
+      miniGame.path = []; miniGame.pointerActive = false;
+      const level = MINI_LEVELS.line[miniGame.level - 1];
+      const trace = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      trace.classList.add('line-strokes'); trace.setAttribute('viewBox', '0 0 300 300'); trace.setAttribute('aria-hidden', 'true');
+      const polyline = document.createElementNS('http://www.w3.org/2000/svg', 'polyline'); polyline.setAttribute('id', 'lineTrace'); trace.append(polyline); board.append(trace);
+      for (let index = 0; index < 9; index += 1) {
+        const node = document.createElement('button'); node.type = 'button'; node.className = 'line-node'; node.dataset.node = String(index);
+        if (index === level.start) { node.classList.add('start'); node.setAttribute('aria-label', 'Start dot'); }
+        else if (index === level.finish) { node.classList.add('finish'); node.setAttribute('aria-label', 'Finish dot'); }
+        else node.setAttribute('aria-label', `Dot ${index + 1}`);
+        board.append(node);
+      }
+      board.addEventListener('pointerdown', onLinePointerDown);
+      board.addEventListener('pointermove', onLinePointerMove);
+      board.addEventListener('pointerup', onLinePointerUp);
+      board.addEventListener('pointercancel', onLinePointerUp);
+      board.addEventListener('click', onLineClick);
+    }
+  }
+
+  function arrowBlocker(arrow) {
+    const delta = { '↑': [-1, 0], '↓': [1, 0], '←': [0, -1], '→': [0, 1] }[arrow.dir];
+    let row = arrow.row + delta[0]; let col = arrow.col + delta[1];
+    while (row >= 0 && row < 4 && col >= 0 && col < 4) {
+      const blocker = miniGame.arrows.find((item) => item.row === row && item.col === col);
+      if (blocker) return blocker;
+      row += delta[0]; col += delta[1];
+    }
+    return null;
+  }
+
+  function tapArrow(id) {
+    if (!miniGame || miniGame.complete) return;
+    const arrow = miniGame.arrows.find((item) => item.id === id);
+    if (!arrow) return;
+    const blocker = arrowBlocker(arrow);
+    if (blocker) {
+      const tile = [...$('#miniGameBoard').querySelectorAll('.arrow-tile')][arrow.row * 4 + arrow.col];
+      tile.classList.add('blocked'); window.setTimeout(() => tile.classList.remove('blocked'), 240);
+      $('#miniGameStatus').textContent = 'That path is blocked. Clear the arrow ahead first.';
+      audio && audio.playError(); return;
+    }
+    miniGame.arrows = miniGame.arrows.filter((item) => item.id !== id);
+    audio && audio.playTap();
+    renderArrowOnly();
+    if (!miniGame.arrows.length) completeMiniLevel();
+  }
+
+  function renderArrowOnly() {
+    const board = $('#miniGameBoard'); board.replaceChildren();
+    for (let cell = 0; cell < 16; cell += 1) {
+      const row = Math.floor(cell / 4); const col = cell % 4;
+      const arrow = miniGame.arrows.find((item) => item.row === row && item.col === col);
+      const tile = document.createElement('button'); tile.type = 'button'; tile.className = `arrow-tile${arrow ? '' : ' empty'}`;
+      if (arrow) { tile.dataset.arrowId = String(arrow.id); tile.dataset.row = String(row); tile.dataset.col = String(col); tile.dataset.direction = arrow.dir; tile.textContent = arrow.dir; tile.setAttribute('aria-label', `Arrow pointing ${arrow.dir}`); tile.addEventListener('click', () => tapArrow(arrow.id)); }
+      else { tile.tabIndex = -1; tile.setAttribute('aria-hidden', 'true'); }
+      board.append(tile);
+    }
+  }
+
+  function completeMiniLevel() {
+    if (!miniGame || miniGame.complete) return;
+    miniGame.complete = true;
+    miniProgress[miniGame.kind] = Math.min(MINI_LEVELS[miniGame.kind].length, miniGame.level + 1);
+    safeSet(MINI_PROGRESS_KEY, miniProgress);
+    $('#miniGameStatus').textContent = miniGame.level === MINI_LEVELS[miniGame.kind].length ? 'All three practice levels complete!' : 'Lovely work. This level is clear.';
+    $('#miniGameNext').textContent = miniGame.level === MINI_LEVELS[miniGame.kind].length ? 'Back to home' : 'Next level';
+    $('#miniGameNext').hidden = false;
+    audio && audio.playWin();
+  }
+
+  function nextMiniLevel() {
+    if (!miniGame || !miniGame.complete) return;
+    if (miniGame.level >= MINI_LEVELS[miniGame.kind].length) { goHome(); return; }
+    startMiniGame(miniGame.kind, miniGame.level + 1);
+  }
+
+  function lineTryNode(index) {
+    if (!miniGame || miniGame.complete) return;
+    const path = miniGame.path; const level = MINI_LEVELS.line[miniGame.level - 1];
+    if (!path.length) {
+      if (index !== level.start) { $('#miniGameStatus').textContent = 'Begin at the blue start dot.'; return; }
+      path.push(index);
+    } else {
+      if (index === path[path.length - 1]) return;
+      if (path.includes(index)) { $('#miniGameStatus').textContent = 'Keep the line moving forward without revisiting a dot.'; audio && audio.playError(); return; }
+      const previous = path[path.length - 1];
+      const distance = Math.abs(Math.floor(index / 3) - Math.floor(previous / 3)) + Math.abs(index % 3 - previous % 3);
+      if (distance !== 1) { $('#miniGameStatus').textContent = 'Connect neighboring dots only.'; audio && audio.playError(); return; }
+      path.push(index);
+    }
+    const polyline = $('#lineTrace');
+    polyline.setAttribute('points', path.map((node) => `${50 + (node % 3) * 100},${50 + Math.floor(node / 3) * 100}`).join(' '));
+    $$('.line-node').forEach((node) => node.classList.toggle('visited', path.includes(Number(node.dataset.node)) && Number(node.dataset.node) !== level.start && Number(node.dataset.node) !== level.finish));
+    audio && audio.playTap();
+    if (path.length === 9 && path[path.length - 1] === level.finish) completeMiniLevel();
+    else if (path.length === 9) $('#miniGameStatus').textContent = 'Finish on the green dot. Reset to try another route.';
+    else $('#miniGameStatus').textContent = `${path.length} of 9 dots connected`;
+  }
+
+  function onLinePointerDown(event) {
+    const node = event.target.closest('[data-node]'); if (!node) return;
+    event.preventDefault(); miniGame.pointerActive = true; lineTryNode(Number(node.dataset.node));
+    try { event.currentTarget.setPointerCapture(event.pointerId); } catch (_) {}
+  }
+  function onLinePointerMove(event) {
+    if (!miniGame || !miniGame.pointerActive) return;
+    const node = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-node]');
+    if (node && event.currentTarget.contains(node)) lineTryNode(Number(node.dataset.node));
+  }
+  function onLinePointerUp() { if (miniGame) miniGame.pointerActive = false; }
+  function onLineClick(event) { const node = event.target.closest('[data-node]'); if (node) lineTryNode(Number(node.dataset.node)); }
+
+  function resetMiniLevel() {
+    if (miniGame) startMiniGame(miniGame.kind, miniGame.level);
   }
 
   function formatTime(seconds) {
@@ -466,7 +627,7 @@
       };
       game.cageMap = makeCageMap(game.cages);
     }
-    el.home.hidden = true; el.game.hidden = false; closeModal();
+    el.home.hidden = true; el.game.hidden = false; el.mini.hidden = true; closeModal();
     audio && audio.unlock();
     audio && audio.startMusic();
     renderBoard(); startClock(); saveGame();
@@ -534,7 +695,7 @@
         wrong: Array(81).fill(false), history: [], selected: previous.initial.findIndex((value) => !value),
         mistakes: 0, hints: 3, hintUsed: 0, notesMode: false, finished: false, seconds: 0, flashCell: -1,
       };
-      el.home.hidden = true; el.game.hidden = false; audio && audio.unlock(); renderBoard(); startClock(); saveGame();
+      el.home.hidden = true; el.game.hidden = false; el.mini.hidden = true; audio && audio.unlock(); renderBoard(); startClock(); saveGame();
       return;
     }
     if (action === 'next') { startPuzzle(); return; }
@@ -554,7 +715,7 @@
   function goHome() {
     if (game && !game.finished) saveGame();
     window.clearInterval(clockTimer); audio && audio.stopMusic(); closeModal();
-    el.game.hidden = true; el.home.hidden = false; updateHome();
+    el.game.hidden = true; el.mini.hidden = true; el.home.hidden = false; updateHome();
   }
 
   function setToggle(button, key) {
@@ -582,6 +743,10 @@
   }));
 
   $('#playButton').addEventListener('click', () => startPuzzle());
+  $$('[data-mini-game]').forEach((button) => button.addEventListener('click', () => startMiniGame(button.dataset.miniGame)));
+  $('#miniGameBack').addEventListener('click', goHome);
+  $('#miniGameNext').addEventListener('click', nextMiniLevel);
+  $('#miniGameReset').addEventListener('click', resetMiniLevel);
   el.continue.addEventListener('click', () => startPuzzle({ resume: true }));
   $('#dailyButton').addEventListener('click', () => {
     if (loadJson('sudokuBlastDailyV1', '') === dateKey()) { showToast('Today’s daily puzzle is complete. Come back tomorrow for a fresh one.'); return; }

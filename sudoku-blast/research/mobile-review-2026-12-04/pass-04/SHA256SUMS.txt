@@ -1,0 +1,7 @@
+641882b49ef7d4247efa01663faa9b3387c188b61dd0c0971e6f322f5de70c27  research/mobile-review-2026-12-04/pass-04/arrow-master-level1-390x844-dpr2.png
+8055eb06b9d89cb0437073f0142d08a8d49bc41188b893ce80648a64beb2977f  research/mobile-review-2026-12-04/pass-04/arrow-master-level1-cleared-390x844-dpr2.png
+35d97f62db664baf8c4cf1f1c0ae21fe0954c7406e666337d39c680fb7caa33f  research/mobile-review-2026-12-04/pass-04/home-unlocked-390x844-dpr2.png
+002f1fcef8c690d4f9c2b1ff2311d01f365ac1bb805eb3f751adcf9ab2e9c110  research/mobile-review-2026-12-04/pass-04/one-line-level1-complete-390x844-dpr2.png
+e73c5204280d2b83d8a81e1bfaa1515ee6f24b81ed8c33ede291273d7209f02f  research/mobile-review-2026-12-04/pass-04/one-line-level1-start-390x844-dpr2.png
+be6f1c0c7ec33675dc06f5510a1ff3365cd0bd29d9478790bd30c1e5d4c0195b  research/mobile-review-2026-12-04/pass-04/touch-replay.json
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  research/mobile-review-2026-12-04/pass-04/runtime-errors.json
