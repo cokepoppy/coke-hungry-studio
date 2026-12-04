@@ -13,7 +13,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 3 | Block Journey! | [block-journey/](block-journey/) | Pass 07 pins the Level 3 recording boundary; the clip does not show a third hand or result, so the full level remains unverified |
 | 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | Pass 09 adjusts Level 2 tile proportions and verifies a 3-pair mobile touch clear; map, tile art, and audio gaps remain |
 | 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | Pass 07 aligns the Level 2 board and verifies the first arrow touch to 20%; full game remains below target |
-| 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | Pass 09 verifies a cache-disabled offline Level 2 reload and first legal match; source deal/art and whole-game fidelity remain open |
+| 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | Pass 09 verifies offline Level 2 play; Pass 10 records a rejected tile-geometry experiment; source deal/art and whole-game fidelity remain open |
 | 7 | Match Out! — Triple 3D Puzzle | [match-out/](match-out/) | Pass 07 verifies per-hit target decrement and flight-to-tray animation; 3D pile art and full campaign remain below fidelity target |
 | 8 | MathCross Master! | [mathcross-master/](mathcross-master/) | Pass 05 aligns the Level 5 tile bank to the native source layout and verifies touch drag plus offline launch; whole-game art/audio remain below target |
 | 9 | Nut Sort GO! | [nut-sort-go/](nut-sort-go/) | Pass 05 compares six Level 4 states, replays all 13 touch moves, and checks offline reload; 3D art and source audio remain below target |
