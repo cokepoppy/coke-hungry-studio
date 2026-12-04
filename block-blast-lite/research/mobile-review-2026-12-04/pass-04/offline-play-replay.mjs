@@ -1,0 +1,66 @@
+import { mkdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+
+const outputDir = new URL('.', import.meta.url).pathname;
+const baseUrl = process.env.BLOCK_BLAST_URL || 'http://127.0.0.1:8127/block-blast-lite/';
+const port = Number(process.env.CHROME_DEBUG_PORT || 19255);
+await mkdir(outputDir, { recursive: true });
+const response = await fetch(`http://127.0.0.1:${port}/json/new?${encodeURIComponent(baseUrl)}`, { method: 'PUT' });
+if (!response.ok) throw new Error(`Chrome target creation failed: ${response.status}`);
+const target = await response.json();
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => { socket.addEventListener('open', resolve, { once: true }); socket.addEventListener('error', reject, { once: true }); });
+let id = 0;
+const pending = new Map(); const runtimeErrors = []; const consoleErrors = [];
+socket.addEventListener('message', ({ data }) => {
+  const message = JSON.parse(String(data));
+  if (message.method === 'Runtime.exceptionThrown') runtimeErrors.push(message.params.exceptionDetails.text);
+  if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error') consoleErrors.push(message.params.args.map((arg) => arg.value || arg.description).join(' '));
+  if (!message.id || !pending.has(message.id)) return;
+  const item = pending.get(message.id); pending.delete(message.id); clearTimeout(item.timer);
+  message.error ? item.reject(new Error(message.error.message)) : item.resolve(message.result || {});
+});
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const requestId = ++id;
+  const timer = setTimeout(() => { pending.delete(requestId); reject(new Error(`Timed out: ${method}`)); }, 12000);
+  pending.set(requestId, { resolve, reject, timer }); socket.send(JSON.stringify({ id: requestId, method, params }));
+});
+const evaluate = async (expression) => { const result=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true}); if(result.exceptionDetails)throw Error(result.exceptionDetails.text); return result.result?.value; };
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve,ms));
+const waitFor = async (expression, timeoutMs=12000) => { const start=Date.now(); while(Date.now()-start<timeoutMs){if(await evaluate(expression))return;await sleep(100)} throw Error(`Timed out waiting for ${expression}`); };
+const screenshot = async (name) => { const result=await send('Page.captureScreenshot',{format:'png',fromSurface:true});const bytes=Buffer.from(result.data,'base64');await writeFile(join(outputDir,name),bytes);return{file:name,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')}; };
+const touch = async (x,y,type) => send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{id:1,x,y,radiusX:2,radiusY:2,force:1}]});
+
+await send('Page.enable'); await send('Runtime.enable'); await send('Log.enable'); await send('Network.enable');
+await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:2,mobile:true,screenWidth:390,screenHeight:844});
+await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+await send('Page.addScriptToEvaluateOnNewDocument',{source:"try{localStorage.clear()}catch(e){};Math.random=()=>0;"});
+await send('Page.navigate',{url:baseUrl});
+await waitFor("document.readyState==='complete'&&document.querySelector('#boardCanvas')&&document.querySelectorAll('.piece-slot .mini-cube').length===3");
+await waitFor("navigator.serviceWorker.getRegistration().then(r=>r?.active?.state==='activated'&&caches.keys().then(keys=>keys.includes('block-blast-lite-shell-v13')))");
+const registration=await evaluate("navigator.serviceWorker.getRegistration().then(async r=>({scope:r?.scope||null,state:r?.active?.state||'none',controller:!!navigator.serviceWorker.controller,cacheNames:await caches.keys(),cachedFiles:await caches.open('block-blast-lite-shell-v13').then(c=>c.keys()).then(rs=>rs.map(x=>new URL(x.url).pathname))}))");
+await send('Page.reload',{ignoreCache:true});
+await waitFor("document.readyState==='complete'&&document.querySelector('#boardCanvas')");
+const online={controller:await evaluate('!!navigator.serviceWorker.controller'),score:await evaluate("document.querySelector('#scoreValue').textContent"),appReady:await evaluate("!!document.querySelector('#boardCanvas')")};
+await send('Network.setCacheDisabled',{cacheDisabled:true});
+await send('Page.navigate',{url:'about:blank'});
+await waitFor("location.href==='about:blank'");
+await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0,connectionType:'none'});
+await send('Page.navigate',{url:baseUrl});
+await waitFor("document.readyState==='complete'&&document.querySelector('#boardCanvas')",20000);
+await sleep(120);
+const offlineStart=await evaluate("({online:navigator.onLine,controller:!!navigator.serviceWorker.controller,score:+document.querySelector('#scoreValue').textContent,best:+document.querySelector('#bestScore').textContent,pieces:[...document.querySelectorAll('.piece-slot')].map(e=>({disabled:e.disabled,cubes:e.querySelectorAll('.mini-cube').length})),cacheNames:null})");
+offlineStart.cacheNames=await evaluate('caches.keys()');
+const before=await screenshot('offline-start-390x844-dpr2.png');
+const point=await evaluate(`(()=>{const mini=document.querySelector('.piece-slot .mini-piece');const p=mini.getBoundingClientRect();const b=document.querySelector('#boardCanvas').getBoundingClientRect();return{start:{x:p.x+p.width/2,y:p.y+p.height/2},end:{x:b.x+b.width/16,y:b.y+b.height/16},board:{x:b.x,y:b.y,width:b.width,height:b.height}}})()`);
+await touch(point.start.x,point.start.y,'touchStart');
+for(let step=1;step<=5;step++){const t=step/5;await touch(point.start.x+(point.end.x-point.start.x)*t,point.start.y+(point.end.y-point.start.y)*t,'touchMove');await sleep(20)}
+await touch(0,0,'touchEnd'); await sleep(120);
+const after=await evaluate("({online:navigator.onLine,controller:!!navigator.serviceWorker.controller,score:+document.querySelector('#scoreValue').textContent,best:+document.querySelector('#bestScore').textContent,pieces:[...document.querySelectorAll('.piece-slot')].map(e=>({disabled:e.disabled,cubes:e.querySelectorAll('.mini-cube').length}))})");
+const afterShot=await screenshot('offline-after-touch-390x844-dpr2.png');
+const report={capturedAt:new Date().toISOString(),source:{officialGooglePlay:'https://play.google.com/store/apps/details?hl=en-US&id=com.blockblast.lite',claim:'The official gallery card says “OFFLINE! no wifi needed”; listing says the game is playable offline.'},environment:{browser:'Chrome 158 headless via CDP',viewportCssPx:[390,844],dpr:2,touch:'CDP touchStart/touchMove/touchEnd; simulated mobile viewport, not a physical Android device'},registration,online,offlineStart,placement:{piece:0,targetCell:[0,0],geometry:point,state:after,screenshot:afterShot},screenshots:[before,afterShot],runtimeErrors,consoleErrors,pass:offlineStart.online===false&&offlineStart.controller&&after.online===false&&after.score>0&&runtimeErrors.length===0&&consoleErrors.length===0};
+await writeFile(join(outputDir,'offline-playable-replay.json'),`${JSON.stringify(report,null,2)}\n`);
+console.log(JSON.stringify({online,offlineStart,placement:report.placement,pass:report.pass,runtimeErrors,consoleErrors},null,2));
+await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1}); await send('Network.setCacheDisabled',{cacheDisabled:false});
+await send('Target.closeTarget',{targetId:target.id}); socket.close();

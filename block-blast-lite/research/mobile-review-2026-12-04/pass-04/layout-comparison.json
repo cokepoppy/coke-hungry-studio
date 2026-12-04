@@ -1,0 +1,72 @@
+{
+  "source": {
+    "official_google_play_screenshot": "../pass-02/google-play-02-official.png",
+    "source_sha256": "85e30407e9d4c111ed46a825f5a4ede6eb42b100288039c238b171eb4f3529c4",
+    "dimensions_px": [
+      1080,
+      1920
+    ],
+    "approximate_gameplay_crop_px": {
+      "x": 119,
+      "y": 180,
+      "width": 861,
+      "height": 1415
+    },
+    "approximate_board_rect_px": {
+      "x": 140,
+      "y": 504,
+      "width": 808,
+      "height": 808
+    },
+    "scale_to_390x640": {
+      "x": 0.452962,
+      "y": 0.452297
+    },
+    "note": "The store card is a promotional phone composite; crop and board bounds are estimates, not captured app viewport coordinates."
+  },
+  "local": {
+    "screenshot": "local-after-opening-390x640-dpr2.png",
+    "sha256": "0120b6d9e959c2186f5f1debe615bd4e25d3dc8dea02785bb5e4b844568601c7",
+    "captured_pixels": [
+      780,
+      1280
+    ],
+    "css_viewport": [
+      390,
+      640
+    ],
+    "dpr": 2,
+    "board_canvas_css_px": {
+      "x": 12,
+      "y": 147,
+      "width": 366,
+      "height": 366
+    }
+  },
+  "prior_pass02_board_canvas_css_px": {
+    "x": 20,
+    "y": 150,
+    "width": 350,
+    "height": 350
+  },
+  "estimated_source_board_css_px": {
+    "x": 9.51,
+    "y": 146.54,
+    "width": 365.99,
+    "height": 365.46
+  },
+  "local_minus_source_estimated_css_px": {
+    "x": 2.49,
+    "y": 0.46,
+    "width": 0.01,
+    "height": 0.54
+  },
+  "pass02_minus_source_estimated_css_px": {
+    "x": 10.49,
+    "y": 3.46,
+    "width": -15.99,
+    "height": -15.46
+  },
+  "pixel_mae": null,
+  "pixel_mae_note": "Not calculated: the promotional frame is a different game state and includes marketing-rendered perspective/lighting, so whole-screen pixel error would not be a valid fidelity measure."
+}

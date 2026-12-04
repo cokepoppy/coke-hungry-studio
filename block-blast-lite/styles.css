@@ -1012,6 +1012,20 @@ button {
   }
 }
 
+/* Official Lite gallery card 02 has a 390x640-equivalent play area. The
+   source board measures about 366px and begins near y=147 after crop/scale. */
+@media (max-height: 660px) {
+  .board-stage {
+    width: calc(100% + 16px);
+    margin-inline: -8px;
+  }
+
+  .board-frame {
+    width: min(100%, 424px, 58.5svh);
+    transform: translateY(14px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

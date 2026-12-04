@@ -1,0 +1,126 @@
+{
+  "capturedAt": "2026-12-04T12:34:22.270Z",
+  "source": {
+    "officialGooglePlay": "https://play.google.com/store/apps/details?hl=en-US&id=com.blockblast.lite",
+    "claim": "The official gallery card says “OFFLINE! no wifi needed”; listing says the game is playable offline."
+  },
+  "environment": {
+    "browser": "Chrome 158 headless via CDP",
+    "viewportCssPx": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "touch": "CDP touchStart/touchMove/touchEnd; simulated mobile viewport, not a physical Android device"
+  },
+  "registration": {
+    "scope": "http://127.0.0.1:4246/block-blast-lite/",
+    "state": "activated",
+    "controller": true,
+    "cacheNames": [
+      "block-blast-lite-shell-v13"
+    ],
+    "cachedFiles": [
+      "/block-blast-lite/",
+      "/block-blast-lite/index.html",
+      "/block-blast-lite/styles.css",
+      "/block-blast-lite/game.js",
+      "/block-blast-lite/audio.js",
+      "/block-blast-lite/manifest.webmanifest",
+      "/block-blast-lite/assets/icon.svg",
+      "/block-blast-lite/assets/score-heart-fill.svg",
+      "/block-blast-lite/assets/score-heart-rings.svg"
+    ]
+  },
+  "online": {
+    "controller": false,
+    "score": "0",
+    "appReady": true
+  },
+  "offlineStart": {
+    "online": false,
+    "controller": true,
+    "score": 0,
+    "best": 0,
+    "pieces": [
+      {
+        "disabled": false,
+        "cubes": 1
+      },
+      {
+        "disabled": false,
+        "cubes": 1
+      },
+      {
+        "disabled": false,
+        "cubes": 1
+      }
+    ],
+    "cacheNames": [
+      "block-blast-lite-shell-v13"
+    ]
+  },
+  "placement": {
+    "piece": 0,
+    "targetCell": [
+      0,
+      0
+    ],
+    "geometry": {
+      "start": {
+        "x": 73.328125,
+        "y": 735
+      },
+      "end": {
+        "x": 41.875,
+        "y": 255.375
+      },
+      "board": {
+        "x": 20,
+        "y": 233.5,
+        "width": 350,
+        "height": 350
+      }
+    },
+    "state": {
+      "online": false,
+      "controller": true,
+      "score": 1,
+      "best": 1,
+      "pieces": [
+        {
+          "disabled": true,
+          "cubes": 0
+        },
+        {
+          "disabled": false,
+          "cubes": 1
+        },
+        {
+          "disabled": false,
+          "cubes": 1
+        }
+      ]
+    },
+    "screenshot": {
+      "file": "offline-after-touch-390x844-dpr2.png",
+      "bytes": 166096,
+      "sha256": "a46d4ff4774fdb584c5bb4735a2d67b574d3df383e9ded51eb76a28d332218c5"
+    }
+  },
+  "screenshots": [
+    {
+      "file": "offline-start-390x844-dpr2.png",
+      "bytes": 64715,
+      "sha256": "e77a75d5b1ac50924b495e92102ea335e7505ac39f95cd0260f7e5829186e96e"
+    },
+    {
+      "file": "offline-after-touch-390x844-dpr2.png",
+      "bytes": 166096,
+      "sha256": "a46d4ff4774fdb584c5bb4735a2d67b574d3df383e9ded51eb76a28d332218c5"
+    }
+  ],
+  "runtimeErrors": [],
+  "consoleErrors": [],
+  "pass": true
+}
