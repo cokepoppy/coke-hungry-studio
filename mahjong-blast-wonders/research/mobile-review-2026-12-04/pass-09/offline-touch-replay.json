@@ -1,0 +1,74 @@
+{
+  "browser": "Chrome 158 headless mobile emulation",
+  "viewportCssPx": [
+    294,
+    640
+  ],
+  "networkCacheDisabled": true,
+  "serviceWorker": {
+    "controller": true,
+    "activeState": "activated",
+    "activeScript": "http://127.0.0.1:4281/mahjong-blast-wonders/sw.js",
+    "caches": [
+      "mahjong-blast-wonders-v19"
+    ]
+  },
+  "seededHome": {
+    "level": "Level 2",
+    "controller": false
+  },
+  "offlineReloadSucceeded": true,
+  "offlineHome": {
+    "url": "http://127.0.0.1:4281/mahjong-blast-wonders/",
+    "title": "Mahjong Blast — Wonders Solitaire",
+    "controller": "http://127.0.0.1:4281/mahjong-blast-wonders/sw.js",
+    "css": true,
+    "gameScript": true
+  },
+  "offlineDocumentResponses": [
+    {
+      "url": "http://127.0.0.1:4281/mahjong-blast-wonders/",
+      "fromServiceWorker": true,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4281/mahjong-blast-wonders/",
+      "fromServiceWorker": false,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4281/mahjong-blast-wonders/",
+      "fromServiceWorker": true,
+      "status": 200
+    }
+  ],
+  "level2Opening": {
+    "level": "2",
+    "score": "0",
+    "matches": "2",
+    "tileCount": 96,
+    "freeCount": 22
+  },
+  "firstMatch": {
+    "score": "30",
+    "matches": "3",
+    "remainingTiles": 94,
+    "freeCount": 23
+  },
+  "controlledWorkerAfterOfflineMove": "http://127.0.0.1:4281/mahjong-blast-wonders/sw.js",
+  "screenshots": [
+    {
+      "file": "offline-home-294x640.png",
+      "sha256": "069f2daa6bb9f854b7e881c0624727cb65fe5fb2ecd3ebe775a936339c59712e"
+    },
+    {
+      "file": "offline-level-2-opening-294x640.png",
+      "sha256": "92bcfecff8bbfac07753d32d19899ef4308507caabfbbb423e4631b76805a0f6"
+    },
+    {
+      "file": "offline-level-2-after-first-match-294x640.png",
+      "sha256": "0b72884381cf0473a47c8c3f66e629216d4d052a8c951c1b61a2b40700bff62e"
+    }
+  ],
+  "runtimeErrors": []
+}
