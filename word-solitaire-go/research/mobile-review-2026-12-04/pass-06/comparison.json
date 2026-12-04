@@ -1,0 +1,163 @@
+{
+  "method": "Full-frame and toolbar-region raw RGB diagnostics after resizing the local 390x844 CSS capture to the Apple still's native 221x480 size. No registration or color correction. States are not identical, so pixel error is not an overall fidelity score.",
+  "source": {
+    "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/73/17/67/7317671a-3409-398f-eee7-1abf5ae293cb/WSG_game_1_1.jpg/320x480bb.jpg",
+    "sha256": "618ec8c16080b5ea883787363492e586f7c1853cbac2cc1d09204f942f639f7a",
+    "size_px": [
+      221,
+      480
+    ],
+    "listing": "https://apps.apple.com/us/app/word-solitaire-go/id6758197491",
+    "note": "The exact same scene as Pass 05 was retrieved on 2026-12-04 but returned different JPEG bytes than its recorded hash, likely due to CDN re-encoding; the visible foundation values and scene match the Pass 05 observations."
+  },
+  "local": {
+    "viewport_css": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "comparison_px": [
+      221,
+      480
+    ],
+    "before_png": {
+      "file": "before-opening-390x844-dpr3.png",
+      "sha256": "4395bf88349965de26cf70248579c86077da8e4ef43417de13212f2a8678033b"
+    },
+    "after_png": {
+      "file": "opening-390x844-dpr3.png",
+      "sha256": "3cde72fb394f90336974b5ee8ed6035909fc7c0f9757044f44f758e9b0dcbb0d"
+    },
+    "toolbar_geometry_css": {
+      "before_toolbar_row_y": 690,
+      "before_inferred_button_centers_css": [
+        [
+          54.6,
+          715
+        ],
+        [
+          124.8,
+          715
+        ],
+        [
+          195,
+          715
+        ],
+        [
+          265.2,
+          715
+        ],
+        [
+          335.4,
+          715
+        ]
+      ],
+      "after_toolbar_row_y": 688,
+      "after_button_boxes_css": [
+        [
+          34,
+          692,
+          42,
+          42
+        ],
+        [
+          104,
+          692,
+          42,
+          42
+        ],
+        [
+          174,
+          692,
+          42,
+          42
+        ],
+        [
+          244,
+          692,
+          42,
+          42
+        ],
+        [
+          314,
+          692,
+          42,
+          42
+        ]
+      ],
+      "after_button_centers_in_source_px": [
+        [
+          31.17,
+          405.17
+        ],
+        [
+          70.83,
+          405.17
+        ],
+        [
+          110.5,
+          405.17
+        ],
+        [
+          150.17,
+          405.17
+        ],
+        [
+          189.83,
+          405.17
+        ]
+      ]
+    }
+  },
+  "regions": {
+    "full_frame": {
+      "crop_xyxy": [
+        0,
+        0,
+        221,
+        480
+      ],
+      "before": {
+        "rgb_mae_0_255": 40.634,
+        "pixels_max_channel_delta_le_16": 0.378196
+      },
+      "after": {
+        "rgb_mae_0_255": 40.4593,
+        "pixels_max_channel_delta_le_16": 0.385926
+      }
+    },
+    "toolbar_and_badges": {
+      "crop_xyxy": [
+        10,
+        390,
+        211,
+        430
+      ],
+      "before": {
+        "rgb_mae_0_255": 46.5968,
+        "pixels_max_channel_delta_le_16": 0.185075
+      },
+      "after": {
+        "rgb_mae_0_255": 42.7602,
+        "pixels_max_channel_delta_le_16": 0.293657
+      }
+    },
+    "toolbar_symbols": {
+      "crop_xyxy": [
+        12,
+        390,
+        210,
+        426
+      ],
+      "before": {
+        "rgb_mae_0_255": 51.7764,
+        "pixels_max_channel_delta_le_16": 0.099467
+      },
+      "after": {
+        "rgb_mae_0_255": 47.4587,
+        "pixels_max_channel_delta_le_16": 0.221521
+      }
+    }
+  },
+  "interpretation": "The five control centers now fall within roughly 0\u20132 px of visually estimated source centers (about x=32,72,112,151,190 and y=405). Their displayed outer diameter is about 24 px at 221\u00d7480, matching the first-party still's roughly 22\u201324 px controls; the older rectangles were about 35 px wide. Icon identities and unknown booster behaviors remain different/unverified."
+}

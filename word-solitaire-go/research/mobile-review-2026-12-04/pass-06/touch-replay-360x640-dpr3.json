@@ -1,0 +1,822 @@
+{
+  "capturedAt": "2026-12-04T13:26:24.427Z",
+  "browser": "Chrome headless via DevTools Protocol",
+  "viewportCss": [
+    360,
+    640
+  ],
+  "deviceScaleFactor": 3,
+  "input": "CDP touchStart/touchEnd; simulated mobile Chrome, not physical Android",
+  "officialReference": {
+    "listing": "https://apps.apple.com/us/app/word-solitaire-go/id6758197491",
+    "screenshot1": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/73/17/67/7317671a-3409-398f-eee7-1abf5ae293cb/WSG_game_1_1.jpg/320x480bb.jpg",
+    "screenshot1Sha256": "618ec8c16080b5ea883787363492e586f7c1853cbac2cc1d09204f942f639f7a",
+    "screenshot1Native": [
+      221,
+      480
+    ]
+  },
+  "actions": [
+    {
+      "action": "fresh Level 1",
+      "state": {
+        "viewport": [
+          360,
+          640
+        ],
+        "dpr": 3,
+        "level": "LEVEL 1",
+        "moves": 26,
+        "stock": 6,
+        "foundations": [
+          {
+            "label": "Sea life, 0 of 5 words; group slot 1",
+            "text": "Sea life\n0/5",
+            "groupId": "SEA_LIFE"
+          },
+          {
+            "label": "Numbers, 0 of 3 words; group slot 2",
+            "text": "Numbers\n0/3",
+            "groupId": "NUMBERS"
+          },
+          {
+            "label": "Flowers, 0 of 5 words; group slot 3",
+            "text": "Flowers\n0/5",
+            "groupId": "FLOWERS"
+          }
+        ],
+        "visibleGroupCards": [
+          {
+            "label": "Group Numbers",
+            "groupId": "NUMBERS"
+          }
+        ],
+        "visibleWords": [
+          {
+            "label": "Word Tulip",
+            "groupId": "FLOWERS",
+            "box": {
+              "x": 139.0078125,
+              "y": 356
+            }
+          },
+          {
+            "label": "Word Whale",
+            "groupId": "SEA_LIFE",
+            "box": {
+              "x": 220.9921875,
+              "y": 356
+            }
+          },
+          {
+            "label": "Word Hundred",
+            "groupId": "NUMBERS",
+            "box": {
+              "x": 302.9765625,
+              "y": 296
+            }
+          }
+        ],
+        "faceDown": 6,
+        "art": 1,
+        "toolbarControls": [
+          {
+            "label": "Undo last move",
+            "x": 31,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 52,
+            "centerY": 550,
+            "visibleText": false
+          },
+          {
+            "label": "Show a hint",
+            "x": 95,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 116,
+            "centerY": 550,
+            "visibleText": false
+          },
+          {
+            "label": "Use a joker",
+            "x": 159,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 180,
+            "centerY": 550,
+            "visibleText": false
+          },
+          {
+            "label": "Draw next card",
+            "x": 223,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 244,
+            "centerY": 550,
+            "visibleText": false
+          },
+          {
+            "label": "Settings",
+            "x": 287,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 308,
+            "centerY": 550,
+            "visibleText": false
+          }
+        ],
+        "bounds": {
+          "hud": {
+            "x": 0,
+            "y": 0,
+            "width": 360,
+            "height": 90
+          },
+          "foundations": {
+            "x": 0,
+            "y": 94,
+            "width": 360,
+            "height": 98
+          },
+          "tableau": {
+            "x": 23.046875,
+            "y": 196,
+            "width": 313.90625,
+            "height": 220
+          },
+          "tray": {
+            "x": 0,
+            "y": 420,
+            "width": 360,
+            "height": 60
+          },
+          "toolbar": {
+            "x": 0,
+            "y": 525,
+            "width": 360,
+            "height": 50
+          }
+        }
+      }
+    },
+    {
+      "action": "open group and place it in its matching foundation",
+      "groupId": "NUMBERS",
+      "state": {
+        "viewport": [
+          360,
+          640
+        ],
+        "dpr": 3,
+        "level": "LEVEL 1",
+        "moves": 25,
+        "stock": 6,
+        "foundations": [
+          {
+            "label": "Sea life, 0 of 5 words; group slot 1",
+            "text": "Sea life\n0/5",
+            "groupId": "SEA_LIFE"
+          },
+          {
+            "label": "Numbers, 0 of 3 words",
+            "text": "Numbers\n0/3",
+            "groupId": "NUMBERS"
+          },
+          {
+            "label": "Flowers, 0 of 5 words; group slot 3",
+            "text": "Flowers\n0/5",
+            "groupId": "FLOWERS"
+          }
+        ],
+        "visibleGroupCards": [],
+        "visibleWords": [
+          {
+            "label": "Word Tide",
+            "groupId": "SEA_LIFE",
+            "box": {
+              "x": 57.02792739868164,
+              "y": 236.00000762939453
+            }
+          },
+          {
+            "label": "Word Tulip",
+            "groupId": "FLOWERS",
+            "box": {
+              "x": 139.0078125,
+              "y": 356
+            }
+          },
+          {
+            "label": "Word Whale",
+            "groupId": "SEA_LIFE",
+            "box": {
+              "x": 220.9921875,
+              "y": 356
+            }
+          },
+          {
+            "label": "Word Hundred",
+            "groupId": "NUMBERS",
+            "box": {
+              "x": 302.9765625,
+              "y": 296
+            }
+          }
+        ],
+        "faceDown": 5,
+        "art": 1,
+        "toolbarControls": [
+          {
+            "label": "Undo last move",
+            "x": 31,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 52,
+            "centerY": 550,
+            "visibleText": false
+          },
+          {
+            "label": "Show a hint",
+            "x": 95,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 116,
+            "centerY": 550,
+            "visibleText": false
+          },
+          {
+            "label": "Use a joker",
+            "x": 159,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 180,
+            "centerY": 550,
+            "visibleText": false
+          },
+          {
+            "label": "Draw next card",
+            "x": 223,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 244,
+            "centerY": 550,
+            "visibleText": false
+          },
+          {
+            "label": "Settings",
+            "x": 287,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 308,
+            "centerY": 550,
+            "visibleText": false
+          }
+        ],
+        "bounds": {
+          "hud": {
+            "x": 0,
+            "y": 0,
+            "width": 360,
+            "height": 90
+          },
+          "foundations": {
+            "x": 0,
+            "y": 94,
+            "width": 360,
+            "height": 98
+          },
+          "tableau": {
+            "x": 23.046875,
+            "y": 196,
+            "width": 313.90625,
+            "height": 220
+          },
+          "tray": {
+            "x": 0,
+            "y": 420,
+            "width": 360,
+            "height": 60
+          },
+          "toolbar": {
+            "x": 0,
+            "y": 525,
+            "width": 360,
+            "height": 50
+          }
+        }
+      }
+    },
+    {
+      "action": "place matching word",
+      "word": "Word Hundred",
+      "stockDraws": 0,
+      "state": {
+        "viewport": [
+          360,
+          640
+        ],
+        "dpr": 3,
+        "level": "LEVEL 1",
+        "moves": 24,
+        "stock": 6,
+        "foundations": [
+          {
+            "label": "Sea life, 0 of 5 words; group slot 1",
+            "text": "Sea life\n0/5",
+            "groupId": "SEA_LIFE"
+          },
+          {
+            "label": "Numbers, 1 of 3 words",
+            "text": "Numbers\nHundred\n1/3",
+            "groupId": "NUMBERS"
+          },
+          {
+            "label": "Flowers, 0 of 5 words; group slot 3",
+            "text": "Flowers\n0/5",
+            "groupId": "FLOWERS"
+          }
+        ],
+        "visibleGroupCards": [],
+        "visibleWords": [
+          {
+            "label": "Word Tide",
+            "groupId": "SEA_LIFE",
+            "box": {
+              "x": 57.0234375,
+              "y": 236
+            }
+          },
+          {
+            "label": "Word Tulip",
+            "groupId": "FLOWERS",
+            "box": {
+              "x": 139.0078125,
+              "y": 356
+            }
+          },
+          {
+            "label": "Word Whale",
+            "groupId": "SEA_LIFE",
+            "box": {
+              "x": 220.9921875,
+              "y": 356
+            }
+          },
+          {
+            "label": "Word Rose",
+            "groupId": "FLOWERS",
+            "box": {
+              "x": 302.9773254394531,
+              "y": 236.00000762939453
+            }
+          }
+        ],
+        "faceDown": 4,
+        "art": 2,
+        "toolbarControls": [
+          {
+            "label": "Undo last move",
+            "x": 31,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 52,
+            "centerY": 550,
+            "visibleText": false
+          },
+          {
+            "label": "Show a hint",
+            "x": 95,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 116,
+            "centerY": 550,
+            "visibleText": false
+          },
+          {
+            "label": "Use a joker",
+            "x": 159,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 180,
+            "centerY": 550,
+            "visibleText": false
+          },
+          {
+            "label": "Draw next card",
+            "x": 223,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 244,
+            "centerY": 550,
+            "visibleText": false
+          },
+          {
+            "label": "Settings",
+            "x": 287,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 308,
+            "centerY": 550,
+            "visibleText": false
+          }
+        ],
+        "bounds": {
+          "hud": {
+            "x": 0,
+            "y": 0,
+            "width": 360,
+            "height": 90
+          },
+          "foundations": {
+            "x": 0,
+            "y": 94,
+            "width": 360,
+            "height": 98
+          },
+          "tableau": {
+            "x": 23.046875,
+            "y": 196,
+            "width": 313.90625,
+            "height": 220
+          },
+          "tray": {
+            "x": 0,
+            "y": 420,
+            "width": 360,
+            "height": 60
+          },
+          "toolbar": {
+            "x": 0,
+            "y": 525,
+            "width": 360,
+            "height": 50
+          }
+        }
+      }
+    },
+    {
+      "action": "reject mismatched empty foundation",
+      "groupId": "SEA_LIFE",
+      "attemptedSlot": "FLOWERS",
+      "beforeMoves": 19,
+      "after": {
+        "moves": 19,
+        "groupOpen": false,
+        "toast": "Place the group card first, or choose its matching group"
+      }
+    },
+    {
+      "action": "open the matching five-word foundation",
+      "groupId": "SEA_LIFE",
+      "stockDraws": 5,
+      "state": {
+        "viewport": [
+          360,
+          640
+        ],
+        "dpr": 3,
+        "level": "LEVEL 1",
+        "moves": 18,
+        "stock": 1,
+        "foundations": [
+          {
+            "label": "Sea life, 0 of 5 words",
+            "text": "Sea life\n0/5",
+            "groupId": "SEA_LIFE"
+          },
+          {
+            "label": "Numbers, 1 of 3 words",
+            "text": "Numbers\nHundred\n1/3",
+            "groupId": "NUMBERS"
+          },
+          {
+            "label": "Flowers, 0 of 5 words; group slot 3",
+            "text": "Flowers\n0/5",
+            "groupId": "FLOWERS"
+          }
+        ],
+        "visibleGroupCards": [],
+        "visibleWords": [
+          {
+            "label": "Word Tide",
+            "groupId": "SEA_LIFE",
+            "box": {
+              "x": 57.0234375,
+              "y": 236
+            }
+          },
+          {
+            "label": "Word Tulip",
+            "groupId": "FLOWERS",
+            "box": {
+              "x": 139.0078125,
+              "y": 356
+            }
+          },
+          {
+            "label": "Word Whale",
+            "groupId": "SEA_LIFE",
+            "box": {
+              "x": 220.9921875,
+              "y": 356
+            }
+          },
+          {
+            "label": "Word Rose",
+            "groupId": "FLOWERS",
+            "box": {
+              "x": 302.9765625,
+              "y": 236
+            }
+          },
+          {
+            "label": "Word Coral",
+            "groupId": "SEA_LIFE",
+            "box": {
+              "x": 220,
+              "y": 450
+            }
+          }
+        ],
+        "faceDown": 4,
+        "art": 2,
+        "toolbarControls": [
+          {
+            "label": "Undo last move",
+            "x": 31,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 52,
+            "centerY": 550,
+            "visibleText": false
+          },
+          {
+            "label": "Show a hint",
+            "x": 95,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 116,
+            "centerY": 550,
+            "visibleText": false
+          },
+          {
+            "label": "Use a joker",
+            "x": 159,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 180,
+            "centerY": 550,
+            "visibleText": false
+          },
+          {
+            "label": "Draw next card",
+            "x": 223,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 244,
+            "centerY": 550,
+            "visibleText": false
+          },
+          {
+            "label": "Settings",
+            "x": 287,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 308,
+            "centerY": 550,
+            "visibleText": false
+          }
+        ],
+        "bounds": {
+          "hud": {
+            "x": 0,
+            "y": 0,
+            "width": 360,
+            "height": 90
+          },
+          "foundations": {
+            "x": 0,
+            "y": 94,
+            "width": 360,
+            "height": 98
+          },
+          "tableau": {
+            "x": 23.046875,
+            "y": 196,
+            "width": 313.90625,
+            "height": 220
+          },
+          "tray": {
+            "x": 0,
+            "y": 420,
+            "width": 360,
+            "height": 60
+          },
+          "toolbar": {
+            "x": 0,
+            "y": 525,
+            "width": 360,
+            "height": 50
+          }
+        }
+      }
+    },
+    {
+      "action": "place first word in a five-word foundation",
+      "word": "Word Tide",
+      "stockDraws": 0,
+      "state": {
+        "viewport": [
+          360,
+          640
+        ],
+        "dpr": 3,
+        "level": "LEVEL 1",
+        "moves": 17,
+        "stock": 1,
+        "foundations": [
+          {
+            "label": "Sea life, 1 of 5 words",
+            "text": "Sea life\nTide\n1/5",
+            "groupId": "SEA_LIFE"
+          },
+          {
+            "label": "Numbers, 1 of 3 words",
+            "text": "Numbers\nHundred\n1/3",
+            "groupId": "NUMBERS"
+          },
+          {
+            "label": "Flowers, 0 of 5 words; group slot 3",
+            "text": "Flowers\n0/5",
+            "groupId": "FLOWERS"
+          }
+        ],
+        "visibleGroupCards": [],
+        "visibleWords": [
+          {
+            "label": "Word Tulip",
+            "groupId": "FLOWERS",
+            "box": {
+              "x": 139.0078125,
+              "y": 356
+            }
+          },
+          {
+            "label": "Word Whale",
+            "groupId": "SEA_LIFE",
+            "box": {
+              "x": 220.9921875,
+              "y": 356
+            }
+          },
+          {
+            "label": "Word Rose",
+            "groupId": "FLOWERS",
+            "box": {
+              "x": 302.9765625,
+              "y": 236
+            }
+          },
+          {
+            "label": "Word Coral",
+            "groupId": "SEA_LIFE",
+            "box": {
+              "x": 220,
+              "y": 450
+            }
+          }
+        ],
+        "faceDown": 4,
+        "art": 2,
+        "toolbarControls": [
+          {
+            "label": "Undo last move",
+            "x": 31,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 52,
+            "centerY": 550,
+            "visibleText": false
+          },
+          {
+            "label": "Show a hint",
+            "x": 95,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 116,
+            "centerY": 550,
+            "visibleText": false
+          },
+          {
+            "label": "Use a joker",
+            "x": 159,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 180,
+            "centerY": 550,
+            "visibleText": false
+          },
+          {
+            "label": "Draw next card",
+            "x": 223,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 244,
+            "centerY": 550,
+            "visibleText": false
+          },
+          {
+            "label": "Settings",
+            "x": 287,
+            "y": 529,
+            "width": 42,
+            "height": 42,
+            "centerX": 308,
+            "centerY": 550,
+            "visibleText": false
+          }
+        ],
+        "bounds": {
+          "hud": {
+            "x": 0,
+            "y": 0,
+            "width": 360,
+            "height": 90
+          },
+          "foundations": {
+            "x": 0,
+            "y": 94,
+            "width": 360,
+            "height": 98
+          },
+          "tableau": {
+            "x": 23.046875,
+            "y": 196,
+            "width": 313.90625,
+            "height": 220
+          },
+          "tray": {
+            "x": 0,
+            "y": 420,
+            "width": 360,
+            "height": 60
+          },
+          "toolbar": {
+            "x": 0,
+            "y": 525,
+            "width": 360,
+            "height": 50
+          }
+        }
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "opening-360x640-dpr3.png",
+      "bytes": 527832,
+      "sha256": "a30fbf131bffcfe853ffeb73de643d080e2eb3300f01a2f34d957124c1a52d43"
+    },
+    {
+      "file": "after-group-360x640-dpr3.png",
+      "bytes": 535677,
+      "sha256": "6ccbcbaaa547fe63e9eed62b8d0a56941be9467201bed32b623f1c170ec35749"
+    },
+    {
+      "file": "after-word-360x640-dpr3.png",
+      "bytes": 533713,
+      "sha256": "bcf68e68313daedcb55f8dd829daeb5215966b45515896524415946aa34f2e2a"
+    },
+    {
+      "file": "after-five-word-360x640-dpr3.png",
+      "bytes": 549781,
+      "sha256": "8f63c77ddcec84a7d3bc9b2923c107365827b15a3cf84c66de3d5ab1540fb504"
+    }
+  ],
+  "runtimeErrors": []
+}
