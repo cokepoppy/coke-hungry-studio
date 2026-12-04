@@ -1,0 +1,31 @@
+{
+  "browser": "Chrome 158.0.8127.91",
+  "online": {
+    "controller": "http://127.0.0.1:8123/sw.js",
+    "active": "http://127.0.0.1:8123/sw.js",
+    "caches": [
+      "rotate-rings-v7"
+    ],
+    "pieces": 2,
+    "level": "Level 1"
+  },
+  "offline": {
+    "href": "http://127.0.0.1:8123/",
+    "viewportCssPx": [
+      392,
+      853
+    ],
+    "dpr": 1.5,
+    "level": "Level 1",
+    "pieces": 2,
+    "cssLoaded": true,
+    "scriptLoaded": true,
+    "controller": "http://127.0.0.1:8123/sw.js",
+    "screenshotPx": [
+      588,
+      1280
+    ],
+    "screenshotSha256": "a289cafcb7d2084e1f897ff5253d7b9b2900b3661478707efc6e9da9bfd04314"
+  },
+  "offlineNavigationSucceeded": true
+}

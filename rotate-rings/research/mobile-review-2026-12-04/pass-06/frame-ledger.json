@@ -1,0 +1,279 @@
+{
+  "source_video": {
+    "url": "https://www.youtube.com/watch?v=tJ0kVDFUmQU",
+    "attribution": "IOSTouchplayHD third-party real-play capture, downloaded 588x1280 at 60 fps",
+    "path": "/private/tmp/rotate-rings-source-720p60.mp4",
+    "sha256": "41a79e76cda16a56d5d2769e6802c125de112719aae725408c82ac7c5a8e2dd8",
+    "dimensions_px": {
+      "height": 1280,
+      "width": 588
+    },
+    "fps": 60,
+    "time_scale": 15360,
+    "extractor": "/Users/shangguanchenhuan/Documents/home2025/coke-solitaire-master/tools/extract_video_window.swift (AVFoundation, zero seek tolerance)",
+    "extraction": {
+      "command": "swift /Users/shangguanchenhuan/Documents/home2025/coke-solitaire-master/tools/extract_video_window.swift /private/tmp/rotate-rings-source-720p60.mp4 185 205 0.1 /private/tmp/rotate-rings-level10-dense",
+      "sample_interval_s": 0.1,
+      "sample_count": 201,
+      "source_manifest_path": "/private/tmp/rotate-rings-level10-dense/manifest.json",
+      "source_manifest_sha256": "946c8b0464ddc26da248ef2c82c157ba6b320a61754ecb9fbc8d5bbdaa8f9fd4",
+      "all_sample_png_hashes_and_pts_are_in_external_manifest": true,
+      "level11_checkpoint_manifest_path": "/private/tmp/rotate-rings-later-overview/manifest.json",
+      "level11_checkpoint_manifest_sha256": "fbf9b6ae45fb81b3352c285698a9173f488c5ecf6d7c0c084b2da16a9c809cd8"
+    },
+    "selected_frames": [
+      {
+        "time_s": 185.0,
+        "source_pts": 2841600,
+        "source_timescale": 15360,
+        "actual_seconds": 185,
+        "source_png": "/private/tmp/rotate-rings-level10-dense/frame-00000-req-185.000000-pts-2841600.png",
+        "source_png_sha256": "be6a743fe92a5f947d8d2328b4276956b84ef578db70b205067f546eb6a0003a",
+        "visible_source_state": "Level 10 opening: score 0, eight pieces.",
+        "source_score": 0,
+        "source_pieces_after_state_or_fade": 8,
+        "local_state_key": "opening",
+        "local_png": "local-level-10-opening-588x1280.png",
+        "local_png_sha256": "980c92654ecf4c128ca98ecccf478367eb5840aa8b2b6ea916e93bd9c3afc959"
+      },
+      {
+        "time_s": 186.6,
+        "source_pts": 2866176,
+        "source_timescale": 15360,
+        "actual_seconds": 186.6,
+        "source_png": "/private/tmp/rotate-rings-level10-dense/frame-00016-req-186.600000-pts-2866176.png",
+        "source_png_sha256": "d3864a25f9649467e54a16049a28b398cc5f774832689be2f8542819d58a5c01",
+        "visible_source_state": "Orange hook has cleared; score 100.",
+        "source_score": 100,
+        "source_pieces_after_state_or_fade": 7,
+        "local_state_key": "afterAmberHook",
+        "local_png": "local-level-10-after-amber-hook-588x1280.png",
+        "local_png_sha256": "f08460adcd24f2903a6f765510a736b49f253c48913f1ceffc1ce85c38b5f112"
+      },
+      {
+        "time_s": 189.5,
+        "source_pts": 2910720,
+        "source_timescale": 15360,
+        "actual_seconds": 189.5,
+        "source_png": "/private/tmp/rotate-rings-level10-dense/frame-00045-req-189.500000-pts-2910720.png",
+        "source_png_sha256": "669ce4f0a354f2732aa499279e7a778fb5752bca2fcc4b067e719237e8fe4d32",
+        "visible_source_state": "Bottom red rail has cleared; score 200.",
+        "source_score": 200,
+        "source_pieces_after_state_or_fade": 6,
+        "local_state_key": "afterRoseRail",
+        "local_png": "local-level-10-after-rose-rail-588x1280.png",
+        "local_png_sha256": "c9b1d014b9e615bf6f639e5f8115485639eca7b1a65f8b9438ae142821136c38"
+      },
+      {
+        "time_s": 194.9,
+        "source_pts": 2993664,
+        "source_timescale": 15360,
+        "actual_seconds": 194.9,
+        "source_png": "/private/tmp/rotate-rings-level10-dense/frame-00099-req-194.900000-pts-2993664.png",
+        "source_png_sha256": "2d5d29f32aeb868295b93eec0698ca7fb20a192e1d52d44c7c16a9c939029317",
+        "visible_source_state": "Blue/cyan pair begins its clear fade; score jumps to 400.",
+        "source_score": 400,
+        "source_pieces_after_state_or_fade": 4,
+        "local_state_key": "afterBlueCyanPair",
+        "local_png": "local-level-10-after-blue-cyan-pair-588x1280.png",
+        "local_png_sha256": "3f2cbe625cdf46648df43fb79c2df360f4b7a3f85ccaade1b634735d34980a66"
+      },
+      {
+        "time_s": 195.8,
+        "source_pts": 3007488,
+        "source_timescale": 15360,
+        "actual_seconds": 195.8,
+        "source_png": "/private/tmp/rotate-rings-level10-dense/frame-00108-req-195.800000-pts-3007488.png",
+        "source_png_sha256": "88357bc4b01809bb51fd26f2d69305d96ad534a33f4529f8334710399f88bf50",
+        "visible_source_state": "Blue/cyan pair is gone; four pieces remain at score 400.",
+        "source_score": 400,
+        "source_pieces_after_state_or_fade": 4,
+        "local_state_key": "afterBlueCyanPair",
+        "local_png": "local-level-10-after-blue-cyan-pair-588x1280.png",
+        "local_png_sha256": "3f2cbe625cdf46648df43fb79c2df360f4b7a3f85ccaade1b634735d34980a66"
+      },
+      {
+        "time_s": 198.8,
+        "source_pts": 3053568,
+        "source_timescale": 15360,
+        "actual_seconds": 198.8,
+        "source_png": "/private/tmp/rotate-rings-level10-dense/frame-00138-req-198.800000-pts-3053568.png",
+        "source_png_sha256": "d27db1c624d457e01cfb481a23d6f64543ba8f5a61a8cf49018bfd45ce012fd6",
+        "visible_source_state": "Green center has cleared; score 500.",
+        "source_score": 500,
+        "source_pieces_after_state_or_fade": 3,
+        "local_state_key": "afterGreenCenter",
+        "local_png": "local-level-10-after-green-center-588x1280.png",
+        "local_png_sha256": "cc1b2fd02ee3918739cc947a30c0e78fad8ca414c672d1b69c80054bf257a6ec"
+      },
+      {
+        "time_s": 200.9,
+        "source_pts": 3085824,
+        "source_timescale": 15360,
+        "actual_seconds": 200.9,
+        "source_png": "/private/tmp/rotate-rings-level10-dense/frame-00159-req-200.900000-pts-3085824.png",
+        "source_png_sha256": "ed31c77ed5ab69a72eca79c4737f3574991c89c413793196f51676fb873526d9",
+        "visible_source_state": "Violet north has cleared; score 600.",
+        "source_score": 600,
+        "source_pieces_after_state_or_fade": 2,
+        "local_state_key": "afterVioletNorth",
+        "local_png": "local-level-10-after-violet-north-588x1280.png",
+        "local_png_sha256": "429f1ca266ca679cfe12104bb20030ce949366b2632039118e10e2d7a1055090"
+      },
+      {
+        "time_s": 202.4,
+        "source_pts": 3108864,
+        "source_timescale": 15360,
+        "actual_seconds": 202.4,
+        "source_png": "/private/tmp/rotate-rings-level10-dense/frame-00174-req-202.400000-pts-3108864.png",
+        "source_png_sha256": "7fe7abf60b5f353b52b301535b95dc906a2ad7021dd688d07f88975b77a2d3de",
+        "visible_source_state": "Rose east and violet south begin their final clear; score 800.",
+        "source_score": 800,
+        "source_pieces_after_state_or_fade": 0,
+        "local_state_key": "afterRoseVioletPair",
+        "local_png": "local-level-10-after-rose-violet-pair-588x1280.png",
+        "local_png_sha256": "09706737757ca02e06137f6018ba9b9f440a627ed8fdb97f06feec21de7d5f95"
+      },
+      {
+        "time_s": 203.0,
+        "source_pts": 3118080,
+        "source_timescale": 15360,
+        "actual_seconds": 203,
+        "source_png": "/private/tmp/rotate-rings-level10-dense/frame-00180-req-203.000000-pts-3118080.png",
+        "source_png_sha256": "5e2d5baf74a41d4d5c1e4a103e59d8ea0c27014608ece7c346bb3f8788cda9bb",
+        "visible_source_state": "Board is empty at score 800 before the result reveal.",
+        "source_score": 800,
+        "source_pieces_after_state_or_fade": 0,
+        "local_state_key": "afterRoseVioletPair",
+        "local_png": "local-level-10-after-rose-violet-pair-588x1280.png",
+        "local_png_sha256": "09706737757ca02e06137f6018ba9b9f440a627ed8fdb97f06feec21de7d5f95"
+      },
+      {
+        "time_s": 203.7,
+        "source_pts": 3128832,
+        "source_timescale": 15360,
+        "actual_seconds": 203.7,
+        "source_png": "/private/tmp/rotate-rings-level10-dense/frame-00187-req-203.700000-pts-3128832.png",
+        "source_png_sha256": "71acc0ecd762a6a1cf5cf5a69031f454997dfc1803dff4160bd205a83caf60c9",
+        "visible_source_state": "Level Complete ribbon and trophy are visible.",
+        "source_score": 800,
+        "source_pieces_after_state_or_fade": 0,
+        "local_state_key": "result",
+        "local_png": "local-level-10-result-588x1280.png",
+        "local_png_sha256": "45d8b91f9692dc1b5c822e3292c34a20c86190107be694098cb21e8a3ef10467"
+      },
+      {
+        "time_s": 204.5,
+        "source_pts": 3141120,
+        "source_timescale": 15360,
+        "actual_seconds": 204.5,
+        "source_png": "/private/tmp/rotate-rings-level10-dense/frame-00195-req-204.500000-pts-3141120.png",
+        "source_png_sha256": "074bbce170907fa3b4ca9e86c7298ba98f53bc9d750ffb430fc34b79affc82a7",
+        "visible_source_state": "Result score 800 and Level 11 button are visible.",
+        "source_score": 800,
+        "source_pieces_after_state_or_fade": 0,
+        "local_state_key": "result",
+        "local_png": "local-level-10-result-588x1280.png",
+        "local_png_sha256": "45d8b91f9692dc1b5c822e3292c34a20c86190107be694098cb21e8a3ef10467"
+      },
+      {
+        "time_s": 205.0,
+        "source_pts": 3148800,
+        "source_timescale": 15360,
+        "actual_seconds": 205,
+        "source_png": "/private/tmp/rotate-rings-level10-dense/frame-00200-req-205.000000-pts-3148800.png",
+        "source_png_sha256": "033417b5011368f8cfcd692fd31ceb5bb36f67e15c46d04b0812acb5ffb245ba",
+        "visible_source_state": "Stable Level 10 result: score 800, next button Level 11.",
+        "source_score": 800,
+        "source_pieces_after_state_or_fade": 0,
+        "local_state_key": "result",
+        "local_png": "local-level-10-result-588x1280.png",
+        "local_png_sha256": "45d8b91f9692dc1b5c822e3292c34a20c86190107be694098cb21e8a3ef10467"
+      }
+    ]
+  },
+  "local_capture": {
+    "browser": "Chrome 158 headless CDP mobile touch emulation",
+    "viewport_css_px": [
+      392,
+      853
+    ],
+    "device_pixel_ratio": 1.5,
+    "screenshot_px": [
+      588,
+      1280
+    ],
+    "touch_replay_json_sha256": "8e73b8b7f2e26e5a806b6a72a2fb9666dec901e176c0d448ab3f1ed5b090bdbd",
+    "source_audio_sha256": "6ae3c17ac455347fc2d514f5c58d583839f85f1f6770402d43da6deb667f38ac",
+    "source_audio_limit": "M4A is the mixed recording track. Original game music and per-effect stems cannot be isolated or matched; local audio was muted for deterministic touch capture."
+  },
+  "service_worker_check": {
+    "report_path": "service-worker-replay.json",
+    "report_sha256": "0222823ae61f9b0771d3f30e3500719b8b8379ca68aca833afe5d21431e5795b",
+    "active_cache": [
+      "rotate-rings-v7"
+    ],
+    "offline_navigation_succeeded": true,
+    "offline_screenshot": "local-offline-level-1-588x1280.png",
+    "offline_screenshot_sha256": "a289cafcb7d2084e1f897ff5253d7b9b2900b3661478707efc6e9da9bfd04314"
+  },
+  "native_size_comparisons": {
+    "opening_source_185s_vs_local_level10_opening": {
+      "dimensions_px": [
+        588,
+        1280
+      ],
+      "full_frame_rgb_mae_0_255": 12.3711,
+      "full_frame_max_channel_delta_le_16_fraction": 0.867598,
+      "board_y330_1050_rgb_mae_0_255": 18.106,
+      "interpretation": "Image diagnostics only; no value here is a game-fidelity percentage."
+    },
+    "stable_after_blue_cyan_source_195_8s_vs_local_after_group_release": {
+      "dimensions_px": [
+        588,
+        1280
+      ],
+      "full_frame_rgb_mae_0_255": 8.8369,
+      "full_frame_max_channel_delta_le_16_fraction": 0.911735,
+      "board_y330_1050_rgb_mae_0_255": 11.0225,
+      "interpretation": "Image diagnostics only; no value here is a game-fidelity percentage."
+    },
+    "result_source_204_5s_vs_local_level10_result": {
+      "dimensions_px": [
+        588,
+        1280
+      ],
+      "full_frame_rgb_mae_0_255": 29.485,
+      "full_frame_max_channel_delta_le_16_fraction": 0.022491,
+      "board_y330_1050_rgb_mae_0_255": 31.7918,
+      "interpretation": "Image diagnostics only; no value here is a game-fidelity percentage."
+    },
+    "level11_source_210s_vs_local_after_touch_transition": {
+      "dimensions_px": [
+        588,
+        1280
+      ],
+      "full_frame_rgb_mae_0_255": 18.0863,
+      "full_frame_max_channel_delta_le_16_fraction": 0.836971,
+      "board_y330_1050_rgb_mae_0_255": 27.7157,
+      "interpretation": "Image diagnostics only; no value here is a game-fidelity percentage."
+    }
+  },
+  "source_level11_transition_checkpoint": {
+    "time_s": 210.0,
+    "source_pts": 3225600,
+    "source_timescale": 15360,
+    "source_png": "/private/tmp/rotate-rings-later-overview/frame-00017-req-210.000000-pts-3225600.png",
+    "source_png_sha256": "0b3040dce20ce7ab1b33d7c830ce8400bac37ba2c7627ecec36b18fa5617c19d",
+    "visible_state": "Level 11, score 0, eight pieces",
+    "local_png": "local-level-11-after-touch-transition-588x1280.png",
+    "local_png_sha256": "e8427dc11053aca617923d789a03e8fa04bace81855b1d743fa488991811c79e"
+  },
+  "source_contact_sheets_external": [
+    "/private/tmp/rotate-rings-l10-185-190-contact.jpg",
+    "/private/tmp/rotate-rings-l10-190-195-contact.jpg",
+    "/private/tmp/rotate-rings-l10-195-200-contact.jpg",
+    "/private/tmp/rotate-rings-l10-200-205-contact.jpg"
+  ],
+  "caveat": "The source media is 60fps, but this pass inspected every 0.1 seconds (every sixth frame), with exact decoded PTS and hashes for selected PNGs. It does not identify exact original touch coordinates or prove whole-game fidelity."
+}
