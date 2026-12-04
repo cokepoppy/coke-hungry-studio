@@ -1,0 +1,35 @@
+{
+  "reference": {
+    "official_site": "https://www.blockblast.com/",
+    "apple_app_store": "https://apps.apple.com/us/app/block-blast/id1617391485",
+    "google_play": "https://play.google.com/store/apps/details?id=com.block.juggle&hl=en_US",
+    "youtube_url": "https://www.youtube.com/watch?v=v1fSYaYFghE",
+    "youtube_title": "Challenging the highest score in 60s",
+    "youtube_channel": "Block Blast Official",
+    "original_video_sha256": "57d438a879d984f98e038bec6dcda1e32dfa03f3e8d98b12e944336e22b3b045",
+    "review_copy": "Temporary 608x1080 HLS rendition; not committed",
+    "review_copy_sha256": "796ff0495e4489e6a70482a1bec425e1c5691d095782b1d4cd7dd140ce62adc5",
+    "review_copy_path_during_capture": "/private/tmp/block-blast-official.mp4"
+  },
+  "source_frames": {
+    "directory": "source-frames/",
+    "ledger": "source-frames.csv",
+    "first_time_seconds": 26.833333333,
+    "last_time_seconds": 27.566666667,
+    "first_pts": 412160,
+    "last_pts": 423424,
+    "timescale": 15360,
+    "frame_rate": 30,
+    "decoder": "FFmpeg 9.0",
+    "sha256_scope": "SHA-256 of each committed PNG file",
+    "callout_geometry": "Approximate raster bounds recorded for frames 37-39; the glow, large yellow numeral and overlapping green beam make edges soft.",
+    "count": 23,
+    "source_pngs_committed": true
+  },
+  "audio": {
+    "status": "not calibrated in this pass",
+    "source_limit": "The available challenge promo contains mixed gameplay audio and has no clean music/effect stems available for isolation.",
+    "implementation_limit": "The existing Web Audio bed and cues remain procedural approximations; this change modifies no audio code."
+  },
+  "web_capture_limit": "The YouTube page itself could not be reopened through the web lookup service during this pass; the frame review uses the identified official video and the hashed temporary HLS review rendition recorded above."
+}

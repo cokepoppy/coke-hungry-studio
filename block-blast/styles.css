@@ -202,8 +202,8 @@ button {
 .combo-pill {
   position: absolute;
   z-index: 4;
-  top: 75%;
-  left: 50%;
+  top: 70%;
+  left: 55%;
   display: inline-flex;
   align-items: center;
   gap: .025em;
@@ -226,7 +226,7 @@ button {
 }
 
 .combo-pill.pop {
-  animation: combo-pop .42s cubic-bezier(.16, .8, .28, 1) both;
+  animation: combo-pop .08s linear both;
 }
 
 .combo-label,
@@ -243,9 +243,9 @@ button {
 }
 
 @keyframes combo-pop {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(.54); }
-  30% { opacity: 1; transform: translate(-50%, -50%) scale(1.09); }
-  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  40% { opacity: 1; transform: translate(-50%, -50%) scale(1.6); }
+  85%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1.32); }
 }
 
 .board-stage {

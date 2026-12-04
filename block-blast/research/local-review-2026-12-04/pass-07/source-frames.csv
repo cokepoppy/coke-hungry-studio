@@ -1,0 +1,24 @@
+frame_index,source_time_seconds,pts,timescale,source_frame_png,png_sha256,observed_score,observation,combo_callout_width_to_board,combo_callout_center_x_pct,combo_callout_center_y_pct
+17,26.833333333,412160,15360,source-frames/frame-17.png,41bc98087f1d973f2769133b01fa5b22bf69454df0a0a2adf0c9fdb4ac344efa,451,Two yellow central columns occupied; score 451.,,,
+18,26.866666666,412672,15360,source-frames/frame-18.png,a95dc12701c0b80a5aea6cd22699951eaedebdfa8399f8439e83159b4b5e32a6,454,Columns empty; score 454; no visible clear beam.,,,
+19,26.900000000,413184,15360,source-frames/frame-19.png,f95b64bffa9dab438c13e05927880f3f20d6767df6d0a3590cb9707e22cf742f,456,Score 456; thin amber beams appear.,,,
+20,26.933333333,413696,15360,source-frames/frame-20.png,ef73583a245e4b100badb54d3cea2629834488572d851479bdae07f591e82f97,456,Score 456; beam expands.,,,
+21,26.966666666,414208,15360,source-frames/frame-21.png,93c992dd6d68a35805818e64e4c7fa10dfb7e829a60bb7677c20ebbe2ab4ab4e,456,Score 456; beam and fragments continue.,,,
+22,27.000000000,414720,15360,source-frames/frame-22.png,bd5d9485c7ad1545bdb382da0289f9483f40fd04dc3bf6f0218f78beb654a5a4,456,Score 456; beam and fragments continue.,,,
+23,27.033333333,415232,15360,source-frames/frame-23.png,c0510001cb9092177086762e3899f5dee87b8ef43bd04dc76af5f2b6ebf63ec2,456,Score 456; beam and fragments continue.,,,
+24,27.066666666,415744,15360,source-frames/frame-24.png,30ea83e804438af0005fd34367b9cd5a9decf74f5599f7e6d7248a0b635e770e,456,Score 456; broad amber columns.,,,
+25,27.100000000,416256,15360,source-frames/frame-25.png,d0f16ee7c69293c4c1c19cbd9dec97c5c385342c72a9323c7cf452d947a56a99,456,Score 456; broad amber columns.,,,
+26,27.133333333,416768,15360,source-frames/frame-26.png,9602e918f41b3f4f04dab138f45077bc8a23b3c0273a85586883b880eb157fe0,456,Score 456; broad amber columns.,,,
+27,27.166666666,417280,15360,source-frames/frame-27.png,9db12df8c62b480872855d8caa712281684d30d46f94f6487520a081522e5039,456,"Score 456; effect fading, source board partly banner-obscured.",,,
+28,27.200000000,417792,15360,source-frames/frame-28.png,08955a41f2a7f48e02304b2fa37e199068eb4487431bc993a4490021b76d95f3,471,Score 471; beam gone; a subsequent green piece begins entering/moving.,,,
+29,27.233333333,418304,15360,source-frames/frame-29.png,5e8b700a8003ec51e8155ea3ad34a974a7e88074ddc984996591379b5d1dbbd1,491,Score 491; green piece is in motion; second action overlaps score change.,,,
+30,27.266666666,418816,15360,source-frames/frame-30.png,4012ff1b84e935f0f6817c2ecb69eceb5c018b032f57623d52cf6db735cd627c,511,Score 511; green piece continues moving.,,,
+31,27.300000000,419328,15360,source-frames/frame-31.png,2a5a63be957260d58f133a32011f3849b9cf25459815220fc739c42e069f338b,531,Score 531; green piece continues moving.,,,
+32,27.333333333,419840,15360,source-frames/frame-32.png,284e5a1d107e0f13cc046e0727aaef6cb15b718fbb2509d9e1429e7fdac0d3ed,551,Score 551; green piece reaches the central/right column.,,,
+33,27.366666666,420352,15360,source-frames/frame-33.png,8b7ff2faf153201dde6595866bdaf8d18a76fec1a8526fa04d446572dd122911,571,Score 571; green column effect becomes visible.,,,
+34,27.400000000,420864,15360,source-frames/frame-34.png,c4c5967cbdb96be0792422a518828810b31a1d27ac45bbc58b9be436b394e8fb,591,Score 591; green clear/column glow visible.,,,
+35,27.433333333,421376,15360,source-frames/frame-35.png,2c8cb06482f177590182a9b5601409efc65037c303832fa372b4d106c028ffac,596,Score 596; green effect continues.,,,
+36,27.466666666,421888,15360,source-frames/frame-36.png,67519cdf55aa5f1b94a6c46577c3a456cd645d9796ae129f20a052e6593503b9,598,Score 598; green effect continues.,,,
+37,27.500000000,422400,15360,source-frames/frame-37.png,72c77a0624d2471c41b5b66e61b6c8b9191b609a63e9f0754c4c85f060f812cc,600,"Score 600; `Combo 7` appears near board-relative x≈55%, y≈70%, over the green column effect.",0.47 approx,55 approx,70 approx
+38,27.533333333,422912,15360,source-frames/frame-38.png,47a601a2d37c92207806d607930aadf17927c97f003e46223d22686951a8e669,602,Score 602; `Combo 7` remains visible during the green clear.,0.79 approx,60 approx,70 approx
+39,27.566666666,423424,15360,source-frames/frame-39.png,248463580300b33e9ee1f76da507363f61e44f86402295b870855f68a0f3df14,604,Score 604; `Combo 7` remains visible during the green clear.,0.64 approx,58 approx,70 approx
