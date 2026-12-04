@@ -180,7 +180,9 @@ function levelShape(level) {
     return { cols: 4, rows: 1, theme: 0, tutorial: true, layers: [] };
   }
   if (level === 2) {
-    return { cols: 5, rows: 8, theme: 1, layers: [rectCells(0, 8, 0, 5, 0), rectCells(2, 6, 1, 4, 1), rectCells(3, 5, 2, 4, 2)] };
+    const observedMiddleRow = [0, 69.5, 116.5, 193.5].map((layoutX, col) => ({ row: 2, col, layer: 1, layoutX, layoutY: 84 }));
+    const middle = [...observedMiddleRow, ...rectCells(3, 5, 0, 4, 1)];
+    return { cols: 5, rows: 8, theme: 1, layers: [rectCells(0, 8, 0, 5, 0), middle, rectCells(1, 2, 1, 5, 2)] };
   }
   if (level === 3) {
     return { cols: 6, rows: 8, theme: 2, layers: [rectCells(0, 8, 0, 6, 0), rectCells(2, 6, 1, 5, 1), rectCells(3, 5, 2, 4, 2)] };
@@ -237,9 +239,35 @@ function createTiles(level) {
     const types = pairedTypes(cells.length, shape.theme, random);
     shuffle(types, random);
     cells.forEach((cell, index) => {
-      tiles.push({ id: id++, row: cell.row, col: cell.col, layer: cell.layer, type: types[index], removed: false });
+      tiles.push({ id: id++, row: cell.row, col: cell.col, layer: cell.layer, layoutX: cell.layoutX, layoutY: cell.layoutY, type: types[index], removed: false });
     });
   });
+  if (level === 2) {
+    const typeById = new Map(THEMES[shape.theme].map((type) => [type.id, type]));
+    typeById.set('K', { id: 'K', glyph: 'K', ink: '#267fab', kind: 'letter' });
+    const visibleAssignments = new Map([
+      [40, 'snowflake'], [41, 'K'], [42, 'reindeer'], [43, 'ornament'],
+      [52, 'snowman'], [53, 'snowflake'], [54, 'snowman'], [55, 'ornament']
+    ]);
+    for (const [tileId, typeId] of visibleAssignments) {
+      const tile = tiles.find((entry) => entry.id === tileId);
+      if (tile) tile.type = typeById.get(typeId);
+    }
+
+    // Keep all types paired after assigning the eight faces readable in the
+    // source frame; only hidden tiles are eligible for balancing swaps.
+    const hiddenTiles = tiles.filter((tile) => !visibleAssignments.has(tile.id));
+    const counts = new Map();
+    tiles.forEach((tile) => counts.set(tile.type.id, (counts.get(tile.type.id) || 0) + 1));
+    const oddTypes = [...counts].filter(([, count]) => count % 2).map(([typeId]) => typeId);
+    for (let index = 0; index < oddTypes.length; index += 2) {
+      const fromId = oddTypes[index];
+      const toId = oddTypes[index + 1];
+      if (!toId) continue;
+      const balancingTile = hiddenTiles.find((tile) => tile.type.id === fromId || tile.type.id === toId);
+      if (balancingTile) balancingTile.type = typeById.get(balancingTile.type.id === fromId ? toId : fromId);
+    }
+  }
   return { shape, tiles };
 }
 
@@ -310,8 +338,13 @@ function renderBoard() {
     button.dataset.tileId = String(tile.id);
     let tileWidth = levelTwoCardWidth;
     let tileHeight = shape.tutorial ? tileSize * 1.22 : levelTwoCardHeight;
-    let tileLeft = tile.col * stepX + tile.layer * 8;
-    let tileTop = tile.row * stepY - tile.layer * (shape.tutorial ? (tile.tutorialFocus ? 2 : 11) : 10);
+    const levelTwoCap = state.level === 2 && tile.layer === 2;
+    let tileLeft = Number.isFinite(tile.layoutX) ? tile.layoutX : levelTwoCap
+      ? 45.5 + (tile.col - 1) * tileSize * (47.75 / 44)
+      : tile.col * stepX + (levelTwoCap ? 0 : tile.layer * 8);
+    let tileTop = Number.isFinite(tile.layoutY) ? tile.layoutY : levelTwoCap
+      ? tile.row * stepY - tileSize * (30 / 44)
+      : tile.row * stepY - tile.layer * (shape.tutorial ? (tile.tutorialFocus ? 2 : 11) : 10);
     let tileZ = Math.round(tile.layer * 100 + tile.row * shape.cols + tile.col);
     if (tutorialClearedTop && !tutorialFinalPair) {
       const tutorialLayoutScaleX = Math.min(1, boardWidth / 322);

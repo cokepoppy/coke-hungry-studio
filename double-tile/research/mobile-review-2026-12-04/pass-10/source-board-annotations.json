@@ -1,0 +1,29 @@
+{
+  "source": {
+    "video": "https://www.youtube.com/watch?v=SMKgqPO_QaE",
+    "uploader": "KHG (third-party gameplay recording)",
+    "requestedSeconds": 12.6817,
+    "decodedSeconds": 12.681656,
+    "pts": "1141349/90000",
+    "image": "source-12.6817s.png",
+    "sha256": "039f6511fb21273666e17989a6e439a8642943c8936da183c9d7fe7bf3a49b85",
+    "viewport": [346, 640]
+  },
+  "method": "Manual estimates from the native-size source PNG, checked against a 3x visual crop. Rectangles are [left, top, right, bottom] in source CSS pixels. Card edges are approximate to about 2 px; no rescaling or image alignment was applied.",
+  "cardSizeEstimate": [48, 53],
+  "frontStack": [
+    {"sourceId":"cap-snowman-left","type":"snowman","rect":[96,123,144,177],"center":[120,150],"localTileId":52,"localVisualRect":[96,124,144,177],"visualOcclusion":"in front of two backfield card portions; exact hidden tile identities are not visible"},
+    {"sourceId":"cap-snowflake","type":"snowflake","rect":[143,123,191,177],"center":[167,150],"localTileId":53,"localVisualRect":[144,124,192,177],"visualOcclusion":"in front of backfield cards on the same vertical band; exact hidden tile identities are not visible"},
+    {"sourceId":"cap-snowman-right","type":"snowman","rect":[190,123,238,177],"center":[214,150],"localTileId":54,"localVisualRect":[192,124,240,177],"visualOcclusion":"in front of backfield cards on the same vertical band; exact hidden tile identities are not visible"},
+    {"sourceId":"cap-wreath","type":"ornament","rect":[237,123,285,177],"center":[261,150],"localTileId":55,"localVisualRect":[239,124,287,177],"visualOcclusion":"partly in front of the right backfield column; exact hidden tile identity is not visible"},
+    {"sourceId":"middle-snowflake","type":"snowflake","rect":[50,178,98,232],"center":[74,205],"localTileId":40,"localVisualRect":[51,178,99,231],"logicalCoverApproximation":"backfield row 2, column 0"},
+    {"sourceId":"middle-K","type":"K","rect":[120,179,168,233],"center":[144,206],"localTileId":41,"localVisualRect":[120,178,168,231],"logicalCoverApproximation":"backfield row 2, column 1"},
+    {"sourceId":"middle-reindeer","type":"reindeer","rect":[167,179,215,233],"center":[191,206],"localTileId":42,"localVisualRect":[167,178,215,231],"logicalCoverApproximation":"backfield row 2, column 2"},
+    {"sourceId":"middle-wreath","type":"ornament","rect":[243,179,291,233],"center":[267,206],"localTileId":43,"localVisualRect":[244,178,292,231],"logicalCoverApproximation":"backfield row 2, column 3"}
+  ],
+  "coverageNotes": [
+    "The four cap cards are visibly drawn above and overlap partial cards behind them. The frame does not identify the underlying tiles, so no hidden tile IDs are claimed.",
+    "The middle four cards overlap portions of the backfield and are assigned local row-2 cover keys to keep the reconstructed board playable. Those exact logical cover edges are an inference from the visible overlap, not a separately verified source rule.",
+    "The opening image does not expose the full level tile count, randomized faces behind the visible stack, or legal-move graph. Unmarked faces and later board positions remain generated approximations."
+  ]
+}

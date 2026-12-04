@@ -1,0 +1,25 @@
+{
+  "file": "local-after-346x640.png",
+  "sha256": "57e0cdf96a95a7046c497a78ffdb408e5f098545cbb67d5648f9f05b61390ea0",
+  "state": {
+    "viewport": {
+      "width": 346,
+      "height": 640,
+      "dpr": 1,
+      "maxTouchPoints": 1
+    },
+    "cacheVersion": [
+      "http://127.0.0.1:4337/double-tile/game.js?v=34"
+    ],
+    "score": "0",
+    "matches": "3",
+    "tileCount": 56,
+    "available": 20,
+    "tileUnion": {
+      "left": 50.5,
+      "top": 94.09962463378906,
+      "right": 295.5,
+      "bottom": 567.099609375
+    }
+  }
+}
