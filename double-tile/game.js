@@ -284,12 +284,15 @@ function renderBoard() {
   const tileSize = shape.tutorial
     ? Math.min(78, (rect.width - 16) / (shape.cols * .94 + .12), (rect.height - 20) / 1.42)
     : Math.min(state.level === 2 ? 44 : 48, (rect.width - 16) / (shape.cols * .88 + .2), (rect.height - 20) / (shape.rows * 1.125 + .2));
-  const stepX = tileSize * (shape.tutorial ? .94 : state.level === 2 ? 48 / 44 : .875);
-  const stepY = tileSize * (shape.tutorial ? 1.125 : state.level === 2 ? 59.3 / 44 : 1.24);
+  // The source Level 2 opening frame at 346x640 shows wider, shorter cards.
+  const levelTwoCardWidth = state.level === 2 ? tileSize * (48 / 44) : tileSize;
+  const levelTwoCardHeight = state.level === 2 ? tileSize * (53 / 44) : tileSize * 1.2;
+  const stepX = tileSize * (shape.tutorial ? .94 : state.level === 2 ? 49.25 / 44 : .875);
+  const stepY = tileSize * (shape.tutorial ? 1.125 : state.level === 2 ? 60 / 44 : 1.24);
   state.tileSize = tileSize;
   const maxLayer = Math.max(0, ...state.tiles.map((tile) => tile.layer));
   const boardWidth = tutorialClearedTop ? rect.width : state.level === 2
-    ? (shape.cols - 1) * stepX + tileSize + 8
+    ? (shape.cols - 1) * stepX + levelTwoCardWidth
     : (shape.cols - 1) * stepX + tileSize + 14 + maxLayer * 8;
   const boardHeight = tutorialClearedTop ? 126 : (shape.rows - 1) * stepY + tileSize * (shape.tutorial ? 1.22 : state.level === 2 ? 1.32 : 1.2) + 14 + maxLayer * 10;
   ui.board.style.width = boardWidth + 'px';
@@ -305,9 +308,9 @@ function renderBoard() {
     button.setAttribute('role', 'gridcell');
     button.setAttribute('aria-label', tile.type.id + ' tile' + (open.has(tile.id) ? ', available' : ', covered by an upper tile'));
     button.dataset.tileId = String(tile.id);
-    let tileWidth = tileSize;
-    let tileHeight = tileSize * (shape.tutorial ? 1.22 : state.level === 2 ? 1.32 : 1.2);
-    let tileLeft = tile.col * stepX + tile.layer * 8 + (state.level === 2 ? 4 : 0);
+    let tileWidth = levelTwoCardWidth;
+    let tileHeight = shape.tutorial ? tileSize * 1.22 : levelTwoCardHeight;
+    let tileLeft = tile.col * stepX + tile.layer * 8;
     let tileTop = tile.row * stepY - tile.layer * (shape.tutorial ? (tile.tutorialFocus ? 2 : 11) : 10);
     let tileZ = Math.round(tile.layer * 100 + tile.row * shape.cols + tile.col);
     if (tutorialClearedTop && !tutorialFinalPair) {
@@ -343,9 +346,10 @@ function renderBoard() {
     button.addEventListener('click', () => selectTile(tile.id));
     ui.board.appendChild(button);
   });
+  const boardOffsetY = Math.min(54, Math.max(36, rect.height * (state.level === 2 ? .0735 : .076))) + (state.level === 2 ? 2.5 : 0);
   ui.board.style.transform = shape.tutorial
     ? (tutorialClearedTop ? 'translateY(26px)' : 'translate(8px, 34px)')
-    : 'translateY(' + Math.min(54, Math.max(36, rect.height * (state.level === 2 ? .0735 : .076))) + 'px)';
+    : 'translateY(' + boardOffsetY + 'px)';
 }
 
 function updateScore(points) {

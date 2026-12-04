@@ -1,0 +1,74 @@
+{
+  "method": "Same 346x640 RGB frames, no alignment or color correction; errors are diagnostics and not similarity scores.",
+  "viewport": {
+    "width": 346,
+    "height": 640,
+    "dpr": 1
+  },
+  "source": {
+    "file": "source-12.6817s.png",
+    "requestedTimeSeconds": 12.6817,
+    "actualTimeSeconds": 12.681656,
+    "pts": "1141349/90000",
+    "sha256": "039f6511fb21273666e17989a6e439a8642943c8936da183c9d7fe7bf3a49b85"
+  },
+  "before": {
+    "file": "local-before-346x640.png",
+    "source": "Pass 08 local opening capture, copied without recompression",
+    "sha256": "e2d139fd640a5f47d309e6708c2f9b0e8aa9a04fd36b8e751bb1144f7702793d"
+  },
+  "after": {
+    "file": "local-after-346x640.png",
+    "sha256": "9bf30f8c38c0866cd7e6d19fd30b12e9eddaec90749c2c77d1a7b6a628a67f90"
+  },
+  "comparisons": {
+    "before": {
+      "full": {
+        "rgb_mae": 48.7974,
+        "pixels_max_channel_delta_le_16_fraction": 0.436606
+      },
+      "hud": {
+        "rgb_mae": 9.8988,
+        "pixels_max_channel_delta_le_16_fraction": 0.877087
+      },
+      "board": {
+        "rgb_mae": 78.1971,
+        "pixels_max_channel_delta_le_16_fraction": 0.170793
+      },
+      "tile-footprint": {
+        "rgb_mae": 82.9036,
+        "pixels_max_channel_delta_le_16_fraction": 0.137251
+      },
+      "boosters": {
+        "rgb_mae": 21.4457,
+        "pixels_max_channel_delta_le_16_fraction": 0.40223
+      }
+    },
+    "after": {
+      "full": {
+        "rgb_mae": 48.3148,
+        "pixels_max_channel_delta_le_16_fraction": 0.432758
+      },
+      "hud": {
+        "rgb_mae": 9.8525,
+        "pixels_max_channel_delta_le_16_fraction": 0.877609
+      },
+      "board": {
+        "rgb_mae": 77.3481,
+        "pixels_max_channel_delta_le_16_fraction": 0.16407
+      },
+      "tile-footprint": {
+        "rgb_mae": 82.0359,
+        "pixels_max_channel_delta_le_16_fraction": 0.128692
+      },
+      "boosters": {
+        "rgb_mae": 21.4758,
+        "pixels_max_channel_delta_le_16_fraction": 0.400537
+      }
+    }
+  },
+  "sheet": {
+    "file": "source-before-after-sheet.png",
+    "sha256": "03e2526c7255e9e11d9aa89584b9483b814aa1f78b7dd6fcc2094d6dfe2d2e4b"
+  }
+}
