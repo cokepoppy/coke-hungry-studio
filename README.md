@@ -21,7 +21,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 11 | Splash Buster — Cannon Smash 3D | [splash-buster/](splash-buster/) | Pass 05 covers the Stage 6 wood tutorial, six ammo spends, empty scene and clear reveal; full 3D fidelity remains open |
 | 12 | Sudoku Blast! — Classic 9×9 Puzzle | [sudoku-blast/](sudoku-blast/) | First playable 9×9 slice with six difficulties, daily puzzles, notes, hints, Killer, and Super variant |
 | 13 | Tap Tile! | [tap-tile/](tap-tile/) | Pass 04 aligns one triple-clear burst; whole-game art, rules coverage and original audio remain open |
-| 14 | Word Solitaire Go | [word-solitaire-go/](word-solitaire-go/) | First playable word-group solitaire slice with stock/waste, foundations, move limit, undo, hints, jokers, progression, and original audio |
+| 14 | Word Solitaire Go | [word-solitaire-go/](word-solitaire-go/) | Pass 06 matches official toolbar control scale and verifies the core touch path at two phone sizes; exact tool rules, full campaign, and source audio remain open |
 | 15 | Zoodoku! | [zoodoku/](zoodoku/) | Mobile first-playable slice with verified 4×4 tutorial board, animal placement, X marking, daily puzzle, hints, progression, original Web Audio and offline shell |
 
 See [RESEARCH_PLAYBOOK.md](RESEARCH_PLAYBOOK.md) for the reusable video, rules, animation, and audio study process.
