@@ -11,7 +11,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 1 | Block Blast! | [block-blast/](block-blast/) | Pass 10 calibrates Combo 7's initial callout width to the official clip; the one transient label check does not verify full-game fidelity |
 | 2 | Block Blast Lite | [block-blast-lite/](block-blast-lite/) | Pass 04 calibrates short-screen board size to an official promo image and verifies row-clear plus offline play; Lite gameplay/audio fidelity remains open |
 | 3 | Block Journey! | [block-journey/](block-journey/) | Pass 07 pins the Level 3 recording boundary; the clip does not show a third hand or result, so the full level remains unverified |
-| 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | Pass 09 adjusts Level 2 tile proportions and verifies a 3-pair mobile touch clear; map, tile art, and audio gaps remain |
+| 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | Pass 10 reconstructs eight visible Level 2 foreground faces and verifies three pair clears; concealed map, 3D tile art, and source audio remain below target |
 | 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | Pass 07 aligns the Level 2 board and verifies the first arrow touch to 20%; full game remains below target |
 | 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | Pass 09 verifies offline Level 2 play; Pass 10 records a rejected tile-geometry experiment; source deal/art and whole-game fidelity remain open |
 | 7 | Match Out! — Triple 3D Puzzle | [match-out/](match-out/) | Pass 09 improves Level 2 pile framing and verifies triple-clear touch plus offline launch; 3D art and full campaign remain below fidelity target |
