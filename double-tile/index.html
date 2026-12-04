@@ -10,7 +10,7 @@
     <title>Double Tile! — Mahjong Puzzle</title>
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./styles.css?v=23">
+    <link rel="stylesheet" href="./styles.css?v=29">
   </head>
   <body>
     <main class="app-shell">
@@ -54,6 +54,7 @@
         <section class="board-stage" id="boardStage" aria-label="Tile board">
           <div class="board" id="board" role="grid" aria-label="Layered mahjong tiles"></div>
           <div class="combo-banner" id="comboBanner" role="status" aria-live="polite">
+            <span class="match-points" id="matchPoints" aria-hidden="true"></span>
             <span class="combo-label"><span>COMBO</span><strong id="comboValue">3</strong></span>
             <svg class="combo-mascot" viewBox="0 0 64 76" aria-hidden="true">
               <ellipse cx="33" cy="69" rx="18" ry="4" fill="#6d3a1d" opacity=".28"/>
@@ -136,6 +137,6 @@
         </section>
       </div>
     </main>
-    <script type="module" src="./game.js?v=23"></script>
+    <script type="module" src="./game.js?v=29"></script>
   </body>
 </html>

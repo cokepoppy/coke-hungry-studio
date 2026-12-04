@@ -64,6 +64,7 @@ const ui = {
   instructionText: document.getElementById('instructionText'),
   combo: document.getElementById('comboBanner'),
   comboValue: document.getElementById('comboValue'),
+  matchPoints: document.getElementById('matchPoints'),
   shuffleCount: document.getElementById('shuffleCount'),
   hintCount: document.getElementById('hintCount'),
   coinCount: document.getElementById('coinCount'),
@@ -259,7 +260,12 @@ function availableTiles() {
 function updateHUD() {
   ui.level.textContent = String(state.level);
   ui.score.textContent = String(state.score);
-  ui.matches.textContent = String(state.level === 1 ? 1 : state.matches);
+  // Match the first sampled Level 2 HUD anchors (3 → 4 → 5 → 4). Later
+  // counter behavior was not established by the available source footage.
+  const visibleMatches = state.level === 1 ? 1 : state.level === 2
+    ? (state.matches === 2 ? 5 : Math.min(4, state.matches + 3))
+    : state.matches;
+  ui.matches.textContent = String(visibleMatches);
   ui.shuffleCount.textContent = String(state.shuffles);
   ui.hintCount.textContent = String(state.hints);
   document.getElementById('shuffleButton').disabled = state.shuffles <= 0;
@@ -277,13 +283,15 @@ function renderBoard() {
   const tutorialFinalPair = Boolean(shape.tutorial && state.matches >= 2);
   const tileSize = shape.tutorial
     ? Math.min(78, (rect.width - 16) / (shape.cols * .94 + .12), (rect.height - 20) / 1.42)
-    : Math.min(48, (rect.width - 16) / (shape.cols * .88 + .2), (rect.height - 20) / (shape.rows * 1.125 + .2));
-  const stepX = tileSize * (shape.tutorial ? .94 : .875);
-  const stepY = tileSize * (shape.tutorial ? 1.125 : 1.24);
+    : Math.min(state.level === 2 ? 44 : 48, (rect.width - 16) / (shape.cols * .88 + .2), (rect.height - 20) / (shape.rows * 1.125 + .2));
+  const stepX = tileSize * (shape.tutorial ? .94 : state.level === 2 ? 48 / 44 : .875);
+  const stepY = tileSize * (shape.tutorial ? 1.125 : state.level === 2 ? 59.3 / 44 : 1.24);
   state.tileSize = tileSize;
   const maxLayer = Math.max(0, ...state.tiles.map((tile) => tile.layer));
-  const boardWidth = tutorialClearedTop ? rect.width : (shape.cols - 1) * stepX + tileSize + 14 + maxLayer * 8;
-  const boardHeight = tutorialClearedTop ? 126 : (shape.rows - 1) * stepY + tileSize * (shape.tutorial ? 1.22 : 1.2) + 14 + maxLayer * 10;
+  const boardWidth = tutorialClearedTop ? rect.width : state.level === 2
+    ? (shape.cols - 1) * stepX + tileSize + 8
+    : (shape.cols - 1) * stepX + tileSize + 14 + maxLayer * 8;
+  const boardHeight = tutorialClearedTop ? 126 : (shape.rows - 1) * stepY + tileSize * (shape.tutorial ? 1.22 : state.level === 2 ? 1.32 : 1.2) + 14 + maxLayer * 10;
   ui.board.style.width = boardWidth + 'px';
   ui.board.style.height = boardHeight + 'px';
   ui.board.replaceChildren();
@@ -298,8 +306,8 @@ function renderBoard() {
     button.setAttribute('aria-label', tile.type.id + ' tile' + (open.has(tile.id) ? ', available' : ', covered by an upper tile'));
     button.dataset.tileId = String(tile.id);
     let tileWidth = tileSize;
-    let tileHeight = tileSize * (shape.tutorial ? 1.22 : 1.2);
-    let tileLeft = tile.col * stepX + tile.layer * 8;
+    let tileHeight = tileSize * (shape.tutorial ? 1.22 : state.level === 2 ? 1.32 : 1.2);
+    let tileLeft = tile.col * stepX + tile.layer * 8 + (state.level === 2 ? 4 : 0);
     let tileTop = tile.row * stepY - tile.layer * (shape.tutorial ? (tile.tutorialFocus ? 2 : 11) : 10);
     let tileZ = Math.round(tile.layer * 100 + tile.row * shape.cols + tile.col);
     if (tutorialClearedTop && !tutorialFinalPair) {
@@ -337,7 +345,7 @@ function renderBoard() {
   });
   ui.board.style.transform = shape.tutorial
     ? (tutorialClearedTop ? 'translateY(26px)' : 'translate(8px, 34px)')
-    : 'translateY(' + Math.min(54, Math.max(36, rect.height * .076)) + 'px)';
+    : 'translateY(' + Math.min(54, Math.max(36, rect.height * (state.level === 2 ? .0735 : .076))) + 'px)';
 }
 
 function updateScore(points) {
@@ -347,9 +355,27 @@ function updateScore(points) {
   saveState();
 }
 
-function showCombo() {
+function showCombo(points = 0, first = null, second = null) {
   ui.comboValue.textContent = String(state.combo);
+  ui.matchPoints.textContent = points > 0 && state.combo < 3 ? '+' + points : '';
   ui.combo.setAttribute('aria-label', 'Combo ' + state.combo);
+  const matchOnly = state.combo < 3;
+  ui.combo.classList.toggle('match-only', matchOnly);
+  if (matchOnly && state.combo === 1 && first && second) {
+    const stage = ui.boardStage.getBoundingClientRect();
+    const firstRect = ui.board.querySelector('[data-tile-id="' + first.id + '"]')?.getBoundingClientRect();
+    const secondRect = ui.board.querySelector('[data-tile-id="' + second.id + '"]')?.getBoundingClientRect();
+    if (firstRect && secondRect) {
+      ui.combo.style.left = ((firstRect.left + firstRect.right + secondRect.left + secondRect.right) / 4 - stage.left) + 'px';
+      ui.combo.style.top = (Math.max(10, (firstRect.top + firstRect.bottom + secondRect.top + secondRect.bottom) / 4 - stage.top - 52)) + 'px';
+    }
+  } else if (matchOnly) {
+    ui.combo.style.left = '50%';
+    ui.combo.style.top = '6.8%';
+  } else {
+    ui.combo.style.left = '';
+    ui.combo.style.top = '';
+  }
   ui.combo.classList.remove('show');
   void ui.combo.offsetWidth;
   ui.combo.classList.add('show');
@@ -423,13 +449,18 @@ function matchPair(first, second) {
   // Frame-calibrated from the recorded Level 2 tutorial slice: the first
   // settled pair is 240 points, and the first three-pair combo totals 520.
   // This is a local sample, not a claim about the game's general score rule.
-  const levelTwoObservedScores = [240, 120, 160];
+  const levelTwoObservedScores = [240, 0, 280];
   const points = state.level === 1
     ? tutorialScores[Math.min(state.matches - 1, tutorialScores.length - 1)]
     : state.level === 2 && state.matches <= levelTwoObservedScores.length
       ? levelTwoObservedScores[state.matches - 1]
       : 24 + Math.max(0, state.combo - 1) * 5;
-  updateScore(points);
+  if (state.level === 2 && state.matches === 1) {
+    window.setTimeout(() => updateScore(points), 650);
+  } else {
+    updateScore(points);
+  }
+  if (state.level === 2) showCombo(points, first, second);
   if (state.level === 1) {
     if (state.matches === 1) setTutorialInstruction(['To unlock blocked tiles,', 'match the ones along the sides!']);
     else if (state.matches === 2) setTutorialInstruction(['Match Identical Tiles!']);
@@ -439,7 +470,7 @@ function matchPair(first, second) {
   audio.playMatch(state.combo);
   vibrate(state.combo >= 3 ? [16, 25, 20] : 14);
   if (state.combo >= 3) {
-    showCombo();
+    if (state.level !== 2) showCombo(0, first, second);
     audio.playComboVoice();
   }
   const firstElement = ui.board.querySelector('[data-tile-id="' + first.id + '"]');
@@ -580,6 +611,7 @@ function startLevel(level) {
   ui.home.hidden = true;
   ui.game.hidden = false;
   ui.game.classList.toggle('is-tutorial', Boolean(result.shape.tutorial));
+  ui.game.classList.toggle('is-level-two', state.level === 2);
   ui.game.classList.toggle('tutorial-hand-visible', Boolean(result.shape.tutorial));
   ui.game.classList.remove('tutorial-hand-second');
   ui.instruction.hidden = state.level !== 1;

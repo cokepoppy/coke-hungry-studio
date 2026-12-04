@@ -1,5 +1,5 @@
-const CACHE = 'double-tile-shell-v23';
-const SHELL = ['./', './index.html', './styles.css?v=23', './game.js?v=23', './audio.js', './manifest.webmanifest', './assets/icon.svg'];
+const CACHE = 'double-tile-shell-v29';
+const SHELL = ['./', './index.html', './styles.css?v=29', './game.js?v=29', './audio.js', './manifest.webmanifest', './assets/icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));

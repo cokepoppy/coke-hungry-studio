@@ -79,6 +79,9 @@ button { color: inherit; font: inherit; }
 .instruction-bar button { flex: 0 0 auto; padding: 5px 7px; border: 0; border-radius: 6px; background: #7e451f; color: #f9c44f; font-size: 10px; font-weight: 900; cursor: pointer; }
 .game-screen.is-tutorial .back-button, .game-screen.is-tutorial .settings-button { visibility: hidden; }
 .game-screen.is-tutorial .game-hud { transform: translateY(12px); }
+.game-screen.is-level-two .game-hud { grid-template-columns: 38px .5fr 1fr .5fr 38px; transform: translateY(12px); }
+.game-screen.is-level-two .hud-metric { font-size: 11px; }
+.game-screen.is-level-two .hud-metric strong { font-size: 17px; }
 .game-screen.is-tutorial .instruction-bar:not([hidden]) { position: absolute; top: 22.5%; left: 12px; right: 12px; z-index: 3; display: flex; min-height: 64px; justify-content: center; margin: 0; padding: 0; border: 0; border-radius: 0; background: linear-gradient(90deg, transparent, rgba(255, 215, 130, .1), transparent); }
 .game-screen.is-tutorial .instruction-bar p { display: flex; flex-direction: column; color: #fff8e9; font-size: 15px; font-weight: 800; line-height: 1.45; text-shadow: 0 1px 2px rgba(75, 39, 19, .3); }
 .game-screen.is-tutorial .instruction-bar strong { color: #ffcf50; font-weight: 900; }
@@ -98,12 +101,18 @@ button { color: inherit; font: inherit; }
 .tile.tutorial-focus { border-color: #ffdf26; background: linear-gradient(145deg, #fff969, #f2d629); box-shadow: inset 0 1px 0 #fffda6, 0 0 0 3px rgba(255, 226, 48, .42), 0 4px 12px rgba(255, 218, 46, .68); transform: translateY(-4px) scale(1.22); }
 .tile.tutorial-upper.is-selected { transform: translateY(-4px) scale(1.2); }
 .tile-glyph { z-index: 1; display: grid; width: 82%; height: 82%; place-items: center; color: var(--tile-ink, #31834e); font-family: Georgia, "Times New Roman", serif; font-size: clamp(20px, 6vw, 32px); font-weight: 900; line-height: 1; text-shadow: 0 1px 0 rgba(255, 255, 255, .86); }
+.game-screen.is-level-two .tile-glyph:not(.letter) { width: 92%; height: 94%; }
 .tile-glyph svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .tile-glyph.letter { width: 80%; height: 68%; border-radius: 50%; background: var(--tile-ink, #257eaa); color: #fff; font-family: "Avenir Next", Arial, sans-serif; font-size: clamp(21px, 6vw, 31px); font-style: italic; text-shadow: 0 2px 1px rgba(0, 0, 0, .16); box-shadow: inset 0 1px 2px rgba(255, 255, 255, .34); }
 .combo-banner { position: absolute; z-index: 12000; top: 6.8%; left: 50%; width: 190px; height: 76px; opacity: 0; pointer-events: none; transform: translate(-50%, 10px) scale(.72); white-space: nowrap; }
 .combo-banner.show { animation: combo-pop .98s cubic-bezier(.2, .85, .25, 1) forwards; }
 .combo-label { position: absolute; z-index: 3; top: 17px; left: 0; display: flex; align-items: baseline; justify-content: center; gap: 6px; width: 100%; color: #fff1a0; font-size: 29px; font-style: italic; font-weight: 1000; letter-spacing: -.06em; -webkit-text-stroke: 1.5px #8c4b20; paint-order: stroke fill; text-shadow: 0 2px 0 #81401e, 0 4px 7px rgba(66, 33, 17, .5); }
 .combo-label strong { color: #ffdc39; font-size: 36px; font-style: italic; font-weight: 1000; -webkit-text-stroke: 1.5px #8c4b20; }
+.combo-banner.match-only .combo-label { display: none; }
+.match-points { display: none; }
+.combo-banner.match-only .match-points { position: absolute; z-index: 4; top: -1px; left: 0; display: block; width: 100%; color: #82e2ff; font-size: 28px; font-weight: 1000; letter-spacing: -.05em; text-align: center; -webkit-text-stroke: 1.4px #357cbd; paint-order: stroke fill; text-shadow: 0 2px 0 #276da9, 0 3px 5px rgba(39, 55, 100, .56); }
+.combo-banner.match-only .combo-mascot { top: 18px; left: 68px; width: 54px; height: 60px; }
+.combo-banner.match-only .match-points:empty { display: none; }
 .combo-mascot { position: absolute; z-index: 2; top: -5px; left: 22px; width: 53px; height: 64px; overflow: visible; filter: drop-shadow(0 2px 2px rgba(60, 29, 15, .46)); transform-origin: 50% 90%; }
 .combo-banner.show .combo-mascot { animation: mascot-hop .98s cubic-bezier(.2, .85, .25, 1) both; }
 .combo-spark { position: absolute; z-index: 3; color: #fff4a0; font-style: normal; font-size: 17px; line-height: 1; text-shadow: 0 1px 4px rgba(255, 202, 42, .7); }
