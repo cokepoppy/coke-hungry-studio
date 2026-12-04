@@ -17,6 +17,7 @@
   const dialog = $('dialog');
   let toastTimer = 0;
   let hintTimer = 0;
+  let tutorialTimer = 0;
   let gesture = null;
   let dailyCompletedKey = '';
 
@@ -113,10 +114,12 @@
   function colorFor(region) { return REGION_COLORS[region % REGION_COLORS.length]; }
 
   function loadPuzzle(index, daily = false) {
+    clearTimeout(tutorialTimer);
     state.isDaily = daily;
     state.levelIndex = daily ? state.levelIndex : index;
     state.puzzle = daily ? dailyPuzzle() : puzzleFor(index);
     state.tutorialActive = !daily && index === 0 && !state.tutorialDone;
+    if (state.tutorialActive) state.puzzle.givenRows = [];
     state.tutorialStep = state.tutorialActive ? 0 : 2;
     state.placed = {};
     state.marks = new Set();
@@ -138,9 +141,9 @@
     const tip = $('gestureTip');
     tip.classList.toggle('is-visible', state.tutorialActive);
     if (!state.tutorialActive) return;
-    tip.textContent = state.tutorialStep === 0
-      ? 'Double-tap the highlighted square to place your pup'
-      : 'Swipe empty squares to mark X · keep placing anytime';
+    if (state.tutorialStep === 0) tip.textContent = 'Double-tap the highlighted square to place your first dog';
+    else if (state.tutorialStep === 1) tip.textContent = 'Swipe empty squares to mark X · keep placing anytime';
+    else tip.textContent = 'Leave one square between dogs · diagonals count too';
   }
 
   function render() {
@@ -267,6 +270,9 @@
       loseHeart('That square looks tempting. Check the color and spacing clues.', row, col);
       return;
     }
+    clearTimeout(toastTimer);
+    $('toast').classList.remove('show');
+    $('toast').textContent = '';
     state.placed[row] = col;
     if (state.tutorialActive && state.tutorialStep === 0) state.tutorialStep = 1;
     state.marks.delete(cellKey(row, col));
@@ -295,7 +301,7 @@
     if (navigator.vibrate) navigator.vibrate(14);
     if (Object.keys(state.placed).length === state.puzzle.size) {
       setTimeout(showWin, 420);
-    } else if (!assisted) {
+    } else if (!assisted && (state.isDaily || state.introRoundDone || state.levelIndex !== 0)) {
       showToast('Good placement! Keep following the clues.', 1250);
     }
   }
@@ -350,11 +356,16 @@
     try { board.releasePointerCapture(event.pointerId); } catch { /* already released */ }
     if (current.moved || current.longPress) {
       if (state.tutorialActive && state.tutorialStep === 1) {
-        state.tutorialActive = false;
         state.tutorialStep = 2;
-        state.tutorialDone = true;
         updateTutorialTip();
-        persist();
+        clearTimeout(tutorialTimer);
+        tutorialTimer = setTimeout(() => {
+          if (!state.tutorialActive || state.tutorialStep !== 2) return;
+          state.tutorialActive = false;
+          state.tutorialDone = true;
+          updateTutorialTip();
+          persist();
+        }, 1800);
       }
       return;
     }

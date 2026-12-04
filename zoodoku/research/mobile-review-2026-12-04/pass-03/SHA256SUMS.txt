@@ -1,0 +1,8 @@
+c0331a3e0a66456cf478d0838d40797650f06bf9b5ac13e36a71663bc4f5eb17  zoodoku/research/mobile-review-2026-12-04/pass-03/level-one-given-dog-392x854-dpr2.png
+844ee3629cdc770ac9abc50c725063d2f78e0dbca34575ac84f8b151845af038  zoodoku/research/mobile-review-2026-12-04/pass-03/tutorial-complete-level-handoff-392x854-dpr2.png
+588af6191d3fcb6ddd2c1dfe5dcc6d29a57be08ac30068a2784c8bec4bd2b9be  zoodoku/research/mobile-review-2026-12-04/pass-03/tutorial-empty-first-dog-392x854-dpr2.png
+25c32ca4acdd052148000bf4bd29b36f4e8e859df2bcdf0281f9aac4bd11be59  zoodoku/research/mobile-review-2026-12-04/pass-03/tutorial-first-dog-392x854-dpr2.png
+8e430a10429997ca9c771103519891c5cab1534c51a9b612ec182154a5964554  zoodoku/research/mobile-review-2026-12-04/pass-03/tutorial-space-reminder-392x854-dpr2.png
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  zoodoku/research/mobile-review-2026-12-04/pass-03/runtime-errors.json
+25b85d65c9f9f2516d3d23e37c77bf4d0164f700723e18e7a46ab7296d135c02  zoodoku/research/mobile-review-2026-12-04/pass-03/touch-replay.json
+709be0954ba15832dcf72ef7b24cd247395fc8e3ea8569588fdeb45cd39eaea8  zoodoku/research/mobile-review-2026-12-04/pass-03/replay.cjs
