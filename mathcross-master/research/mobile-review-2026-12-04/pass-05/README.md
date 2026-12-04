@@ -6,8 +6,9 @@
 
 - Official store reference: [MathCross Master! on Google Play](https://play.google.com/store/apps/details?id=com.nebula.crossmath). Its listed mechanics include placing numbers in row and column equations, dragging numbers, order of operations, difficulty options, daily and endless play, hints, and notes.
 - Official iOS reference: [MathCross Master! on the App Store](https://apps.apple.com/us/app/mathcross-master/id6752387377).
+- Official studio website: [HURELAX / Nebula Studio](https://www.hurelax.com/). It lists MathCross Master, but no separate game-specific page or playable web build was found there.
 - Available gameplay recording: [IOSTouchplayHD — MathCross Master! (by Nebula Studio) IOS Gameplay Video (HD)](https://www.youtube.com/watch?v=ytm2llCmpsk). It is a third-party recording, not an official capture. The source video-only stream is 294×640 at 29.97 fps with a 11988 Hz time base and 400-tick frame duration.
-- No dedicated game website was located; the store listings and recording above are the references used for this pass.
+- The studio site, store listings and recording above are the references used for this pass.
 
 ## Source-version conflict
 
