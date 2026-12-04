@@ -20,7 +20,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 10 | Rotate Rings | [rotate-rings/](rotate-rings/) | Pass 08 calibrates Level 11 to a source video and replays seven mobile touch drags through the 800-point result; full-game visual, campaign, and audio fidelity remain unverified |
 | 11 | Splash Buster — Cannon Smash 3D | [splash-buster/](splash-buster/) | Pass 06 calibrates the shared cannon silhouette to an official store still and checks first-shot touch at two phone sizes; full 3D fidelity and audio remain open |
 | 12 | Sudoku Blast! — Classic 9×9 Puzzle | [sudoku-blast/](sudoku-blast/) | First playable 9×9 slice with six difficulties, daily puzzles, notes, hints, Killer, and Super variant |
-| 13 | Tap Tile! | [tap-tile/](tap-tile/) | Pass 04 aligns one triple-clear burst; whole-game art, rules coverage and original audio remain open |
+| 13 | Tap Tile! | [tap-tile/](tap-tile/) | Pass 07 calibrates Level 3 tray/tools and verifies responsive bounds at 390×844; the full deal, 3D art and original audio remain open |
 | 14 | Word Solitaire Go | [word-solitaire-go/](word-solitaire-go/) | Pass 06 matches official toolbar control scale and verifies the core touch path at two phone sizes; exact tool rules, full campaign, and source audio remain open |
 | 15 | Zoodoku! | [zoodoku/](zoodoku/) | Mobile first-playable slice with verified 4×4 tutorial board, animal placement, X marking, daily puzzle, hints, progression, original Web Audio and offline shell |
 
