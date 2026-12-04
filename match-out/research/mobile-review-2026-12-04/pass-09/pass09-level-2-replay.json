@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-04T12:58:57.221Z",
+  "stage": "pass09",
+  "browser": "Chrome/158.0.8127.108",
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "deviceScaleFactor": 1,
+  "input": "Chrome DevTools Protocol touchStart/touchEnd; 45ms contact per tap",
+  "firstTap": {
+    "id": "1",
+    "x": 276.921875,
+    "y": 524.859375
+  },
+  "midAction": {
+    "level": "2",
+    "timer": "05:00",
+    "goals": [
+      "Bunny: 17 left"
+    ],
+    "objectCount": 62,
+    "filledSlots": 1,
+    "arrivingSlots": 1,
+    "flightCount": 1,
+    "flightRect": {
+      "x": 22.661880493164062,
+      "y": 247.72994995117188,
+      "width": 34.322330474853516,
+      "height": 34.32232666015625
+    },
+    "overflow": false
+  },
+  "settledAfterFirstTap": {
+    "level": "2",
+    "timer": "04:59",
+    "goals": [
+      "Bunny: 17 left"
+    ],
+    "objectCount": 62,
+    "filledSlots": 1,
+    "arrivingSlots": 0,
+    "flightCount": 0,
+    "flightRect": null,
+    "overflow": false
+  },
+  "nextBunnyTaps": [
+    {
+      "id": "3",
+      "x": 217.5625,
+      "y": 388.71875
+    },
+    {
+      "id": "2",
+      "x": 222.890625,
+      "y": 371.171875
+    }
+  ],
+  "finalState": {
+    "level": "2",
+    "timer": "04:58",
+    "goals": [
+      "Bunny: 15 left"
+    ],
+    "objectCount": 60,
+    "filledSlots": 0,
+    "arrivingSlots": 0,
+    "flightCount": 0,
+    "flightRect": null,
+    "overflow": false
+  },
+  "screenshots": [
+    {
+      "file": "pass09-level-2-opening-390x844.png",
+      "sha256": "26077d2d077afee06171216c3ad42d1b9ddf7ddf8c4976a894fb47e360f63f2b",
+      "bytes": 275079
+    },
+    {
+      "file": "pass09-level-2-first-pick-mid-action-390x844.png",
+      "sha256": "d4103bf8e48936f52d8a3a708298262186a50d66d6b35d01aa7d484f8047487d",
+      "bytes": 234603
+    },
+    {
+      "file": "pass09-level-2-first-pick-settled-390x844.png",
+      "sha256": "e31709e6759fb2fe157686738b13dedc1f2e95c678a3757458c7399541efacf6",
+      "bytes": 275649
+    },
+    {
+      "file": "pass09-level-2-after-bunny-triple-390x844.png",
+      "sha256": "ca273e24cc79a6ec0c0262fd1fb1f93552d23d45e2eef6667ba609f2b0316598",
+      "bytes": 272318
+    }
+  ],
+  "touchTrace": [
+    {
+      "label": "start-level-2",
+      "x": 195,
+      "y": 755.921875,
+      "startedAt": "2026-12-04T12:58:54.441Z",
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "label": "pick-bunny-1",
+      "x": 276.921875,
+      "y": 524.859375,
+      "startedAt": "2026-12-04T12:58:55.029Z",
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "label": "pick-bunny-3",
+      "x": 217.5625,
+      "y": 388.71875,
+      "startedAt": "2026-12-04T12:58:55.912Z",
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "label": "pick-bunny-2",
+      "x": 222.890625,
+      "y": 371.171875,
+      "startedAt": "2026-12-04T12:58:56.422Z",
+      "method": "CDP Input.dispatchTouchEvent"
+    }
+  ],
+  "exceptions": [],
+  "note": "Captured after the pass-09 source-frame pile-envelope adjustment; the tap flow retains the pass-07 source-backed immediate target decrement and flight-to-tray behavior."
+}

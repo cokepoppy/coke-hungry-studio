@@ -1,0 +1,85 @@
+{
+  "source": {
+    "file": "source-level-2-25.9853.png",
+    "sha256": "6c29c2e9bba430f4e3f96c2363fb2309ecd79e98ad6b114fc0f4b982f856f04c",
+    "requestedFrameSeconds": 26.0,
+    "actualDecodedTimeSeconds": 25.9853039412,
+    "sourcePresentationTimestamp": "Not separately archived; this checkout has the decoded frame PNG but not the partial source video stream.",
+    "dimensions": [
+      294,
+      640
+    ],
+    "origin": "third-party gameplay video frame, Match Out at 00:25.9853",
+    "url": "https://www.youtube.com/watch?v=LTIpQTqAdgE&t=26s",
+    "pixelEnvelope": {
+      "mask": "HSV saturation > 160, value > 60, y in [200,550)",
+      "bboxXYXY": [
+        5,
+        232,
+        288,
+        529
+      ],
+      "colorfulPixelCount": 28477
+    }
+  },
+  "local": {
+    "file": "pass09-level-2-opening-390x844.png",
+    "sha256": "26077d2d077afee06171216c3ad42d1b9ddf7ddf8c4976a894fb47e360f63f2b",
+    "originalDimensions": [
+      390,
+      844
+    ],
+    "resizedDimensions": [
+      294,
+      640
+    ],
+    "resize": "Pillow Lanczos; full-frame resize to source dimensions, no crop or registration",
+    "pixelEnvelope": {
+      "mask": "HSV saturation > 160, value > 60, y in [200,550)",
+      "bboxXYXY": [
+        0,
+        233,
+        294,
+        527
+      ],
+      "colorfulPixelCount": 21815
+    }
+  },
+  "comparison": {
+    "fullFrame": {
+      "rgbMae": 37.9368,
+      "pixelsWithin16MaxChannel": 45.14
+    },
+    "headerAndGoal": {
+      "rgbMae": 9.4213,
+      "pixelsWithin16MaxChannel": 89.56
+    },
+    "boardAndCollection": {
+      "rgbMae": 51.1032,
+      "pixelsWithin16MaxChannel": 26.44
+    },
+    "boosters": {
+      "rgbMae": 29.6326,
+      "pixelsWithin16MaxChannel": 46.5
+    },
+    "bottomInset": {
+      "rgbMae": 10.0323,
+      "pixelsWithin16MaxChannel": 91.12
+    },
+    "pass08Baseline": {
+      "fullFrame": {
+        "rgbMae": 38.334,
+        "pixelsWithin16MaxChannel": 44.93
+      },
+      "boardAndCollection": {
+        "rgbMae": 51.723,
+        "pixelsWithin16MaxChannel": 26.06
+      },
+      "boardAndCollectionDelta16": 26.44,
+      "baselineBoardAndCollectionDelta16": 26.06,
+      "fullFrameRgbMaeDelta": -0.3972,
+      "boardAndCollectionRgbMaeDelta": -0.6198
+    },
+    "interpretation": "Raw pixel-error statistics only; not a similarity percentage."
+  }
+}

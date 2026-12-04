@@ -189,7 +189,9 @@ function beginLevel() {
     // touch replays remain reproducible, while the button grid still defines
     // the approximate cover relationships used by this lightweight remake.
     jitterX: state.level === 2 ? (random() - .5) * 1.08 : state.level > 1 ? (random() - .5) * .14 : 0,
-    jitterY: state.level === 2 ? (random() - .5) * 1.42 : state.level > 1 ? (random() - .5) * .12 : 0,
+    // In the captured Level 2 frame the pile is a compact mound. Reduce the
+    // previous scatter so its top and bottom stay within the source silhouette.
+    jitterY: state.level === 2 ? (random() - .5) * .9 : state.level > 1 ? (random() - .5) * .12 : 0,
     visualScale: state.level === 2 ? .84 + random() * .32 : 1
   }));
   ui.home.hidden = true;
@@ -261,7 +263,7 @@ function renderBoard() {
   const maxLayer = Math.max(...state.shape.layers.map((layer) => layer.layer));
   const levelOneGrid = state.level === 1 && state.shape.rows === 3 && state.shape.cols === 3;
   const spacingX = levelOneGrid ? 2.4 : .86;
-  const spacingY = levelOneGrid ? 2.44 : 1;
+  const spacingY = levelOneGrid ? 2.44 : state.level === 2 ? .95 : 1;
   const widthInset = levelOneGrid ? 60 : state.level === 2 ? 10 : 30;
   const widthLimit = (rect.width - widthInset - maxLayer * 5) / ((state.shape.cols - 1) * spacingX + 1);
   const heightLimit = (rect.height - 28 - maxLayer * 6) / ((state.shape.rows - 1) * spacingY + 1);

@@ -43,7 +43,7 @@ body { color:var(--white); } button { color:inherit;font:inherit; } button:focus
 .board-stage.has-tutorial > .collection-area { filter:brightness(.64); }
 .object-pile { position:relative;z-index:4;top:2vh;flex:none; }
 .object-pile.level-one-pile { top:15.8%; }
-.object-pile.level-two-pile { top:4.2vh; }
+.object-pile.level-two-pile { top:4.5vh; }
 .object-item { position:absolute;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:white;cursor:pointer;transform-origin:center;transition:filter .12s ease; }
 .object-item::before { position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.16),transparent 47%);content:"";pointer-events:none; }
 .object-emoji { position:relative;display:block;line-height:1;filter:drop-shadow(0 3px 1px rgba(14,25,60,.36)) drop-shadow(0 7px 2px rgba(17,27,58,.21));font-size:clamp(32px,13vw,52px);transform:rotate(var(--tilt,0deg)); }

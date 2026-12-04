@@ -1,0 +1,15 @@
+dde44a752a4b8b1319d44164b251ee6417c4ae3aa91ebe73826fbe23ed26755f  match-out/research/mobile-review-2026-12-04/pass-09/README.md
+12e66dd1d01b5155bd059bf8824c4c50adc183be37b1108ae9753d334f79909a  match-out/research/mobile-review-2026-12-04/pass-09/compare_frames.py
+930e29f143753e2bf3f07df3efa1a909c942f02e93f179cd8af2665ab8b98421  match-out/research/mobile-review-2026-12-04/pass-09/comparison.json
+6a1e97413dc5720f2a0876be9dd22be11fa7d57a0c6cb97014ec2d140805f7a7  match-out/research/mobile-review-2026-12-04/pass-09/pass09-absolute-difference-opening-x3.png
+40503699c85ba91dc5aa0f33c5330bd07be096a49c169ab8166ed5ea3fbeeffb  match-out/research/mobile-review-2026-12-04/pass-09/pass09-aligned-local-opening-294x640.png
+ca273e24cc79a6ec0c0262fd1fb1f93552d23d45e2eef6667ba609f2b0316598  match-out/research/mobile-review-2026-12-04/pass-09/pass09-level-2-after-bunny-triple-390x844.png
+d4103bf8e48936f52d8a3a708298262186a50d66d6b35d01aa7d484f8047487d  match-out/research/mobile-review-2026-12-04/pass-09/pass09-level-2-first-pick-mid-action-390x844.png
+e31709e6759fb2fe157686738b13dedc1f2e95c678a3757458c7399541efacf6  match-out/research/mobile-review-2026-12-04/pass-09/pass09-level-2-first-pick-settled-390x844.png
+26077d2d077afee06171216c3ad42d1b9ddf7ddf8c4976a894fb47e360f63f2b  match-out/research/mobile-review-2026-12-04/pass-09/pass09-level-2-opening-390x844.png
+3257e2ae192b8e1060fc929cfd2b15f5cbae9937e8aabb10902a5d42f26866e5  match-out/research/mobile-review-2026-12-04/pass-09/pass09-level-2-replay.json
+06ad7714b00909a503669c787fd48397e4dc343afcda7a73b1bd4266b6971e99  match-out/research/mobile-review-2026-12-04/pass-09/pass09-mobile-touch-replay.mjs
+c4451756f6b27066c34dea0e707aba92fa1ec04c7fbd3dba2a456f0f1e70c2b2  match-out/research/mobile-review-2026-12-04/pass-09/pass09-offline-level-2-390x844.png
+905be250b4f3110f54478357a69c15f8792db15bcf51b36ee5ebdd9997323f56  match-out/research/mobile-review-2026-12-04/pass-09/pass09-offline-mobile-check.json
+d69a116c4b3e4bc369cd7f86b1e20c5e201fc97e38d361ce3c22b2d90766fba3  match-out/research/mobile-review-2026-12-04/pass-09/pass09-offline-mobile-check.mjs
+6c29c2e9bba430f4e3f96c2363fb2309ecd79e98ad6b114fc0f4b982f856f04c  match-out/research/mobile-review-2026-12-04/pass-09/source-level-2-25.9853.png
