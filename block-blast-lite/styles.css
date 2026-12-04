@@ -555,7 +555,7 @@ button {
   font-weight: 1000;
   letter-spacing: -.035em;
   text-shadow: 0 2px 0 #935822, 0 4px 9px rgba(16, 27, 48, .54);
-  animation: score-float-up .85s cubic-bezier(.2, .75, .25, 1) forwards;
+  animation: score-float-up .85s cubic-bezier(.2, .75, .25, 1) .25s both;
   white-space: nowrap;
 }
 

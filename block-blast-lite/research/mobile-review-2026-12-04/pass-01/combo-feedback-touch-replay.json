@@ -1,0 +1,312 @@
+{
+  "date": "2026-12-04",
+  "browser": "Chrome headless CDP touch emulation",
+  "viewportCss": [
+    390,
+    693
+  ],
+  "deviceScaleFactor": 1.558974358974359,
+  "pixelResolution": [
+    608,
+    1080
+  ],
+  "physicalAndroidDevice": false,
+  "input": "touchStart on tray slot 0, touchMove to row 7/column 7, touchEnd",
+  "captures": [
+    {
+      "file": "combo-seed-6-clear-capture-window-106-216ms-local-608x1080.png",
+      "captureRequestAfterDropMs": 106,
+      "captureFinishedAfterDropMs": 216,
+      "commandElapsedMs": 110
+    },
+    {
+      "file": "combo-seed-6-combo-capture-window-520-636ms-local-608x1080.png",
+      "captureRequestAfterDropMs": 520,
+      "captureFinishedAfterDropMs": 636,
+      "commandElapsedMs": 116
+    },
+    {
+      "file": "combo-seed-6-reward-capture-window-938-1038ms-local-608x1080.png",
+      "captureRequestAfterDropMs": 938,
+      "captureFinishedAfterDropMs": 1038,
+      "commandElapsedMs": 100
+    },
+    {
+      "file": "combo-seed-8-clear-capture-window-106-219ms-local-608x1080.png",
+      "captureRequestAfterDropMs": 106,
+      "captureFinishedAfterDropMs": 219,
+      "commandElapsedMs": 113
+    },
+    {
+      "file": "combo-seed-8-combo-capture-window-523-642ms-local-608x1080.png",
+      "captureRequestAfterDropMs": 523,
+      "captureFinishedAfterDropMs": 642,
+      "commandElapsedMs": 119
+    },
+    {
+      "file": "combo-seed-8-reward-capture-window-945-1036ms-local-608x1080.png",
+      "captureRequestAfterDropMs": 945,
+      "captureFinishedAfterDropMs": 1036,
+      "commandElapsedMs": 91
+    }
+  ],
+  "rounds": [
+    {
+      "priorComboSeed": 6,
+      "viewport": [
+        390,
+        693,
+        1.5589743852615356
+      ],
+      "boardRect": {
+        "x": 36.140625,
+        "y": 170.640625,
+        "width": 317.703125,
+        "height": 317.703125
+      },
+      "trayOrigin": {
+        "x": 73.328125,
+        "y": 598
+      },
+      "dropPoint": {
+        "x": 333.9873046875,
+        "y": 468.4873046875
+      },
+      "sampleTimesAfterDropMs": {
+        "at100": 100,
+        "at400": 519,
+        "at700": 937
+      },
+      "before": {
+        "score": "0",
+        "combo": "6",
+        "comboHidden": false
+      },
+      "at100ms": {
+        "score": "1",
+        "combo": "6",
+        "comboHidden": false,
+        "comboPop": true,
+        "scoreFloats": [],
+        "tray0Disabled": true
+      },
+      "at400ms": {
+        "score": "71",
+        "combo": "7",
+        "comboHidden": false,
+        "comboPop": true,
+        "scoreFloats": [
+          {
+            "text": "+70",
+            "opacity": "0",
+            "delay": "0.25s"
+          }
+        ],
+        "tray0Disabled": true
+      },
+      "at700ms": {
+        "score": "71",
+        "combo": "7",
+        "comboHidden": false,
+        "scoreFloats": [
+          {
+            "text": "+70",
+            "opacity": "1",
+            "delay": "0.25s"
+          }
+        ],
+        "boardFeedback": "",
+        "tray0Disabled": true
+      },
+      "gesture": {
+        "from": "tray slot 0 center",
+        "to": "row 7, column 7 center",
+        "touchEvents": [
+          "touchStart",
+          "touchMove",
+          "touchEnd"
+        ]
+      },
+      "localCaptureWindowMs": {
+        "clear": [
+          106,
+          216
+        ],
+        "comboReward": [
+          520,
+          636
+        ],
+        "rewardSettled": [
+          938,
+          1038
+        ]
+      }
+    },
+    {
+      "priorComboSeed": 8,
+      "viewport": [
+        390,
+        693,
+        1.5589743852615356
+      ],
+      "boardRect": {
+        "x": 36.140625,
+        "y": 170.640625,
+        "width": 317.703125,
+        "height": 317.703125
+      },
+      "trayOrigin": {
+        "x": 73.328125,
+        "y": 598
+      },
+      "dropPoint": {
+        "x": 333.9873046875,
+        "y": 468.4873046875
+      },
+      "sampleTimesAfterDropMs": {
+        "at100": 100,
+        "at400": 522,
+        "at700": 944
+      },
+      "before": {
+        "score": "0",
+        "combo": "8",
+        "comboHidden": false
+      },
+      "at100ms": {
+        "score": "1",
+        "combo": "8",
+        "comboHidden": false,
+        "comboPop": true,
+        "scoreFloats": [],
+        "tray0Disabled": true
+      },
+      "at400ms": {
+        "score": "91",
+        "combo": "9",
+        "comboHidden": false,
+        "comboPop": true,
+        "scoreFloats": [
+          {
+            "text": "+90",
+            "opacity": "0",
+            "delay": "0.25s"
+          }
+        ],
+        "tray0Disabled": true
+      },
+      "at700ms": {
+        "score": "91",
+        "combo": "9",
+        "comboHidden": false,
+        "scoreFloats": [
+          {
+            "text": "+90",
+            "opacity": "1",
+            "delay": "0.25s"
+          }
+        ],
+        "boardFeedback": "",
+        "tray0Disabled": true
+      },
+      "gesture": {
+        "from": "tray slot 0 center",
+        "to": "row 7, column 7 center",
+        "touchEvents": [
+          "touchStart",
+          "touchMove",
+          "touchEnd"
+        ]
+      },
+      "localCaptureWindowMs": {
+        "clear": [
+          106,
+          219
+        ],
+        "comboReward": [
+          523,
+          642
+        ],
+        "rewardSettled": [
+          945,
+          1036
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "captureTimingNote": "Each local PNG was requested at captureRequestAfterDropMs and returned at captureFinishedAfterDropMs; the screenshot API call takes 84\u2013119 ms, so a screenshot is a measured capture window, not a source frame timestamp. DOM snapshots are sampled separately at nominal 100, 400 and 700 ms. The second seed before-screen was intentionally excluded from the capture timing ledger because its clock would refer to the prior round.",
+  "sourceReference": {
+    "title": "Challenging the highest score in 60s",
+    "url": "https://www.youtube.com/watch?v=v1fSYaYFghE",
+    "channel": "Block Blast Official",
+    "videoSha256": "57d438a879d984f98e038bec6dcda1e32dfa03f3e8d98b12e944336e22b3b045",
+    "sourceScope": "Shared Block Blast challenge footage, not a Block Blast Lite capture; challenge banner obscures part of the playfield.",
+    "frames": [
+      {
+        "pts": 417792,
+        "sha256": "45a80b78120f7402e853e248c1c0aa390cb8026b0ced61d3609ed84fd35ede8b",
+        "observation": "clear sequence before green beam; score 471",
+        "actualSeconds": 27.2,
+        "requestedSeconds": 27.2
+      },
+      {
+        "pts": 419328,
+        "sha256": "0083526861bf6f9f453331de18823280a183025b37640816990f27e5f229014d",
+        "observation": "clear beam begins; score tween continues",
+        "actualSeconds": 27.3,
+        "requestedSeconds": 27.3
+      },
+      {
+        "pts": 420864,
+        "sha256": "a1452bf172319525710de69fddf5aaa09cc8ea0d4a9b46cf6b44397784a9a042",
+        "observation": "beam active; score 591",
+        "actualSeconds": 27.4,
+        "requestedSeconds": 27.4
+      },
+      {
+        "pts": 422400,
+        "sha256": "24ccdac38b8f0538ec82e8c4fe7f01525f6a5ff9720e8f7b30751cc04f096407",
+        "observation": "Combo 7 becomes visible; score 600",
+        "actualSeconds": 27.5,
+        "requestedSeconds": 27.5
+      },
+      {
+        "pts": 423936,
+        "sha256": "bcc1c5680d1b92086f76972aeba55238e93cea092fee6b2e6ce6fb803037a47f",
+        "observation": "clear beam/cell fade has ended; Combo 7 remains visible",
+        "actualSeconds": 27.6,
+        "requestedSeconds": 27.6
+      },
+      {
+        "pts": 460288,
+        "sha256": "eb4c0dbb7fc5d4c07130c5a04d13757d504b2d40b61f02a88592bfca27d57a2d",
+        "observation": "Combo 8 readout",
+        "actualSeconds": 29.966667,
+        "requestedSeconds": 30.0
+      },
+      {
+        "pts": 464896,
+        "sha256": "be5419a869dbda3257e3141a488a17613765e125d272aa646449971a3537d0c5",
+        "observation": "+90 reward popup",
+        "actualSeconds": 30.266667,
+        "requestedSeconds": 30.3
+      },
+      {
+        "pts": 468992,
+        "sha256": "fd085f4b1810c534e29130848806309d3e567ad697953c42c10ad1af6a077a81",
+        "observation": "Combo 10 readout",
+        "actualSeconds": 30.533333,
+        "requestedSeconds": 30.566667
+      },
+      {
+        "pts": 473088,
+        "sha256": "9b0c675a25f4085a7624f8b63da500eae3aab817eb8623ef307d4cbb794b1054",
+        "observation": "+220 Good! popup",
+        "actualSeconds": 30.8,
+        "requestedSeconds": 30.833333
+      }
+    ],
+    "mixedTrackSha256": "e082a79027501f5ec67ee8274ffa4eb7ee16a0138de78dcecc96349412a3da72"
+  }
+}

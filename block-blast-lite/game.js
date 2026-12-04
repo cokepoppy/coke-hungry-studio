@@ -652,7 +652,6 @@ function finishPiece(slotIndex, row, col) {
   const lineCount = fullLines.rows.length + fullLines.cols.length;
   if (lineCount > 0) {
     state.combo += 1;
-    updateComboDisplay();
     const bonus = lineCount * 10 * state.combo;
     const clearCells = new Set();
     fullLines.rows.forEach((clearRow) => {
@@ -673,7 +672,6 @@ function finishPiece(slotIndex, row, col) {
       lines: lineCount
     };
     spawnClearParticles(clearCells);
-    floatScore(bonus);
     if (lineCount >= 2) shakeBoard();
     audio.playClear(lineCount, state.combo);
     if (state.combo >= 2) window.setTimeout(() => audio.playCombo(state.combo), 130);
@@ -701,6 +699,8 @@ function completeClear() {
   });
   state.clearing = null;
   updateScore(completed.bonus);
+  updateComboDisplay();
+  floatScore(completed.bonus);
   if (completed.lines >= 2) showFeedback(completed.streak >= 2 ? 'Good!' : 'NICE CLEAR', completed.streak >= 2 ? '' : 'Good!');
   vibrate(completed.lines >= 2 ? [13, 24, 20] : 16);
   state.locked = false;
@@ -818,7 +818,7 @@ function floatScore(points) {
   item.style.left = rect.left + rect.width * .72 + 'px';
   item.style.top = rect.top + rect.height * .55 + 'px';
   effectTextLayer.appendChild(item);
-  window.setTimeout(() => item.remove(), 950);
+  window.setTimeout(() => item.remove(), 1100);
 }
 
 function spawnClearParticles(cells) {
