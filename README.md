@@ -11,12 +11,12 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 1 | Block Blast! | [block-blast/](block-blast/) | Pass 07 tunes the Combo 7 label animation from official clip frames; complete gameplay/audio fidelity remains open |
 | 2 | Block Blast Lite | [block-blast-lite/](block-blast-lite/) | Pass 01 matches delayed Combo/reward feedback to shared official gameplay frames; Lite-specific full-flow fidelity remains open |
 | 3 | Block Journey! | [block-journey/](block-journey/) | Pass 07 pins the Level 3 recording boundary; the clip does not show a third hand or result, so the full level remains unverified |
-| 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | Pass 08 tunes the Level 2 background to the source frame; 3-pair scoring replay still passes, while board/art/audio gaps remain |
-| 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | Pass 06 aligns the Level 2 first-bolt orange tail and verifies arrowhead touch to 20%; full game remains below target |
+| 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | Pass 09 adjusts Level 2 tile proportions and verifies a 3-pair mobile touch clear; map, tile art, and audio gaps remain |
+| 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | Pass 07 aligns the Level 2 board and verifies the first arrow touch to 20%; full game remains below target |
 | 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | Pass 07 aligns Level 2 board footprint and tools; source art, deal and whole-game fidelity remain open |
 | 7 | Match Out! — Triple 3D Puzzle | [match-out/](match-out/) | Pass 07 verifies per-hit target decrement and flight-to-tray animation; 3D pile art and full campaign remain below fidelity target |
 | 8 | MathCross Master! | [mathcross-master/](mathcross-master/) | Pass 05 aligns the Level 5 tile bank to the native source layout and verifies touch drag plus offline launch; whole-game art/audio remain below target |
-| 9 | Nut Sort GO! | [nut-sort-go/](nut-sort-go/) | Pass 04 matches the staged Level 4 reward/wallet sequence with a 13-step touch replay; 3D art and audio remain below target |
+| 9 | Nut Sort GO! | [nut-sort-go/](nut-sort-go/) | Pass 05 compares six Level 4 states, replays all 13 touch moves, and checks offline reload; 3D art and source audio remain below target |
 | 10 | Rotate Rings | [rotate-rings/](rotate-rings/) | Pass 08 calibrates Level 11 to a source video and replays seven mobile touch drags through the 800-point result; full-game visual, campaign, and audio fidelity remain unverified |
 | 11 | Splash Buster — Cannon Smash 3D | [splash-buster/](splash-buster/) | Pass 05 covers the Stage 6 wood tutorial, six ammo spends, empty scene and clear reveal; full 3D fidelity remains open |
 | 12 | Sudoku Blast! — Classic 9×9 Puzzle | [sudoku-blast/](sudoku-blast/) | First playable 9×9 slice with six difficulties, daily puzzles, notes, hints, Killer, and Super variant |
