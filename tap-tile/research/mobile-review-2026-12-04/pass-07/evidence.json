@@ -1,0 +1,85 @@
+{
+  "reviewDate": "2026-12-04",
+  "pass": "07",
+  "branch": "codex/tap-tile",
+  "status": "not-passed-80-90-percent",
+  "scope": "State-aligned Level 3 source sample plus measured tray/control layout calibration and mobile touch replay.",
+  "sources": {
+    "officialStudio": "https://www.hurelax.com/",
+    "googlePlay": "https://play.google.com/store/apps/details?id=com.nebula.tiles",
+    "appStore": "https://apps.apple.com/us/app/tap-tile/id6762776406",
+    "gameplayVideo": {
+      "url": "https://www.youtube.com/watch?v=oS9VwToQfDk",
+      "publisher": "Must Have Games - New Android Gameplay (third-party)",
+      "packageAttribution": "com.nebula.tiles",
+      "videoSha256": "0f6ce7d692302c3348d965f624455c6482efd4e255b041cb374f75c84da808fa",
+      "resolutionPx": [1280, 720],
+      "fps": 60,
+      "portraitCropPx": [437, 0, 406, 720],
+      "timeScale": 15360
+    }
+  },
+  "sourceSample": {
+    "seconds": 1.5,
+    "pts": 23040,
+    "fullFrameSha256": "016970ceb68017244c4db25e9e0f72a3bc3b5b4d35dafd94d83bc6826fa23df4",
+    "cropFile": "../pass-05/source-portrait-1500ms-pts23040.png",
+    "cropSha256": "0da455ef37a623627c356c2452bf526644b19a2ede844d745b5145fbce66bf96",
+    "tray": ["grapes", "grapes", "B", "B", "B"],
+    "sourceVisibleFaces": "28 visually identified tile faces in source-sample-visible-faces.json; not the complete board map",
+    "visibleFaceMap": {"file": "source-sample-visible-face-map.png", "dataFile": "source-sample-visible-faces.json"},
+    "caveat": "Frame is mid-play; it does not reveal the original deal, exact previous tap points, hidden tiles or complete cover graph.",
+    "otherSourceFrames": [
+      {"seconds": 1.75, "pts": 26880, "fullFrameSha256": "c9103c2595b5ae8cb982827f2fd287d019b078a64aaf428b9c04689fa742fc7e"},
+      {"seconds": 2.0, "pts": 30720, "fullFrameSha256": "53533fa83a2b354782579517ab38dcc92eb26c4b74c08218205faeeeb3b780ac"},
+      {"seconds": 2.25, "pts": 34560, "fullFrameSha256": "2a0891d71b2d16983d4f980754cd38aabfdc409a105fdae321291ed7b3127bc3"},
+      {"seconds": 3.0, "pts": 46080, "fullFrameSha256": "5a8a5e64f8901884a23c8b80b99a2975120c71d897da9c7fd73ff322899c975a"}
+    ]
+  },
+  "change": {
+    "files": ["tap-tile/game.js", "tap-tile/styles.css", "tap-tile/sw.js"],
+    "description": "At Level 3, resized/positioned tray and four tool controls to match measured source composition; hid back/help buttons absent in the viewed frame; adjusted board face size/spacing and translated the board slightly. Levels 1-2 unchanged.",
+    "serviceWorkerCache": "v9 to v10"
+  },
+  "layoutComparison": {
+    "file": "layout-measurements.json",
+    "viewportCssPx": [406, 720],
+    "sourceTray": {"x": 13, "y": 64, "width": 380, "height": 62, "approximate": true},
+    "beforeTray": {"x": 13, "y": 46, "width": 380, "height": 55, "computedFromCss": true},
+    "afterTray": {"x": 13, "y": 64, "width": 380, "height": 61, "measuredInChrome": true},
+    "meanToolCenterErrorPx": {"before": 54.34, "after": 0.70},
+    "localSampleCapture": {"file": "local-406x720-source-sample-state.png", "sha256": "7365dd3f45fb3c021a7db47cb521fc7204a49cdf10fc40875193cfdc1e30a192", "sameTrayInventory": true, "timestampAligned": false},
+    "comparisonImage": {"file": "source-local-state-comparison.png", "sha256": "d93f58fee5afcc18a99a4c38e77c5c59bf26251ca5138414cf33479207ad33f7"},
+    "toolDiameterPx": {"sourceApproximate": 72, "before": 39, "after": 72},
+    "sourceMeasurementUncertaintyPx": 2,
+    "scopeWarning": "UI landmark measurements do not imply overall screen similarity."
+  },
+  "touchReplay": {
+    "file": "touch-replay.json",
+    "browser": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.91 Mobile Safari/537.36",
+    "viewportCssPx": [406, 720],
+    "deviceScaleFactor": 1,
+    "mobileTouchEmulation": true,
+    "physicalAndroidChrome": false,
+    "fixtureSequence": ["grapes", "grapes", "B", "B", "B"],
+    "fixtureStateBeforeMatch": {"remainingBoardTiles": 43, "tray": ["grapes", "grapes", "B", "B", "B"], "particles": 0, "matching": false},
+    "matchClearSettled": {"remainingBoardTiles": 43, "tray": ["grapes", "grapes"], "particles": 0, "modalOpen": false},
+    "responsive390x844": {"file": "local-390x844-responsive-check.png", "sha256": "867acc8e5a33fdd1a8d77a0be8b7eca8f0b0c4f566e8abe47f3c8b36faac400e", "documentScrollWidth": 390, "bodyScrollWidth": 390, "trayFits": true, "controlsFit": true},
+    "runtimeErrors": 0,
+    "inputLimit": "Local CDP taps use deterministic tile assignments; source tap points and exact input timestamps are not visible."
+  },
+  "audio": {
+    "sourceStatus": "AAC is present, but the existing audit decoded 3,295,168 PCM frames per channel, all zero-valued; no usable source cues.",
+    "localStatus": "Synthesized local music/effects were not changed and remain unverified."
+  },
+  "remainingGaps": [
+    "The source frame's full tile count, coordinates, and hidden/covered tile graph remain unknown; local Level 3 still has a visibly different regular layout.",
+    "Tile drawings and background scene differ visibly.",
+    "Exact tray art, shadows, control art, and source particle gloss/density are not matched.",
+    "Source result character, complete progression/economy, boosters, and fail/retry states are not covered.",
+    "Original game music and effects remain unverifiable from silent decoded PCM.",
+    "No physical Android Chrome device validation was performed."
+  ],
+  "scorecard": "Not passed. The source-visible tray contents, a partial face map, and a localized Level 3 HUD placement are verified; these do not support 80-90% whole-game fidelity."
+}

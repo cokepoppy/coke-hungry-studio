@@ -24,7 +24,16 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action
 .tray-warning.show { opacity: 1; transform: translateY(0); }
 .board-stage { position: relative; flex: 1 1 auto; min-height: 0; width: 100%; display: grid; place-items: center; z-index: 1; }
 .board { position: relative; flex: none; filter: drop-shadow(0 7px 8px #154b6845); }
-.board-stage.source-level-three .board { transform: translateY(-14px); }
+.board-stage.source-level-three .board { transform: translate(2.75px,-2.5px); }
+.game-shell.source-level-three .hud { transform: translateY(6px); }
+.game-shell.source-level-three .hud .level-back,
+.game-shell.source-level-three .hud .level-help { visibility: hidden; }
+.game-shell.source-level-three .level-title { transform: translateY(1px); }
+.game-shell.source-level-three .tray-wrap { width: min(380px,100%); margin-top: 22px; }
+.game-shell.source-level-three .tray { height: 61px; }
+.game-shell.source-level-three .controls { gap: 6.65vw; transform: translate(4.2vw,-32px); }
+.game-shell.source-level-three .tool-button { width: min(72px,17.734vw); height: min(72px,17.734vw); flex-basis: min(72px,17.734vw); }
+.game-shell.source-level-three .settings-tool { transform: translateX(-3.45vw); }
 .tile { position: absolute; display: grid; place-items: center; padding: 0; overflow: hidden; border: 2px solid #fff; border-radius: 10px; color: #334b63; background: linear-gradient(145deg,#fff 2%,#f6faff 60%,#e6edf6); box-shadow: 0 4px 0 #9aaec2, 0 7px 8px #143a5c61, inset 0 1px 1px #fff; transition: transform .12s ease, opacity .18s ease, filter .16s ease; }
 .tile::before { content: ""; position: absolute; inset: 2px 3px auto; height: 28%; border-radius: 8px 8px 13px 13px; background: linear-gradient(#fff9,transparent); pointer-events: none; }
 .tile .emoji { position: relative; z-index: 1; line-height: 1; filter: drop-shadow(0 1px 0 #8fa3b755); font-size: clamp(23px,6.8vw,37px); }

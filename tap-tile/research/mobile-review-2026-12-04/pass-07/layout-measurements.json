@@ -1,0 +1,85 @@
+{
+  "viewportCssPx": [406, 720],
+  "reference": {
+    "sourceSeconds": 1.5,
+    "sourcePts": 23040,
+    "sourceTimeScale": 15360,
+    "sourceCropPx": [406, 720],
+    "measurementMethod": "Manual native-frame raster measurement; approximate bounds/centers ±2 CSS px.",
+    "tray": {"x": 13, "y": 64, "width": 380, "height": 62},
+    "titleCenter": {"x": 203, "y": 32},
+    "visibleTileBounds": {"x": 15, "y": 158, "width": 388, "height": 453},
+    "tileFaceSize": 54,
+    "columnPitch": 55,
+    "measurementNote": "Visible tile bounds span the readable faces only; the board map is irregular and does not form one rectangular grid.",
+    "toolButtonCenters": [
+      {"x": 72, "y": 641.5, "diameter": 72},
+      {"x": 170, "y": 641.5, "diameter": 72},
+      {"x": 270, "y": 641.5, "diameter": 72},
+      {"x": 355, "y": 641.5, "diameter": 72}
+    ]
+  },
+  "localBeforePass07": {
+    "file": "../pass-06/local-406x720-board-opening.png",
+    "method": "Computed from the pre-pass CSS at 406x720; cross-checked against the retained native screenshot.",
+    "tray": {"x": 13, "y": 46, "width": 380, "height": 55},
+    "board": {"x": 17, "y": 158, "width": 372, "height": 426},
+    "tileFaceSize": 49.7,
+    "tileGap": 4,
+    "toolButtonCenters": [
+      {"x": 89.7, "y": 689.5, "diameter": 39},
+      {"x": 165.2, "y": 689.5, "diameter": 39},
+      {"x": 240.8, "y": 689.5, "diameter": 39},
+      {"x": 316.3, "y": 689.5, "diameter": 39}
+    ]
+  },
+  "localAfterPass07": {
+    "file": "local-406x720-source-sample-state.png",
+    "fileSha256": "7365dd3f45fb3c021a7db47cb521fc7204a49cdf10fc40875193cfdc1e30a192",
+    "method": "getBoundingClientRect() from Chrome/158.0.8127.108 with Android 14 Pixel 8 user agent, 406x720 CSS viewport, DPR 1.",
+    "tray": {"x": 13, "y": 64, "width": 380, "height": 61},
+    "titleCenter": {"x": 203, "y": 32},
+    "board": {"x": 15.75, "y": 158.5, "width": 387.5, "height": 443},
+    "firstRenderedTile": {"x": 348.75, "y": 158.5, "width": 54.5, "height": 54.5, "centerX": 376, "centerY": 185.75},
+    "toolButtonCentersMeasured": [
+      {"x": 71.57, "y": 641, "diameter": 72},
+      {"x": 170.55, "y": 641, "diameter": 72},
+      {"x": 269.54, "y": 641, "diameter": 72},
+      {"x": 354.51, "y": 641, "diameter": 72}
+    ],
+    "tileFaceSize": 54.5,
+    "tileGap": 1,
+    "toolButtonCenters": [
+      {"x": 71.5, "y": 641, "diameter": 72},
+      {"x": 170.5, "y": 641, "diameter": 72},
+      {"x": 269.5, "y": 641, "diameter": 72},
+      {"x": 354.5, "y": 641, "diameter": 72}
+    ]
+  },
+  "derivedComparison": {
+    "trayTopAbsoluteErrorPx": {"before": 18, "after": 0},
+    "trayHeightAbsoluteErrorPx": {"before": 7, "after": 1},
+    "meanEuclideanToolCenterErrorPx": {"before": 54.34, "after": 0.70},
+    "toolDiameterAbsoluteErrorPx": {"before": 33, "after": 0},
+    "boardWidthAbsoluteErrorPx": {"before": 16, "after": 0.5},
+    "tileFaceSizeAbsoluteErrorPx": {"before": 4.3, "after": 0.5},
+    "tileGapAbsoluteErrorPx": {"before": 3, "after": 0},
+    "visibleBoardBottomErrorPx": {"before": 27, "after": 9.5}
+  },
+  "responsive390x844": {
+    "file": "local-390x844-responsive-check.png",
+    "fileSha256": "867acc8e5a33fdd1a8d77a0be8b7eca8f0b0c4f566e8abe47f3c8b36faac400e",
+    "documentScrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "trayBoundsPx": [13, 64, 364, 61],
+    "trayFitsViewport": true,
+    "toolButtonBoundsPx": [
+      [34.18, 731.84, 69.16, 69.16],
+      [129.26, 731.84, 69.16, 69.16],
+      [224.33, 731.84, 69.16, 69.16],
+      [305.96, 731.84, 69.16, 69.16]
+    ],
+    "allToolButtonsFitViewport": true
+  },
+  "scopeNote": "These measurements cover only Level 3 tray/control composition and board scale/bounds. The board's full tile map, tile art, harbor scene, and overall screen remain visibly different; these values are not a similarity percentage."
+}

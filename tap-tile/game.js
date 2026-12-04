@@ -40,6 +40,7 @@ FAMILIES[0].forEach((item) => {
 });
 
 const ui = {
+  shell: document.getElementById('gameShell'),
   level: document.getElementById('levelValue'), restart: document.getElementById('restartButton'), help: document.getElementById('helpButton'),
   tray: document.getElementById('tray'), warning: document.getElementById('trayWarning'), stage: document.getElementById('boardStage'),
   board: document.getElementById('board'), toast: document.getElementById('toast'), particles: document.getElementById('particleLayer'),
@@ -163,6 +164,7 @@ function beginLevel({ keepMusic = true } = {}) {
   state.undoCount = state.hintCount = state.shuffleCount = 1;
   state.level = Math.max(1, state.level);
   ui.stage.classList.toggle('source-level-three', state.level === 3);
+  ui.shell.classList.toggle('source-level-three', state.level === 3);
   ui.level.textContent = String(state.level);
   ui.undoCount.textContent = ui.hintCount.textContent = ui.shuffleCount.textContent = '1';
   createTiles();
@@ -188,8 +190,8 @@ function renderBoard() {
   if (!bounds.width || !bounds.height) return;
   const maxCols = state.cols;
   const maxRows = state.rows;
-  const gap = 4;
-  const sideInset = state.level === 3 ? 8 : 24;
+  const gap = state.level === 3 ? 1 : 4;
+  const sideInset = state.level === 3 ? -7.5 : 24;
   const verticalInset = state.level === 3 ? 12 : 22;
   const size = Math.max(31, Math.min(55, (bounds.width - sideInset - (maxCols - 1) * gap) / maxCols, (bounds.height - verticalInset - (maxRows - 1) * gap) / maxRows));
   const step = size + gap;
