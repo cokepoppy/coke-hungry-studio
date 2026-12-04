@@ -3,7 +3,8 @@ import { TapTileAudio } from './audio.js';
 const SAVE_KEY = 'coke-hungry-tap-tile-v1';
 const FAMILIES = [
   [
-    { id: 'leaf', name: 'Leafy greens', emoji: '🥬' }, { id: 'pepper', name: 'Red pepper', emoji: '🫑' },
+    { id: 'leaf', name: 'Leafy greens', emoji: '🥬' }, { id: 'grapes', name: 'Grapes', emoji: '🍇' },
+    { id: 'pepper', name: 'Red pepper', emoji: '🫑' },
     { id: 'banana', name: 'Banana', emoji: '🍌' }, { id: 'water', name: 'Water jar', emoji: '🫙' },
     { id: 'sprout', name: 'Sprout', emoji: '🌱' }, { id: 'heart', name: 'Heart chocolate', emoji: '💚' },
     { id: 'tree', name: 'Tree', emoji: '🌳' }, { id: 'pear', name: 'Pear', emoji: '🍐' },

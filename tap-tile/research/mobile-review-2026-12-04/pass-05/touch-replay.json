@@ -1,0 +1,789 @@
+{
+  "capturedAt": "2026-12-04T04:22:37.901Z",
+  "browser": "Chrome/158.0.8127.108",
+  "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.91 Mobile Safari/537.36",
+  "viewportCssPx": [
+    406,
+    720
+  ],
+  "deviceScaleFactor": 1,
+  "mobileTouchEmulation": true,
+  "physicalAndroidChrome": false,
+  "seed": 20261203,
+  "source": {
+    "url": "https://www.youtube.com/watch?v=oS9VwToQfDk",
+    "videoSha256": "0f6ce7d692302c3348d965f624455c6482efd4e255b041cb374f75c84da808fa",
+    "sourceTimeScale": 15360,
+    "referencePhases": [
+      {
+        "seconds": 1.5,
+        "pts": 23040,
+        "fullFrameSha256": "016970ceb68017244c4db25e9e0f72a3bc3b5b4d35dafd94d83bc6826fa23df4"
+      },
+      {
+        "seconds": 1.75,
+        "pts": 26880,
+        "fullFrameSha256": "c9103c2595b5ae8cb982827f2fd287d019b078a64aaf428b9c04689fa742fc7e"
+      },
+      {
+        "seconds": 2,
+        "pts": 30720,
+        "fullFrameSha256": "53533fa83a2b354782579517ab38dcc92eb26c4b74c08218205faeeeb3b780ac"
+      },
+      {
+        "seconds": 2.25,
+        "pts": 34560,
+        "fullFrameSha256": "2a0891d71b2d16983d4f980754cd38aabfdc409a105fdae321291ed7b3127bc3"
+      },
+      {
+        "seconds": 3,
+        "pts": 46080,
+        "fullFrameSha256": "5a8a5e64f8901884a23c8b80b99a2975120c71d897da9c7fd73ff322899c975a"
+      }
+    ]
+  },
+  "stagedState": {
+    "level": 3,
+    "initialAvailable": 36,
+    "selected": [
+      {
+        "id": 0,
+        "typeId": "grapes",
+        "point": {
+          "x": 350.5,
+          "y": 296.359375
+        }
+      },
+      {
+        "id": 1,
+        "typeId": "grapes",
+        "point": {
+          "x": 55.5,
+          "y": 355.359375
+        }
+      },
+      {
+        "id": 2,
+        "typeId": "B",
+        "point": {
+          "x": 55.5,
+          "y": 414.359375
+        }
+      },
+      {
+        "id": 3,
+        "typeId": "B",
+        "point": {
+          "x": 173.5,
+          "y": 532.359375
+        }
+      },
+      {
+        "id": 4,
+        "typeId": "B",
+        "point": {
+          "x": 350.5,
+          "y": 473.359375
+        }
+      }
+    ],
+    "seed": 20261203
+  },
+  "initialState": {
+    "now": 454.7000000178814,
+    "level": 3,
+    "busy": false,
+    "ended": false,
+    "remainingBoardTiles": 48,
+    "takenTiles": 0,
+    "goneTiles": 0,
+    "tray": [],
+    "trayCount": 0,
+    "matching": false,
+    "particles": 0,
+    "modalOpen": false,
+    "available": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "actions": [
+    {
+      "id": 0,
+      "point": {
+        "x": 350.5,
+        "y": 296.359375
+      },
+      "started": 460.7000000178814,
+      "label": "Grapes 1",
+      "state": {
+        "now": 1107,
+        "level": 3,
+        "busy": false,
+        "ended": false,
+        "remainingBoardTiles": 47,
+        "takenTiles": 1,
+        "goneTiles": 0,
+        "tray": [
+          "grapes"
+        ],
+        "trayCount": 1,
+        "matching": false,
+        "particles": 0,
+        "modalOpen": false,
+        "available": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ]
+      }
+    },
+    {
+      "id": 1,
+      "point": {
+        "x": 55.5,
+        "y": 355.359375
+      },
+      "started": 1116.1000000238419,
+      "label": "Grapes 2",
+      "state": {
+        "now": 1530.9000000059605,
+        "level": 3,
+        "busy": false,
+        "ended": false,
+        "remainingBoardTiles": 46,
+        "takenTiles": 2,
+        "goneTiles": 0,
+        "tray": [
+          "grapes",
+          "grapes"
+        ],
+        "trayCount": 2,
+        "matching": false,
+        "particles": 0,
+        "modalOpen": false,
+        "available": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "point": {
+        "x": 55.5,
+        "y": 414.359375
+      },
+      "started": 1660.1000000238419,
+      "label": "Letter B 1",
+      "state": {
+        "now": 2093.100000023842,
+        "level": 3,
+        "busy": false,
+        "ended": false,
+        "remainingBoardTiles": 45,
+        "takenTiles": 3,
+        "goneTiles": 0,
+        "tray": [
+          "grapes",
+          "grapes",
+          "B"
+        ],
+        "trayCount": 3,
+        "matching": false,
+        "particles": 0,
+        "modalOpen": false,
+        "available": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "point": {
+        "x": 173.5,
+        "y": 532.359375
+      },
+      "started": 2108.2000000178814,
+      "label": "Letter B 2",
+      "state": {
+        "now": 2548.5,
+        "level": 3,
+        "busy": false,
+        "ended": false,
+        "remainingBoardTiles": 44,
+        "takenTiles": 4,
+        "goneTiles": 0,
+        "tray": [
+          "grapes",
+          "grapes",
+          "B",
+          "B"
+        ],
+        "trayCount": 4,
+        "matching": false,
+        "particles": 0,
+        "modalOpen": false,
+        "available": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "point": {
+        "x": 350.5,
+        "y": 473.359375
+      },
+      "started": 2675.7000000178814,
+      "label": "Letter B 3 (starts match)",
+      "state": "waiting for tray.matching"
+    }
+  ],
+  "preMatch": {
+    "file": "local-406x720-before-third-letter-b.png",
+    "sha256": "ed0684bcba0bc3a6d73b7ea26cebccc781bb45d8bb77d79744aaf4bc0784f6e2",
+    "state": {
+      "now": 4597.600000023842,
+      "level": 3,
+      "busy": false,
+      "ended": false,
+      "remainingBoardTiles": 43,
+      "takenTiles": 5,
+      "goneTiles": 3,
+      "tray": [
+        "grapes",
+        "grapes"
+      ],
+      "trayCount": 2,
+      "matching": false,
+      "particles": 0,
+      "modalOpen": false,
+      "available": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ]
+    }
+  },
+  "matchingStartedAtMs": 3010.600000023842,
+  "matchingState": {
+    "now": 3044.300000011921,
+    "level": 3,
+    "busy": true,
+    "ended": false,
+    "remainingBoardTiles": 43,
+    "takenTiles": 5,
+    "goneTiles": 3,
+    "tray": [
+      "grapes",
+      "grapes",
+      "B",
+      "B",
+      "B"
+    ],
+    "trayCount": 5,
+    "matching": true,
+    "particles": 240,
+    "modalOpen": false,
+    "available": []
+  },
+  "matchStartCapture": {
+    "offsetMs": 34.599999994039536,
+    "file": "local-406x720-match-start-000ms.png",
+    "sha256": "4a42f3754b00d3f7ec340576975f2d3d930e0ee064be2dbbc809bbb478e9f505"
+  },
+  "burstPhases": [
+    {
+      "offsetMs": 250,
+      "callElapsedMs": 250.89999997615814,
+      "returnedElapsedMs": 485.19999998807907,
+      "file": "local-406x720-match-clear-250ms.png",
+      "sha256": "0bc35191220aa386f2ee7f8ae8e6aa4ee11a752e2445e05d3d0d96ac9d4c3422",
+      "state": {
+        "now": 3511.600000023842,
+        "level": 3,
+        "busy": false,
+        "ended": false,
+        "remainingBoardTiles": 43,
+        "takenTiles": 5,
+        "goneTiles": 3,
+        "tray": [
+          "grapes",
+          "grapes"
+        ],
+        "trayCount": 2,
+        "matching": false,
+        "particles": 240,
+        "modalOpen": false,
+        "available": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ]
+      }
+    },
+    {
+      "offsetMs": 500,
+      "callElapsedMs": 514.3999999761581,
+      "returnedElapsedMs": 603.7999999821186,
+      "file": "local-406x720-match-clear-500ms.png",
+      "sha256": "cee1e44a8931ed390fb36d159e5b3007b9dfbec8a5fe935b5c03c83073b47825",
+      "state": {
+        "now": 3616.300000011921,
+        "level": 3,
+        "busy": false,
+        "ended": false,
+        "remainingBoardTiles": 43,
+        "takenTiles": 5,
+        "goneTiles": 3,
+        "tray": [
+          "grapes",
+          "grapes"
+        ],
+        "trayCount": 2,
+        "matching": false,
+        "particles": 240,
+        "modalOpen": false,
+        "available": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ]
+      }
+    },
+    {
+      "offsetMs": 750,
+      "callElapsedMs": 758.0999999940395,
+      "returnedElapsedMs": 838.7999999821186,
+      "file": "local-406x720-match-clear-750ms.png",
+      "sha256": "2f9c55b70b86a98ca5105d2081aa4ead795f91162ed0e1e8cdf88804177f879f",
+      "state": {
+        "now": 3849.7000000178814,
+        "level": 3,
+        "busy": false,
+        "ended": false,
+        "remainingBoardTiles": 43,
+        "takenTiles": 5,
+        "goneTiles": 3,
+        "tray": [
+          "grapes",
+          "grapes"
+        ],
+        "trayCount": 2,
+        "matching": false,
+        "particles": 160,
+        "modalOpen": false,
+        "available": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ]
+      }
+    }
+  ],
+  "twoGrapesCapture": {
+    "file": "local-406x720-two-grapes-in-tray.png",
+    "sha256": "b0409121c43898f3368b49121b5f919f294b22c18a0946a836ecf8d9389461ed"
+  },
+  "settled": {
+    "file": "local-406x720-match-clear-1500ms.png",
+    "sha256": "048834ce7543f84e381f4f0643393c160782a2c0536287e86e7202863eefc6f5",
+    "state": {
+      "now": 4596.700000017881,
+      "level": 3,
+      "busy": false,
+      "ended": false,
+      "remainingBoardTiles": 43,
+      "takenTiles": 5,
+      "goneTiles": 3,
+      "tray": [
+        "grapes",
+        "grapes"
+      ],
+      "trayCount": 2,
+      "matching": false,
+      "particles": 0,
+      "modalOpen": false,
+      "available": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ]
+    }
+  },
+  "pointerTrace": [
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 460.9,
+      "x": 350.5,
+      "y": 296.36
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 513.4,
+      "x": 350.5,
+      "y": 296.36
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 1116.4,
+      "x": 55.5,
+      "y": 355.36
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 1171.1,
+      "x": 55.5,
+      "y": 355.36
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 1660.4,
+      "x": 55.5,
+      "y": 414.36
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 1722,
+      "x": 55.5,
+      "y": 414.36
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 2108.6,
+      "x": 173.5,
+      "y": 532.36
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 2169.9,
+      "x": 173.5,
+      "y": 532.36
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 2676.2,
+      "x": 350.5,
+      "y": 473.36
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 2736.5,
+      "x": 350.5,
+      "y": 473.36
+    }
+  ],
+  "runtimeErrors": []
+}

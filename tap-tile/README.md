@@ -12,9 +12,9 @@ Read [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for first-party 
 
 ## Comparison status
 
-The 2026-12-03 pass compares the match burst at three sampled moments and the Level 3 win composition with the available 60 fps capture. It expands the local burst into three downward shard waves and repositions the result ribbon, percentile, next-level button, and chest meter. A fresh 406×720 Chrome touch-emulation run cleared a complete Level 3 board in 48 taps and advanced to Level 4. See [research/mobile-review-2026-12-03/pass-03/](research/mobile-review-2026-12-03/pass-03/) for the screenshots, hashes, and replay details, and [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for the source observations.
+The latest pass adds a grape tile visible in the source clip and records a 406×720 Chrome touch-emulation replay of Grapes ×2 then Letter B ×3 clearing from the tray. Five selected source video frames are cropped to the same dimensions as local captures; see [research/mobile-review-2026-12-04/pass-05/](research/mobile-review-2026-12-04/pass-05/) for the PTS, hashes, touch trace, and comparison images. Earlier passes and broader source notes are in [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md).
 
-This pass does not certify 80–90% fidelity. The local koala remains an emoji in place of the source 3D character; tile illustrations, board map, harbor scene, and many UI details are still approximations. The short third-party recording starts mid-Level 3 and does not show booster behavior or loss/retry. Its decoded audio contains only zero-valued PCM, so the original music and effects could not be compared. Chrome was tested with mobile touch emulation, not on a physical Android phone, and frame rate was not profiled.
+The current review remains **Not passed** for 80–90% fidelity. The pass-05 board map, harbor scene, tile illustrations, controls/tray skin and particle appearance still differ from the source. The local koala remains an emoji in place of the source 3D character; booster behavior, loss/retry and broad progression lack source coverage. The third-party recording starts mid-Level 3. Its decoded audio contains only zero-valued PCM, so original music and effects could not be compared. Chrome used mobile touch emulation, not a physical Android phone; frame rate was not profiled.
 
 ## Fidelity limits
 

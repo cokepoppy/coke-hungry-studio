@@ -1,0 +1,169 @@
+{
+  "sourceVideo": {
+    "url": "https://www.youtube.com/watch?v=oS9VwToQfDk",
+    "sha256": "0f6ce7d692302c3348d965f624455c6482efd4e255b041cb374f75c84da808fa",
+    "resolutionPx": [
+      1280,
+      720
+    ],
+    "fps": 60,
+    "portraitCropPx": [
+      437,
+      0,
+      406,
+      720
+    ],
+    "sourceTimeScale": 15360
+  },
+  "samples": [
+    {
+      "sourceSeconds": 1.5,
+      "sourcePts": 23040,
+      "sourceTimeScale": 15360,
+      "sourceFullFrameFile": "frame-00006-req-001.500000-pts-23040.png",
+      "sourceFullFrameSha256": "016970ceb68017244c4db25e9e0f72a3bc3b5b4d35dafd94d83bc6826fa23df4",
+      "sourceCropFile": "source-portrait-1500ms-pts23040.png",
+      "sourceCropRectPx": [
+        437,
+        0,
+        406,
+        720
+      ],
+      "sourceCropSha256": "0da455ef37a623627c356c2452bf526644b19a2ede844d745b5145fbce66bf96",
+      "sourceCropSizePx": [
+        406,
+        720
+      ],
+      "localOffsetFromMatchStartMs": 0,
+      "localFile": "local-406x720-match-start-000ms.png",
+      "localSha256": "4a42f3754b00d3f7ec340576975f2d3d930e0ee064be2dbbc809bbb478e9f505",
+      "localSizePx": [
+        406,
+        720
+      ],
+      "sameSizeRgbMae": 57.901,
+      "metricNote": "Diagnostic only: this compares two materially different full scenes and is not a similarity percentage."
+    },
+    {
+      "sourceSeconds": 1.75,
+      "sourcePts": 26880,
+      "sourceTimeScale": 15360,
+      "sourceFullFrameFile": "frame-00007-req-001.750000-pts-26880.png",
+      "sourceFullFrameSha256": "c9103c2595b5ae8cb982827f2fd287d019b078a64aaf428b9c04689fa742fc7e",
+      "sourceCropFile": "source-portrait-1750ms-pts26880.png",
+      "sourceCropRectPx": [
+        437,
+        0,
+        406,
+        720
+      ],
+      "sourceCropSha256": "e4825e0fb512c453097e8101b790e19e30be49782e6d9fc9c4aa8563b6fce8a3",
+      "sourceCropSizePx": [
+        406,
+        720
+      ],
+      "localOffsetFromMatchStartMs": 250,
+      "localFile": "local-406x720-match-clear-250ms.png",
+      "localSha256": "0bc35191220aa386f2ee7f8ae8e6aa4ee11a752e2445e05d3d0d96ac9d4c3422",
+      "localSizePx": [
+        406,
+        720
+      ],
+      "sameSizeRgbMae": 58.137,
+      "metricNote": "Diagnostic only: this compares two materially different full scenes and is not a similarity percentage."
+    },
+    {
+      "sourceSeconds": 2.0,
+      "sourcePts": 30720,
+      "sourceTimeScale": 15360,
+      "sourceFullFrameFile": "frame-00008-req-002.000000-pts-30720.png",
+      "sourceFullFrameSha256": "53533fa83a2b354782579517ab38dcc92eb26c4b74c08218205faeeeb3b780ac",
+      "sourceCropFile": "source-portrait-2000ms-pts30720.png",
+      "sourceCropRectPx": [
+        437,
+        0,
+        406,
+        720
+      ],
+      "sourceCropSha256": "eda00f939121437bedbb8ccb3c028fabf4836269de88001483ee2319d788adb6",
+      "sourceCropSizePx": [
+        406,
+        720
+      ],
+      "localOffsetFromMatchStartMs": 500,
+      "localFile": "local-406x720-match-clear-500ms.png",
+      "localSha256": "cee1e44a8931ed390fb36d159e5b3007b9dfbec8a5fe935b5c03c83073b47825",
+      "localSizePx": [
+        406,
+        720
+      ],
+      "sameSizeRgbMae": 57.353,
+      "metricNote": "Diagnostic only: this compares two materially different full scenes and is not a similarity percentage."
+    },
+    {
+      "sourceSeconds": 2.25,
+      "sourcePts": 34560,
+      "sourceTimeScale": 15360,
+      "sourceFullFrameFile": "frame-00009-req-002.250000-pts-34560.png",
+      "sourceFullFrameSha256": "2a0891d71d2b16983d4f980754cd38aabfdc409a105fdae321291ed7b3127bc3",
+      "sourceCropFile": "source-portrait-2250ms-pts34560.png",
+      "sourceCropRectPx": [
+        437,
+        0,
+        406,
+        720
+      ],
+      "sourceCropSha256": "8d94e0ae269ada6ce22395ae4d69592cd04d9f180a17095b8d33774955bfe2fc",
+      "sourceCropSizePx": [
+        406,
+        720
+      ],
+      "localOffsetFromMatchStartMs": 750,
+      "localFile": "local-406x720-match-clear-750ms.png",
+      "localSha256": "2f9c55b70b86a98ca5105d2081aa4ead795f91162ed0e1e8cdf88804177f879f",
+      "localSizePx": [
+        406,
+        720
+      ],
+      "sameSizeRgbMae": 56.481,
+      "metricNote": "Diagnostic only: this compares two materially different full scenes and is not a similarity percentage."
+    },
+    {
+      "sourceSeconds": 3.0,
+      "sourcePts": 46080,
+      "sourceTimeScale": 15360,
+      "sourceFullFrameFile": "frame-00012-req-003.000000-pts-46080.png",
+      "sourceFullFrameSha256": "5a8a5e64f8901884a23c8b80b99a2975120c71d897da9c7fd73ff322899c975a",
+      "sourceCropFile": "source-portrait-3000ms-pts46080.png",
+      "sourceCropRectPx": [
+        437,
+        0,
+        406,
+        720
+      ],
+      "sourceCropSha256": "4521807b9a14b752a1669794be0a1ce591322cd4b5eb080a669006a2656e75fd",
+      "sourceCropSizePx": [
+        406,
+        720
+      ],
+      "localOffsetFromMatchStartMs": 1500,
+      "localFile": "local-406x720-match-clear-1500ms.png",
+      "localSha256": "048834ce7543f84e381f4f0643393c160782a2c0536287e86e7202863eefc6f5",
+      "localSizePx": [
+        406,
+        720
+      ],
+      "sameSizeRgbMae": 56.72,
+      "metricNote": "Diagnostic only: this compares two materially different full scenes and is not a similarity percentage."
+    }
+  ],
+  "contactSheet": {
+    "file": "source-local-match-clear-contact-sheet.png",
+    "sha256": "5c376b44adb7a4639860572c738251c572460fd1a0803bf338cad892463a54f2",
+    "sizePx": [
+      884,
+      3926
+    ]
+  },
+  "caution": "Per-frame MAE values locate visual differences only; they do not imply title-wide similarity."
+}

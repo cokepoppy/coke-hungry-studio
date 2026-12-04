@@ -68,7 +68,7 @@ This pass improves observed tile timing and match placement; it does not establi
 
 ## Artwork and mobile touch recheck — 2026-12-02
 
-The official [Google Play listing](https://play.google.com/store/apps/details?id=com.nebula.tiles) and [Apple App Store listing](https://apps.apple.com/us/app/tap-tile/id6762776406) were rechecked for the rules used here: collect tiles, make triples, manage the tray, and clear the board. The only available gameplay capture remains the third-party 75-second [Must Have Games video](https://www.youtube.com/watch?v=oS9VwToQfDk). Its embedded portrait footage begins partway through Level 3; the source-video digest and sampled frame digests above are the frame audit ledger. The source PNG sequence is not checked into this branch, so a pixel-difference score is still unavailable.
+The official [Google Play listing](https://play.google.com/store/apps/details?id=com.nebula.tiles) and [Apple App Store listing](https://apps.apple.com/us/app/tap-tile/id6762776406) were rechecked for the rules used here: collect tiles, make triples, manage the tray, and clear the board. The only available gameplay capture remains the third-party 75-second [Must Have Games video](https://www.youtube.com/watch?v=oS9VwToQfDk). Its embedded portrait footage begins partway through Level 3; the source-video digest and sampled frame digests above are the frame audit ledger. The full source PNG sequence is not checked into this branch; pass-05 includes five selected 406×720 source crops for direct visual comparison, which still does not establish a whole-game similarity score.
 
 ### Change made
 
@@ -87,7 +87,7 @@ The browser viewport was set to 406×720 CSS pixels at device scale factor 3 wit
 |---|---|
 | Level 3 tile faces across devices | The old full-screen capture shows emoji; the new crop shows one consistent local SVG style for all first-family icons. This closes the OS-rendering inconsistency, but not source-art matching. |
 | Tap, tray, and triple clear on mobile Chrome | Three touch-emulated taps on exposed matching tiles returned the tray to empty and removed the triple after its animations. |
-| Frame and layout match | The old full-screen local screenshot and new board crop can be reviewed side by side with the video frame observations above. They are not the same crop, source PNG frames are absent from the branch, and no pixel-difference score was measured. |
+| Frame and layout match | This earlier pass did not retain source PNG frames. Pass-05 now contains five selected time-aligned source crops and same-size local captures; substantial board-map, harbor, UI, and art differences remain. |
 | Other game states and themes | Levels 4 onward still use platform emoji; exact level maps, booster outcomes, the loss/retry screen, and the progression economy are not established by the short recording. |
 | Music and effects | The video audio remains all-zero PCM after decoding. Original synthesized cues stay in place; source/game audio fidelity remains unverified. |
 
@@ -136,3 +136,11 @@ A 390×844 CSS-pixel Chrome 158 touch-emulation replay at DPR 2 tapped Pear, Let
 ### Fidelity outcome and open gaps
 
 This is a localized burst improvement, not an 80–90% whole-game match. The local debris now appears over the same tray items and follows the source's upper-to-lower spread, but it still uses flatter angular polygons with less dense glossy bloom. The source tile drawings, board map, harbor, complete UI, 3D koala result art, booster and fail/retry behavior, and broader progression are still not matched or sufficiently observable. The source video's AAC track decoded to all-zero PCM, so local synthesized music and effects remain unverified.
+
+## Comparison pass — grape tile and source-aligned match replay — 2026-12-04
+
+The official [HURELAX site](https://www.hurelax.com/), [Google Play listing](https://play.google.com/store/apps/details?id=com.nebula.tiles), and [Apple App Store listing](https://apps.apple.com/us/app/tap-tile/id6762776406) were reviewed with the same third-party [75-second gameplay capture](https://www.youtube.com/watch?v=oS9VwToQfDk). Pass-05 retains five selected portrait crops and full-frame/source-crop/local PNG digests in [frame-ledger.json](mobile-review-2026-12-04/pass-05/frame-ledger.json). Source PTS use a 15,360 ticks/sec time scale: 1.50 s/23040, 1.75 s/26880, 2.00 s/30720, 2.25 s/34560, and 3.00 s/46080.
+
+The source Level 3 tray visibly holds Grapes ×2 and Letter B ×3 at 1.50 s. The pass added a hand-drawn grape SVG to the first tile family (Levels 1–3), then used touch-enabled Chrome emulation at 406×720 CSS pixels to select that five-tile sequence. The final B starts a match; the settled state has 43 board tiles, two grapes in the tray, no particles, and no open modal. Exact tile ids, touch points, pointer timestamps, animation offsets, screenshots, and hashes are recorded in [pass-05/touch-replay.json](mobile-review-2026-12-04/pass-05/touch-replay.json). A deterministic fixture assigns those types to five exposed tiles; it does not reproduce the source board map. Source touch coordinates and exact input timestamps are not visible in the video, so the local touch trace is evidence of the implemented path only.
+
+The source and local frames make the remaining gap visible: the local board composition, tile art, harbor, full controls/tray skin, and particle gloss/density differ substantially. Source AAC decoded to all-zero PCM in the audio study above, so the local synthesized music and effects remain unverified. Chrome touch was emulated; no physical Android device was used. This is a localized visual/gameplay pass, **not passed for 80–90% whole-game fidelity**. The frame-ledger RGB MAE values are diagnostics between same-size screenshots and do not represent a global similarity percentage.

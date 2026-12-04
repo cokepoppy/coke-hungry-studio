@@ -1,0 +1,365 @@
+{
+  "reviewDate": "2026-12-04",
+  "pass": "05",
+  "branch": "codex/tap-tile",
+  "baseCommit": "f172462c00c096a9a7d019812674ef3a52b97258",
+  "status": "not-passed-80-90-percent",
+  "scope": {
+    "productChange": "Added a hand-drawn grape tile SVG and made the Grapes type available for the first tile family/Levels 1–3; bumped service-worker shell cache from v7 to v8.",
+    "replay": "One deterministic, source-visible Level 3 tray/match/clear segment: Grapes ×2 followed by Letter B ×3.",
+    "fixtureLimit": "The browser fixture assigns those five source-visible types to five exposed local board tiles. It does not reproduce the source board map or level layout."
+  },
+  "sources": {
+    "officialStudio": "https://www.hurelax.com/",
+    "googlePlay": "https://play.google.com/store/apps/details?id=com.nebula.tiles",
+    "appStore": "https://apps.apple.com/us/app/tap-tile/id6762776406",
+    "gameplayVideo": {
+      "url": "https://www.youtube.com/watch?v=oS9VwToQfDk",
+      "publisher": "Must Have Games — New Android Gameplay (third-party)",
+      "sha256": "0f6ce7d692302c3348d965f624455c6482efd4e255b041cb374f75c84da808fa",
+      "videoSizePx": [
+        1280,
+        720
+      ],
+      "fps": 60,
+      "timeScale": 15360
+    }
+  },
+  "sourceCrop": {
+    "rectPx": [
+      437,
+      0,
+      406,
+      720
+    ],
+    "phaseFrames": [
+      {
+        "sourceSeconds": 1.5,
+        "sourcePts": 23040,
+        "sourceTimeScale": 15360,
+        "sourceFullFrameFile": "frame-00006-req-001.500000-pts-23040.png",
+        "sourceFullFrameSha256": "016970ceb68017244c4db25e9e0f72a3bc3b5b4d35dafd94d83bc6826fa23df4",
+        "sourceCropFile": "source-portrait-1500ms-pts23040.png",
+        "sourceCropRectPx": [
+          437,
+          0,
+          406,
+          720
+        ],
+        "sourceCropSha256": "0da455ef37a623627c356c2452bf526644b19a2ede844d745b5145fbce66bf96",
+        "sourceCropSizePx": [
+          406,
+          720
+        ],
+        "localOffsetFromMatchStartMs": 0,
+        "localFile": "local-406x720-match-start-000ms.png",
+        "localSha256": "4a42f3754b00d3f7ec340576975f2d3d930e0ee064be2dbbc809bbb478e9f505",
+        "localSizePx": [
+          406,
+          720
+        ],
+        "sameSizeRgbMae": 57.901,
+        "metricNote": "Diagnostic only: this compares two materially different full scenes and is not a similarity percentage."
+      },
+      {
+        "sourceSeconds": 1.75,
+        "sourcePts": 26880,
+        "sourceTimeScale": 15360,
+        "sourceFullFrameFile": "frame-00007-req-001.750000-pts-26880.png",
+        "sourceFullFrameSha256": "c9103c2595b5ae8cb982827f2fd287d019b078a64aaf428b9c04689fa742fc7e",
+        "sourceCropFile": "source-portrait-1750ms-pts26880.png",
+        "sourceCropRectPx": [
+          437,
+          0,
+          406,
+          720
+        ],
+        "sourceCropSha256": "e4825e0fb512c453097e8101b790e19e30be49782e6d9fc9c4aa8563b6fce8a3",
+        "sourceCropSizePx": [
+          406,
+          720
+        ],
+        "localOffsetFromMatchStartMs": 250,
+        "localFile": "local-406x720-match-clear-250ms.png",
+        "localSha256": "0bc35191220aa386f2ee7f8ae8e6aa4ee11a752e2445e05d3d0d96ac9d4c3422",
+        "localSizePx": [
+          406,
+          720
+        ],
+        "sameSizeRgbMae": 58.137,
+        "metricNote": "Diagnostic only: this compares two materially different full scenes and is not a similarity percentage."
+      },
+      {
+        "sourceSeconds": 2.0,
+        "sourcePts": 30720,
+        "sourceTimeScale": 15360,
+        "sourceFullFrameFile": "frame-00008-req-002.000000-pts-30720.png",
+        "sourceFullFrameSha256": "53533fa83a2b354782579517ab38dcc92eb26c4b74c08218205faeeeb3b780ac",
+        "sourceCropFile": "source-portrait-2000ms-pts30720.png",
+        "sourceCropRectPx": [
+          437,
+          0,
+          406,
+          720
+        ],
+        "sourceCropSha256": "eda00f939121437bedbb8ccb3c028fabf4836269de88001483ee2319d788adb6",
+        "sourceCropSizePx": [
+          406,
+          720
+        ],
+        "localOffsetFromMatchStartMs": 500,
+        "localFile": "local-406x720-match-clear-500ms.png",
+        "localSha256": "cee1e44a8931ed390fb36d159e5b3007b9dfbec8a5fe935b5c03c83073b47825",
+        "localSizePx": [
+          406,
+          720
+        ],
+        "sameSizeRgbMae": 57.353,
+        "metricNote": "Diagnostic only: this compares two materially different full scenes and is not a similarity percentage."
+      },
+      {
+        "sourceSeconds": 2.25,
+        "sourcePts": 34560,
+        "sourceTimeScale": 15360,
+        "sourceFullFrameFile": "frame-00009-req-002.250000-pts-34560.png",
+        "sourceFullFrameSha256": "2a0891d71d2b16983d4f980754cd38aabfdc409a105fdae321291ed7b3127bc3",
+        "sourceCropFile": "source-portrait-2250ms-pts34560.png",
+        "sourceCropRectPx": [
+          437,
+          0,
+          406,
+          720
+        ],
+        "sourceCropSha256": "8d94e0ae269ada6ce22395ae4d69592cd04d9f180a17095b8d33774955bfe2fc",
+        "sourceCropSizePx": [
+          406,
+          720
+        ],
+        "localOffsetFromMatchStartMs": 750,
+        "localFile": "local-406x720-match-clear-750ms.png",
+        "localSha256": "2f9c55b70b86a98ca5105d2081aa4ead795f91162ed0e1e8cdf88804177f879f",
+        "localSizePx": [
+          406,
+          720
+        ],
+        "sameSizeRgbMae": 56.481,
+        "metricNote": "Diagnostic only: this compares two materially different full scenes and is not a similarity percentage."
+      },
+      {
+        "sourceSeconds": 3.0,
+        "sourcePts": 46080,
+        "sourceTimeScale": 15360,
+        "sourceFullFrameFile": "frame-00012-req-003.000000-pts-46080.png",
+        "sourceFullFrameSha256": "5a8a5e64f8901884a23c8b80b99a2975120c71d897da9c7fd73ff322899c975a",
+        "sourceCropFile": "source-portrait-3000ms-pts46080.png",
+        "sourceCropRectPx": [
+          437,
+          0,
+          406,
+          720
+        ],
+        "sourceCropSha256": "4521807b9a14b752a1669794be0a1ce591322cd4b5eb080a669006a2656e75fd",
+        "sourceCropSizePx": [
+          406,
+          720
+        ],
+        "localOffsetFromMatchStartMs": 1500,
+        "localFile": "local-406x720-match-clear-1500ms.png",
+        "localSha256": "048834ce7543f84e381f4f0643393c160782a2c0536287e86e7202863eefc6f5",
+        "localSizePx": [
+          406,
+          720
+        ],
+        "sameSizeRgbMae": 56.72,
+        "metricNote": "Diagnostic only: this compares two materially different full scenes and is not a similarity percentage."
+      }
+    ],
+    "contactSheet": {
+      "file": "source-local-match-clear-contact-sheet.png",
+      "sha256": "5c376b44adb7a4639860572c738251c572460fd1a0803bf338cad892463a54f2",
+      "sizePx": [
+        884,
+        3926
+      ]
+    }
+  },
+  "touchReplay": {
+    "file": "touch-replay.json",
+    "chrome": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.91 Mobile Safari/537.36",
+    "viewportCssPx": [
+      406,
+      720
+    ],
+    "deviceScaleFactor": 1,
+    "mobileTouchEmulation": true,
+    "physicalAndroidChrome": false,
+    "seed": 20261203,
+    "initialAvailableTiles": 36,
+    "actions": [
+      {
+        "label": "Grapes 1",
+        "tileId": 0,
+        "pointCssPx": {
+          "x": 350.5,
+          "y": 296.359375
+        },
+        "pointerDownMs": 460.9,
+        "pointerUpMs": 513.4,
+        "pointerType": "touch",
+        "trayAfter": [
+          "grapes"
+        ],
+        "remainingBoardTilesAfter": 47
+      },
+      {
+        "label": "Grapes 2",
+        "tileId": 1,
+        "pointCssPx": {
+          "x": 55.5,
+          "y": 355.359375
+        },
+        "pointerDownMs": 1116.4,
+        "pointerUpMs": 1171.1,
+        "pointerType": "touch",
+        "trayAfter": [
+          "grapes",
+          "grapes"
+        ],
+        "remainingBoardTilesAfter": 46
+      },
+      {
+        "label": "Letter B 1",
+        "tileId": 2,
+        "pointCssPx": {
+          "x": 55.5,
+          "y": 414.359375
+        },
+        "pointerDownMs": 1660.4,
+        "pointerUpMs": 1722,
+        "pointerType": "touch",
+        "trayAfter": [
+          "grapes",
+          "grapes",
+          "B"
+        ],
+        "remainingBoardTilesAfter": 45
+      },
+      {
+        "label": "Letter B 2",
+        "tileId": 3,
+        "pointCssPx": {
+          "x": 173.5,
+          "y": 532.359375
+        },
+        "pointerDownMs": 2108.6,
+        "pointerUpMs": 2169.9,
+        "pointerType": "touch",
+        "trayAfter": [
+          "grapes",
+          "grapes",
+          "B",
+          "B"
+        ],
+        "remainingBoardTilesAfter": 44
+      },
+      {
+        "label": "Letter B 3 (starts match)",
+        "tileId": 4,
+        "pointCssPx": {
+          "x": 350.5,
+          "y": 473.359375
+        },
+        "pointerDownMs": 2676.2,
+        "pointerUpMs": 2736.5,
+        "pointerType": "touch",
+        "trayAfter": null,
+        "remainingBoardTilesAfter": null
+      }
+    ],
+    "matchStartElapsedFromPageMs": 3010.600000023842,
+    "matchStartState": {
+      "tray": [
+        "grapes",
+        "grapes",
+        "B",
+        "B",
+        "B"
+      ],
+      "particles": 240,
+      "busy": true
+    },
+    "matchStartCapture": {
+      "offsetMs": 34.599999994039536,
+      "file": "local-406x720-match-start-000ms.png",
+      "sha256": "4a42f3754b00d3f7ec340576975f2d3d930e0ee064be2dbbc809bbb478e9f505"
+    },
+    "burstPhases": [
+      {
+        "offsetMs": 250,
+        "screenshotOffsetAtRequestMs": 250.9,
+        "screenshotOffsetAtReturnMs": 485.2,
+        "file": "local-406x720-match-clear-250ms.png",
+        "sha256": "0bc35191220aa386f2ee7f8ae8e6aa4ee11a752e2445e05d3d0d96ac9d4c3422",
+        "tray": [
+          "grapes",
+          "grapes"
+        ],
+        "particles": 240
+      },
+      {
+        "offsetMs": 500,
+        "screenshotOffsetAtRequestMs": 514.4,
+        "screenshotOffsetAtReturnMs": 603.8,
+        "file": "local-406x720-match-clear-500ms.png",
+        "sha256": "cee1e44a8931ed390fb36d159e5b3007b9dfbec8a5fe935b5c03c83073b47825",
+        "tray": [
+          "grapes",
+          "grapes"
+        ],
+        "particles": 240
+      },
+      {
+        "offsetMs": 750,
+        "screenshotOffsetAtRequestMs": 758.1,
+        "screenshotOffsetAtReturnMs": 838.8,
+        "file": "local-406x720-match-clear-750ms.png",
+        "sha256": "2f9c55b70b86a98ca5105d2081aa4ead795f91162ed0e1e8cdf88804177f879f",
+        "tray": [
+          "grapes",
+          "grapes"
+        ],
+        "particles": 160
+      }
+    ],
+    "settled": {
+      "offsetMs": 1500,
+      "file": "local-406x720-match-clear-1500ms.png",
+      "sha256": "048834ce7543f84e381f4f0643393c160782a2c0536287e86e7202863eefc6f5",
+      "tray": [
+        "grapes",
+        "grapes"
+      ],
+      "remainingBoardTiles": 43,
+      "particles": 0,
+      "modalOpen": false
+    },
+    "runtimeErrors": [],
+    "sourceInputVisibility": "Source tap coordinates and exact input timestamps are not visible in the video; local trace documents only the implemented path."
+  },
+  "audio": {
+    "sourceStatus": "The reviewed AAC track was previously decoded to 3,295,168 PCM frames per channel, all zero-valued. No original action-synchronized cue could be measured or recreated from it.",
+    "localStatus": "The existing synthesized local music/effects were not changed and remain unverified against the game.",
+    "details": "See tap-tile/research/REFERENCE_NOTES.md, Audio study."
+  },
+  "remainingGaps": [
+    "Visible Level 3 board map/layering differs substantially from the source.",
+    "Harbor background, complete UI skin, tray/tile rendering and individual icon art remain visibly different.",
+    "Source shards are brighter, more irregular and glossier; local particles remain flatter.",
+    "Full level progression, booster results, fail/retry, result character, and economy are not demonstrated by this short clip.",
+    "Original soundtrack and effects remain unverifiable due the zero-valued decoded reference audio.",
+    "Mobile Chrome is emulated; no physical Android handset was used.",
+    "Source touch coordinates and exact input timing are not visible in the gameplay capture."
+  ],
+  "scorecard": "Not passed. The frame ledger and one matching replay are local evidence only; neither supports a whole-game similarity percentage."
+}
