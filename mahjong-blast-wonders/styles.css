@@ -96,6 +96,8 @@ button:focus-visible { outline: 3px solid #fff3a8; outline-offset: 3px; }
 .instruction-bar { position: absolute; z-index: 9; right: 10px; bottom: 21%; left: 10px; display: flex; min-height: 78px; align-items: center; justify-content: center; padding: 8px 14px; border: 3px solid #5682c3; border-radius: 13px; background: #eee4d5; box-shadow: inset 0 2px 0 rgba(255,255,255,.95), 0 4px 0 #1b335b; color: #294e80; }
 .instruction-bar p { max-width: 250px; margin: 0; font-size: 14px; font-weight: 900; line-height: 1.3; text-align: center; }
 .board-stage { position: relative; z-index: 1; display: grid; min-height: 0; flex: 1; place-items: center; overflow: hidden; padding: 5px 6px 72px; }
+.game-screen.is-reference-level .board-stage { padding-bottom: 90px; }
+.game-screen.is-reference-level .board { transform: translateY(-6px); }
 .game-screen.is-tutorial-level .board-stage { padding-bottom: 5px; }
 .board { position: relative; z-index: 2; flex: none; }
 .game-screen.is-tutorial-level .board { transform: translateY(-35px); }
@@ -143,6 +145,12 @@ button:focus-visible { outline: 3px solid #fff3a8; outline-offset: 3px; }
 .tool-icon { display: grid; width: 42px; height: 42px; place-items: center; border: 3px solid #e4a935; border-radius: 50%; background: linear-gradient(160deg,#3c70ad,#244476); box-shadow: 0 3px 0 #1d345e, inset 0 1px 0 rgba(255,255,255,.35); color: #fff1af; }
 .tool-icon svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .hint-icon { font-size: 23px; }.shuffle-icon { font-size: 27px; }
+.game-screen.is-reference-level .powerups { bottom: calc(98px + env(safe-area-inset-bottom)); gap: clamp(45px,32vw,180px); min-height: 68px; transform: translateX(4px); }
+.game-screen.is-reference-level .tool-button { width: 68px; height: 64px; }
+.game-screen.is-reference-level .tool-icon { width: 60px; height: 60px; border-radius: 11px; }
+.game-screen.is-reference-level .tool-icon svg { width: 30px; height: 30px; }
+.game-screen.is-reference-level .hint-icon { font-size: 31px; }
+.game-screen.is-reference-level .shuffle-icon { font-size: 34px; }
 .tool-count { position: absolute; top: 0; right: 4px; display: grid; width: 17px; height: 17px; place-items: center; border: 1px solid #ffe08b; border-radius: 50%; background: #d9434c; color: white; font-size: 10px; font-weight: 1000; }
 .tool-label { display: none; }
 .tool-button:disabled { opacity: .4; cursor: default; }

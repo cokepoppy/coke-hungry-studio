@@ -1,5 +1,5 @@
-const CACHE = 'mahjong-blast-wonders-v13';
-const FILES = ['./', './index.html', './styles.css', './game.js?v=13', './audio.js', './manifest.webmanifest', './assets/icon.svg'];
+const CACHE = 'mahjong-blast-wonders-v16';
+const FILES = ['./', './index.html', './styles.css', './game.js?v=16', './audio.js', './manifest.webmanifest', './assets/icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
@@ -7,8 +7,10 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))));
-  self.clients.claim();
+  event.waitUntil(Promise.all([
+    caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))),
+    self.clients.claim()
+  ]));
 });
 
 self.addEventListener('fetch', (event) => {
