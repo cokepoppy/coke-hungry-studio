@@ -62,7 +62,7 @@ body { color:var(--ink); } button { color:inherit;font:inherit;touch-action:mani
 .toast.is-visible { transform:translate(-50%,0);opacity:1; }
 .toast.is-error { border-color:rgba(205,102,83,.4);color:#aa5149; }
 .modal-layer { position:absolute;z-index:40;inset:0;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 22px max(22px,env(safe-area-inset-bottom));background:rgba(66,53,46,.66);backdrop-filter:blur(2px); }
-.modal-layer.is-celebrating { background:radial-gradient(ellipse 58% 34% at 50% 22%,rgba(95,183,83,.5),transparent 88%),rgba(47,45,42,.72); }
+.modal-layer.is-celebrating { background:rgba(46,40,37,.84); }
 .celebration-confetti { position:absolute;z-index:1;inset:0;overflow:hidden;pointer-events:none;opacity:0; }
 .modal-layer.is-celebrating .celebration-confetti { opacity:1; }
 .confetti-bit { position:absolute;top:-12px;width:6px;height:6px;border-radius:1px;background:#fbd62a;animation:confetti-fall 2.8s linear infinite; }

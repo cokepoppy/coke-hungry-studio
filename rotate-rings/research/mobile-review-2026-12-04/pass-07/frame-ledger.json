@@ -1,0 +1,402 @@
+{
+  "pass": 7,
+  "scope": "Level 10 result background and reveal timing only.",
+  "source": {
+    "official_listing": "https://play.google.com/store/apps/details?id=com.nebula.rotaterings",
+    "publisher_site": "https://www.hurelax.com/",
+    "publisher_site_limit": "The public page provided no readable game-specific rules in this review.",
+    "video_url": "https://www.youtube.com/watch?v=tJ0kVDFUmQU",
+    "video_attribution": "IOSTouchplayHD third-party real-play capture, downloaded 588x1280 at 60 fps",
+    "video_path_external": "/private/tmp/rotate-rings-source-720p60.mp4",
+    "video_sha256": "41a79e76cda16a56d5d2769e6802c125de112719aae725408c82ac7c5a8e2dd8",
+    "video_dimensions_px": {
+      "height": 1280,
+      "width": 588
+    },
+    "video_fps": 60,
+    "video_time_scale": 15360,
+    "result_window_frame_count": 85,
+    "result_window_manifest_sha256": "5cf9356a4749775dd19308f25b648ecc3071ba240e225d83f877d55be85d3e47",
+    "result_transition_frames": [
+      {
+        "time_s": 202.4,
+        "source_pts": 3108864,
+        "time_scale": 15360,
+        "manifest_path_external": "/private/tmp/rotate-rings-level10-dense/manifest.json",
+        "manifest_sha256": "946c8b0464ddc26da248ef2c82c157ba6b320a61754ecb9fbc8d5bbdaa8f9fd4",
+        "frame_filename": "frame-00174-req-202.400000-pts-3108864.png",
+        "frame_png_sha256": "7fe7abf60b5f353b52b301535b95dc906a2ad7021dd688d07f88975b77a2d3de",
+        "observed_event": "Final pair begins its clear; score is 800."
+      },
+      {
+        "time_s": 203.5,
+        "source_pts": 3125760,
+        "time_scale": 15360,
+        "manifest_path_external": "/private/tmp/rotate-rings-pass7-results-60fps/manifest.json",
+        "manifest_sha256": "5cf9356a4749775dd19308f25b648ecc3071ba240e225d83f877d55be85d3e47",
+        "frame_filename": "frame-00000-req-203.500000-pts-3125760.png",
+        "frame_png_sha256": "06197bbcf0ba39070b2744886379bf2f6095952ffd01feafbe616ee234278908",
+        "observed_event": "Trophy enters the result transition."
+      },
+      {
+        "time_s": 203.7,
+        "source_pts": 3128832,
+        "time_scale": 15360,
+        "manifest_path_external": "/private/tmp/rotate-rings-pass7-results-60fps/manifest.json",
+        "manifest_sha256": "5cf9356a4749775dd19308f25b648ecc3071ba240e225d83f877d55be85d3e47",
+        "frame_filename": "frame-00012-req-203.700000-pts-3128832.png",
+        "frame_png_sha256": "71acc0ecd762a6a1cf5cf5a69031f454997dfc1803dff4160bd205a83caf60c9",
+        "observed_event": "Trophy and Level Complete ribbon are visible."
+      },
+      {
+        "time_s": 204,
+        "source_pts": 3133440,
+        "time_scale": 15360,
+        "manifest_path_external": "/private/tmp/rotate-rings-pass7-results-60fps/manifest.json",
+        "manifest_sha256": "5cf9356a4749775dd19308f25b648ecc3071ba240e225d83f877d55be85d3e47",
+        "frame_filename": "frame-00030-req-204.000000-pts-3133440.png",
+        "frame_png_sha256": "e07477679e09d27b2a2456983cb9fc1be56052e4db0931e36e97dd0cf87d2e04",
+        "observed_event": "Score label/value are visible."
+      },
+      {
+        "time_s": 204.5,
+        "source_pts": 3141120,
+        "time_scale": 15360,
+        "manifest_path_external": "/private/tmp/rotate-rings-pass7-results-60fps/manifest.json",
+        "manifest_sha256": "5cf9356a4749775dd19308f25b648ecc3071ba240e225d83f877d55be85d3e47",
+        "frame_filename": "frame-00060-req-204.500000-pts-3141120.png",
+        "frame_png_sha256": "074bbce170907fa3b4ca9e86c7298ba98f53bc9d750ffb430fc34b79affc82a7",
+        "observed_event": "Stable result; Level 11 button is visible."
+      },
+      {
+        "time_s": 204.9,
+        "source_pts": 3147264,
+        "time_scale": 15360,
+        "manifest_path_external": "/private/tmp/rotate-rings-pass7-results-60fps/manifest.json",
+        "manifest_sha256": "5cf9356a4749775dd19308f25b648ecc3071ba240e225d83f877d55be85d3e47",
+        "frame_filename": "frame-00084-req-204.900000-pts-3147264.png",
+        "frame_png_sha256": "b93ca0138c4fcb815f51022e4a81809ff43ad9ca5e62d00b315add54e887b9f7",
+        "observed_event": "Stable result remains on screen."
+      }
+    ],
+    "audio_path_external": "/private/tmp/rotate-rings-source-audio.m4a",
+    "audio_sha256": "6ae3c17ac455347fc2d514f5c58d583839f85f1f6770402d43da6deb667f38ac",
+    "audio_limit": "M4A is the mixed recording track. Original game music and per-effect stems cannot be isolated or matched; local audio was muted for deterministic touch capture."
+  },
+  "change": {
+    "visual": "Celebration overlay changed from a green radial wash to a flat warm charcoal translucent shade, matching the source result-screen field.",
+    "result_reveal": "Level 10 result ribbon delay is 785 ms after the clear completes; score details appear 300 ms after the ribbon. Other levels retain existing delays.",
+    "basis": "The final pair scores at 202.4 s; the ribbon/trophy is visible at 203.7 s and score details at 204.0 s in the 60 fps source capture."
+  },
+  "timing": {
+    "source": {
+      "last_pair_clear_score_frame_s": 202.4,
+      "ribbon_visible_frame_s": 203.7,
+      "score_visible_frame_s": 204.0,
+      "stable_result_frame_s": 204.5,
+      "last_pair_score_to_ribbon_s": 1.3,
+      "last_pair_score_to_score_details_s": 1.6
+    },
+    "local": {
+      "browser": "Chrome 158 headless CDP mobile touch emulation",
+      "measured_dom_reveal_events": [
+        {
+          "type": "resultModalOpened",
+          "wallTimeMs": 1796362733752,
+          "elapsedFromFinalTouchMs": 1304
+        },
+        {
+          "type": "scoreDetailsShown",
+          "wallTimeMs": 1796362734054,
+          "elapsedFromFinalTouchMs": 1606
+        }
+      ],
+      "result_ribbon_probe": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 10",
+        "score": 800,
+        "pieces": [],
+        "tutorialDisplay": "none",
+        "toast": "Ring untied",
+        "modalHidden": false,
+        "resultDetailsHidden": true,
+        "resultScore": "800",
+        "nextButton": "Level 11",
+        "elapsedFromFinalTouchMs": 1392
+      },
+      "result_details_probe": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 10",
+        "score": 800,
+        "pieces": [],
+        "tutorialDisplay": "none",
+        "toast": "Ring untied",
+        "modalHidden": false,
+        "resultDetailsHidden": false,
+        "resultScore": "800",
+        "nextButton": "Level 11",
+        "elapsedFromFinalTouchMs": 1858
+      },
+      "note": "Times are measured from the last CDP gameplay touch release; the first probe confirms the ribbon interval and the second confirms score details are visible."
+    }
+  },
+  "native_size_comparisons": {
+    "source_frame": {
+      "time_s": 204.5,
+      "source_pts": 3141120,
+      "source_png_sha256": "074bbce170907fa3b4ca9e86c7298ba98f53bc9d750ffb430fc34b79affc82a7"
+    },
+    "before": {
+      "local_png": "local-level-10-result-before-588x1280.png",
+      "local_png_sha256": "45d8b91f9692dc1b5c822e3292c34a20c86190107be694098cb21e8a3ef10467",
+      "full_frame": {
+        "dimensions_px": [
+          588,
+          1280
+        ],
+        "full_frame_rgb_mae_0_255": 29.485,
+        "full_frame_max_channel_delta_le_16_fraction": 0.022491,
+        "interpretation": "Image diagnostics only; this is not a game-fidelity percentage."
+      }
+    },
+    "after": {
+      "local_png": "local-level-10-result-588x1280.png",
+      "local_png_sha256": "c38e8aea017206ab081177aa50369ff6b7f580dd1db6eb73203b9bf143b13519",
+      "full_frame": {
+        "dimensions_px": [
+          588,
+          1280
+        ],
+        "full_frame_rgb_mae_0_255": 11.3995,
+        "full_frame_max_channel_delta_le_16_fraction": 0.783212,
+        "interpretation": "Image diagnostics only; this is not a game-fidelity percentage."
+      }
+    },
+    "background_patches": {
+      "top_band": {
+        "before": {
+          "rect_xyxy_px": [
+            0,
+            0,
+            588,
+            80
+          ],
+          "source_rgb_median": [
+            78.0,
+            69.0,
+            62.0
+          ],
+          "local_rgb_median": [
+            102.0,
+            105.0,
+            87.0
+          ],
+          "median_rgb_delta_mean": 28.3333,
+          "patch_rgb_mae_0_255": 28.0487
+        },
+        "after": {
+          "rect_xyxy_px": [
+            0,
+            0,
+            588,
+            80
+          ],
+          "source_rgb_median": [
+            78.0,
+            69.0,
+            62.0
+          ],
+          "local_rgb_median": [
+            79.0,
+            71.0,
+            64.0
+          ],
+          "median_rgb_delta_mean": 1.6667,
+          "patch_rgb_mae_0_255": 1.6337
+        }
+      },
+      "left_blank_margin": {
+        "before": {
+          "rect_xyxy_px": [
+            0,
+            300,
+            32,
+            1100
+          ],
+          "source_rgb_median": [
+            77.0,
+            73.0,
+            67.0
+          ],
+          "local_rgb_median": [
+            104.0,
+            99.0,
+            91.0
+          ],
+          "median_rgb_delta_mean": 25.6667,
+          "patch_rgb_mae_0_255": 26.2847
+        },
+        "after": {
+          "rect_xyxy_px": [
+            0,
+            300,
+            32,
+            1100
+          ],
+          "source_rgb_median": [
+            77.0,
+            73.0,
+            67.0
+          ],
+          "local_rgb_median": [
+            79.0,
+            72.0,
+            66.0
+          ],
+          "median_rgb_delta_mean": 1.3333,
+          "patch_rgb_mae_0_255": 1.7005
+        }
+      },
+      "right_blank_margin": {
+        "before": {
+          "rect_xyxy_px": [
+            556,
+            300,
+            588,
+            1100
+          ],
+          "source_rgb_median": [
+            80.0,
+            72.0,
+            67.0
+          ],
+          "local_rgb_median": [
+            104.0,
+            99.0,
+            91.0
+          ],
+          "median_rgb_delta_mean": 25.0,
+          "patch_rgb_mae_0_255": 24.9207
+        },
+        "after": {
+          "rect_xyxy_px": [
+            556,
+            300,
+            588,
+            1100
+          ],
+          "source_rgb_median": [
+            80.0,
+            72.0,
+            67.0
+          ],
+          "local_rgb_median": [
+            79.0,
+            72.0,
+            66.0
+          ],
+          "median_rgb_delta_mean": 0.6667,
+          "patch_rgb_mae_0_255": 1.2513
+        }
+      },
+      "bottom_band": {
+        "before": {
+          "rect_xyxy_px": [
+            0,
+            1160,
+            588,
+            1280
+          ],
+          "source_rgb_median": [
+            78.0,
+            74.0,
+            70.0
+          ],
+          "local_rgb_median": [
+            104.0,
+            99.0,
+            92.0
+          ],
+          "median_rgb_delta_mean": 24.3333,
+          "patch_rgb_mae_0_255": 24.6205
+        },
+        "after": {
+          "rect_xyxy_px": [
+            0,
+            1160,
+            588,
+            1280
+          ],
+          "source_rgb_median": [
+            78.0,
+            74.0,
+            70.0
+          ],
+          "local_rgb_median": [
+            80.0,
+            73.0,
+            67.0
+          ],
+          "median_rgb_delta_mean": 2.0,
+          "patch_rgb_mae_0_255": 1.9463
+        }
+      }
+    },
+    "interpretation": "The MAE and patch statistics document this screen pair only. They are not a percentage match or evidence for whole-game coverage."
+  },
+  "touch_replay": {
+    "report": "touch-replay.json",
+    "report_sha256": "9d29feca546a60684f59ed110a458de99709da722c0df91a6300d3ef1c5f5553",
+    "viewport_css_px": [
+      392,
+      853
+    ],
+    "device_pixel_ratio": 1.5,
+    "screenshot_px": [
+      588,
+      1280
+    ],
+    "input_method": "CDP Input.dispatchTouchEvent; one pointer; 30 interpolated move events per drag",
+    "level10_score_path": [
+      100,
+      200,
+      400,
+      500,
+      600,
+      800
+    ],
+    "level11_transition": {
+      "level": "Level 11",
+      "score": 0,
+      "pieces": 8,
+      "screenshot_png_sha256": "e8427dc11053aca617923d789a03e8fa04bace81855b1d743fa488991811c79e"
+    },
+    "runtime_errors": [],
+    "physical_android_test": false
+  },
+  "offline_check": {
+    "report": "service-worker-replay.json",
+    "report_sha256": "15b8ec5a782af9be65cf1ce198593efb7d5737dad17408a54308ae838e1f91bf",
+    "active_cache": [
+      "rotate-rings-v8"
+    ],
+    "offline_navigation_succeeded": true,
+    "screenshot": "local-offline-level-1-588x1280.png",
+    "screenshot_sha256": "3e8f732c2d9ce07e8e9191eb4c234d96478dddc4ef85c50a04f8bf4718f42652"
+  },
+  "discrepancies": [
+    "Result trophy and wings, ribbon proportions/placement, score typography, particle shape/trajectory, and remaining light spill still differ from the source.",
+    "The source video is third-party and only shows a small slice of the campaign; exact official Level 10 rules and unseen levels are not published here.",
+    "Levels 5–8 and later campaign coverage, exact 3D ring/material physics, complete result animation, and source music/effect stems remain unverified.",
+    "Touch capture is Chrome 158 mobile CDP emulation at 392×853 CSS px / DPR 1.5, not a physical Android device."
+  ],
+  "fidelity_status": "NOT PASSED: evidence is limited to a Level 10 result-screen correction and replay, not the whole game."
+}

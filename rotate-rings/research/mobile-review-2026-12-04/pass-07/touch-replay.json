@@ -1,0 +1,449 @@
+{
+  "source": {
+    "url": "https://www.youtube.com/watch?v=tJ0kVDFUmQU",
+    "attribution": "IOSTouchplayHD third-party real-play capture, downloaded 588x1280 at 60 fps",
+    "sourceVideoSha256": "41a79e76cda16a56d5d2769e6802c125de112719aae725408c82ac7c5a8e2dd8",
+    "sourceAudioSha256": "6ae3c17ac455347fc2d514f5c58d583839f85f1f6770402d43da6deb667f38ac",
+    "sourceAudioLimit": "M4A is the mixed recording track. Original game music and per-effect stems cannot be isolated or matched; local audio was muted for deterministic touch capture."
+  },
+  "local": {
+    "browser": "Chrome 158 headless CDP mobile touch emulation",
+    "viewportCssPx": [
+      392,
+      853
+    ],
+    "dpr": 1.5,
+    "screenshotPx": [
+      588,
+      1280
+    ],
+    "states": {
+      "opening": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 10",
+        "score": 0,
+        "pieces": [
+          "amber-hook",
+          "cyan-west",
+          "green-center",
+          "rose-east",
+          "violet-south",
+          "rose-rail",
+          "blue-north",
+          "violet-north"
+        ],
+        "tutorialDisplay": "none",
+        "toast": "",
+        "modalHidden": true,
+        "resultDetailsHidden": true,
+        "resultScore": "200",
+        "nextButton": "Level 2"
+      },
+      "afterAmberHook": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 10",
+        "score": 100,
+        "pieces": [
+          "cyan-west",
+          "green-center",
+          "rose-east",
+          "violet-south",
+          "rose-rail",
+          "blue-north",
+          "violet-north"
+        ],
+        "tutorialDisplay": "none",
+        "toast": "Ring untied",
+        "modalHidden": true,
+        "resultDetailsHidden": true,
+        "resultScore": "200",
+        "nextButton": "Level 2"
+      },
+      "afterRoseRail": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 10",
+        "score": 200,
+        "pieces": [
+          "cyan-west",
+          "green-center",
+          "rose-east",
+          "violet-south",
+          "blue-north",
+          "violet-north"
+        ],
+        "tutorialDisplay": "none",
+        "toast": "Ring untied",
+        "modalHidden": true,
+        "resultDetailsHidden": true,
+        "resultScore": "200",
+        "nextButton": "Level 2"
+      },
+      "afterBlueCyanPair": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 10",
+        "score": 400,
+        "pieces": [
+          "green-center",
+          "rose-east",
+          "violet-south",
+          "violet-north"
+        ],
+        "tutorialDisplay": "none",
+        "toast": "2 rings untied",
+        "modalHidden": true,
+        "resultDetailsHidden": true,
+        "resultScore": "200",
+        "nextButton": "Level 2"
+      },
+      "afterGreenCenter": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 10",
+        "score": 500,
+        "pieces": [
+          "rose-east",
+          "violet-south",
+          "violet-north"
+        ],
+        "tutorialDisplay": "none",
+        "toast": "Ring untied",
+        "modalHidden": true,
+        "resultDetailsHidden": true,
+        "resultScore": "200",
+        "nextButton": "Level 2"
+      },
+      "afterVioletNorth": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 10",
+        "score": 600,
+        "pieces": [
+          "rose-east",
+          "violet-south"
+        ],
+        "tutorialDisplay": "none",
+        "toast": "Ring untied",
+        "modalHidden": true,
+        "resultDetailsHidden": true,
+        "resultScore": "200",
+        "nextButton": "Level 2"
+      },
+      "afterRoseVioletPair": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 10",
+        "score": 800,
+        "pieces": [],
+        "tutorialDisplay": "none",
+        "toast": "Ring untied",
+        "modalHidden": true,
+        "resultDetailsHidden": true,
+        "resultScore": "800",
+        "nextButton": "Level 11"
+      },
+      "resultRibbon": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 10",
+        "score": 800,
+        "pieces": [],
+        "tutorialDisplay": "none",
+        "toast": "Ring untied",
+        "modalHidden": false,
+        "resultDetailsHidden": true,
+        "resultScore": "800",
+        "nextButton": "Level 11",
+        "elapsedFromFinalTouchMs": 1392
+      },
+      "result": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 10",
+        "score": 800,
+        "pieces": [],
+        "tutorialDisplay": "none",
+        "toast": "Ring untied",
+        "modalHidden": false,
+        "resultDetailsHidden": false,
+        "resultScore": "800",
+        "nextButton": "Level 11",
+        "elapsedFromFinalTouchMs": 1858
+      },
+      "nextLevel": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 11",
+        "score": 0,
+        "pieces": [
+          "amber-north",
+          "green-north",
+          "violet-west",
+          "violet-east",
+          "green-west",
+          "green-center",
+          "violet-south",
+          "rose-u-lock"
+        ],
+        "tutorialDisplay": "none",
+        "toast": "Ring untied",
+        "modalHidden": true,
+        "resultDetailsHidden": false,
+        "resultScore": "800",
+        "nextButton": "Level 11"
+      }
+    },
+    "screenshots": {
+      "opening": {
+        "filename": "local-level-10-opening-588x1280.png",
+        "sha256": "980c92654ecf4c128ca98ecccf478367eb5840aa8b2b6ea916e93bd9c3afc959"
+      },
+      "afterAmberHook": {
+        "filename": "local-level-10-after-amber-hook-588x1280.png",
+        "sha256": "a4a157f16d55ad1a8eb08f52ada3231c7187a959f67558c3027571b32df5b855"
+      },
+      "afterRoseRail": {
+        "filename": "local-level-10-after-rose-rail-588x1280.png",
+        "sha256": "c9b1d014b9e615bf6f639e5f8115485639eca7b1a65f8b9438ae142821136c38"
+      },
+      "afterBlueCyanPair": {
+        "filename": "local-level-10-after-blue-cyan-pair-588x1280.png",
+        "sha256": "36b8580863cd51f049d7d0402ef4840df5dd2b048c058238559a3bcb137fcaed"
+      },
+      "afterGreenCenter": {
+        "filename": "local-level-10-after-green-center-588x1280.png",
+        "sha256": "a7b4c13854925ca066d471c75fe093d63252386ab25cb3f6921bdbecc20a66a8"
+      },
+      "afterVioletNorth": {
+        "filename": "local-level-10-after-violet-north-588x1280.png",
+        "sha256": "bd340f468c48bd06a4cf7f4540a4352b0a80ff7bddad55c6a40ced5d82a6b5b3"
+      },
+      "afterRoseVioletPair": {
+        "filename": "local-level-10-after-rose-violet-pair-588x1280.png",
+        "sha256": "c329c12c6379fa46bef02828aaa640cac86322177e3305bc2d582b4fdd84b86e"
+      },
+      "resultRibbon": {
+        "filename": "local-level-10-result-ribbon-only-588x1280.png",
+        "sha256": "371d5b76b1414206afd42464309b5dd75b769c775d5d7434e6aebf69dd4d0bed"
+      },
+      "result": {
+        "filename": "local-level-10-result-588x1280.png",
+        "sha256": "c38e8aea017206ab081177aa50369ff6b7f580dd1db6eb73203b9bf143b13519"
+      },
+      "nextLevel": {
+        "filename": "local-level-11-after-touch-transition-588x1280.png",
+        "sha256": "e8427dc11053aca617923d789a03e8fa04bace81855b1d743fa488991811c79e"
+      }
+    }
+  },
+  "replay": {
+    "method": "CDP Input.dispatchTouchEvent; one pointer; 30 interpolated move events per drag",
+    "touchEvents": [
+      {
+        "pieceId": "amber-hook",
+        "input": "30 mobile touch-move events with pointer release",
+        "touchStartCssPx": {
+          "x": 173.68161010742188,
+          "y": 379.0667419433594
+        },
+        "touchEndCssPx": {
+          "x": 206.07171630859375,
+          "y": 343.3123779296875
+        },
+        "centerCssPx": {
+          "x": 207.75384521484375,
+          "y": 377.3846130371094
+        },
+        "hitId": "amber-hook",
+        "angleBefore": -42,
+        "requestedReleaseAngle": 48,
+        "angleDelta": 90,
+        "touchEndWallTimeMs": 1796362726280,
+        "resultingScore": 100,
+        "remainingPieces": 7,
+        "toast": "Ring untied"
+      },
+      {
+        "pieceId": "rose-rail",
+        "input": "30 mobile touch-move events with pointer release",
+        "touchStartCssPx": {
+          "x": 159.75897216796875,
+          "y": 556.6307983398438
+        },
+        "touchEndCssPx": {
+          "x": 211.6257354975272,
+          "y": 543.1255707047237
+        },
+        "centerCssPx": {
+          "x": 193.06153869628906,
+          "y": 578.1795043945312
+        },
+        "hitId": "rose-rail",
+        "angleBefore": 0,
+        "requestedReleaseAngle": 85,
+        "angleDelta": 85,
+        "touchEndWallTimeMs": 1796362727614,
+        "resultingScore": 200,
+        "remainingPieces": 6,
+        "toast": "Ring untied"
+      },
+      {
+        "pieceId": "blue-north",
+        "input": "mobile touch tap at its authored release angle",
+        "touchStartCssPx": {
+          "x": 116.66153717041016,
+          "y": 351.9179382324219
+        },
+        "touchEndCssPx": {
+          "x": 116.66153717041016,
+          "y": 351.9179382324219
+        },
+        "centerCssPx": {
+          "x": 116.66153717041016,
+          "y": 395.994873046875
+        },
+        "hitId": "blue-north",
+        "angleBefore": 0,
+        "requestedReleaseAngle": 0,
+        "angleDelta": 0,
+        "touchEndWallTimeMs": 1796362728297,
+        "resultingScore": 400,
+        "remainingPieces": 4,
+        "toast": "2 rings untied"
+      },
+      {
+        "pieceId": "green-center",
+        "input": "30 mobile touch-move events with pointer release",
+        "touchStartCssPx": {
+          "x": 171.5128173828125,
+          "y": 475.3333435058594
+        },
+        "touchEndCssPx": {
+          "x": 227.3435821533203,
+          "y": 462.59999084472656
+        },
+        "centerCssPx": {
+          "x": 205.7948760986328,
+          "y": 496.8820495605469
+        },
+        "hitId": "green-center",
+        "angleBefore": 0,
+        "requestedReleaseAngle": 90,
+        "angleDelta": 90,
+        "touchEndWallTimeMs": 1796362729647,
+        "resultingScore": 500,
+        "remainingPieces": 3,
+        "toast": "Ring untied"
+      },
+      {
+        "pieceId": "violet-north",
+        "input": "30 mobile touch-move events with pointer release",
+        "touchStartCssPx": {
+          "x": 275.3384704589844,
+          "y": 349.958984375
+        },
+        "touchEndCssPx": {
+          "x": 319.4153747558594,
+          "y": 394.035888671875
+        },
+        "centerCssPx": {
+          "x": 275.3384704589844,
+          "y": 394.035888671875
+        },
+        "hitId": "violet-north",
+        "angleBefore": 0,
+        "requestedReleaseAngle": 90,
+        "angleDelta": 90,
+        "touchEndWallTimeMs": 1796362731148,
+        "resultingScore": 600,
+        "remainingPieces": 2,
+        "toast": "Ring untied"
+      },
+      {
+        "pieceId": "rose-east",
+        "input": "30 mobile touch-move events with pointer release",
+        "touchStartCssPx": {
+          "x": 321.3743591308594,
+          "y": 452.80511474609375
+        },
+        "touchEndCssPx": {
+          "x": 321.3743591308594,
+          "y": 540.958984375
+        },
+        "centerCssPx": {
+          "x": 321.3743591308594,
+          "y": 496.8820495605469
+        },
+        "hitId": "rose-east",
+        "angleBefore": 0,
+        "requestedReleaseAngle": 180,
+        "angleDelta": -180,
+        "touchEndWallTimeMs": 1796362732448,
+        "resultingScore": 800,
+        "remainingPieces": 0,
+        "toast": "Ring untied"
+      },
+      {
+        "target": "Level 11 result button",
+        "input": "mobile touch tap",
+        "touchStartCssPx": {
+          "x": 196,
+          "y": 705.859375
+        },
+        "touchEndCssPx": {
+          "x": 196,
+          "y": 705.859375
+        },
+        "resultingLevel": "Level 11",
+        "resultingScore": 0,
+        "remainingPieces": 8
+      }
+    ],
+    "revealEvents": [
+      {
+        "type": "resultModalOpened",
+        "wallTimeMs": 1796362733752,
+        "elapsedFromFinalTouchMs": 1304
+      },
+      {
+        "type": "scoreDetailsShown",
+        "wallTimeMs": 1796362734054,
+        "elapsedFromFinalTouchMs": 1606
+      }
+    ],
+    "runtimeErrors": []
+  }
+}

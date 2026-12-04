@@ -534,10 +534,13 @@ function completeLevel() {
     ui.tutorial.classList.add('is-hidden');
     ui.hand.classList.add('is-hidden');
   }, 550);
+  // The Level 10 ribbon follows the 202.4s→203.7s source transition.
+  const resultDelay = state.level === 10 ? 785 : 920;
   state.resultTimer = window.setTimeout(() => {
     openDialog(ui.result);
-    state.detailsTimer = window.setTimeout(() => $('#resultDetails').classList.remove('is-hidden'), 1500);
-  }, 920);
+    const detailsDelay = state.level === 10 ? 300 : 1500;
+    state.detailsTimer = window.setTimeout(() => $('#resultDetails').classList.remove('is-hidden'), detailsDelay);
+  }, resultDelay);
 }
 
 function nextLevel() {
