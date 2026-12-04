@@ -1,0 +1,112 @@
+{
+  "reviewDate": "2026-12-04",
+  "pass": "06",
+  "branch": "codex/tap-tile",
+  "status": "not-passed-80-90-percent",
+  "scope": "Approximate the source-visible Level 3 irregular board geometry and validate the source-visible Grapes x2 / Letter B x3 match-clear path with emulated mobile touch.",
+  "sources": {
+    "officialStudio": "https://www.hurelax.com/",
+    "googlePlay": "https://play.google.com/store/apps/details?id=com.nebula.tiles",
+    "appStore": "https://apps.apple.com/us/app/tap-tile/id6762776406",
+    "gameplayVideo": {
+      "url": "https://www.youtube.com/watch?v=oS9VwToQfDk",
+      "publisher": "Must Have Games — third-party gameplay video",
+      "sha256": "0f6ce7d692302c3348d965f624455c6482efd4e255b041cb374f75c84da808fa",
+      "resolutionPx": [
+        1280,
+        720
+      ],
+      "fps": 60,
+      "portraitCropPx": [
+        437,
+        0,
+        406,
+        720
+      ],
+      "timeScale": 15360,
+      "referenceFrame": {
+        "seconds": 1.5,
+        "pts": 23040,
+        "fullFrameSha256": "016970ceb68017244c4db25e9e0f72a3bc3b5b4d35dafd94d83bc6826fa23df4",
+        "cropFile": "../pass-05/source-portrait-1500ms-pts23040.png",
+        "cropSha256": "0da455ef37a623627c356c2452bf526644b19a2ede844d745b5145fbce66bf96",
+        "visibleTray": [
+          "grapes",
+          "grapes",
+          "B",
+          "B",
+          "B"
+        ],
+        "limitation": "Frame is mid-play and does not reveal exact initial map coordinates or touch points."
+      }
+    }
+  },
+  "change": {
+    "previousLevel3": "Regular 6-column x 6-row base with a 4x3 upper layer; 48 tiles total.",
+    "pass06Level3": "7-column x 8-row irregular base with 42 base positions plus 6 overlapping upper-layer tiles; 48 tiles total.",
+    "method": "Manual silhouette approximation from a partial reference frame; exact board map not available.",
+    "serviceWorkerShellCache": "v8 to v9",
+    "otherLevelsChanged": false
+  },
+  "mobileReplay": {
+    "file": "touch-replay.json",
+    "browser": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.91 Mobile Safari/537.36",
+    "viewportCssPx": [
+      406,
+      720
+    ],
+    "deviceScaleFactor": 1,
+    "mobileTouchEmulation": true,
+    "physicalAndroidChrome": false,
+    "initialBoardTiles": 48,
+    "initialAvailableTiles": 42,
+    "fixtureSequence": [
+      "grapes",
+      "grapes",
+      "B",
+      "B",
+      "B"
+    ],
+    "result": {
+      "remainingBoardTiles": 43,
+      "tray": [
+        "grapes",
+        "grapes"
+      ],
+      "particlesAfter1500Ms": 0,
+      "modalOpen": false,
+      "runtimeErrors": 0
+    },
+    "inputNote": "Real CDP touch events were sent to local exposed tiles; fixture types are deterministic. This does not prove source coordinates or exact source layout."
+  },
+  "comparison": {
+    "file": "board-shape-contact-sheet.png",
+    "sourceFile": "../pass-05/source-portrait-1500ms-pts23040.png",
+    "localFile": "local-406x720-board-opening.png",
+    "bothSizePx": [
+      406,
+      720
+    ],
+    "stateDifference": "Source is mid-play with five tray tiles; local is opening Level 3 with an empty tray. Compare board silhouette only.",
+    "localSha256": "61fb632a26136f69122d4e9379eb8a5a0dbe4e3f8751ba73b1872f4f46515c36",
+    "contactSheetSha256": "2035b0cc72edcfb05ff47752bd2c3498eb440d183e41bbb52e6aa214c2080baf",
+    "contactSheetSizePx": [
+      860,
+      836
+    ]
+  },
+  "audio": {
+    "sourceStatus": "AAC decoded to 3,295,168 PCM frames per channel, all zero-valued; no usable source music or effect cues.",
+    "originalAudioFileAvailable": false,
+    "localStatus": "Existing synthesized local audio was not changed and remains unverified against the game."
+  },
+  "remainingGaps": [
+    "Level 3 tile coordinates and icon distribution are only approximated from a partial source frame.",
+    "Harbor background, HUD/control layout, tray skin, tile art, shading and match particles visibly differ.",
+    "Full progression, boosters, fail/retry, and result screens lack source coverage.",
+    "Original music and sound effects cannot be compared from the available source recording.",
+    "Mobile validation uses emulation and has not been performed on a physical Android handset."
+  ],
+  "scorecard": "Not passed. Available evidence supports one partial Level 3 geometry improvement and a local touch replay, not 80-90% whole-game fidelity."
+}

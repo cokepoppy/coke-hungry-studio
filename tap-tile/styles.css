@@ -24,6 +24,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action
 .tray-warning.show { opacity: 1; transform: translateY(0); }
 .board-stage { position: relative; flex: 1 1 auto; min-height: 0; width: 100%; display: grid; place-items: center; z-index: 1; }
 .board { position: relative; flex: none; filter: drop-shadow(0 7px 8px #154b6845); }
+.board-stage.source-level-three .board { transform: translateY(-14px); }
 .tile { position: absolute; display: grid; place-items: center; padding: 0; overflow: hidden; border: 2px solid #fff; border-radius: 10px; color: #334b63; background: linear-gradient(145deg,#fff 2%,#f6faff 60%,#e6edf6); box-shadow: 0 4px 0 #9aaec2, 0 7px 8px #143a5c61, inset 0 1px 1px #fff; transition: transform .12s ease, opacity .18s ease, filter .16s ease; }
 .tile::before { content: ""; position: absolute; inset: 2px 3px auto; height: 28%; border-radius: 8px 8px 13px 13px; background: linear-gradient(#fff9,transparent); pointer-events: none; }
 .tile .emoji { position: relative; z-index: 1; line-height: 1; filter: drop-shadow(0 1px 0 #8fa3b755); font-size: clamp(23px,6.8vw,37px); }

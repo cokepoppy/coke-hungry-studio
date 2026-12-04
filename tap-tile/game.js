@@ -84,6 +84,12 @@ function syncSoundButtons() {
 function geometry(level) {
   if (level === 1) return { cols: 4, rows: 3, upperCols: 3, upperRows: 2, topCol: 0, topRow: 0 };
   if (level === 2) return { cols: 6, rows: 4, upperCols: 3, upperRows: 2, topCol: 2, topRow: 1 };
+  if (level === 3) return {
+    cols: 7,
+    rows: 8,
+    baseRows: [[0,1,5,6],[0,1,2,3,5,6],[1,2,3,4,5,6],[1,2,3,4,5,6],[0,1,2,3,4,5],[1,2,3,4,5],[1,2,3,4,5],[1,2,3,4]],
+    upper: [{row:1,col:2},{row:2,col:4},{row:3,col:3},{row:4,col:2},{row:5,col:4},{row:6,col:3}]
+  };
   return { cols: 6, rows: 6, upperCols: 4, upperRows: 3, topCol: 1, topRow: 1 };
 }
 
@@ -119,15 +125,14 @@ function createTiles() {
   const shape = geometry(state.level);
   state.cols = shape.cols;
   state.rows = shape.rows;
-  const upper = [];
-  for (let row = 0; row < shape.upperRows; row += 1) {
+  const upper = shape.upper ? shape.upper.map((cell) => ({ ...cell, layer: 1 })) : [];
+  if (!shape.upper) for (let row = 0; row < shape.upperRows; row += 1) {
     for (let col = 0; col < shape.upperCols; col += 1) upper.push({ row: row + shape.topRow, col: col + shape.topCol, layer: 1 });
   }
   const upperKeys = new Set(upper.map((cell) => keyed(cell.row, cell.col)));
   const base = [];
-  for (let row = 0; row < shape.rows; row += 1) {
-    for (let col = 0; col < shape.cols; col += 1) base.push({ row, col, layer: 0 });
-  }
+  if (shape.baseRows) shape.baseRows.forEach((columns, row) => columns.forEach((col) => base.push({ row, col, layer: 0 })));
+  else for (let row = 0; row < shape.rows; row += 1) for (let col = 0; col < shape.cols; col += 1) base.push({ row, col, layer: 0 });
   const freeBase = base.filter((cell) => !upperKeys.has(keyed(cell.row, cell.col)));
   const hiddenBase = base.filter((cell) => upperKeys.has(keyed(cell.row, cell.col)));
   const family = FAMILIES[Math.floor((state.level - 1) / 3) % FAMILIES.length];
@@ -157,6 +162,7 @@ function beginLevel({ keepMusic = true } = {}) {
   state.highlighted = [];
   state.undoCount = state.hintCount = state.shuffleCount = 1;
   state.level = Math.max(1, state.level);
+  ui.stage.classList.toggle('source-level-three', state.level === 3);
   ui.level.textContent = String(state.level);
   ui.undoCount.textContent = ui.hintCount.textContent = ui.shuffleCount.textContent = '1';
   createTiles();
@@ -183,7 +189,9 @@ function renderBoard() {
   const maxCols = state.cols;
   const maxRows = state.rows;
   const gap = 4;
-  const size = Math.max(31, Math.min(55, (bounds.width - 24 - (maxCols - 1) * gap) / maxCols, (bounds.height - 22 - (maxRows - 1) * gap) / maxRows));
+  const sideInset = state.level === 3 ? 8 : 24;
+  const verticalInset = state.level === 3 ? 12 : 22;
+  const size = Math.max(31, Math.min(55, (bounds.width - sideInset - (maxCols - 1) * gap) / maxCols, (bounds.height - verticalInset - (maxRows - 1) * gap) / maxRows));
   const step = size + gap;
   state.tileSize = size;
   state.step = step;
