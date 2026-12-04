@@ -11,7 +11,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 1 | Block Blast! | [block-blast/](block-blast/) | Pass 07 tunes the Combo 7 label animation from official clip frames; complete gameplay/audio fidelity remains open |
 | 2 | Block Blast Lite | [block-blast-lite/](block-blast-lite/) | Pass 01 matches delayed Combo/reward feedback to shared official gameplay frames; Lite-specific full-flow fidelity remains open |
 | 3 | Block Journey! | [block-journey/](block-journey/) | Classic plus sampled Journey result/Level 3 checkpoints; not at fidelity target |
-| 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | Pass 07 records exact Level 2 source PTS, native-size diffs, 3-pair touch/score trace, and offline v29 open; major board/art/audio gaps remain |
+| 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | Pass 08 tunes the Level 2 background to the source frame; 3-pair scoring replay still passes, while board/art/audio gaps remain |
 | 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | Pass 05 aligns Level 1/3 win-ray gating and a source-specific touch-completion frame; whole game remains below target |
 | 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | Pass 07 aligns Level 2 board footprint and tools; source art, deal and whole-game fidelity remain open |
 | 7 | Match Out! — Triple 3D Puzzle | [match-out/](match-out/) | Pass 07 verifies per-hit target decrement and flight-to-tray animation; 3D pile art and full campaign remain below fidelity target |
