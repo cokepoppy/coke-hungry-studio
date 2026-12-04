@@ -1,0 +1,5389 @@
+{
+  "version": "before",
+  "runtime": {
+    "browser": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.108 Mobile Safari/537.36",
+    "viewportCssPx": [
+      290,
+      640
+    ],
+    "deviceScaleFactor": 1,
+    "mobileTouchEmulation": true,
+    "physicalAndroidChrome": false
+  },
+  "source": {
+    "title": "GOGO! Blast Gameplay | Line Up & Clear Arrows Effectively",
+    "creator": "Empty Fellow (third party)",
+    "url": "https://www.youtube.com/watch?v=FstZjKyfxXM",
+    "videoSha256": "04c7bf4294adb7f062194dfeed8e3479598693db728c9fc513946217bee719c7",
+    "width": 290,
+    "height": 640,
+    "fps": 29.999998,
+    "ptsTimescale": 15360
+  },
+  "navigation": {
+    "level1Path": [
+      {
+        "id": "c",
+        "progress": "33%",
+        "remaining": 2
+      },
+      {
+        "id": "b",
+        "progress": "67%",
+        "remaining": 1
+      },
+      {
+        "id": "a",
+        "progress": "100%",
+        "remaining": 0
+      }
+    ],
+    "level1Result": {
+      "now": 3197.10000000149,
+      "level": 2,
+      "progress": "100%",
+      "combo": "Combo 3",
+      "cleared": 3,
+      "total": 3,
+      "busy": false,
+      "arrows": [
+        {
+          "id": "a",
+          "dir": "up",
+          "color": 1,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "b",
+          "dir": "down",
+          "color": 2,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "c",
+          "dir": "up",
+          "color": 3,
+          "cleared": true,
+          "leaving": false
+        }
+      ],
+      "resultVisible": true,
+      "resultTitle": "Well done!",
+      "resultNext": "Level 2",
+      "resultSub": "Normal",
+      "resultHome": "Back",
+      "modalClasses": "modal-layer open result-open",
+      "homeHidden": true,
+      "gameHidden": false,
+      "boardBounds": {
+        "x": 13,
+        "y": 105,
+        "width": 264,
+        "height": 460,
+        "top": 105,
+        "right": 277,
+        "bottom": 565,
+        "left": 13
+      }
+    },
+    "level1ResultImage": {
+      "file": "level1-result-before-290x640.png",
+      "sha256": "9af111d20d10ca0afa35d90fffcc6810fe1b793b85bec966768c7a525b338deb"
+    },
+    "level2Opening": {
+      "now": 3558.800000000745,
+      "level": 2,
+      "progress": "0%",
+      "combo": "Combo 3",
+      "cleared": 0,
+      "total": 5,
+      "busy": false,
+      "arrows": [
+        {
+          "id": "a",
+          "dir": "left",
+          "color": 1,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 87.99630737304688,
+            "y": 260.6116943359375,
+            "width": 114.00738525390625,
+            "height": 146.5809326171875,
+            "top": 260.6116943359375,
+            "right": 202.00369262695312,
+            "bottom": 407.192626953125,
+            "left": 87.99630737304688
+          },
+          "headBounds": {
+            "x": 101.84953308105469,
+            "y": 268.01385498046875,
+            "width": 17.451927185058594,
+            "height": 17.76922607421875,
+            "top": 268.01385498046875,
+            "right": 119.30146026611328,
+            "bottom": 285.7830810546875,
+            "left": 101.84953308105469
+          }
+        },
+        {
+          "id": "b",
+          "dir": "up",
+          "color": 2,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 111.68522644042969,
+            "y": 298.89508056640625,
+            "width": 74.03169250488281,
+            "height": 92.01077270507812,
+            "top": 298.89508056640625,
+            "right": 185.7169189453125,
+            "bottom": 390.9058532714844,
+            "left": 111.68522644042969
+          },
+          "headBounds": {
+            "x": 111.68522644042969,
+            "y": 298.89508056640625,
+            "width": 17.769241333007812,
+            "height": 17.451904296875,
+            "top": 298.89508056640625,
+            "right": 129.4544677734375,
+            "bottom": 316.34698486328125,
+            "left": 111.68522644042969
+          }
+        },
+        {
+          "id": "c",
+          "dir": "up",
+          "color": 2,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 144.25875854492188,
+            "y": 250.03477478027344,
+            "width": 57.74493408203125,
+            "height": 124.58430480957031,
+            "top": 250.03477478027344,
+            "right": 202.00369262695312,
+            "bottom": 374.61907958984375,
+            "left": 144.25875854492188
+          },
+          "headBounds": {
+            "x": 144.25875854492188,
+            "y": 250.03477478027344,
+            "width": 17.769241333007812,
+            "height": 17.451919555664062,
+            "top": 250.03477478027344,
+            "right": 162.0279998779297,
+            "bottom": 267.4866943359375,
+            "left": 144.25875854492188
+          }
+        },
+        {
+          "id": "d",
+          "dir": "left",
+          "color": 0,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 166.99661254882812,
+            "y": 260.6116943359375,
+            "width": 35.007080078125,
+            "height": 81.433837890625,
+            "top": 260.6116943359375,
+            "right": 202.00369262695312,
+            "bottom": 342.0455322265625,
+            "left": 166.99661254882812
+          },
+          "headBounds": {
+            "x": 166.99661254882812,
+            "y": 284.30059814453125,
+            "width": 17.451934814453125,
+            "height": 17.769256591796875,
+            "top": 284.30059814453125,
+            "right": 184.44854736328125,
+            "bottom": 302.0698547363281,
+            "left": 166.99661254882812
+          }
+        },
+        {
+          "id": "e",
+          "dir": "left",
+          "color": 2,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 166.99661254882812,
+            "y": 325.7587585449219,
+            "width": 35.007080078125,
+            "height": 41.458160400390625,
+            "top": 325.7587585449219,
+            "right": 202.00369262695312,
+            "bottom": 367.2169189453125,
+            "left": 166.99661254882812
+          },
+          "headBounds": {
+            "x": 166.99661254882812,
+            "y": 349.44769287109375,
+            "width": 17.451934814453125,
+            "height": 17.76922607421875,
+            "top": 349.44769287109375,
+            "right": 184.44854736328125,
+            "bottom": 367.2169189453125,
+            "left": 166.99661254882812
+          }
+        }
+      ],
+      "resultVisible": false,
+      "resultTitle": "Well done!",
+      "resultNext": "Level 2",
+      "resultSub": "Normal",
+      "resultHome": "Back",
+      "modalClasses": "modal-layer",
+      "homeHidden": true,
+      "gameHidden": false,
+      "boardBounds": {
+        "x": 13,
+        "y": 91,
+        "width": 264,
+        "height": 460,
+        "top": 91,
+        "right": 277,
+        "bottom": 551,
+        "left": 13
+      }
+    },
+    "level2OpeningImage": {
+      "file": "level2-opening-before-290x640.png",
+      "sha256": "fe28c84d904e9f908655d34805df271ae41613856d5775587379a1a83ac8da86"
+    },
+    "level2Moves": [
+      {
+        "id": "c",
+        "point": {
+          "x": 153.14337921142578,
+          "y": 258.76073455810547
+        },
+        "flight": {
+          "file": "level2-first-exit-255ms-before-290x640.png",
+          "sha256": "fb1af28907f3fd0b518a2d04aa178e22a9501fc397e13e21e2e22dbef6c683b9"
+        },
+        "flightState": {
+          "now": 3984.10000000149,
+          "level": 2,
+          "progress": "20%",
+          "combo": "Combo 3",
+          "cleared": 1,
+          "total": 5,
+          "busy": true,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "left",
+              "color": 1,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 87.99630737304688,
+                "y": 260.6116943359375,
+                "width": 114.00738525390625,
+                "height": 146.5809326171875,
+                "top": 260.6116943359375,
+                "right": 202.00369262695312,
+                "bottom": 407.192626953125,
+                "left": 87.99630737304688
+              },
+              "headBounds": {
+                "x": 101.84953308105469,
+                "y": 268.01385498046875,
+                "width": 17.451927185058594,
+                "height": 17.76922607421875,
+                "top": 268.01385498046875,
+                "right": 119.30146026611328,
+                "bottom": 285.7830810546875,
+                "left": 101.84953308105469
+              }
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 111.68522644042969,
+                "y": 298.89508056640625,
+                "width": 74.03169250488281,
+                "height": 92.01077270507812,
+                "top": 298.89508056640625,
+                "right": 185.7169189453125,
+                "bottom": 390.9058532714844,
+                "left": 111.68522644042969
+              },
+              "headBounds": {
+                "x": 111.68522644042969,
+                "y": 298.89508056640625,
+                "width": 17.769241333007812,
+                "height": 17.451904296875,
+                "top": 298.89508056640625,
+                "right": 129.4544677734375,
+                "bottom": 316.34698486328125,
+                "left": 111.68522644042969
+              }
+            },
+            {
+              "id": "c",
+              "dir": "up",
+              "color": 2,
+              "cleared": false,
+              "leaving": true,
+              "bounds": {
+                "x": 144.25875854492188,
+                "y": 104,
+                "width": 57.74493408203125,
+                "height": 270.61907958984375,
+                "top": 104,
+                "right": 202.00369262695312,
+                "bottom": 374.61907958984375,
+                "left": 144.25875854492188
+              },
+              "headBounds": {
+                "x": 144.25875854492188,
+                "y": 250.03477478027344,
+                "width": 17.769241333007812,
+                "height": 17.451919555664062,
+                "top": 250.03477478027344,
+                "right": 162.0279998779297,
+                "bottom": 267.4866943359375,
+                "left": 144.25875854492188
+              }
+            },
+            {
+              "id": "d",
+              "dir": "left",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 166.99661254882812,
+                "y": 260.6116943359375,
+                "width": 35.007080078125,
+                "height": 81.433837890625,
+                "top": 260.6116943359375,
+                "right": 202.00369262695312,
+                "bottom": 342.0455322265625,
+                "left": 166.99661254882812
+              },
+              "headBounds": {
+                "x": 166.99661254882812,
+                "y": 284.30059814453125,
+                "width": 17.451934814453125,
+                "height": 17.769256591796875,
+                "top": 284.30059814453125,
+                "right": 184.44854736328125,
+                "bottom": 302.0698547363281,
+                "left": 166.99661254882812
+              }
+            },
+            {
+              "id": "e",
+              "dir": "left",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 166.99661254882812,
+                "y": 325.7587585449219,
+                "width": 35.007080078125,
+                "height": 41.458160400390625,
+                "top": 325.7587585449219,
+                "right": 202.00369262695312,
+                "bottom": 367.2169189453125,
+                "left": 166.99661254882812
+              },
+              "headBounds": {
+                "x": 166.99661254882812,
+                "y": 349.44769287109375,
+                "width": 17.451934814453125,
+                "height": 17.76922607421875,
+                "top": 349.44769287109375,
+                "right": 184.44854736328125,
+                "bottom": 367.2169189453125,
+                "left": 166.99661254882812
+              }
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 2",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 91,
+            "width": 264,
+            "height": 460,
+            "top": 91,
+            "right": 277,
+            "bottom": 551,
+            "left": 13
+          }
+        },
+        "settledImage": {
+          "file": "level2-first-exit-settled-before-290x640.png",
+          "sha256": "1f7d77cebeb75bbc80ad218719232a7c3c79cc79b62181cd5fe84c8acd35e802"
+        },
+        "state": {
+          "now": 4574.89999999851,
+          "level": 2,
+          "progress": "20%",
+          "combo": "Combo 3",
+          "cleared": 1,
+          "total": 5,
+          "busy": false,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "left",
+              "color": 1,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 87.99630737304688,
+                "y": 260.6116943359375,
+                "width": 114.00738525390625,
+                "height": 146.5809326171875,
+                "top": 260.6116943359375,
+                "right": 202.00369262695312,
+                "bottom": 407.192626953125,
+                "left": 87.99630737304688
+              },
+              "headBounds": {
+                "x": 101.84953308105469,
+                "y": 268.01385498046875,
+                "width": 17.451927185058594,
+                "height": 17.76922607421875,
+                "top": 268.01385498046875,
+                "right": 119.30146026611328,
+                "bottom": 285.7830810546875,
+                "left": 101.84953308105469
+              }
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 111.68522644042969,
+                "y": 298.89508056640625,
+                "width": 74.03169250488281,
+                "height": 92.01077270507812,
+                "top": 298.89508056640625,
+                "right": 185.7169189453125,
+                "bottom": 390.9058532714844,
+                "left": 111.68522644042969
+              },
+              "headBounds": {
+                "x": 111.68522644042969,
+                "y": 298.89508056640625,
+                "width": 17.769241333007812,
+                "height": 17.451904296875,
+                "top": 298.89508056640625,
+                "right": 129.4544677734375,
+                "bottom": 316.34698486328125,
+                "left": 111.68522644042969
+              }
+            },
+            {
+              "id": "c",
+              "dir": "up",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "d",
+              "dir": "left",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 166.99661254882812,
+                "y": 260.6116943359375,
+                "width": 35.007080078125,
+                "height": 81.433837890625,
+                "top": 260.6116943359375,
+                "right": 202.00369262695312,
+                "bottom": 342.0455322265625,
+                "left": 166.99661254882812
+              },
+              "headBounds": {
+                "x": 166.99661254882812,
+                "y": 284.30059814453125,
+                "width": 17.451934814453125,
+                "height": 17.769256591796875,
+                "top": 284.30059814453125,
+                "right": 184.44854736328125,
+                "bottom": 302.0698547363281,
+                "left": 166.99661254882812
+              }
+            },
+            {
+              "id": "e",
+              "dir": "left",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 166.99661254882812,
+                "y": 325.7587585449219,
+                "width": 35.007080078125,
+                "height": 41.458160400390625,
+                "top": 325.7587585449219,
+                "right": 202.00369262695312,
+                "bottom": 367.2169189453125,
+                "left": 166.99661254882812
+              },
+              "headBounds": {
+                "x": 166.99661254882812,
+                "y": 349.44769287109375,
+                "width": 17.451934814453125,
+                "height": 17.76922607421875,
+                "top": 349.44769287109375,
+                "right": 184.44854736328125,
+                "bottom": 367.2169189453125,
+                "left": 166.99661254882812
+              }
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 2",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 91,
+            "width": 264,
+            "height": 460,
+            "top": 91,
+            "right": 277,
+            "bottom": 551,
+            "left": 13
+          }
+        },
+        "elapsedMs": 923.3000000007451
+      },
+      {
+        "id": "a",
+        "point": {
+          "x": 110.57549667358398,
+          "y": 276.8984680175781
+        },
+        "state": {
+          "now": 5140.10000000149,
+          "level": 2,
+          "progress": "40%",
+          "combo": "Combo 2",
+          "cleared": 2,
+          "total": 5,
+          "busy": false,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "left",
+              "color": 1,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 111.68522644042969,
+                "y": 298.89508056640625,
+                "width": 74.03169250488281,
+                "height": 92.01077270507812,
+                "top": 298.89508056640625,
+                "right": 185.7169189453125,
+                "bottom": 390.9058532714844,
+                "left": 111.68522644042969
+              },
+              "headBounds": {
+                "x": 111.68522644042969,
+                "y": 298.89508056640625,
+                "width": 17.769241333007812,
+                "height": 17.451904296875,
+                "top": 298.89508056640625,
+                "right": 129.4544677734375,
+                "bottom": 316.34698486328125,
+                "left": 111.68522644042969
+              }
+            },
+            {
+              "id": "c",
+              "dir": "up",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "d",
+              "dir": "left",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 166.99661254882812,
+                "y": 260.6116943359375,
+                "width": 35.007080078125,
+                "height": 81.433837890625,
+                "top": 260.6116943359375,
+                "right": 202.00369262695312,
+                "bottom": 342.0455322265625,
+                "left": 166.99661254882812
+              },
+              "headBounds": {
+                "x": 166.99661254882812,
+                "y": 284.30059814453125,
+                "width": 17.451934814453125,
+                "height": 17.769256591796875,
+                "top": 284.30059814453125,
+                "right": 184.44854736328125,
+                "bottom": 302.0698547363281,
+                "left": 166.99661254882812
+              }
+            },
+            {
+              "id": "e",
+              "dir": "left",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 166.99661254882812,
+                "y": 325.7587585449219,
+                "width": 35.007080078125,
+                "height": 41.458160400390625,
+                "top": 325.7587585449219,
+                "right": 202.00369262695312,
+                "bottom": 367.2169189453125,
+                "left": 166.99661254882812
+              },
+              "headBounds": {
+                "x": 166.99661254882812,
+                "y": 349.44769287109375,
+                "width": 17.451934814453125,
+                "height": 17.76922607421875,
+                "top": 349.44769287109375,
+                "right": 184.44854736328125,
+                "bottom": 367.2169189453125,
+                "left": 166.99661254882812
+              }
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 2",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 91,
+            "width": 264,
+            "height": 460,
+            "top": 91,
+            "right": 277,
+            "bottom": 551,
+            "left": 13
+          }
+        }
+      },
+      {
+        "id": "b",
+        "point": {
+          "x": 120.5698471069336,
+          "y": 307.62103271484375
+        },
+        "state": {
+          "now": 5674.39999999851,
+          "level": 2,
+          "progress": "60%",
+          "combo": "Combo 3",
+          "cleared": 3,
+          "total": 5,
+          "busy": false,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "left",
+              "color": 1,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "c",
+              "dir": "up",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "d",
+              "dir": "left",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 166.99661254882812,
+                "y": 260.6116943359375,
+                "width": 35.007080078125,
+                "height": 81.433837890625,
+                "top": 260.6116943359375,
+                "right": 202.00369262695312,
+                "bottom": 342.0455322265625,
+                "left": 166.99661254882812
+              },
+              "headBounds": {
+                "x": 166.99661254882812,
+                "y": 284.30059814453125,
+                "width": 17.451934814453125,
+                "height": 17.769256591796875,
+                "top": 284.30059814453125,
+                "right": 184.44854736328125,
+                "bottom": 302.0698547363281,
+                "left": 166.99661254882812
+              }
+            },
+            {
+              "id": "e",
+              "dir": "left",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 166.99661254882812,
+                "y": 325.7587585449219,
+                "width": 35.007080078125,
+                "height": 41.458160400390625,
+                "top": 325.7587585449219,
+                "right": 202.00369262695312,
+                "bottom": 367.2169189453125,
+                "left": 166.99661254882812
+              },
+              "headBounds": {
+                "x": 166.99661254882812,
+                "y": 349.44769287109375,
+                "width": 17.451934814453125,
+                "height": 17.76922607421875,
+                "top": 349.44769287109375,
+                "right": 184.44854736328125,
+                "bottom": 367.2169189453125,
+                "left": 166.99661254882812
+              }
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 2",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 91,
+            "width": 264,
+            "height": 460,
+            "top": 91,
+            "right": 277,
+            "bottom": 551,
+            "left": 13
+          }
+        }
+      },
+      {
+        "id": "d",
+        "point": {
+          "x": 175.7225799560547,
+          "y": 293.1852264404297
+        },
+        "state": {
+          "now": 6225.60000000149,
+          "level": 2,
+          "progress": "80%",
+          "combo": "Combo 4",
+          "cleared": 4,
+          "total": 5,
+          "busy": false,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "left",
+              "color": 1,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "c",
+              "dir": "up",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "d",
+              "dir": "left",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "e",
+              "dir": "left",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 166.99661254882812,
+                "y": 325.7587585449219,
+                "width": 35.007080078125,
+                "height": 41.458160400390625,
+                "top": 325.7587585449219,
+                "right": 202.00369262695312,
+                "bottom": 367.2169189453125,
+                "left": 166.99661254882812
+              },
+              "headBounds": {
+                "x": 166.99661254882812,
+                "y": 349.44769287109375,
+                "width": 17.451934814453125,
+                "height": 17.76922607421875,
+                "top": 349.44769287109375,
+                "right": 184.44854736328125,
+                "bottom": 367.2169189453125,
+                "left": 166.99661254882812
+              }
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 2",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 91,
+            "width": 264,
+            "height": 460,
+            "top": 91,
+            "right": 277,
+            "bottom": 551,
+            "left": 13
+          }
+        }
+      },
+      {
+        "id": "e",
+        "point": {
+          "x": 175.7225799560547,
+          "y": 358.3323059082031
+        },
+        "state": {
+          "now": 6797.60000000149,
+          "level": 2,
+          "progress": "100%",
+          "combo": "Combo 5",
+          "cleared": 5,
+          "total": 5,
+          "busy": false,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "left",
+              "color": 1,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "c",
+              "dir": "up",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "d",
+              "dir": "left",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "e",
+              "dir": "left",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 2",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 91,
+            "width": 264,
+            "height": 460,
+            "top": 91,
+            "right": 277,
+            "bottom": 551,
+            "left": 13
+          }
+        }
+      }
+    ],
+    "level2Result": {
+      "now": 7529.89999999851,
+      "level": 3,
+      "progress": "100%",
+      "combo": "Combo 5",
+      "cleared": 5,
+      "total": 5,
+      "busy": false,
+      "arrows": [
+        {
+          "id": "a",
+          "dir": "left",
+          "color": 1,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "b",
+          "dir": "up",
+          "color": 2,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "c",
+          "dir": "up",
+          "color": 2,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "d",
+          "dir": "left",
+          "color": 0,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "e",
+          "dir": "left",
+          "color": 2,
+          "cleared": true,
+          "leaving": false
+        }
+      ],
+      "resultVisible": true,
+      "resultTitle": "Well done!",
+      "resultNext": "Level 3",
+      "resultSub": "Normal",
+      "resultHome": "Back",
+      "modalClasses": "modal-layer open result-open",
+      "homeHidden": true,
+      "gameHidden": false,
+      "boardBounds": {
+        "x": 13,
+        "y": 91,
+        "width": 264,
+        "height": 460,
+        "top": 91,
+        "right": 277,
+        "bottom": 551,
+        "left": 13
+      }
+    },
+    "level3Opening": {
+      "now": 7826.699999999255,
+      "level": 3,
+      "progress": "0%",
+      "combo": "Combo 5",
+      "cleared": 0,
+      "total": 9,
+      "busy": false,
+      "arrows": [
+        {
+          "id": "a",
+          "dir": "up",
+          "color": 0,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 80.93600463867188,
+            "y": 273.6978454589844,
+            "width": 87.93229675292969,
+            "height": 90.24737548828125,
+            "top": 273.6978454589844,
+            "right": 168.86830139160156,
+            "bottom": 363.9452209472656,
+            "left": 80.93600463867188
+          },
+          "headBounds": {
+            "x": 80.93600463867188,
+            "y": 273.6978454589844,
+            "width": 7.5544586181640625,
+            "height": 10.05230712890625,
+            "top": 273.6978454589844,
+            "right": 88.49046325683594,
+            "bottom": 283.7501525878906,
+            "left": 80.93600463867188
+          }
+        },
+        {
+          "id": "b",
+          "dir": "up",
+          "color": 1,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 92.9581527709961,
+            "y": 273.6978454589844,
+            "width": 7.554466247558594,
+            "height": 78.22525024414062,
+            "top": 273.6978454589844,
+            "right": 100.51261901855469,
+            "bottom": 351.923095703125,
+            "left": 92.9581527709961
+          },
+          "headBounds": {
+            "x": 92.9581527709961,
+            "y": 273.6978454589844,
+            "width": 7.554466247558594,
+            "height": 10.05230712890625,
+            "top": 273.6978454589844,
+            "right": 100.51261901855469,
+            "bottom": 283.7501525878906,
+            "left": 92.9581527709961
+          }
+        },
+        {
+          "id": "c",
+          "dir": "left",
+          "color": 3,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 102.66522979736328,
+            "y": 276.012939453125,
+            "width": 78.22522735595703,
+            "height": 111.97659301757812,
+            "top": 276.012939453125,
+            "right": 180.8904571533203,
+            "bottom": 387.9895324707031,
+            "left": 102.66522979736328
+          },
+          "headBounds": {
+            "x": 102.66522979736328,
+            "y": 276.012939453125,
+            "width": 10.05230712890625,
+            "height": 7.554443359375,
+            "top": 276.012939453125,
+            "right": 112.71753692626953,
+            "bottom": 283.5673828125,
+            "left": 102.66522979736328
+          }
+        },
+        {
+          "id": "d",
+          "dir": "right",
+          "color": 2,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 108.75753784179688,
+            "y": 288.03509521484375,
+            "width": 48.088623046875,
+            "height": 63.88800048828125,
+            "top": 288.03509521484375,
+            "right": 156.84616088867188,
+            "bottom": 351.923095703125,
+            "left": 108.75753784179688
+          },
+          "headBounds": {
+            "x": 116.81969451904297,
+            "y": 288.03509521484375,
+            "width": 10.05230712890625,
+            "height": 7.554443359375,
+            "top": 288.03509521484375,
+            "right": 126.87200164794922,
+            "bottom": 295.58953857421875,
+            "left": 116.81969451904297
+          }
+        },
+        {
+          "id": "e",
+          "dir": "right",
+          "color": 0,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 132.80184936523438,
+            "y": 288.03509521484375,
+            "width": 30.136611938476562,
+            "height": 7.554443359375,
+            "top": 288.03509521484375,
+            "right": 162.93846130371094,
+            "bottom": 295.58953857421875,
+            "left": 132.80184936523438
+          },
+          "headBounds": {
+            "x": 152.8861541748047,
+            "y": 288.03509521484375,
+            "width": 10.05230712890625,
+            "height": 7.554443359375,
+            "top": 288.03509521484375,
+            "right": 162.93846130371094,
+            "bottom": 295.58953857421875,
+            "left": 152.8861541748047
+          }
+        },
+        {
+          "id": "f",
+          "dir": "down",
+          "color": 2,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 192.91261291503906,
+            "y": 279.7901611328125,
+            "width": 15.799392700195312,
+            "height": 108.19937133789062,
+            "top": 279.7901611328125,
+            "right": 208.71200561523438,
+            "bottom": 387.9895324707031,
+            "left": 192.91261291503906
+          },
+          "headBounds": {
+            "x": 201.15753173828125,
+            "y": 311.8966064453125,
+            "width": 7.554473876953125,
+            "height": 10.05230712890625,
+            "top": 311.8966064453125,
+            "right": 208.71200561523438,
+            "bottom": 321.94891357421875,
+            "left": 201.15753173828125
+          }
+        },
+        {
+          "id": "g",
+          "dir": "left",
+          "color": 1,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 138.731689453125,
+            "y": 327.8787841796875,
+            "width": 18.114471435546875,
+            "height": 27.821533203125,
+            "top": 327.8787841796875,
+            "right": 156.84616088867188,
+            "bottom": 355.7003173828125,
+            "left": 138.731689453125
+          },
+          "headBounds": {
+            "x": 138.731689453125,
+            "y": 348.1458435058594,
+            "width": 10.05230712890625,
+            "height": 7.554473876953125,
+            "top": 348.1458435058594,
+            "right": 148.78399658203125,
+            "bottom": 355.7003173828125,
+            "left": 138.731689453125
+          }
+        },
+        {
+          "id": "h",
+          "dir": "left",
+          "color": 3,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 84.71322631835938,
+            "y": 375.9673767089844,
+            "width": 60.11077880859375,
+            "height": 15.79937744140625,
+            "top": 375.9673767089844,
+            "right": 144.82400512695312,
+            "bottom": 391.7667541503906,
+            "left": 84.71322631835938
+          },
+          "headBounds": {
+            "x": 114.68738555908203,
+            "y": 384.2123107910156,
+            "width": 10.05230712890625,
+            "height": 7.554443359375,
+            "top": 384.2123107910156,
+            "right": 124.73969268798828,
+            "bottom": 391.7667541503906,
+            "left": 114.68738555908203
+          }
+        },
+        {
+          "id": "i",
+          "dir": "up",
+          "color": 0,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 156.84616088867188,
+            "y": 369.8750915527344,
+            "width": 15.79937744140625,
+            "height": 18.11444091796875,
+            "top": 369.8750915527344,
+            "right": 172.64553833007812,
+            "bottom": 387.9895324707031,
+            "left": 156.84616088867188
+          },
+          "headBounds": {
+            "x": 165.09107971191406,
+            "y": 369.8750915527344,
+            "width": 7.5544586181640625,
+            "height": 10.052276611328125,
+            "top": 369.8750915527344,
+            "right": 172.64553833007812,
+            "bottom": 379.9273681640625,
+            "left": 165.09107971191406
+          }
+        }
+      ],
+      "resultVisible": false,
+      "resultTitle": "Well done!",
+      "resultNext": "Level 3",
+      "resultSub": "Normal",
+      "resultHome": "Back",
+      "modalClasses": "modal-layer",
+      "homeHidden": true,
+      "gameHidden": false,
+      "boardBounds": {
+        "x": 13,
+        "y": 105,
+        "width": 264,
+        "height": 460,
+        "top": 105,
+        "right": 277,
+        "bottom": 565,
+        "left": 13
+      }
+    },
+    "level3OpeningImage": {
+      "file": "level3-opening-before-290x640.png",
+      "sha256": "115b50decf9faa859d69b1b5382c98c589873535542ce512cf8981d036b2d45f"
+    },
+    "level3Path": [
+      "a",
+      "b",
+      "c",
+      "f",
+      "h",
+      "i",
+      "e",
+      "d",
+      "g"
+    ],
+    "level3Checkpoints": [
+      {
+        "id": "a",
+        "clear": true,
+        "point": {
+          "x": 84.7132339477539,
+          "y": 278.7239990234375
+        },
+        "immediate": {
+          "now": 7959.300000000745,
+          "level": 3,
+          "progress": "11%",
+          "combo": "Combo 5",
+          "cleared": 1,
+          "total": 9,
+          "busy": true,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "up",
+              "color": 0,
+              "cleared": false,
+              "leaving": true,
+              "bounds": {
+                "x": 80.93600463867188,
+                "y": 273.6978454589844,
+                "width": 87.93229675292969,
+                "height": 90.24737548828125,
+                "top": 273.6978454589844,
+                "right": 168.86830139160156,
+                "bottom": 363.9452209472656,
+                "left": 80.93600463867188
+              },
+              "headBounds": {
+                "x": 80.93600463867188,
+                "y": 273.6978454589844,
+                "width": 7.5544586181640625,
+                "height": 10.05230712890625,
+                "top": 273.6978454589844,
+                "right": 88.49046325683594,
+                "bottom": 283.7501525878906,
+                "left": 80.93600463867188
+              }
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 1,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 92.9581527709961,
+                "y": 273.6978454589844,
+                "width": 7.554466247558594,
+                "height": 78.22525024414062,
+                "top": 273.6978454589844,
+                "right": 100.51261901855469,
+                "bottom": 351.923095703125,
+                "left": 92.9581527709961
+              },
+              "headBounds": {
+                "x": 92.9581527709961,
+                "y": 273.6978454589844,
+                "width": 7.554466247558594,
+                "height": 10.05230712890625,
+                "top": 273.6978454589844,
+                "right": 100.51261901855469,
+                "bottom": 283.7501525878906,
+                "left": 92.9581527709961
+              }
+            },
+            {
+              "id": "c",
+              "dir": "left",
+              "color": 3,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 102.66522979736328,
+                "y": 276.012939453125,
+                "width": 78.22522735595703,
+                "height": 111.97659301757812,
+                "top": 276.012939453125,
+                "right": 180.8904571533203,
+                "bottom": 387.9895324707031,
+                "left": 102.66522979736328
+              },
+              "headBounds": {
+                "x": 102.66522979736328,
+                "y": 276.012939453125,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 276.012939453125,
+                "right": 112.71753692626953,
+                "bottom": 283.5673828125,
+                "left": 102.66522979736328
+              }
+            },
+            {
+              "id": "d",
+              "dir": "right",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 108.75753784179688,
+                "y": 288.03509521484375,
+                "width": 48.088623046875,
+                "height": 63.88800048828125,
+                "top": 288.03509521484375,
+                "right": 156.84616088867188,
+                "bottom": 351.923095703125,
+                "left": 108.75753784179688
+              },
+              "headBounds": {
+                "x": 116.81969451904297,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 126.87200164794922,
+                "bottom": 295.58953857421875,
+                "left": 116.81969451904297
+              }
+            },
+            {
+              "id": "e",
+              "dir": "right",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 132.80184936523438,
+                "y": 288.03509521484375,
+                "width": 30.136611938476562,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 132.80184936523438
+              },
+              "headBounds": {
+                "x": 152.8861541748047,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 152.8861541748047
+              }
+            },
+            {
+              "id": "f",
+              "dir": "down",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 192.91261291503906,
+                "y": 279.7901611328125,
+                "width": 15.799392700195312,
+                "height": 108.19937133789062,
+                "top": 279.7901611328125,
+                "right": 208.71200561523438,
+                "bottom": 387.9895324707031,
+                "left": 192.91261291503906
+              },
+              "headBounds": {
+                "x": 201.15753173828125,
+                "y": 311.8966064453125,
+                "width": 7.554473876953125,
+                "height": 10.05230712890625,
+                "top": 311.8966064453125,
+                "right": 208.71200561523438,
+                "bottom": 321.94891357421875,
+                "left": 201.15753173828125
+              }
+            },
+            {
+              "id": "g",
+              "dir": "left",
+              "color": 1,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 138.731689453125,
+                "y": 327.8787841796875,
+                "width": 18.114471435546875,
+                "height": 27.821533203125,
+                "top": 327.8787841796875,
+                "right": 156.84616088867188,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              },
+              "headBounds": {
+                "x": 138.731689453125,
+                "y": 348.1458435058594,
+                "width": 10.05230712890625,
+                "height": 7.554473876953125,
+                "top": 348.1458435058594,
+                "right": 148.78399658203125,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              }
+            },
+            {
+              "id": "h",
+              "dir": "left",
+              "color": 3,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 84.71322631835938,
+                "y": 375.9673767089844,
+                "width": 60.11077880859375,
+                "height": 15.79937744140625,
+                "top": 375.9673767089844,
+                "right": 144.82400512695312,
+                "bottom": 391.7667541503906,
+                "left": 84.71322631835938
+              },
+              "headBounds": {
+                "x": 114.68738555908203,
+                "y": 384.2123107910156,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 384.2123107910156,
+                "right": 124.73969268798828,
+                "bottom": 391.7667541503906,
+                "left": 114.68738555908203
+              }
+            },
+            {
+              "id": "i",
+              "dir": "up",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 156.84616088867188,
+                "y": 369.8750915527344,
+                "width": 15.79937744140625,
+                "height": 18.11444091796875,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 387.9895324707031,
+                "left": 156.84616088867188
+              },
+              "headBounds": {
+                "x": 165.09107971191406,
+                "y": 369.8750915527344,
+                "width": 7.5544586181640625,
+                "height": 10.052276611328125,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 379.9273681640625,
+                "left": 165.09107971191406
+              }
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 3",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 105,
+            "width": 264,
+            "height": 460,
+            "top": 105,
+            "right": 277,
+            "bottom": 565,
+            "left": 13
+          }
+        },
+        "after": {
+          "now": 8464.300000000745,
+          "level": 3,
+          "progress": "11%",
+          "combo": "Combo 5",
+          "cleared": 1,
+          "total": 9,
+          "busy": false,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 1,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 92.9581527709961,
+                "y": 273.6978454589844,
+                "width": 7.554466247558594,
+                "height": 78.22525024414062,
+                "top": 273.6978454589844,
+                "right": 100.51261901855469,
+                "bottom": 351.923095703125,
+                "left": 92.9581527709961
+              },
+              "headBounds": {
+                "x": 92.9581527709961,
+                "y": 273.6978454589844,
+                "width": 7.554466247558594,
+                "height": 10.05230712890625,
+                "top": 273.6978454589844,
+                "right": 100.51261901855469,
+                "bottom": 283.7501525878906,
+                "left": 92.9581527709961
+              }
+            },
+            {
+              "id": "c",
+              "dir": "left",
+              "color": 3,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 102.66522979736328,
+                "y": 276.012939453125,
+                "width": 78.22522735595703,
+                "height": 111.97659301757812,
+                "top": 276.012939453125,
+                "right": 180.8904571533203,
+                "bottom": 387.9895324707031,
+                "left": 102.66522979736328
+              },
+              "headBounds": {
+                "x": 102.66522979736328,
+                "y": 276.012939453125,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 276.012939453125,
+                "right": 112.71753692626953,
+                "bottom": 283.5673828125,
+                "left": 102.66522979736328
+              }
+            },
+            {
+              "id": "d",
+              "dir": "right",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 108.75753784179688,
+                "y": 288.03509521484375,
+                "width": 48.088623046875,
+                "height": 63.88800048828125,
+                "top": 288.03509521484375,
+                "right": 156.84616088867188,
+                "bottom": 351.923095703125,
+                "left": 108.75753784179688
+              },
+              "headBounds": {
+                "x": 116.81969451904297,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 126.87200164794922,
+                "bottom": 295.58953857421875,
+                "left": 116.81969451904297
+              }
+            },
+            {
+              "id": "e",
+              "dir": "right",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 132.80184936523438,
+                "y": 288.03509521484375,
+                "width": 30.136611938476562,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 132.80184936523438
+              },
+              "headBounds": {
+                "x": 152.8861541748047,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 152.8861541748047
+              }
+            },
+            {
+              "id": "f",
+              "dir": "down",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 192.91261291503906,
+                "y": 279.7901611328125,
+                "width": 15.799392700195312,
+                "height": 108.19937133789062,
+                "top": 279.7901611328125,
+                "right": 208.71200561523438,
+                "bottom": 387.9895324707031,
+                "left": 192.91261291503906
+              },
+              "headBounds": {
+                "x": 201.15753173828125,
+                "y": 311.8966064453125,
+                "width": 7.554473876953125,
+                "height": 10.05230712890625,
+                "top": 311.8966064453125,
+                "right": 208.71200561523438,
+                "bottom": 321.94891357421875,
+                "left": 201.15753173828125
+              }
+            },
+            {
+              "id": "g",
+              "dir": "left",
+              "color": 1,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 138.731689453125,
+                "y": 327.8787841796875,
+                "width": 18.114471435546875,
+                "height": 27.821533203125,
+                "top": 327.8787841796875,
+                "right": 156.84616088867188,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              },
+              "headBounds": {
+                "x": 138.731689453125,
+                "y": 348.1458435058594,
+                "width": 10.05230712890625,
+                "height": 7.554473876953125,
+                "top": 348.1458435058594,
+                "right": 148.78399658203125,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              }
+            },
+            {
+              "id": "h",
+              "dir": "left",
+              "color": 3,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 84.71322631835938,
+                "y": 375.9673767089844,
+                "width": 60.11077880859375,
+                "height": 15.79937744140625,
+                "top": 375.9673767089844,
+                "right": 144.82400512695312,
+                "bottom": 391.7667541503906,
+                "left": 84.71322631835938
+              },
+              "headBounds": {
+                "x": 114.68738555908203,
+                "y": 384.2123107910156,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 384.2123107910156,
+                "right": 124.73969268798828,
+                "bottom": 391.7667541503906,
+                "left": 114.68738555908203
+              }
+            },
+            {
+              "id": "i",
+              "dir": "up",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 156.84616088867188,
+                "y": 369.8750915527344,
+                "width": 15.79937744140625,
+                "height": 18.11444091796875,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 387.9895324707031,
+                "left": 156.84616088867188
+              },
+              "headBounds": {
+                "x": 165.09107971191406,
+                "y": 369.8750915527344,
+                "width": 7.5544586181640625,
+                "height": 10.052276611328125,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 379.9273681640625,
+                "left": 165.09107971191406
+              }
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 3",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 105,
+            "width": 264,
+            "height": 460,
+            "top": 105,
+            "right": 277,
+            "bottom": 565,
+            "left": 13
+          },
+          "image": {
+            "file": "level3-11pct-before-290x640.png",
+            "sha256": "6cd35af755c68be1a0471e2f6db6a7bdc9f9fa07befe5106dbb956cca097d0bb"
+          }
+        }
+      },
+      {
+        "id": "b",
+        "clear": true,
+        "point": {
+          "x": 96.73538589477539,
+          "y": 278.7239990234375
+        },
+        "immediate": {
+          "now": 8539.89999999851,
+          "level": 3,
+          "progress": "22%",
+          "combo": "Combo 2",
+          "cleared": 2,
+          "total": 9,
+          "busy": true,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 1,
+              "cleared": false,
+              "leaving": true,
+              "bounds": {
+                "x": 92.9581527709961,
+                "y": 273.6978454589844,
+                "width": 7.554466247558594,
+                "height": 78.22525024414062,
+                "top": 273.6978454589844,
+                "right": 100.51261901855469,
+                "bottom": 351.923095703125,
+                "left": 92.9581527709961
+              },
+              "headBounds": {
+                "x": 92.9581527709961,
+                "y": 273.6978454589844,
+                "width": 7.554466247558594,
+                "height": 10.05230712890625,
+                "top": 273.6978454589844,
+                "right": 100.51261901855469,
+                "bottom": 283.7501525878906,
+                "left": 92.9581527709961
+              }
+            },
+            {
+              "id": "c",
+              "dir": "left",
+              "color": 3,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 102.66522979736328,
+                "y": 276.012939453125,
+                "width": 78.22522735595703,
+                "height": 111.97659301757812,
+                "top": 276.012939453125,
+                "right": 180.8904571533203,
+                "bottom": 387.9895324707031,
+                "left": 102.66522979736328
+              },
+              "headBounds": {
+                "x": 102.66522979736328,
+                "y": 276.012939453125,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 276.012939453125,
+                "right": 112.71753692626953,
+                "bottom": 283.5673828125,
+                "left": 102.66522979736328
+              }
+            },
+            {
+              "id": "d",
+              "dir": "right",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 108.75753784179688,
+                "y": 288.03509521484375,
+                "width": 48.088623046875,
+                "height": 63.88800048828125,
+                "top": 288.03509521484375,
+                "right": 156.84616088867188,
+                "bottom": 351.923095703125,
+                "left": 108.75753784179688
+              },
+              "headBounds": {
+                "x": 116.81969451904297,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 126.87200164794922,
+                "bottom": 295.58953857421875,
+                "left": 116.81969451904297
+              }
+            },
+            {
+              "id": "e",
+              "dir": "right",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 132.80184936523438,
+                "y": 288.03509521484375,
+                "width": 30.136611938476562,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 132.80184936523438
+              },
+              "headBounds": {
+                "x": 152.8861541748047,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 152.8861541748047
+              }
+            },
+            {
+              "id": "f",
+              "dir": "down",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 192.91261291503906,
+                "y": 279.7901611328125,
+                "width": 15.799392700195312,
+                "height": 108.19937133789062,
+                "top": 279.7901611328125,
+                "right": 208.71200561523438,
+                "bottom": 387.9895324707031,
+                "left": 192.91261291503906
+              },
+              "headBounds": {
+                "x": 201.15753173828125,
+                "y": 311.8966064453125,
+                "width": 7.554473876953125,
+                "height": 10.05230712890625,
+                "top": 311.8966064453125,
+                "right": 208.71200561523438,
+                "bottom": 321.94891357421875,
+                "left": 201.15753173828125
+              }
+            },
+            {
+              "id": "g",
+              "dir": "left",
+              "color": 1,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 138.731689453125,
+                "y": 327.8787841796875,
+                "width": 18.114471435546875,
+                "height": 27.821533203125,
+                "top": 327.8787841796875,
+                "right": 156.84616088867188,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              },
+              "headBounds": {
+                "x": 138.731689453125,
+                "y": 348.1458435058594,
+                "width": 10.05230712890625,
+                "height": 7.554473876953125,
+                "top": 348.1458435058594,
+                "right": 148.78399658203125,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              }
+            },
+            {
+              "id": "h",
+              "dir": "left",
+              "color": 3,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 84.71322631835938,
+                "y": 375.9673767089844,
+                "width": 60.11077880859375,
+                "height": 15.79937744140625,
+                "top": 375.9673767089844,
+                "right": 144.82400512695312,
+                "bottom": 391.7667541503906,
+                "left": 84.71322631835938
+              },
+              "headBounds": {
+                "x": 114.68738555908203,
+                "y": 384.2123107910156,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 384.2123107910156,
+                "right": 124.73969268798828,
+                "bottom": 391.7667541503906,
+                "left": 114.68738555908203
+              }
+            },
+            {
+              "id": "i",
+              "dir": "up",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 156.84616088867188,
+                "y": 369.8750915527344,
+                "width": 15.79937744140625,
+                "height": 18.11444091796875,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 387.9895324707031,
+                "left": 156.84616088867188
+              },
+              "headBounds": {
+                "x": 165.09107971191406,
+                "y": 369.8750915527344,
+                "width": 7.5544586181640625,
+                "height": 10.052276611328125,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 379.9273681640625,
+                "left": 165.09107971191406
+              }
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 3",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 105,
+            "width": 264,
+            "height": 460,
+            "top": 105,
+            "right": 277,
+            "bottom": 565,
+            "left": 13
+          }
+        },
+        "after": {
+          "now": 9024.10000000149,
+          "level": 3,
+          "progress": "22%",
+          "combo": "Combo 2",
+          "cleared": 2,
+          "total": 9,
+          "busy": false,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 1,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "c",
+              "dir": "left",
+              "color": 3,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 102.66522979736328,
+                "y": 276.012939453125,
+                "width": 78.22522735595703,
+                "height": 111.97659301757812,
+                "top": 276.012939453125,
+                "right": 180.8904571533203,
+                "bottom": 387.9895324707031,
+                "left": 102.66522979736328
+              },
+              "headBounds": {
+                "x": 102.66522979736328,
+                "y": 276.012939453125,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 276.012939453125,
+                "right": 112.71753692626953,
+                "bottom": 283.5673828125,
+                "left": 102.66522979736328
+              }
+            },
+            {
+              "id": "d",
+              "dir": "right",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 108.75753784179688,
+                "y": 288.03509521484375,
+                "width": 48.088623046875,
+                "height": 63.88800048828125,
+                "top": 288.03509521484375,
+                "right": 156.84616088867188,
+                "bottom": 351.923095703125,
+                "left": 108.75753784179688
+              },
+              "headBounds": {
+                "x": 116.81969451904297,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 126.87200164794922,
+                "bottom": 295.58953857421875,
+                "left": 116.81969451904297
+              }
+            },
+            {
+              "id": "e",
+              "dir": "right",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 132.80184936523438,
+                "y": 288.03509521484375,
+                "width": 30.136611938476562,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 132.80184936523438
+              },
+              "headBounds": {
+                "x": 152.8861541748047,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 152.8861541748047
+              }
+            },
+            {
+              "id": "f",
+              "dir": "down",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 192.91261291503906,
+                "y": 279.7901611328125,
+                "width": 15.799392700195312,
+                "height": 108.19937133789062,
+                "top": 279.7901611328125,
+                "right": 208.71200561523438,
+                "bottom": 387.9895324707031,
+                "left": 192.91261291503906
+              },
+              "headBounds": {
+                "x": 201.15753173828125,
+                "y": 311.8966064453125,
+                "width": 7.554473876953125,
+                "height": 10.05230712890625,
+                "top": 311.8966064453125,
+                "right": 208.71200561523438,
+                "bottom": 321.94891357421875,
+                "left": 201.15753173828125
+              }
+            },
+            {
+              "id": "g",
+              "dir": "left",
+              "color": 1,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 138.731689453125,
+                "y": 327.8787841796875,
+                "width": 18.114471435546875,
+                "height": 27.821533203125,
+                "top": 327.8787841796875,
+                "right": 156.84616088867188,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              },
+              "headBounds": {
+                "x": 138.731689453125,
+                "y": 348.1458435058594,
+                "width": 10.05230712890625,
+                "height": 7.554473876953125,
+                "top": 348.1458435058594,
+                "right": 148.78399658203125,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              }
+            },
+            {
+              "id": "h",
+              "dir": "left",
+              "color": 3,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 84.71322631835938,
+                "y": 375.9673767089844,
+                "width": 60.11077880859375,
+                "height": 15.79937744140625,
+                "top": 375.9673767089844,
+                "right": 144.82400512695312,
+                "bottom": 391.7667541503906,
+                "left": 84.71322631835938
+              },
+              "headBounds": {
+                "x": 114.68738555908203,
+                "y": 384.2123107910156,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 384.2123107910156,
+                "right": 124.73969268798828,
+                "bottom": 391.7667541503906,
+                "left": 114.68738555908203
+              }
+            },
+            {
+              "id": "i",
+              "dir": "up",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 156.84616088867188,
+                "y": 369.8750915527344,
+                "width": 15.79937744140625,
+                "height": 18.11444091796875,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 387.9895324707031,
+                "left": 156.84616088867188
+              },
+              "headBounds": {
+                "x": 165.09107971191406,
+                "y": 369.8750915527344,
+                "width": 7.5544586181640625,
+                "height": 10.052276611328125,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 379.9273681640625,
+                "left": 165.09107971191406
+              }
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 3",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 105,
+            "width": 264,
+            "height": 460,
+            "top": 105,
+            "right": 277,
+            "bottom": 565,
+            "left": 13
+          },
+          "image": {
+            "file": "level3-22pct-before-290x640.png",
+            "sha256": "5c025c043e40c863237f258dcb1625accd9cd4e202ad98c12e78dd15533b2e61"
+          }
+        }
+      },
+      {
+        "id": "c",
+        "clear": true,
+        "point": {
+          "x": 107.6913833618164,
+          "y": 279.7901611328125
+        },
+        "immediate": {
+          "now": 9143.5,
+          "level": 3,
+          "progress": "33%",
+          "combo": "Combo 3",
+          "cleared": 3,
+          "total": 9,
+          "busy": true,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 1,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "c",
+              "dir": "left",
+              "color": 3,
+              "cleared": false,
+              "leaving": true,
+              "bounds": {
+                "x": 102.66522979736328,
+                "y": 276.012939453125,
+                "width": 78.22522735595703,
+                "height": 111.97659301757812,
+                "top": 276.012939453125,
+                "right": 180.8904571533203,
+                "bottom": 387.9895324707031,
+                "left": 102.66522979736328
+              },
+              "headBounds": {
+                "x": 102.66522979736328,
+                "y": 276.012939453125,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 276.012939453125,
+                "right": 112.71753692626953,
+                "bottom": 283.5673828125,
+                "left": 102.66522979736328
+              }
+            },
+            {
+              "id": "d",
+              "dir": "right",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 108.75753784179688,
+                "y": 288.03509521484375,
+                "width": 48.088623046875,
+                "height": 63.88800048828125,
+                "top": 288.03509521484375,
+                "right": 156.84616088867188,
+                "bottom": 351.923095703125,
+                "left": 108.75753784179688
+              },
+              "headBounds": {
+                "x": 116.81969451904297,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 126.87200164794922,
+                "bottom": 295.58953857421875,
+                "left": 116.81969451904297
+              }
+            },
+            {
+              "id": "e",
+              "dir": "right",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 132.80184936523438,
+                "y": 288.03509521484375,
+                "width": 30.136611938476562,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 132.80184936523438
+              },
+              "headBounds": {
+                "x": 152.8861541748047,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 152.8861541748047
+              }
+            },
+            {
+              "id": "f",
+              "dir": "down",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 192.91261291503906,
+                "y": 279.7901611328125,
+                "width": 15.799392700195312,
+                "height": 108.19937133789062,
+                "top": 279.7901611328125,
+                "right": 208.71200561523438,
+                "bottom": 387.9895324707031,
+                "left": 192.91261291503906
+              },
+              "headBounds": {
+                "x": 201.15753173828125,
+                "y": 311.8966064453125,
+                "width": 7.554473876953125,
+                "height": 10.05230712890625,
+                "top": 311.8966064453125,
+                "right": 208.71200561523438,
+                "bottom": 321.94891357421875,
+                "left": 201.15753173828125
+              }
+            },
+            {
+              "id": "g",
+              "dir": "left",
+              "color": 1,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 138.731689453125,
+                "y": 327.8787841796875,
+                "width": 18.114471435546875,
+                "height": 27.821533203125,
+                "top": 327.8787841796875,
+                "right": 156.84616088867188,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              },
+              "headBounds": {
+                "x": 138.731689453125,
+                "y": 348.1458435058594,
+                "width": 10.05230712890625,
+                "height": 7.554473876953125,
+                "top": 348.1458435058594,
+                "right": 148.78399658203125,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              }
+            },
+            {
+              "id": "h",
+              "dir": "left",
+              "color": 3,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 84.71322631835938,
+                "y": 375.9673767089844,
+                "width": 60.11077880859375,
+                "height": 15.79937744140625,
+                "top": 375.9673767089844,
+                "right": 144.82400512695312,
+                "bottom": 391.7667541503906,
+                "left": 84.71322631835938
+              },
+              "headBounds": {
+                "x": 114.68738555908203,
+                "y": 384.2123107910156,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 384.2123107910156,
+                "right": 124.73969268798828,
+                "bottom": 391.7667541503906,
+                "left": 114.68738555908203
+              }
+            },
+            {
+              "id": "i",
+              "dir": "up",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 156.84616088867188,
+                "y": 369.8750915527344,
+                "width": 15.79937744140625,
+                "height": 18.11444091796875,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 387.9895324707031,
+                "left": 156.84616088867188
+              },
+              "headBounds": {
+                "x": 165.09107971191406,
+                "y": 369.8750915527344,
+                "width": 7.5544586181640625,
+                "height": 10.052276611328125,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 379.9273681640625,
+                "left": 165.09107971191406
+              }
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 3",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 105,
+            "width": 264,
+            "height": 460,
+            "top": 105,
+            "right": 277,
+            "bottom": 565,
+            "left": 13
+          }
+        },
+        "after": {
+          "now": 9635.199999999255,
+          "level": 3,
+          "progress": "33%",
+          "combo": "Combo 3",
+          "cleared": 3,
+          "total": 9,
+          "busy": false,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 1,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "c",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "d",
+              "dir": "right",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 108.75753784179688,
+                "y": 288.03509521484375,
+                "width": 48.088623046875,
+                "height": 63.88800048828125,
+                "top": 288.03509521484375,
+                "right": 156.84616088867188,
+                "bottom": 351.923095703125,
+                "left": 108.75753784179688
+              },
+              "headBounds": {
+                "x": 116.81969451904297,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 126.87200164794922,
+                "bottom": 295.58953857421875,
+                "left": 116.81969451904297
+              }
+            },
+            {
+              "id": "e",
+              "dir": "right",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 132.80184936523438,
+                "y": 288.03509521484375,
+                "width": 30.136611938476562,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 132.80184936523438
+              },
+              "headBounds": {
+                "x": 152.8861541748047,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 152.8861541748047
+              }
+            },
+            {
+              "id": "f",
+              "dir": "down",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 192.91261291503906,
+                "y": 279.7901611328125,
+                "width": 15.799392700195312,
+                "height": 108.19937133789062,
+                "top": 279.7901611328125,
+                "right": 208.71200561523438,
+                "bottom": 387.9895324707031,
+                "left": 192.91261291503906
+              },
+              "headBounds": {
+                "x": 201.15753173828125,
+                "y": 311.8966064453125,
+                "width": 7.554473876953125,
+                "height": 10.05230712890625,
+                "top": 311.8966064453125,
+                "right": 208.71200561523438,
+                "bottom": 321.94891357421875,
+                "left": 201.15753173828125
+              }
+            },
+            {
+              "id": "g",
+              "dir": "left",
+              "color": 1,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 138.731689453125,
+                "y": 327.8787841796875,
+                "width": 18.114471435546875,
+                "height": 27.821533203125,
+                "top": 327.8787841796875,
+                "right": 156.84616088867188,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              },
+              "headBounds": {
+                "x": 138.731689453125,
+                "y": 348.1458435058594,
+                "width": 10.05230712890625,
+                "height": 7.554473876953125,
+                "top": 348.1458435058594,
+                "right": 148.78399658203125,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              }
+            },
+            {
+              "id": "h",
+              "dir": "left",
+              "color": 3,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 84.71322631835938,
+                "y": 375.9673767089844,
+                "width": 60.11077880859375,
+                "height": 15.79937744140625,
+                "top": 375.9673767089844,
+                "right": 144.82400512695312,
+                "bottom": 391.7667541503906,
+                "left": 84.71322631835938
+              },
+              "headBounds": {
+                "x": 114.68738555908203,
+                "y": 384.2123107910156,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 384.2123107910156,
+                "right": 124.73969268798828,
+                "bottom": 391.7667541503906,
+                "left": 114.68738555908203
+              }
+            },
+            {
+              "id": "i",
+              "dir": "up",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 156.84616088867188,
+                "y": 369.8750915527344,
+                "width": 15.79937744140625,
+                "height": 18.11444091796875,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 387.9895324707031,
+                "left": 156.84616088867188
+              },
+              "headBounds": {
+                "x": 165.09107971191406,
+                "y": 369.8750915527344,
+                "width": 7.5544586181640625,
+                "height": 10.052276611328125,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 379.9273681640625,
+                "left": 165.09107971191406
+              }
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 3",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 105,
+            "width": 264,
+            "height": 460,
+            "top": 105,
+            "right": 277,
+            "bottom": 565,
+            "left": 13
+          },
+          "image": {
+            "file": "level3-33pct-before-290x640.png",
+            "sha256": "3ed235b012d7eb1772da6e8e34e5b443dde17d403bfd5cf4e42b76a408ca62f2"
+          }
+        }
+      },
+      {
+        "id": "f",
+        "clear": true,
+        "point": {
+          "x": 204.9347686767578,
+          "y": 316.9227600097656
+        },
+        "immediate": {
+          "now": 9740.60000000149,
+          "level": 3,
+          "progress": "44%",
+          "combo": "Combo 4",
+          "cleared": 4,
+          "total": 9,
+          "busy": true,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 1,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "c",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "d",
+              "dir": "right",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 108.75753784179688,
+                "y": 288.03509521484375,
+                "width": 48.088623046875,
+                "height": 63.88800048828125,
+                "top": 288.03509521484375,
+                "right": 156.84616088867188,
+                "bottom": 351.923095703125,
+                "left": 108.75753784179688
+              },
+              "headBounds": {
+                "x": 116.81969451904297,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 126.87200164794922,
+                "bottom": 295.58953857421875,
+                "left": 116.81969451904297
+              }
+            },
+            {
+              "id": "e",
+              "dir": "right",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 132.80184936523438,
+                "y": 288.03509521484375,
+                "width": 30.136611938476562,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 132.80184936523438
+              },
+              "headBounds": {
+                "x": 152.8861541748047,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 152.8861541748047
+              }
+            },
+            {
+              "id": "f",
+              "dir": "down",
+              "color": 2,
+              "cleared": false,
+              "leaving": true,
+              "bounds": {
+                "x": 192.91261291503906,
+                "y": 279.7901611328125,
+                "width": 15.799392700195312,
+                "height": 108.19937133789062,
+                "top": 279.7901611328125,
+                "right": 208.71200561523438,
+                "bottom": 387.9895324707031,
+                "left": 192.91261291503906
+              },
+              "headBounds": {
+                "x": 201.15753173828125,
+                "y": 311.8966064453125,
+                "width": 7.554473876953125,
+                "height": 10.05230712890625,
+                "top": 311.8966064453125,
+                "right": 208.71200561523438,
+                "bottom": 321.94891357421875,
+                "left": 201.15753173828125
+              }
+            },
+            {
+              "id": "g",
+              "dir": "left",
+              "color": 1,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 138.731689453125,
+                "y": 327.8787841796875,
+                "width": 18.114471435546875,
+                "height": 27.821533203125,
+                "top": 327.8787841796875,
+                "right": 156.84616088867188,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              },
+              "headBounds": {
+                "x": 138.731689453125,
+                "y": 348.1458435058594,
+                "width": 10.05230712890625,
+                "height": 7.554473876953125,
+                "top": 348.1458435058594,
+                "right": 148.78399658203125,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              }
+            },
+            {
+              "id": "h",
+              "dir": "left",
+              "color": 3,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 84.71322631835938,
+                "y": 375.9673767089844,
+                "width": 60.11077880859375,
+                "height": 15.79937744140625,
+                "top": 375.9673767089844,
+                "right": 144.82400512695312,
+                "bottom": 391.7667541503906,
+                "left": 84.71322631835938
+              },
+              "headBounds": {
+                "x": 114.68738555908203,
+                "y": 384.2123107910156,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 384.2123107910156,
+                "right": 124.73969268798828,
+                "bottom": 391.7667541503906,
+                "left": 114.68738555908203
+              }
+            },
+            {
+              "id": "i",
+              "dir": "up",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 156.84616088867188,
+                "y": 369.8750915527344,
+                "width": 15.79937744140625,
+                "height": 18.11444091796875,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 387.9895324707031,
+                "left": 156.84616088867188
+              },
+              "headBounds": {
+                "x": 165.09107971191406,
+                "y": 369.8750915527344,
+                "width": 7.5544586181640625,
+                "height": 10.052276611328125,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 379.9273681640625,
+                "left": 165.09107971191406
+              }
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 3",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 105,
+            "width": 264,
+            "height": 460,
+            "top": 105,
+            "right": 277,
+            "bottom": 565,
+            "left": 13
+          }
+        },
+        "after": {
+          "now": 10226.39999999851,
+          "level": 3,
+          "progress": "44%",
+          "combo": "Combo 4",
+          "cleared": 4,
+          "total": 9,
+          "busy": false,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 1,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "c",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "d",
+              "dir": "right",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 108.75753784179688,
+                "y": 288.03509521484375,
+                "width": 48.088623046875,
+                "height": 63.88800048828125,
+                "top": 288.03509521484375,
+                "right": 156.84616088867188,
+                "bottom": 351.923095703125,
+                "left": 108.75753784179688
+              },
+              "headBounds": {
+                "x": 116.81969451904297,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 126.87200164794922,
+                "bottom": 295.58953857421875,
+                "left": 116.81969451904297
+              }
+            },
+            {
+              "id": "e",
+              "dir": "right",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 132.80184936523438,
+                "y": 288.03509521484375,
+                "width": 30.136611938476562,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 132.80184936523438
+              },
+              "headBounds": {
+                "x": 152.8861541748047,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 152.8861541748047
+              }
+            },
+            {
+              "id": "f",
+              "dir": "down",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "g",
+              "dir": "left",
+              "color": 1,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 138.731689453125,
+                "y": 327.8787841796875,
+                "width": 18.114471435546875,
+                "height": 27.821533203125,
+                "top": 327.8787841796875,
+                "right": 156.84616088867188,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              },
+              "headBounds": {
+                "x": 138.731689453125,
+                "y": 348.1458435058594,
+                "width": 10.05230712890625,
+                "height": 7.554473876953125,
+                "top": 348.1458435058594,
+                "right": 148.78399658203125,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              }
+            },
+            {
+              "id": "h",
+              "dir": "left",
+              "color": 3,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 84.71322631835938,
+                "y": 375.9673767089844,
+                "width": 60.11077880859375,
+                "height": 15.79937744140625,
+                "top": 375.9673767089844,
+                "right": 144.82400512695312,
+                "bottom": 391.7667541503906,
+                "left": 84.71322631835938
+              },
+              "headBounds": {
+                "x": 114.68738555908203,
+                "y": 384.2123107910156,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 384.2123107910156,
+                "right": 124.73969268798828,
+                "bottom": 391.7667541503906,
+                "left": 114.68738555908203
+              }
+            },
+            {
+              "id": "i",
+              "dir": "up",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 156.84616088867188,
+                "y": 369.8750915527344,
+                "width": 15.79937744140625,
+                "height": 18.11444091796875,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 387.9895324707031,
+                "left": 156.84616088867188
+              },
+              "headBounds": {
+                "x": 165.09107971191406,
+                "y": 369.8750915527344,
+                "width": 7.5544586181640625,
+                "height": 10.052276611328125,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 379.9273681640625,
+                "left": 165.09107971191406
+              }
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 3",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 105,
+            "width": 264,
+            "height": 460,
+            "top": 105,
+            "right": 277,
+            "bottom": 565,
+            "left": 13
+          },
+          "image": {
+            "file": "level3-44pct-before-290x640.png",
+            "sha256": "f57b7a3a4c6185a96353d424b783d97d5c5b52cc48438a0cd2ead412ebb4518c"
+          }
+        }
+      },
+      {
+        "id": "h",
+        "clear": true,
+        "point": {
+          "x": 119.71353912353516,
+          "y": 387.9895324707031
+        },
+        "immediate": {
+          "now": 10340.5,
+          "level": 3,
+          "progress": "56%",
+          "combo": "Combo 5",
+          "cleared": 5,
+          "total": 9,
+          "busy": true,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 1,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "c",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "d",
+              "dir": "right",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 108.75753784179688,
+                "y": 288.03509521484375,
+                "width": 48.088623046875,
+                "height": 63.88800048828125,
+                "top": 288.03509521484375,
+                "right": 156.84616088867188,
+                "bottom": 351.923095703125,
+                "left": 108.75753784179688
+              },
+              "headBounds": {
+                "x": 116.81969451904297,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 126.87200164794922,
+                "bottom": 295.58953857421875,
+                "left": 116.81969451904297
+              }
+            },
+            {
+              "id": "e",
+              "dir": "right",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 132.80184936523438,
+                "y": 288.03509521484375,
+                "width": 30.136611938476562,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 132.80184936523438
+              },
+              "headBounds": {
+                "x": 152.8861541748047,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 152.8861541748047
+              }
+            },
+            {
+              "id": "f",
+              "dir": "down",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "g",
+              "dir": "left",
+              "color": 1,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 138.731689453125,
+                "y": 327.8787841796875,
+                "width": 18.114471435546875,
+                "height": 27.821533203125,
+                "top": 327.8787841796875,
+                "right": 156.84616088867188,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              },
+              "headBounds": {
+                "x": 138.731689453125,
+                "y": 348.1458435058594,
+                "width": 10.05230712890625,
+                "height": 7.554473876953125,
+                "top": 348.1458435058594,
+                "right": 148.78399658203125,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              }
+            },
+            {
+              "id": "h",
+              "dir": "left",
+              "color": 3,
+              "cleared": false,
+              "leaving": true,
+              "bounds": {
+                "x": 84.71322631835938,
+                "y": 375.9673767089844,
+                "width": 60.11077880859375,
+                "height": 15.79937744140625,
+                "top": 375.9673767089844,
+                "right": 144.82400512695312,
+                "bottom": 391.7667541503906,
+                "left": 84.71322631835938
+              },
+              "headBounds": {
+                "x": 114.68738555908203,
+                "y": 384.2123107910156,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 384.2123107910156,
+                "right": 124.73969268798828,
+                "bottom": 391.7667541503906,
+                "left": 114.68738555908203
+              }
+            },
+            {
+              "id": "i",
+              "dir": "up",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 156.84616088867188,
+                "y": 369.8750915527344,
+                "width": 15.79937744140625,
+                "height": 18.11444091796875,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 387.9895324707031,
+                "left": 156.84616088867188
+              },
+              "headBounds": {
+                "x": 165.09107971191406,
+                "y": 369.8750915527344,
+                "width": 7.5544586181640625,
+                "height": 10.052276611328125,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 379.9273681640625,
+                "left": 165.09107971191406
+              }
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 3",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 105,
+            "width": 264,
+            "height": 460,
+            "top": 105,
+            "right": 277,
+            "bottom": 565,
+            "left": 13
+          }
+        },
+        "after": {
+          "now": 10828.5,
+          "level": 3,
+          "progress": "56%",
+          "combo": "Combo 5",
+          "cleared": 5,
+          "total": 9,
+          "busy": false,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 1,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "c",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "d",
+              "dir": "right",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 108.75753784179688,
+                "y": 288.03509521484375,
+                "width": 48.088623046875,
+                "height": 63.88800048828125,
+                "top": 288.03509521484375,
+                "right": 156.84616088867188,
+                "bottom": 351.923095703125,
+                "left": 108.75753784179688
+              },
+              "headBounds": {
+                "x": 116.81969451904297,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 126.87200164794922,
+                "bottom": 295.58953857421875,
+                "left": 116.81969451904297
+              }
+            },
+            {
+              "id": "e",
+              "dir": "right",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 132.80184936523438,
+                "y": 288.03509521484375,
+                "width": 30.136611938476562,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 132.80184936523438
+              },
+              "headBounds": {
+                "x": 152.8861541748047,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 152.8861541748047
+              }
+            },
+            {
+              "id": "f",
+              "dir": "down",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "g",
+              "dir": "left",
+              "color": 1,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 138.731689453125,
+                "y": 327.8787841796875,
+                "width": 18.114471435546875,
+                "height": 27.821533203125,
+                "top": 327.8787841796875,
+                "right": 156.84616088867188,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              },
+              "headBounds": {
+                "x": 138.731689453125,
+                "y": 348.1458435058594,
+                "width": 10.05230712890625,
+                "height": 7.554473876953125,
+                "top": 348.1458435058594,
+                "right": 148.78399658203125,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              }
+            },
+            {
+              "id": "h",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "i",
+              "dir": "up",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 156.84616088867188,
+                "y": 369.8750915527344,
+                "width": 15.79937744140625,
+                "height": 18.11444091796875,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 387.9895324707031,
+                "left": 156.84616088867188
+              },
+              "headBounds": {
+                "x": 165.09107971191406,
+                "y": 369.8750915527344,
+                "width": 7.5544586181640625,
+                "height": 10.052276611328125,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 379.9273681640625,
+                "left": 165.09107971191406
+              }
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 3",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 105,
+            "width": 264,
+            "height": 460,
+            "top": 105,
+            "right": 277,
+            "bottom": 565,
+            "left": 13
+          },
+          "image": {
+            "file": "level3-56pct-before-290x640.png",
+            "sha256": "85249eefa5252cc48f79fbb0a1b50e98cb4f24a0f52445c9b9116f7f362345d0"
+          }
+        }
+      },
+      {
+        "id": "i",
+        "clear": true,
+        "point": {
+          "x": 168.8683090209961,
+          "y": 374.90122985839844
+        },
+        "immediate": {
+          "now": 10942.89999999851,
+          "level": 3,
+          "progress": "67%",
+          "combo": "Combo 6",
+          "cleared": 6,
+          "total": 9,
+          "busy": true,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 1,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "c",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "d",
+              "dir": "right",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 108.75753784179688,
+                "y": 288.03509521484375,
+                "width": 48.088623046875,
+                "height": 63.88800048828125,
+                "top": 288.03509521484375,
+                "right": 156.84616088867188,
+                "bottom": 351.923095703125,
+                "left": 108.75753784179688
+              },
+              "headBounds": {
+                "x": 116.81969451904297,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 126.87200164794922,
+                "bottom": 295.58953857421875,
+                "left": 116.81969451904297
+              }
+            },
+            {
+              "id": "e",
+              "dir": "right",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 132.80184936523438,
+                "y": 288.03509521484375,
+                "width": 30.136611938476562,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 132.80184936523438
+              },
+              "headBounds": {
+                "x": 152.8861541748047,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 152.8861541748047
+              }
+            },
+            {
+              "id": "f",
+              "dir": "down",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "g",
+              "dir": "left",
+              "color": 1,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 138.731689453125,
+                "y": 327.8787841796875,
+                "width": 18.114471435546875,
+                "height": 27.821533203125,
+                "top": 327.8787841796875,
+                "right": 156.84616088867188,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              },
+              "headBounds": {
+                "x": 138.731689453125,
+                "y": 348.1458435058594,
+                "width": 10.05230712890625,
+                "height": 7.554473876953125,
+                "top": 348.1458435058594,
+                "right": 148.78399658203125,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              }
+            },
+            {
+              "id": "h",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "i",
+              "dir": "up",
+              "color": 0,
+              "cleared": false,
+              "leaving": true,
+              "bounds": {
+                "x": 156.84616088867188,
+                "y": 369.8750915527344,
+                "width": 15.79937744140625,
+                "height": 18.11444091796875,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 387.9895324707031,
+                "left": 156.84616088867188
+              },
+              "headBounds": {
+                "x": 165.09107971191406,
+                "y": 369.8750915527344,
+                "width": 7.5544586181640625,
+                "height": 10.052276611328125,
+                "top": 369.8750915527344,
+                "right": 172.64553833007812,
+                "bottom": 379.9273681640625,
+                "left": 165.09107971191406
+              }
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 3",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 105,
+            "width": 264,
+            "height": 460,
+            "top": 105,
+            "right": 277,
+            "bottom": 565,
+            "left": 13
+          }
+        },
+        "after": {
+          "now": 11430.800000000745,
+          "level": 3,
+          "progress": "67%",
+          "combo": "Combo 6",
+          "cleared": 6,
+          "total": 9,
+          "busy": false,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 1,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "c",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "d",
+              "dir": "right",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 108.75753784179688,
+                "y": 288.03509521484375,
+                "width": 48.088623046875,
+                "height": 63.88800048828125,
+                "top": 288.03509521484375,
+                "right": 156.84616088867188,
+                "bottom": 351.923095703125,
+                "left": 108.75753784179688
+              },
+              "headBounds": {
+                "x": 116.81969451904297,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 126.87200164794922,
+                "bottom": 295.58953857421875,
+                "left": 116.81969451904297
+              }
+            },
+            {
+              "id": "e",
+              "dir": "right",
+              "color": 0,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 132.80184936523438,
+                "y": 288.03509521484375,
+                "width": 30.136611938476562,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 132.80184936523438
+              },
+              "headBounds": {
+                "x": 152.8861541748047,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 152.8861541748047
+              }
+            },
+            {
+              "id": "f",
+              "dir": "down",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "g",
+              "dir": "left",
+              "color": 1,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 138.731689453125,
+                "y": 327.8787841796875,
+                "width": 18.114471435546875,
+                "height": 27.821533203125,
+                "top": 327.8787841796875,
+                "right": 156.84616088867188,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              },
+              "headBounds": {
+                "x": 138.731689453125,
+                "y": 348.1458435058594,
+                "width": 10.05230712890625,
+                "height": 7.554473876953125,
+                "top": 348.1458435058594,
+                "right": 148.78399658203125,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              }
+            },
+            {
+              "id": "h",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "i",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 3",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 105,
+            "width": 264,
+            "height": 460,
+            "top": 105,
+            "right": 277,
+            "bottom": 565,
+            "left": 13
+          },
+          "image": {
+            "file": "level3-67pct-before-290x640.png",
+            "sha256": "de40b861543f6147301737e64accf0c13ab482558dc1260cebb2b641ad9aae94"
+          }
+        }
+      },
+      {
+        "id": "e",
+        "clear": true,
+        "point": {
+          "x": 157.9123077392578,
+          "y": 291.81231689453125
+        },
+        "immediate": {
+          "now": 11544.10000000149,
+          "level": 3,
+          "progress": "78%",
+          "combo": "Combo 7",
+          "cleared": 7,
+          "total": 9,
+          "busy": true,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 1,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "c",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "d",
+              "dir": "right",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 108.75753784179688,
+                "y": 288.03509521484375,
+                "width": 48.088623046875,
+                "height": 63.88800048828125,
+                "top": 288.03509521484375,
+                "right": 156.84616088867188,
+                "bottom": 351.923095703125,
+                "left": 108.75753784179688
+              },
+              "headBounds": {
+                "x": 116.81969451904297,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 126.87200164794922,
+                "bottom": 295.58953857421875,
+                "left": 116.81969451904297
+              }
+            },
+            {
+              "id": "e",
+              "dir": "right",
+              "color": 0,
+              "cleared": false,
+              "leaving": true,
+              "bounds": {
+                "x": 132.80184936523438,
+                "y": 288.03509521484375,
+                "width": 30.136611938476562,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 132.80184936523438
+              },
+              "headBounds": {
+                "x": 152.8861541748047,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 162.93846130371094,
+                "bottom": 295.58953857421875,
+                "left": 152.8861541748047
+              }
+            },
+            {
+              "id": "f",
+              "dir": "down",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "g",
+              "dir": "left",
+              "color": 1,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 138.731689453125,
+                "y": 327.8787841796875,
+                "width": 18.114471435546875,
+                "height": 27.821533203125,
+                "top": 327.8787841796875,
+                "right": 156.84616088867188,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              },
+              "headBounds": {
+                "x": 138.731689453125,
+                "y": 348.1458435058594,
+                "width": 10.05230712890625,
+                "height": 7.554473876953125,
+                "top": 348.1458435058594,
+                "right": 148.78399658203125,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              }
+            },
+            {
+              "id": "h",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "i",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 3",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 105,
+            "width": 264,
+            "height": 460,
+            "top": 105,
+            "right": 277,
+            "bottom": 565,
+            "left": 13
+          }
+        },
+        "after": {
+          "now": 12041.89999999851,
+          "level": 3,
+          "progress": "78%",
+          "combo": "Combo 7",
+          "cleared": 7,
+          "total": 9,
+          "busy": false,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 1,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "c",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "d",
+              "dir": "right",
+              "color": 2,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 108.75753784179688,
+                "y": 288.03509521484375,
+                "width": 48.088623046875,
+                "height": 63.88800048828125,
+                "top": 288.03509521484375,
+                "right": 156.84616088867188,
+                "bottom": 351.923095703125,
+                "left": 108.75753784179688
+              },
+              "headBounds": {
+                "x": 116.81969451904297,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 126.87200164794922,
+                "bottom": 295.58953857421875,
+                "left": 116.81969451904297
+              }
+            },
+            {
+              "id": "e",
+              "dir": "right",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "f",
+              "dir": "down",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "g",
+              "dir": "left",
+              "color": 1,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 138.731689453125,
+                "y": 327.8787841796875,
+                "width": 18.114471435546875,
+                "height": 27.821533203125,
+                "top": 327.8787841796875,
+                "right": 156.84616088867188,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              },
+              "headBounds": {
+                "x": 138.731689453125,
+                "y": 348.1458435058594,
+                "width": 10.05230712890625,
+                "height": 7.554473876953125,
+                "top": 348.1458435058594,
+                "right": 148.78399658203125,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              }
+            },
+            {
+              "id": "h",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "i",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 3",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 105,
+            "width": 264,
+            "height": 460,
+            "top": 105,
+            "right": 277,
+            "bottom": 565,
+            "left": 13
+          },
+          "image": {
+            "file": "level3-78pct-before-290x640.png",
+            "sha256": "d41eff7ff5eaa22ba55fb67d134488c9881c1a90012ded62f0d4caa3f93f52cf"
+          }
+        }
+      },
+      {
+        "id": "d",
+        "clear": true,
+        "point": {
+          "x": 121.8458480834961,
+          "y": 291.81231689453125
+        },
+        "immediate": {
+          "now": 12159.39999999851,
+          "level": 3,
+          "progress": "89%",
+          "combo": "Combo 8",
+          "cleared": 8,
+          "total": 9,
+          "busy": true,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 1,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "c",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "d",
+              "dir": "right",
+              "color": 2,
+              "cleared": false,
+              "leaving": true,
+              "bounds": {
+                "x": 108.75753784179688,
+                "y": 288.03509521484375,
+                "width": 48.088623046875,
+                "height": 63.88800048828125,
+                "top": 288.03509521484375,
+                "right": 156.84616088867188,
+                "bottom": 351.923095703125,
+                "left": 108.75753784179688
+              },
+              "headBounds": {
+                "x": 116.81969451904297,
+                "y": 288.03509521484375,
+                "width": 10.05230712890625,
+                "height": 7.554443359375,
+                "top": 288.03509521484375,
+                "right": 126.87200164794922,
+                "bottom": 295.58953857421875,
+                "left": 116.81969451904297
+              }
+            },
+            {
+              "id": "e",
+              "dir": "right",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "f",
+              "dir": "down",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "g",
+              "dir": "left",
+              "color": 1,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 138.731689453125,
+                "y": 327.8787841796875,
+                "width": 18.114471435546875,
+                "height": 27.821533203125,
+                "top": 327.8787841796875,
+                "right": 156.84616088867188,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              },
+              "headBounds": {
+                "x": 138.731689453125,
+                "y": 348.1458435058594,
+                "width": 10.05230712890625,
+                "height": 7.554473876953125,
+                "top": 348.1458435058594,
+                "right": 148.78399658203125,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              }
+            },
+            {
+              "id": "h",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "i",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 3",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 105,
+            "width": 264,
+            "height": 460,
+            "top": 105,
+            "right": 277,
+            "bottom": 565,
+            "left": 13
+          }
+        },
+        "after": {
+          "now": 12656,
+          "level": 3,
+          "progress": "89%",
+          "combo": "Combo 8",
+          "cleared": 8,
+          "total": 9,
+          "busy": false,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 1,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "c",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "d",
+              "dir": "right",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "e",
+              "dir": "right",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "f",
+              "dir": "down",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "g",
+              "dir": "left",
+              "color": 1,
+              "cleared": false,
+              "leaving": false,
+              "bounds": {
+                "x": 138.731689453125,
+                "y": 327.8787841796875,
+                "width": 18.114471435546875,
+                "height": 27.821533203125,
+                "top": 327.8787841796875,
+                "right": 156.84616088867188,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              },
+              "headBounds": {
+                "x": 138.731689453125,
+                "y": 348.1458435058594,
+                "width": 10.05230712890625,
+                "height": 7.554473876953125,
+                "top": 348.1458435058594,
+                "right": 148.78399658203125,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              }
+            },
+            {
+              "id": "h",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "i",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 3",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 105,
+            "width": 264,
+            "height": 460,
+            "top": 105,
+            "right": 277,
+            "bottom": 565,
+            "left": 13
+          },
+          "image": {
+            "file": "level3-89pct-before-290x640.png",
+            "sha256": "55739c6b37947e977ea4d451e2ab360d9ba1018de69a0c0f8f6e21da03f2eaf6"
+          }
+        }
+      },
+      {
+        "id": "g",
+        "clear": true,
+        "point": {
+          "x": 143.75784301757812,
+          "y": 351.92308044433594
+        },
+        "immediate": {
+          "now": 12775.300000000745,
+          "level": 3,
+          "progress": "100%",
+          "combo": "Combo 9",
+          "cleared": 9,
+          "total": 9,
+          "busy": true,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 1,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "c",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "d",
+              "dir": "right",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "e",
+              "dir": "right",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "f",
+              "dir": "down",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "g",
+              "dir": "left",
+              "color": 1,
+              "cleared": false,
+              "leaving": true,
+              "bounds": {
+                "x": 138.731689453125,
+                "y": 327.8787841796875,
+                "width": 18.114471435546875,
+                "height": 27.821533203125,
+                "top": 327.8787841796875,
+                "right": 156.84616088867188,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              },
+              "headBounds": {
+                "x": 138.731689453125,
+                "y": 348.1458435058594,
+                "width": 10.05230712890625,
+                "height": 7.554473876953125,
+                "top": 348.1458435058594,
+                "right": 148.78399658203125,
+                "bottom": 355.7003173828125,
+                "left": 138.731689453125
+              }
+            },
+            {
+              "id": "h",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "i",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 3",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 105,
+            "width": 264,
+            "height": 460,
+            "top": 105,
+            "right": 277,
+            "bottom": 565,
+            "left": 13
+          }
+        },
+        "after": {
+          "now": 13268.10000000149,
+          "level": 3,
+          "progress": "100%",
+          "combo": "Combo 9",
+          "cleared": 9,
+          "total": 9,
+          "busy": false,
+          "arrows": [
+            {
+              "id": "a",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "b",
+              "dir": "up",
+              "color": 1,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "c",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "d",
+              "dir": "right",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "e",
+              "dir": "right",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "f",
+              "dir": "down",
+              "color": 2,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "g",
+              "dir": "left",
+              "color": 1,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "h",
+              "dir": "left",
+              "color": 3,
+              "cleared": true,
+              "leaving": false
+            },
+            {
+              "id": "i",
+              "dir": "up",
+              "color": 0,
+              "cleared": true,
+              "leaving": false
+            }
+          ],
+          "resultVisible": false,
+          "resultTitle": "Well done!",
+          "resultNext": "Level 3",
+          "resultSub": "Normal",
+          "resultHome": "Back",
+          "modalClasses": "modal-layer",
+          "homeHidden": true,
+          "gameHidden": false,
+          "boardBounds": {
+            "x": 13,
+            "y": 105,
+            "width": 264,
+            "height": 460,
+            "top": 105,
+            "right": 277,
+            "bottom": 565,
+            "left": 13
+          },
+          "image": {
+            "file": "level3-100pct-before-290x640.png",
+            "sha256": "905f673baa2dfeccebfc7703ad888c76d7bd0f8d21ee084fd50ff937622a6b42"
+          }
+        }
+      }
+    ],
+    "level3FirstExit255ms": {
+      "image": {
+        "file": "level3-first-exit-255ms-before-290x640.png",
+        "sha256": "64f97b762612b57c254506766e3d5c5b44cb11f3d6f1a74bd5958b90e9c4e602"
+      },
+      "state": {
+        "now": 8281.10000000149,
+        "level": 3,
+        "progress": "11%",
+        "combo": "Combo 5",
+        "cleared": 1,
+        "total": 9,
+        "busy": true,
+        "arrows": [
+          {
+            "id": "a",
+            "dir": "up",
+            "color": 0,
+            "cleared": false,
+            "leaving": true,
+            "bounds": {
+              "x": 80.93600463867188,
+              "y": -81.59414672851562,
+              "width": 87.93229675292969,
+              "height": 90.24738311767578,
+              "top": -81.59414672851562,
+              "right": 168.86830139160156,
+              "bottom": 8.653236389160156,
+              "left": 80.93600463867188
+            },
+            "headBounds": {
+              "x": 80.93600463867188,
+              "y": -81.59414672851562,
+              "width": 7.5544586181640625,
+              "height": 10.05230712890625,
+              "top": -81.59414672851562,
+              "right": 88.49046325683594,
+              "bottom": -71.54183959960938,
+              "left": 80.93600463867188
+            }
+          },
+          {
+            "id": "b",
+            "dir": "up",
+            "color": 1,
+            "cleared": false,
+            "leaving": false,
+            "bounds": {
+              "x": 92.9581527709961,
+              "y": 273.6978454589844,
+              "width": 7.554466247558594,
+              "height": 78.22525024414062,
+              "top": 273.6978454589844,
+              "right": 100.51261901855469,
+              "bottom": 351.923095703125,
+              "left": 92.9581527709961
+            },
+            "headBounds": {
+              "x": 92.9581527709961,
+              "y": 273.6978454589844,
+              "width": 7.554466247558594,
+              "height": 10.05230712890625,
+              "top": 273.6978454589844,
+              "right": 100.51261901855469,
+              "bottom": 283.7501525878906,
+              "left": 92.9581527709961
+            }
+          },
+          {
+            "id": "c",
+            "dir": "left",
+            "color": 3,
+            "cleared": false,
+            "leaving": false,
+            "bounds": {
+              "x": 102.66522979736328,
+              "y": 276.012939453125,
+              "width": 78.22522735595703,
+              "height": 111.97659301757812,
+              "top": 276.012939453125,
+              "right": 180.8904571533203,
+              "bottom": 387.9895324707031,
+              "left": 102.66522979736328
+            },
+            "headBounds": {
+              "x": 102.66522979736328,
+              "y": 276.012939453125,
+              "width": 10.05230712890625,
+              "height": 7.554443359375,
+              "top": 276.012939453125,
+              "right": 112.71753692626953,
+              "bottom": 283.5673828125,
+              "left": 102.66522979736328
+            }
+          },
+          {
+            "id": "d",
+            "dir": "right",
+            "color": 2,
+            "cleared": false,
+            "leaving": false,
+            "bounds": {
+              "x": 108.75753784179688,
+              "y": 288.03509521484375,
+              "width": 48.088623046875,
+              "height": 63.88800048828125,
+              "top": 288.03509521484375,
+              "right": 156.84616088867188,
+              "bottom": 351.923095703125,
+              "left": 108.75753784179688
+            },
+            "headBounds": {
+              "x": 116.81969451904297,
+              "y": 288.03509521484375,
+              "width": 10.05230712890625,
+              "height": 7.554443359375,
+              "top": 288.03509521484375,
+              "right": 126.87200164794922,
+              "bottom": 295.58953857421875,
+              "left": 116.81969451904297
+            }
+          },
+          {
+            "id": "e",
+            "dir": "right",
+            "color": 0,
+            "cleared": false,
+            "leaving": false,
+            "bounds": {
+              "x": 132.80184936523438,
+              "y": 288.03509521484375,
+              "width": 30.136611938476562,
+              "height": 7.554443359375,
+              "top": 288.03509521484375,
+              "right": 162.93846130371094,
+              "bottom": 295.58953857421875,
+              "left": 132.80184936523438
+            },
+            "headBounds": {
+              "x": 152.8861541748047,
+              "y": 288.03509521484375,
+              "width": 10.05230712890625,
+              "height": 7.554443359375,
+              "top": 288.03509521484375,
+              "right": 162.93846130371094,
+              "bottom": 295.58953857421875,
+              "left": 152.8861541748047
+            }
+          },
+          {
+            "id": "f",
+            "dir": "down",
+            "color": 2,
+            "cleared": false,
+            "leaving": false,
+            "bounds": {
+              "x": 192.91261291503906,
+              "y": 279.7901611328125,
+              "width": 15.799392700195312,
+              "height": 108.19937133789062,
+              "top": 279.7901611328125,
+              "right": 208.71200561523438,
+              "bottom": 387.9895324707031,
+              "left": 192.91261291503906
+            },
+            "headBounds": {
+              "x": 201.15753173828125,
+              "y": 311.8966064453125,
+              "width": 7.554473876953125,
+              "height": 10.05230712890625,
+              "top": 311.8966064453125,
+              "right": 208.71200561523438,
+              "bottom": 321.94891357421875,
+              "left": 201.15753173828125
+            }
+          },
+          {
+            "id": "g",
+            "dir": "left",
+            "color": 1,
+            "cleared": false,
+            "leaving": false,
+            "bounds": {
+              "x": 138.731689453125,
+              "y": 327.8787841796875,
+              "width": 18.114471435546875,
+              "height": 27.821533203125,
+              "top": 327.8787841796875,
+              "right": 156.84616088867188,
+              "bottom": 355.7003173828125,
+              "left": 138.731689453125
+            },
+            "headBounds": {
+              "x": 138.731689453125,
+              "y": 348.1458435058594,
+              "width": 10.05230712890625,
+              "height": 7.554473876953125,
+              "top": 348.1458435058594,
+              "right": 148.78399658203125,
+              "bottom": 355.7003173828125,
+              "left": 138.731689453125
+            }
+          },
+          {
+            "id": "h",
+            "dir": "left",
+            "color": 3,
+            "cleared": false,
+            "leaving": false,
+            "bounds": {
+              "x": 84.71322631835938,
+              "y": 375.9673767089844,
+              "width": 60.11077880859375,
+              "height": 15.79937744140625,
+              "top": 375.9673767089844,
+              "right": 144.82400512695312,
+              "bottom": 391.7667541503906,
+              "left": 84.71322631835938
+            },
+            "headBounds": {
+              "x": 114.68738555908203,
+              "y": 384.2123107910156,
+              "width": 10.05230712890625,
+              "height": 7.554443359375,
+              "top": 384.2123107910156,
+              "right": 124.73969268798828,
+              "bottom": 391.7667541503906,
+              "left": 114.68738555908203
+            }
+          },
+          {
+            "id": "i",
+            "dir": "up",
+            "color": 0,
+            "cleared": false,
+            "leaving": false,
+            "bounds": {
+              "x": 156.84616088867188,
+              "y": 369.8750915527344,
+              "width": 15.79937744140625,
+              "height": 18.11444091796875,
+              "top": 369.8750915527344,
+              "right": 172.64553833007812,
+              "bottom": 387.9895324707031,
+              "left": 156.84616088867188
+            },
+            "headBounds": {
+              "x": 165.09107971191406,
+              "y": 369.8750915527344,
+              "width": 7.5544586181640625,
+              "height": 10.052276611328125,
+              "top": 369.8750915527344,
+              "right": 172.64553833007812,
+              "bottom": 379.9273681640625,
+              "left": 165.09107971191406
+            }
+          }
+        ],
+        "resultVisible": false,
+        "resultTitle": "Well done!",
+        "resultNext": "Level 3",
+        "resultSub": "Normal",
+        "resultHome": "Back",
+        "modalClasses": "modal-layer",
+        "homeHidden": true,
+        "gameHidden": false,
+        "boardBounds": {
+          "x": 13,
+          "y": 105,
+          "width": 264,
+          "height": 460,
+          "top": 105,
+          "right": 277,
+          "bottom": 565,
+          "left": 13
+        }
+      }
+    },
+    "level3Result": {
+      "now": 14047,
+      "level": 4,
+      "progress": "100%",
+      "combo": "Combo 9",
+      "cleared": 9,
+      "total": 9,
+      "busy": false,
+      "arrows": [
+        {
+          "id": "a",
+          "dir": "up",
+          "color": 0,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "b",
+          "dir": "up",
+          "color": 1,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "c",
+          "dir": "left",
+          "color": 3,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "d",
+          "dir": "right",
+          "color": 2,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "e",
+          "dir": "right",
+          "color": 0,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "f",
+          "dir": "down",
+          "color": 2,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "g",
+          "dir": "left",
+          "color": 1,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "h",
+          "dir": "left",
+          "color": 3,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "i",
+          "dir": "up",
+          "color": 0,
+          "cleared": true,
+          "leaving": false
+        }
+      ],
+      "resultVisible": true,
+      "resultTitle": "Well done!",
+      "resultNext": "Level 4",
+      "resultSub": "Normal",
+      "resultHome": "Back",
+      "modalClasses": "modal-layer result-level-three open result-open",
+      "homeHidden": true,
+      "gameHidden": false,
+      "boardBounds": {
+        "x": 13,
+        "y": 105,
+        "width": 264,
+        "height": 460,
+        "top": 105,
+        "right": 277,
+        "bottom": 565,
+        "left": 13
+      }
+    },
+    "level3ResultImage": {
+      "file": "level3-result-before-290x640.png",
+      "sha256": "93a95884ea3aa34bad8ccd2938b86ecba034497b6e5906a2937dc7e2d0b36d0d"
+    }
+  },
+  "pointerTrace": [
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 356.4,
+      "x": 145,
+      "y": 564.5
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 408.8,
+      "x": 145,
+      "y": 564.5
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 735.9,
+      "x": 195.77,
+      "y": 270.2
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 793.2,
+      "x": 195.77,
+      "y": 270.2
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 1311.6,
+      "x": 145,
+      "y": 395.74
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 1362.3,
+      "x": 145,
+      "y": 395.74
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 1867.5,
+      "x": 92.2,
+      "y": 270.2
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 1921.2,
+      "x": 92.2,
+      "y": 270.2
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 3256,
+      "x": 145,
+      "y": 527.31
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 3319.1,
+      "x": 145,
+      "y": 527.31
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 3618.5,
+      "x": 153.14,
+      "y": 258.76
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 3671.2,
+      "x": 153.14,
+      "y": 258.76
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 4604.4,
+      "x": 110.58,
+      "y": 276.9
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 4652.8,
+      "x": 110.58,
+      "y": 276.9
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 5142.7,
+      "x": 120.57,
+      "y": 307.62
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 5202.1,
+      "x": 120.57,
+      "y": 307.62
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 5677,
+      "x": 175.72,
+      "y": 293.19
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 5736.5,
+      "x": 175.72,
+      "y": 293.19
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 6230.7,
+      "x": 175.72,
+      "y": 358.33
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 6288.2,
+      "x": 175.72,
+      "y": 358.33
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 7532.2,
+      "x": 145,
+      "y": 527.31
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 7587.1,
+      "x": 145,
+      "y": 527.31
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 7890.5,
+      "x": 84.71,
+      "y": 278.72
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 7952.9,
+      "x": 84.71,
+      "y": 278.72
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 8485.1,
+      "x": 96.74,
+      "y": 278.72
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 8533.3,
+      "x": 96.74,
+      "y": 278.72
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 9084.8,
+      "x": 107.69,
+      "y": 279.79
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 9135.4,
+      "x": 107.69,
+      "y": 279.79
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 9680.9,
+      "x": 204.93,
+      "y": 316.92
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 9735,
+      "x": 204.93,
+      "y": 316.92
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 10283.7,
+      "x": 119.71,
+      "y": 387.99
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 10336.7,
+      "x": 119.71,
+      "y": 387.99
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 10882.7,
+      "x": 168.87,
+      "y": 374.9
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 10935.2,
+      "x": 168.87,
+      "y": 374.9
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 11485.5,
+      "x": 157.91,
+      "y": 291.81
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 11536.6,
+      "x": 157.91,
+      "y": 291.81
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 12100.7,
+      "x": 121.85,
+      "y": 291.81
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 12153.3,
+      "x": 121.85,
+      "y": 291.81
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 12716.3,
+      "x": 143.76,
+      "y": 351.92
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 12770,
+      "x": 143.76,
+      "y": 351.92
+    }
+  ],
+  "runtimeErrors": []
+}

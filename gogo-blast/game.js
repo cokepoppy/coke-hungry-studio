@@ -91,7 +91,7 @@ let boardGesture = null;
 let boardClickBlockedUntil = 0;
 
 function cloneArrow(source) {
-  return { id: source.id, color: source.color, dir: source.dir, cells: source.cells.map(([row, col]) => [row, col]), cleared: false, leaving: false };
+  return { id: source.id, color: source.color, dir: source.dir, cells: source.cells.map(([row, col]) => [row, col]), cleared: false, leaving: false, trailExit: false };
 }
 
 function rotateArrow(source, turns, gridSize = GRID) {
@@ -239,7 +239,7 @@ function renderBoard() {
   const colorSet = COLOR_SETS[state.palette];
   activeArrows().forEach((entry) => {
     const group = svgElement('g', { class: 'arrow-group', 'data-arrow-id': entry.id, role: 'button', tabindex: '0', 'aria-label': colorName(entry.color) + ' arrow pointing ' + entry.dir });
-    if (entry.leaving) group.classList.add('leaving');
+    if (entry.leaving && !entry.trailExit) group.classList.add('leaving');
     const points = entry.cells.map(([row, col]) => [
       center + boardOffset.x + (ORIGIN + col * CELL - center) * boardScale,
       center + boardOffset.y + (ORIGIN + row * CELL - center) * boardScale
@@ -318,6 +318,9 @@ function tapArrow(id) {
   entry.leaving = true;
   state.busy = true;
   const group = ui.board.querySelector('[data-arrow-id="' + id + '"]');
+  const sourceLevelTwoLead = state.level === 2 && entry.id === 'c';
+  const sourceLevelThreeLead = state.level === 3 && entry.id === 'a';
+  const sourceTrailExit = sourceLevelTwoLead || sourceLevelThreeLead;
   if (group) {
     ui.stage.classList.add('exiting');
     const vector = DIRECTIONS[entry.dir];
@@ -332,38 +335,50 @@ function tapArrow(id) {
     const dy = vector.row > 0
       ? (window.innerHeight - bounds.top + margin) / scaleY
       : vector.row < 0 ? -(bounds.bottom + margin) / scaleY : 0;
-    const sourceLevelTwoLead = state.level === 2 && entry.id === 'c';
-    const leavingColor = sourceLevelTwoLead ? '#f18f0c' : state.level <= 3 ? '#171a45' : COLOR_SETS[state.palette][entry.color];
+    const leavingColor = sourceLevelTwoLead ? '#f18f0c' : sourceLevelThreeLead ? COLOR_SETS[state.palette][entry.color] : state.level <= 3 ? '#171a45' : COLOR_SETS[state.palette][entry.color];
     const path = group.querySelector('.arrow-path');
     const head = group.querySelector('.arrow-head');
-    path?.setAttribute('stroke', leavingColor);
+    path?.setAttribute('stroke', sourceLevelThreeLead ? '#171a45' : leavingColor);
     head?.setAttribute('fill', leavingColor);
-    if (sourceLevelTwoLead && head && path) {
+    if (sourceTrailExit && head && path) {
       const [tipX, tipY] = head.getAttribute('points').trim().split(/\s+/)[0].split(',').map(Number);
       const tip = ui.board.createSVGPoint();
       tip.x = tipX; tip.y = tipY;
       const screenTip = tip.matrixTransform(matrix);
+      const trailStart = ui.board.createSVGPoint();
+      const sourceHeadAdvancePx = sourceLevelThreeLead ? 40 : 0;
+      const sourceTrailXAdjustmentPx = sourceLevelThreeLead ? 1 : 0;
+      trailStart.x = screenTip.x + vector.col * sourceHeadAdvancePx + sourceTrailXAdjustmentPx;
+      trailStart.y = screenTip.y + vector.row * sourceHeadAdvancePx;
+      const localTrailStart = trailStart.matrixTransform(matrix.inverse());
       const edge = ui.board.createSVGPoint();
       const stageBounds = ui.stage.getBoundingClientRect();
-      edge.x = screenTip.x; edge.y = stageBounds.top - 1;
+      edge.x = vector.col < 0 ? stageBounds.left - 1 : vector.col > 0 ? stageBounds.right + 1 : screenTip.x + sourceTrailXAdjustmentPx;
+      edge.y = vector.row < 0 ? stageBounds.top + (sourceLevelThreeLead ? 0 : -1) : vector.row > 0 ? stageBounds.bottom + 1 : screenTip.y;
       const localEdge = edge.matrixTransform(matrix.inverse());
       const trail = svgElement('line', {
-        class: 'level-two-exit-trail', x1: tipX, y1: tipY, x2: localEdge.x, y2: localEdge.y,
+        class: sourceLevelThreeLead ? 'level-three-exit-trail' : 'level-two-exit-trail', x1: localTrailStart.x, y1: localTrailStart.y, x2: localEdge.x, y2: localEdge.y,
         stroke: leavingColor, 'stroke-width': 4.0, 'stroke-linecap': 'round'
       });
-      const length = Math.hypot(localEdge.x - tipX, localEdge.y - tipY);
+      const length = Math.hypot(localEdge.x - localTrailStart.x, localEdge.y - localTrailStart.y);
       trail.style.strokeDasharray = String(length);
       trail.style.strokeDashoffset = String(length);
-      group.insertBefore(trail, path);
-      head.setAttribute('opacity', '0');
-      group.classList.add('level-two-exit');
+      if (sourceLevelThreeLead) {
+        group.style.opacity = '0';
+        ui.board.appendChild(trail);
+      } else {
+        group.insertBefore(trail, path);
+        head.setAttribute('opacity', '0');
+      }
+      group.classList.add(sourceLevelThreeLead ? 'level-three-exit' : 'level-two-exit');
+      entry.trailExit = true;
       requestAnimationFrame(() => { trail.style.transition = 'stroke-dashoffset 180ms ease-out'; trail.style.strokeDashoffset = '0'; });
     } else {
       group.setAttribute('transform', 'translate(' + dx + ' ' + dy + ')');
       group.classList.add('leaving');
     }
   }
-  const exitDuration = state.level === 2 && entry.id === 'c' ? 760 : 360;
+  const exitDuration = sourceTrailExit ? 760 : 360;
   state.cleared += 1;
   state.combo += 1;
   state.coins += 1;
@@ -375,6 +390,7 @@ function tapArrow(id) {
   window.setTimeout(() => {
     entry.cleared = true;
     entry.leaving = false;
+    entry.trailExit = false;
     state.busy = false;
     ui.stage.classList.remove('exiting');
     renderBoard();

@@ -30,6 +30,8 @@ Level 1, the 33% / 67% / 100% progress sequence, Combo 2 / Combo 3 feedback, the
 
 Pass 07 calibrates Level 2's board scale and vertical placement against the source's 6-second frame and repeats the arrow touch sequence at 390×844 Chrome mobile emulation. The opening board crop's RGB MAE changes from 35.2483 to 20.8896; these sampled-frame measurements do not change the whole-game NOT PASSED status. See the [pass 07 report](research/mobile-review-2026-12-04/pass-07/README.md).
 
+Pass 08 matches the blue trail on Level 3's first exit against the 18-second source frame: source/local same-size full-screen MAE improves 6.6319→6.1211 and the focused trail mask IoU improves 0→0.9771. Chrome Android touch emulation at 290×640 and 390×844 clears the Level 3 route and reaches the Level 4 result with no runtime errors. This is sampled evidence; the opening and result remain unchanged and the whole-game status remains NOT PASSED. See the [Pass 08 report](research/mobile-review-2026-12-04/pass-08/README.md) and [comparison sheet](research/mobile-review-2026-12-04/pass-08/source-local-comparison.png).
+
 ## Research
 
 See [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for the listing, video review, frame hashes, and audio limits; see the [fidelity scorecard](research/FIDELITY_SCORECARD.md) for the evidence-gated pass status.

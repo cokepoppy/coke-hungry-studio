@@ -6,6 +6,10 @@ Updated: 2026-12-04 · Branch: `codex/gogo-blast`
 
 Pass 07 calibrates the Level 2 board from the 6.000 s source frame: scale `0.78→0.802`, vertical offset `0→−4` viewBox units. In same-size 290×640 stills, the 144×180 board crop's RGB MAE improves `35.2483→20.8896`, dark-path Dice improves `0.54344→0.74620`, and the source 7 s first-exit trail crop MAE improves `8.5913→7.8835`. Touch replay at 390×844 Chrome mobile emulation still reaches Level 2's first move at 20% / four remaining arrows with zero runtime errors. See the [pass 07 report](mobile-review-2026-12-04/pass-07/README.md) and [comparison sheet](mobile-review-2026-12-04/pass-07/source-local-comparison.png). This is sampled-state evidence and does not change the whole-game **NOT PASSED** decision.
 
+## Pass 08 update
+
+Pass 08 corrects the source-visible Level 3 first-exit beat at 18.000 s / PTS 276480: the dark route leaves and a blue trail remains. Against the same-size source frame, full-screen MAE improves `6.6319→6.1211`, while the focused trail ROI MAE improves `23.1235→8.6523` and its blue-mask IoU improves `0→0.9771`. The opening and result screenshots remain pixel-identical before and after. Chrome Android mobile touch emulation at both 290×640 and 390×844 clears all nine Level 3 arrows in the recorded order and advances to Level 4 with zero runtime errors. See the [Pass 08 report](mobile-review-2026-12-04/pass-08/README.md) and [source/local comparison](mobile-review-2026-12-04/pass-08/source-local-comparison.png). This is one sampled exit effect plus a touch route; it does not establish full-game fidelity.
+
 ## Sources and evidence
 
 - First-party references: [Nebula Studio / HURELAX site](https://www.hurelax.com/), [Google Play listing](https://play.google.com/store/apps/details?gl=US&id=com.nebula.arrows), and [Apple App Store listing](https://apps.apple.com/us/app/gogo-blast/id6776522053). They identify the game with Nebula Studio and describe directional arrows, blocked paths, changing levels, and no time pressure. The HURELAX site lists GOGO! Blast in its games catalogue.
