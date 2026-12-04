@@ -1,0 +1,77 @@
+{
+  "capturedAt": "2026-12-04T13:26:58.490Z",
+  "source": {
+    "video": "https://www.youtube.com/watch?v=PgVV58heLI4",
+    "firstShotAtSeconds": 3.433333,
+    "officialScreenshot": "../mobile-review-2026-12-02/google-play-screen-1.jpg",
+    "officialScreenshotUrl": "https://play.google.com/store/apps/details?id=com.nebula.splashbuster",
+    "officialScreenshotPixels": [
+      166,
+      296
+    ],
+    "screenshotRelation": "static official image of a different tower state; used only for cannon silhouette and portrait layout diagnostics"
+  },
+  "local": {
+    "baseUrl": "http://127.0.0.1:4357/splash-buster/",
+    "viewportCssPixels": [
+      390,
+      694
+    ],
+    "deviceScaleFactor": 1,
+    "browser": "Chrome/158.0.8127.108",
+    "input": "CDP drag on the playfield canvas at the source-relative first-shot setup; service worker bypassed and cache disabled",
+    "sourceShotSetup": {
+      "timer": "00:03",
+      "ammo": "20",
+      "targets": "8"
+    },
+    "state": {
+      "level": "1",
+      "ammo": "20",
+      "targets": "8",
+      "viewport": [
+        390,
+        694
+      ],
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 694
+      },
+      "touchStart": {
+        "x": 195,
+        "y": 378
+      },
+      "touchEnd": {
+        "x": 195,
+        "y": 327
+      },
+      "overflow": false
+    },
+    "afterShot": {
+      "timer": "00:05",
+      "ammo": "19",
+      "targets": "3",
+      "toast": "SUPPORT BROKEN — CHAIN REACTION!",
+      "overflow": false
+    },
+    "captures": [
+      {
+        "file": "store-layout-xscale110-replay-before-touch-390x694.png",
+        "width": 390,
+        "height": 694,
+        "sha256": "299226510062633fc8b727325f3a2d6bbbcf576fcec2d2fdbbffa48b4ae9d694",
+        "bytes": 445849
+      },
+      {
+        "file": "store-layout-xscale110-replay-after-touch-390x694.png",
+        "width": 390,
+        "height": 694,
+        "sha256": "5137a96eae45d6a405973d35d72790265011c39e63a6973fb806ee51c0a9bae8",
+        "bytes": 458418
+      }
+    ]
+  },
+  "runtimeErrors": []
+}

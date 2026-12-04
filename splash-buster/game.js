@@ -881,7 +881,9 @@ function drawCannon(ctx) {
   ctx.save();
   ctx.translate(MUZZLE.x, MUZZLE.y);
   ctx.rotate(state.aim.direction * (Math.PI / 2 - state.aim.angle));
-  ctx.scale(.76, .76);
+  // A restrained 1.10 horizontal scale better matches the broad cannon seen
+  // in the official store still. A 1.40 trial over-expanded the barrel ROI.
+  ctx.scale(1.1, .76);
   ctx.fillStyle = 'rgba(5,91,32,.32)'; ctx.beginPath(); ctx.ellipse(5, 31, 119, 24, 0, 0, Math.PI * 2); ctx.fill();
 
   ctx.fillStyle = '#a92543'; ctx.strokeStyle = '#ffb842'; ctx.lineWidth = 8;

@@ -1,0 +1,152 @@
+{
+  "method": "Official Google Play static screenshot 1 compared with a local Level 1 screenshot at a viewport of matching aspect ratio. Local frames are Lanczos resized to 166x296; no registration or color correction. This is a composition diagnostic, not a same-state gameplay comparison or fidelity percentage.",
+  "source": {
+    "file": "mobile-review-2026-12-02/google-play-screen-1.jpg",
+    "sha256": "b32b6f6701c36fad6775efc7d13f71c7b4fabf2c861584eedbe2418a21ed1fd7",
+    "size_px": [
+      166,
+      296
+    ]
+  },
+  "baseline": {
+    "file": "official-store-layout-local-before-touch-390x694.png",
+    "sha256": "077120a80746f5363aa8df71a3c3bfe87034c4ba97e49df6f22329d457ebe424",
+    "local_size_px": [
+      390,
+      694
+    ],
+    "comparison_size_px": [
+      166,
+      296
+    ]
+  },
+  "regions": {
+    "full_frame": {
+      "crop_xyxy": [
+        0,
+        0,
+        166,
+        296
+      ],
+      "baseline": {
+        "rgb_mae_0_255": 59.1908,
+        "pixels_all_channels_delta_le_16": 0.125529
+      },
+      "candidate": {
+        "rgb_mae_0_255": 59.0809,
+        "pixels_all_channels_delta_le_16": 0.125549
+      }
+    },
+    "screen_lower_cannon_and_foreground": {
+      "crop_xyxy": [
+        0,
+        205,
+        166,
+        296
+      ],
+      "baseline": {
+        "rgb_mae_0_255": 54.5411,
+        "pixels_all_channels_delta_le_16": 0.067721
+      },
+      "candidate": {
+        "rgb_mae_0_255": 54.1835,
+        "pixels_all_channels_delta_le_16": 0.067788
+      }
+    },
+    "cannon_barrel_core": {
+      "crop_xyxy": [
+        54,
+        225,
+        114,
+        270
+      ],
+      "baseline": {
+        "rgb_mae_0_255": 73.0374,
+        "pixels_all_channels_delta_le_16": 0.010741
+      },
+      "candidate": {
+        "rgb_mae_0_255": 72.926,
+        "pixels_all_channels_delta_le_16": 0.011111
+      }
+    },
+    "cannon_lower_base_band": {
+      "crop_xyxy": [
+        0,
+        270,
+        166,
+        296
+      ],
+      "baseline": {
+        "rgb_mae_0_255": 74.6348,
+        "pixels_all_channels_delta_le_16": 0.00278
+      },
+      "candidate": {
+        "rgb_mae_0_255": 73.4543,
+        "pixels_all_channels_delta_le_16": 0.00278
+      }
+    }
+  },
+  "interpretation": "The listing still depicts another tower state. Only the shared cannon and broad scene composition can be compared; gameplay layout and UI are not source-matched by this frame.",
+  "candidate": {
+    "file": "store-layout-xscale110-replay-before-touch-390x694.png",
+    "sha256": "299226510062633fc8b727325f3a2d6bbbcf576fcec2d2fdbbffa48b4ae9d694",
+    "local_size_px": [
+      390,
+      694
+    ],
+    "comparison_size_px": [
+      166,
+      296
+    ]
+  },
+  "cannon_silhouette_color_mask_roi": {
+    "roi_xyxy": [
+      35,
+      220,
+      131,
+      271
+    ],
+    "mask_rule": "Union of saturated red, blue, and yellow pixels in the cannon body ROI; diagnostic segmentation, not object recognition.",
+    "baseline": {
+      "iou": 0.413991,
+      "intersection_pixels": 864,
+      "source_mask_pixels": 2047,
+      "local_mask_pixels": 904
+    },
+    "candidate": {
+      "iou": 0.546544,
+      "intersection_pixels": 1186,
+      "source_mask_pixels": 2047,
+      "local_mask_pixels": 1309
+    }
+  },
+  "xscale_1_40_rejected_trial": {
+    "file": "store-layout-xscale-140-before-touch-390x694.png",
+    "sha256": "0e4df5d87231d51c233c53a69a83376ed01b3dc1ebffa68319d3292c880a1c39",
+    "regions": {
+      "full_frame": {
+        "rgb_mae_0_255": 58.7955,
+        "pixels_all_channels_delta_le_16": 0.125855
+      },
+      "screen_lower_cannon_and_foreground": {
+        "rgb_mae_0_255": 53.255,
+        "pixels_all_channels_delta_le_16": 0.068781
+      },
+      "cannon_barrel_core": {
+        "rgb_mae_0_255": 76.3883,
+        "pixels_all_channels_delta_le_16": 0.013704
+      },
+      "cannon_lower_base_band": {
+        "rgb_mae_0_255": 68.9724,
+        "pixels_all_channels_delta_le_16": 0.003475
+      }
+    },
+    "cannon_silhouette_color_mask_roi": {
+      "iou": 0.568047,
+      "intersection_pixels": 1344,
+      "source_mask_pixels": 2047,
+      "local_mask_pixels": 1663
+    },
+    "decision": "Rejected: body-core RGB MAE increases despite better base-band MAE and silhouette-mask IoU."
+  }
+}
