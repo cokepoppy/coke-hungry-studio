@@ -243,9 +243,9 @@ button {
 }
 
 @keyframes combo-pop {
-  0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  40% { opacity: 1; transform: translate(-50%, -50%) scale(1.6); }
-  85%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1.32); }
+  0% { opacity: 1; left: 55%; transform: translate(-50%, -50%) scale(1); }
+  40% { opacity: 1; left: 60%; transform: translate(-50%, -50%) scale(1.6); }
+  85%, 100% { opacity: 1; left: 58%; transform: translate(-50%, -50%) scale(1.32); }
 }
 
 .board-stage {
