@@ -1,0 +1,2980 @@
+{
+  "date": "2026-12-04T03:29:00.979Z",
+  "source": {
+    "video": "https://www.youtube.com/watch?v=SMKgqPO_QaE",
+    "rendition": "itag 230 / HLS / 346x640 / 29 fps; five local segments cover 25.3290 seconds",
+    "sourceVideoIsThirdParty": true
+  },
+  "browser": {
+    "cdpPort": 19354,
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "viewport": {
+      "width": 346,
+      "height": 640,
+      "dpr": 1,
+      "maxTouchPoints": 1
+    },
+    "touchInput": true,
+    "physicalHandset": false
+  },
+  "serviceWorker": {
+    "active": "activated",
+    "scope": "http://127.0.0.1:4340/double-tile/",
+    "controlled": false,
+    "caches": [
+      "double-tile-shell-v30"
+    ]
+  },
+  "offlineReplay": {
+    "status": "offline-level2-opened-from-cache",
+    "state": {
+      "viewport": {
+        "width": 346,
+        "height": 640,
+        "dpr": 1,
+        "maxTouchPoints": 1
+      },
+      "level": "2",
+      "score": "0",
+      "matches": "3",
+      "board": {
+        "x": 51,
+        "y": 94.05274963378906,
+        "width": 244,
+        "height": 507.171875,
+        "right": 295,
+        "bottom": 601.2246246337891
+      },
+      "tileCount": 56,
+      "freeCount": 26,
+      "tileUnion": {
+        "left": 55,
+        "top": 94.05274963378906,
+        "right": 291,
+        "bottom": 567.224609375
+      },
+      "tiles": [
+        {
+          "id": "0",
+          "label": "reindeer tile, available",
+          "x": 55,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "1",
+          "label": "snowflake tile, covered by an upper tile",
+          "x": 103,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "2",
+          "label": "tree tile, covered by an upper tile",
+          "x": 151,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "3",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 199,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "4",
+          "label": "tree tile, available",
+          "x": 247,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "5",
+          "label": "bell tile, available",
+          "x": 55,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "6",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 103,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "7",
+          "label": "ornament tile, covered by an upper tile",
+          "x": 151,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "8",
+          "label": "gift tile, covered by an upper tile",
+          "x": 199,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "9",
+          "label": "bell tile, available",
+          "x": 247,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "10",
+          "label": "V tile, available",
+          "x": 55,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 99,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "11",
+          "label": "gift tile, covered by an upper tile",
+          "x": 103,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 147,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "12",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 151,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 195,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "13",
+          "label": "ornament tile, covered by an upper tile",
+          "x": 199,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 243,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "14",
+          "label": "reindeer tile, available",
+          "x": 247,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 291,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "15",
+          "label": "candy tile, available",
+          "x": 55,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "16",
+          "label": "gift tile, covered by an upper tile",
+          "x": 103,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "17",
+          "label": "tree tile, covered by an upper tile",
+          "x": 151,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "18",
+          "label": "ornament tile, covered by an upper tile",
+          "x": 199,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "19",
+          "label": "snowflake tile, available",
+          "x": 247,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "20",
+          "label": "candy tile, available",
+          "x": 55,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "21",
+          "label": "reindeer tile, covered by an upper tile",
+          "x": 103,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "22",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 151,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "23",
+          "label": "Y tile, covered by an upper tile",
+          "x": 199,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "24",
+          "label": "tree tile, available",
+          "x": 247,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "25",
+          "label": "ornament tile, available",
+          "x": 55,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "26",
+          "label": "snowflake tile, covered by an upper tile",
+          "x": 103,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "27",
+          "label": "P tile, covered by an upper tile",
+          "x": 151,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "28",
+          "label": "H tile, covered by an upper tile",
+          "x": 199,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "29",
+          "label": "P tile, available",
+          "x": 247,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "30",
+          "label": "snowflake tile, available",
+          "x": 55,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "31",
+          "label": "candy tile, covered by an upper tile",
+          "x": 103,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "32",
+          "label": "candy tile, covered by an upper tile",
+          "x": 151,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "33",
+          "label": "bell tile, covered by an upper tile",
+          "x": 199,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "34",
+          "label": "V tile, available",
+          "x": 247,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "35",
+          "label": "Y tile, available",
+          "x": 55,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "36",
+          "label": "bell tile, covered by an upper tile",
+          "x": 103,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "37",
+          "label": "gift tile, covered by an upper tile",
+          "x": 151,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "38",
+          "label": "H tile, covered by an upper tile",
+          "x": 199,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "39",
+          "label": "reindeer tile, available",
+          "x": 247,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "40",
+          "label": "tree tile, available",
+          "x": 111,
+          "y": 202.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 155,
+          "bottom": 260.724609375
+        },
+        {
+          "id": "41",
+          "label": "ornament tile, covered by an upper tile",
+          "x": 159,
+          "y": 202.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 203,
+          "bottom": 260.724609375
+        },
+        {
+          "id": "42",
+          "label": "candy tile, available",
+          "x": 207,
+          "y": 202.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 251,
+          "bottom": 260.724609375
+        },
+        {
+          "id": "43",
+          "label": "ornament tile, available",
+          "x": 111,
+          "y": 261.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 155,
+          "bottom": 320.021484375
+        },
+        {
+          "id": "44",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 159,
+          "y": 261.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 203,
+          "bottom": 320.021484375
+        },
+        {
+          "id": "45",
+          "label": "tree tile, covered by an upper tile",
+          "x": 207,
+          "y": 261.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 251,
+          "bottom": 320.021484375
+        },
+        {
+          "id": "46",
+          "label": "bell tile, available",
+          "x": 111,
+          "y": 321.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 155,
+          "bottom": 379.318359375
+        },
+        {
+          "id": "47",
+          "label": "bell tile, covered by an upper tile",
+          "x": 159,
+          "y": 321.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 203,
+          "bottom": 379.318359375
+        },
+        {
+          "id": "48",
+          "label": "candy tile, covered by an upper tile",
+          "x": 207,
+          "y": 321.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 251,
+          "bottom": 379.318359375
+        },
+        {
+          "id": "49",
+          "label": "snowflake tile, available",
+          "x": 111,
+          "y": 380.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 155,
+          "bottom": 438.630859375
+        },
+        {
+          "id": "50",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 159,
+          "y": 380.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 203,
+          "bottom": 438.630859375
+        },
+        {
+          "id": "51",
+          "label": "snowflake tile, available",
+          "x": 207,
+          "y": 380.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 251,
+          "bottom": 438.630859375
+        },
+        {
+          "id": "52",
+          "label": "snowman tile, available",
+          "x": 167,
+          "y": 251.94337463378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 211,
+          "bottom": 310.021484375
+        },
+        {
+          "id": "53",
+          "label": "snowman tile, available",
+          "x": 215,
+          "y": 251.94337463378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 259,
+          "bottom": 310.021484375
+        },
+        {
+          "id": "54",
+          "label": "snowflake tile, available",
+          "x": 167,
+          "y": 311.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 211,
+          "bottom": 369.318359375
+        },
+        {
+          "id": "55",
+          "label": "snowflake tile, available",
+          "x": 215,
+          "y": 311.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 259,
+          "bottom": 369.318359375
+        }
+      ],
+      "capture": {
+        "file": "local-level2-offline-opening-346x640.png",
+        "sha256": "e2d139fd640a5f47d309e6708c2f9b0e8aa9a04fd36b8e751bb1144f7702793d"
+      }
+    }
+  },
+  "states": [
+    {
+      "viewport": {
+        "width": 346,
+        "height": 640,
+        "dpr": 1,
+        "maxTouchPoints": 1
+      },
+      "level": "2",
+      "score": "0",
+      "matches": "3",
+      "board": {
+        "x": 51,
+        "y": 94.05274963378906,
+        "width": 244,
+        "height": 507.171875,
+        "right": 295,
+        "bottom": 601.2246246337891
+      },
+      "tileCount": 56,
+      "freeCount": 26,
+      "tileUnion": {
+        "left": 55,
+        "top": 94.05274963378906,
+        "right": 291,
+        "bottom": 567.224609375
+      },
+      "tiles": [
+        {
+          "id": "0",
+          "label": "reindeer tile, available",
+          "x": 55,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "1",
+          "label": "snowflake tile, covered by an upper tile",
+          "x": 103,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "2",
+          "label": "tree tile, covered by an upper tile",
+          "x": 151,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "3",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 199,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "4",
+          "label": "tree tile, available",
+          "x": 247,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "5",
+          "label": "bell tile, available",
+          "x": 55,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "6",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 103,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "7",
+          "label": "ornament tile, covered by an upper tile",
+          "x": 151,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "8",
+          "label": "gift tile, covered by an upper tile",
+          "x": 199,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "9",
+          "label": "bell tile, available",
+          "x": 247,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "10",
+          "label": "V tile, available",
+          "x": 55,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 99,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "11",
+          "label": "gift tile, covered by an upper tile",
+          "x": 103,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 147,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "12",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 151,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 195,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "13",
+          "label": "ornament tile, covered by an upper tile",
+          "x": 199,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 243,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "14",
+          "label": "reindeer tile, available",
+          "x": 247,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 291,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "15",
+          "label": "candy tile, available",
+          "x": 55,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "16",
+          "label": "gift tile, covered by an upper tile",
+          "x": 103,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "17",
+          "label": "tree tile, covered by an upper tile",
+          "x": 151,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "18",
+          "label": "ornament tile, covered by an upper tile",
+          "x": 199,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "19",
+          "label": "snowflake tile, available",
+          "x": 247,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "20",
+          "label": "candy tile, available",
+          "x": 55,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "21",
+          "label": "reindeer tile, covered by an upper tile",
+          "x": 103,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "22",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 151,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "23",
+          "label": "Y tile, covered by an upper tile",
+          "x": 199,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "24",
+          "label": "tree tile, available",
+          "x": 247,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "25",
+          "label": "ornament tile, available",
+          "x": 55,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "26",
+          "label": "snowflake tile, covered by an upper tile",
+          "x": 103,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "27",
+          "label": "P tile, covered by an upper tile",
+          "x": 151,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "28",
+          "label": "H tile, covered by an upper tile",
+          "x": 199,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "29",
+          "label": "P tile, available",
+          "x": 247,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "30",
+          "label": "snowflake tile, available",
+          "x": 55,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "31",
+          "label": "candy tile, covered by an upper tile",
+          "x": 103,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "32",
+          "label": "candy tile, covered by an upper tile",
+          "x": 151,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "33",
+          "label": "bell tile, covered by an upper tile",
+          "x": 199,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "34",
+          "label": "V tile, available",
+          "x": 247,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "35",
+          "label": "Y tile, available",
+          "x": 55,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "36",
+          "label": "bell tile, covered by an upper tile",
+          "x": 103,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "37",
+          "label": "gift tile, covered by an upper tile",
+          "x": 151,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "38",
+          "label": "H tile, covered by an upper tile",
+          "x": 199,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "39",
+          "label": "reindeer tile, available",
+          "x": 247,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "40",
+          "label": "tree tile, available",
+          "x": 111,
+          "y": 202.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 155,
+          "bottom": 260.724609375
+        },
+        {
+          "id": "41",
+          "label": "ornament tile, covered by an upper tile",
+          "x": 159,
+          "y": 202.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 203,
+          "bottom": 260.724609375
+        },
+        {
+          "id": "42",
+          "label": "candy tile, available",
+          "x": 207,
+          "y": 202.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 251,
+          "bottom": 260.724609375
+        },
+        {
+          "id": "43",
+          "label": "ornament tile, available",
+          "x": 111,
+          "y": 261.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 155,
+          "bottom": 320.021484375
+        },
+        {
+          "id": "44",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 159,
+          "y": 261.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 203,
+          "bottom": 320.021484375
+        },
+        {
+          "id": "45",
+          "label": "tree tile, covered by an upper tile",
+          "x": 207,
+          "y": 261.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 251,
+          "bottom": 320.021484375
+        },
+        {
+          "id": "46",
+          "label": "bell tile, available",
+          "x": 111,
+          "y": 321.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 155,
+          "bottom": 379.318359375
+        },
+        {
+          "id": "47",
+          "label": "bell tile, covered by an upper tile",
+          "x": 159,
+          "y": 321.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 203,
+          "bottom": 379.318359375
+        },
+        {
+          "id": "48",
+          "label": "candy tile, covered by an upper tile",
+          "x": 207,
+          "y": 321.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 251,
+          "bottom": 379.318359375
+        },
+        {
+          "id": "49",
+          "label": "snowflake tile, available",
+          "x": 111,
+          "y": 380.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 155,
+          "bottom": 438.630859375
+        },
+        {
+          "id": "50",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 159,
+          "y": 380.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 203,
+          "bottom": 438.630859375
+        },
+        {
+          "id": "51",
+          "label": "snowflake tile, available",
+          "x": 207,
+          "y": 380.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 251,
+          "bottom": 438.630859375
+        },
+        {
+          "id": "52",
+          "label": "snowman tile, available",
+          "x": 167,
+          "y": 251.94337463378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 211,
+          "bottom": 310.021484375
+        },
+        {
+          "id": "53",
+          "label": "snowman tile, available",
+          "x": 215,
+          "y": 251.94337463378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 259,
+          "bottom": 310.021484375
+        },
+        {
+          "id": "54",
+          "label": "snowflake tile, available",
+          "x": 167,
+          "y": 311.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 211,
+          "bottom": 369.318359375
+        },
+        {
+          "id": "55",
+          "label": "snowflake tile, available",
+          "x": 215,
+          "y": 311.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 259,
+          "bottom": 369.318359375
+        }
+      ],
+      "capture": {
+        "file": "local-level2-opening-346x640.png",
+        "sha256": "e2d139fd640a5f47d309e6708c2f9b0e8aa9a04fd36b8e751bb1144f7702793d"
+      }
+    },
+    {
+      "viewport": {
+        "width": 346,
+        "height": 640,
+        "dpr": 1,
+        "maxTouchPoints": 1
+      },
+      "level": "2",
+      "score": "240",
+      "matches": "4",
+      "board": {
+        "x": 51,
+        "y": 94.05274963378906,
+        "width": 244,
+        "height": 507.171875,
+        "right": 295,
+        "bottom": 601.2246246337891
+      },
+      "tileCount": 54,
+      "freeCount": 25,
+      "tileUnion": {
+        "left": 55,
+        "top": 94.05274963378906,
+        "right": 291,
+        "bottom": 567.224609375
+      },
+      "tiles": [
+        {
+          "id": "0",
+          "label": "reindeer tile, available",
+          "x": 55,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "1",
+          "label": "snowflake tile, covered by an upper tile",
+          "x": 103,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "2",
+          "label": "tree tile, covered by an upper tile",
+          "x": 151,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "3",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 199,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "4",
+          "label": "tree tile, available",
+          "x": 247,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "5",
+          "label": "bell tile, available",
+          "x": 55,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "6",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 103,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "7",
+          "label": "ornament tile, covered by an upper tile",
+          "x": 151,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "8",
+          "label": "gift tile, covered by an upper tile",
+          "x": 199,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "9",
+          "label": "bell tile, available",
+          "x": 247,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "10",
+          "label": "V tile, available",
+          "x": 55,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 99,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "11",
+          "label": "gift tile, covered by an upper tile",
+          "x": 103,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 147,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "12",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 151,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 195,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "13",
+          "label": "ornament tile, covered by an upper tile",
+          "x": 199,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 243,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "14",
+          "label": "reindeer tile, available",
+          "x": 247,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 291,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "15",
+          "label": "candy tile, available",
+          "x": 55,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "16",
+          "label": "gift tile, covered by an upper tile",
+          "x": 103,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "17",
+          "label": "tree tile, covered by an upper tile",
+          "x": 151,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "18",
+          "label": "ornament tile, covered by an upper tile",
+          "x": 199,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "19",
+          "label": "snowflake tile, available",
+          "x": 247,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "20",
+          "label": "candy tile, available",
+          "x": 55,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "21",
+          "label": "reindeer tile, covered by an upper tile",
+          "x": 103,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "22",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 151,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "23",
+          "label": "Y tile, covered by an upper tile",
+          "x": 199,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "24",
+          "label": "tree tile, available",
+          "x": 247,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "25",
+          "label": "ornament tile, available",
+          "x": 55,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "26",
+          "label": "snowflake tile, covered by an upper tile",
+          "x": 103,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "27",
+          "label": "P tile, covered by an upper tile",
+          "x": 151,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "28",
+          "label": "H tile, covered by an upper tile",
+          "x": 199,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "29",
+          "label": "P tile, available",
+          "x": 247,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "31",
+          "label": "candy tile, available",
+          "x": 103,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "32",
+          "label": "candy tile, covered by an upper tile",
+          "x": 151,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "33",
+          "label": "bell tile, covered by an upper tile",
+          "x": 199,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "34",
+          "label": "V tile, available",
+          "x": 247,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "35",
+          "label": "Y tile, available",
+          "x": 55,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "36",
+          "label": "bell tile, covered by an upper tile",
+          "x": 103,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "37",
+          "label": "gift tile, covered by an upper tile",
+          "x": 151,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "38",
+          "label": "H tile, covered by an upper tile",
+          "x": 199,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "39",
+          "label": "reindeer tile, available",
+          "x": 247,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "40",
+          "label": "tree tile, available",
+          "x": 111,
+          "y": 202.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 155,
+          "bottom": 260.724609375
+        },
+        {
+          "id": "41",
+          "label": "ornament tile, covered by an upper tile",
+          "x": 159,
+          "y": 202.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 203,
+          "bottom": 260.724609375
+        },
+        {
+          "id": "42",
+          "label": "candy tile, available",
+          "x": 207,
+          "y": 202.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 251,
+          "bottom": 260.724609375
+        },
+        {
+          "id": "43",
+          "label": "ornament tile, available",
+          "x": 111,
+          "y": 261.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 155,
+          "bottom": 320.021484375
+        },
+        {
+          "id": "44",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 159,
+          "y": 261.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 203,
+          "bottom": 320.021484375
+        },
+        {
+          "id": "45",
+          "label": "tree tile, covered by an upper tile",
+          "x": 207,
+          "y": 261.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 251,
+          "bottom": 320.021484375
+        },
+        {
+          "id": "46",
+          "label": "bell tile, available",
+          "x": 111,
+          "y": 321.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 155,
+          "bottom": 379.318359375
+        },
+        {
+          "id": "47",
+          "label": "bell tile, covered by an upper tile",
+          "x": 159,
+          "y": 321.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 203,
+          "bottom": 379.318359375
+        },
+        {
+          "id": "48",
+          "label": "candy tile, covered by an upper tile",
+          "x": 207,
+          "y": 321.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 251,
+          "bottom": 379.318359375
+        },
+        {
+          "id": "49",
+          "label": "snowflake tile, available",
+          "x": 111,
+          "y": 380.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 155,
+          "bottom": 438.630859375
+        },
+        {
+          "id": "50",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 159,
+          "y": 380.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 203,
+          "bottom": 438.630859375
+        },
+        {
+          "id": "51",
+          "label": "snowflake tile, available",
+          "x": 207,
+          "y": 380.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 251,
+          "bottom": 438.630859375
+        },
+        {
+          "id": "52",
+          "label": "snowman tile, available",
+          "x": 167,
+          "y": 251.94337463378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 211,
+          "bottom": 310.021484375
+        },
+        {
+          "id": "53",
+          "label": "snowman tile, available",
+          "x": 215,
+          "y": 251.94337463378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 259,
+          "bottom": 310.021484375
+        },
+        {
+          "id": "55",
+          "label": "snowflake tile, available",
+          "x": 215,
+          "y": 311.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 259,
+          "bottom": 369.318359375
+        }
+      ],
+      "clearedPair": {
+        "ids": [
+          "30",
+          "54"
+        ],
+        "label": "snowflake tile",
+        "touchCentersCss": [
+          {
+            "id": "30",
+            "x": 77,
+            "y": 478.888671875
+          },
+          {
+            "id": "54",
+            "x": 189,
+            "y": 340.279296875
+          }
+        ],
+        "eventSequence": [
+          "touchStart",
+          "touchEnd"
+        ]
+      },
+      "effectCaptures": [
+        {
+          "offsetMs": 200,
+          "file": "local-match-1-after-200ms-346x640.png",
+          "sha256": "8d11c6aca6ea7409ef9d275e1bd0d512cad9b4b51fb4de19978c7b53da280dc8"
+        }
+      ],
+      "capture": {
+        "file": "local-level2-after-pair-1-346x640.png",
+        "sha256": "c268d6ea10536936fb8c0f3330273404390b6c2af05814f524ea4df2cf9959ae"
+      }
+    },
+    {
+      "viewport": {
+        "width": 346,
+        "height": 640,
+        "dpr": 1,
+        "maxTouchPoints": 1
+      },
+      "level": "2",
+      "score": "240",
+      "matches": "5",
+      "board": {
+        "x": 51,
+        "y": 94.05274963378906,
+        "width": 244,
+        "height": 507.171875,
+        "right": 295,
+        "bottom": 601.2246246337891
+      },
+      "tileCount": 52,
+      "freeCount": 24,
+      "tileUnion": {
+        "left": 55,
+        "top": 94.05274963378906,
+        "right": 291,
+        "bottom": 567.224609375
+      },
+      "tiles": [
+        {
+          "id": "1",
+          "label": "snowflake tile, available",
+          "x": 103,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "2",
+          "label": "tree tile, covered by an upper tile",
+          "x": 151,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "3",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 199,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "4",
+          "label": "tree tile, available",
+          "x": 247,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "5",
+          "label": "bell tile, available",
+          "x": 55,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "6",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 103,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "7",
+          "label": "ornament tile, covered by an upper tile",
+          "x": 151,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "8",
+          "label": "gift tile, covered by an upper tile",
+          "x": 199,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "9",
+          "label": "bell tile, available",
+          "x": 247,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "10",
+          "label": "V tile, available",
+          "x": 55,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 99,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "11",
+          "label": "gift tile, covered by an upper tile",
+          "x": 103,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 147,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "12",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 151,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 195,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "13",
+          "label": "ornament tile, covered by an upper tile",
+          "x": 199,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 243,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "15",
+          "label": "candy tile, available",
+          "x": 55,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "16",
+          "label": "gift tile, covered by an upper tile",
+          "x": 103,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "17",
+          "label": "tree tile, covered by an upper tile",
+          "x": 151,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "18",
+          "label": "ornament tile, covered by an upper tile",
+          "x": 199,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "19",
+          "label": "snowflake tile, available",
+          "x": 247,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "20",
+          "label": "candy tile, available",
+          "x": 55,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "21",
+          "label": "reindeer tile, covered by an upper tile",
+          "x": 103,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "22",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 151,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "23",
+          "label": "Y tile, covered by an upper tile",
+          "x": 199,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "24",
+          "label": "tree tile, available",
+          "x": 247,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "25",
+          "label": "ornament tile, available",
+          "x": 55,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "26",
+          "label": "snowflake tile, covered by an upper tile",
+          "x": 103,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "27",
+          "label": "P tile, covered by an upper tile",
+          "x": 151,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "28",
+          "label": "H tile, covered by an upper tile",
+          "x": 199,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "29",
+          "label": "P tile, available",
+          "x": 247,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "31",
+          "label": "candy tile, available",
+          "x": 103,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "32",
+          "label": "candy tile, covered by an upper tile",
+          "x": 151,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "33",
+          "label": "bell tile, covered by an upper tile",
+          "x": 199,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "34",
+          "label": "V tile, available",
+          "x": 247,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "35",
+          "label": "Y tile, available",
+          "x": 55,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "36",
+          "label": "bell tile, covered by an upper tile",
+          "x": 103,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "37",
+          "label": "gift tile, covered by an upper tile",
+          "x": 151,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "38",
+          "label": "H tile, covered by an upper tile",
+          "x": 199,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "39",
+          "label": "reindeer tile, available",
+          "x": 247,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "40",
+          "label": "tree tile, available",
+          "x": 111,
+          "y": 202.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 155,
+          "bottom": 260.724609375
+        },
+        {
+          "id": "41",
+          "label": "ornament tile, covered by an upper tile",
+          "x": 159,
+          "y": 202.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 203,
+          "bottom": 260.724609375
+        },
+        {
+          "id": "42",
+          "label": "candy tile, available",
+          "x": 207,
+          "y": 202.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 251,
+          "bottom": 260.724609375
+        },
+        {
+          "id": "43",
+          "label": "ornament tile, available",
+          "x": 111,
+          "y": 261.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 155,
+          "bottom": 320.021484375
+        },
+        {
+          "id": "44",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 159,
+          "y": 261.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 203,
+          "bottom": 320.021484375
+        },
+        {
+          "id": "45",
+          "label": "tree tile, covered by an upper tile",
+          "x": 207,
+          "y": 261.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 251,
+          "bottom": 320.021484375
+        },
+        {
+          "id": "46",
+          "label": "bell tile, available",
+          "x": 111,
+          "y": 321.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 155,
+          "bottom": 379.318359375
+        },
+        {
+          "id": "47",
+          "label": "bell tile, covered by an upper tile",
+          "x": 159,
+          "y": 321.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 203,
+          "bottom": 379.318359375
+        },
+        {
+          "id": "48",
+          "label": "candy tile, covered by an upper tile",
+          "x": 207,
+          "y": 321.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 251,
+          "bottom": 379.318359375
+        },
+        {
+          "id": "49",
+          "label": "snowflake tile, available",
+          "x": 111,
+          "y": 380.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 155,
+          "bottom": 438.630859375
+        },
+        {
+          "id": "50",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 159,
+          "y": 380.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 203,
+          "bottom": 438.630859375
+        },
+        {
+          "id": "51",
+          "label": "snowflake tile, available",
+          "x": 207,
+          "y": 380.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 251,
+          "bottom": 438.630859375
+        },
+        {
+          "id": "52",
+          "label": "snowman tile, available",
+          "x": 167,
+          "y": 251.94337463378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 211,
+          "bottom": 310.021484375
+        },
+        {
+          "id": "53",
+          "label": "snowman tile, available",
+          "x": 215,
+          "y": 251.94337463378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 259,
+          "bottom": 310.021484375
+        },
+        {
+          "id": "55",
+          "label": "snowflake tile, available",
+          "x": 215,
+          "y": 311.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 259,
+          "bottom": 369.318359375
+        }
+      ],
+      "clearedPair": {
+        "ids": [
+          "0",
+          "14"
+        ],
+        "label": "reindeer tile",
+        "touchCentersCss": [
+          {
+            "id": "0",
+            "x": 77,
+            "y": 123.09181213378906
+          },
+          {
+            "id": "14",
+            "x": 269,
+            "y": 241.68555450439453
+          }
+        ],
+        "eventSequence": [
+          "touchStart",
+          "touchEnd"
+        ]
+      },
+      "effectCaptures": [
+        {
+          "offsetMs": 200,
+          "file": "local-match-2-after-200ms-346x640.png",
+          "sha256": "8566eb3c1039abee3a3148ff393f0f23f3add8e9047155235091f6ec9376a8ec"
+        }
+      ],
+      "capture": {
+        "file": "local-level2-after-pair-2-346x640.png",
+        "sha256": "576a32ab370948f32f1e235c94ca43b039d90eb73a30af89c7df729f4082bf99"
+      }
+    },
+    {
+      "viewport": {
+        "width": 346,
+        "height": 640,
+        "dpr": 1,
+        "maxTouchPoints": 1
+      },
+      "level": "2",
+      "score": "520",
+      "matches": "4",
+      "board": {
+        "x": 51,
+        "y": 94.05274963378906,
+        "width": 244,
+        "height": 507.171875,
+        "right": 295,
+        "bottom": 601.2246246337891
+      },
+      "tileCount": 50,
+      "freeCount": 23,
+      "tileUnion": {
+        "left": 55,
+        "top": 94.05274963378906,
+        "right": 291,
+        "bottom": 567.224609375
+      },
+      "tiles": [
+        {
+          "id": "2",
+          "label": "tree tile, available",
+          "x": 151,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "3",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 199,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "4",
+          "label": "tree tile, available",
+          "x": 247,
+          "y": 94.05274963378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 152.13087463378906
+        },
+        {
+          "id": "5",
+          "label": "bell tile, available",
+          "x": 55,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "6",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 103,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "7",
+          "label": "ornament tile, covered by an upper tile",
+          "x": 151,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "8",
+          "label": "gift tile, covered by an upper tile",
+          "x": 199,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "9",
+          "label": "bell tile, available",
+          "x": 247,
+          "y": 153.34962463378906,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 211.42774963378906
+        },
+        {
+          "id": "10",
+          "label": "V tile, available",
+          "x": 55,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 99,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "11",
+          "label": "gift tile, covered by an upper tile",
+          "x": 103,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 147,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "12",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 151,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 195,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "13",
+          "label": "ornament tile, covered by an upper tile",
+          "x": 199,
+          "y": 212.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 243,
+          "bottom": 270.724609375
+        },
+        {
+          "id": "15",
+          "label": "candy tile, available",
+          "x": 55,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "16",
+          "label": "gift tile, covered by an upper tile",
+          "x": 103,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "17",
+          "label": "tree tile, covered by an upper tile",
+          "x": 151,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "18",
+          "label": "ornament tile, covered by an upper tile",
+          "x": 199,
+          "y": 271.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 330.021484375
+        },
+        {
+          "id": "20",
+          "label": "candy tile, available",
+          "x": 55,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "21",
+          "label": "reindeer tile, covered by an upper tile",
+          "x": 103,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "22",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 151,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "23",
+          "label": "Y tile, covered by an upper tile",
+          "x": 199,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "24",
+          "label": "tree tile, available",
+          "x": 247,
+          "y": 331.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 389.318359375
+        },
+        {
+          "id": "25",
+          "label": "ornament tile, available",
+          "x": 55,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "26",
+          "label": "snowflake tile, covered by an upper tile",
+          "x": 103,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "27",
+          "label": "P tile, covered by an upper tile",
+          "x": 151,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "28",
+          "label": "H tile, covered by an upper tile",
+          "x": 199,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "29",
+          "label": "P tile, available",
+          "x": 247,
+          "y": 390.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 448.630859375
+        },
+        {
+          "id": "31",
+          "label": "candy tile, available",
+          "x": 103,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "32",
+          "label": "candy tile, covered by an upper tile",
+          "x": 151,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "33",
+          "label": "bell tile, covered by an upper tile",
+          "x": 199,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "34",
+          "label": "V tile, available",
+          "x": 247,
+          "y": 449.849609375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 507.927734375
+        },
+        {
+          "id": "35",
+          "label": "Y tile, available",
+          "x": 55,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 99,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "36",
+          "label": "bell tile, covered by an upper tile",
+          "x": 103,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 147,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "37",
+          "label": "gift tile, covered by an upper tile",
+          "x": 151,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 195,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "38",
+          "label": "H tile, covered by an upper tile",
+          "x": 199,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 243,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "39",
+          "label": "reindeer tile, available",
+          "x": 247,
+          "y": 509.146484375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 291,
+          "bottom": 567.224609375
+        },
+        {
+          "id": "40",
+          "label": "tree tile, available",
+          "x": 111,
+          "y": 202.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 155,
+          "bottom": 260.724609375
+        },
+        {
+          "id": "41",
+          "label": "ornament tile, covered by an upper tile",
+          "x": 159,
+          "y": 202.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 203,
+          "bottom": 260.724609375
+        },
+        {
+          "id": "42",
+          "label": "candy tile, available",
+          "x": 207,
+          "y": 202.64649963378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 251,
+          "bottom": 260.724609375
+        },
+        {
+          "id": "43",
+          "label": "ornament tile, available",
+          "x": 111,
+          "y": 261.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 155,
+          "bottom": 320.021484375
+        },
+        {
+          "id": "44",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 159,
+          "y": 261.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 203,
+          "bottom": 320.021484375
+        },
+        {
+          "id": "45",
+          "label": "tree tile, covered by an upper tile",
+          "x": 207,
+          "y": 261.943359375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 251,
+          "bottom": 320.021484375
+        },
+        {
+          "id": "46",
+          "label": "bell tile, available",
+          "x": 111,
+          "y": 321.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 155,
+          "bottom": 379.318359375
+        },
+        {
+          "id": "47",
+          "label": "bell tile, covered by an upper tile",
+          "x": 159,
+          "y": 321.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 203,
+          "bottom": 379.318359375
+        },
+        {
+          "id": "48",
+          "label": "candy tile, covered by an upper tile",
+          "x": 207,
+          "y": 321.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 251,
+          "bottom": 379.318359375
+        },
+        {
+          "id": "49",
+          "label": "snowflake tile, available",
+          "x": 111,
+          "y": 380.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 155,
+          "bottom": 438.630859375
+        },
+        {
+          "id": "50",
+          "label": "snowman tile, covered by an upper tile",
+          "x": 159,
+          "y": 380.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 203,
+          "bottom": 438.630859375
+        },
+        {
+          "id": "51",
+          "label": "snowflake tile, available",
+          "x": 207,
+          "y": 380.552734375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 251,
+          "bottom": 438.630859375
+        },
+        {
+          "id": "52",
+          "label": "snowman tile, available",
+          "x": 167,
+          "y": 251.94337463378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 211,
+          "bottom": 310.021484375
+        },
+        {
+          "id": "53",
+          "label": "snowman tile, available",
+          "x": 215,
+          "y": 251.94337463378906,
+          "width": 44,
+          "height": 58.07810974121094,
+          "right": 259,
+          "bottom": 310.021484375
+        },
+        {
+          "id": "55",
+          "label": "snowflake tile, available",
+          "x": 215,
+          "y": 311.240234375,
+          "width": 44,
+          "height": 58.078125,
+          "right": 259,
+          "bottom": 369.318359375
+        }
+      ],
+      "clearedPair": {
+        "ids": [
+          "1",
+          "19"
+        ],
+        "label": "snowflake tile",
+        "touchCentersCss": [
+          {
+            "id": "1",
+            "x": 125,
+            "y": 123.09181213378906
+          },
+          {
+            "id": "19",
+            "x": 269,
+            "y": 300.982421875
+          }
+        ],
+        "eventSequence": [
+          "touchStart",
+          "touchEnd"
+        ]
+      },
+      "comboCaptures": [
+        {
+          "offsetMs": 200,
+          "file": "local-combo-after-200ms-346x640.png",
+          "sha256": "7458a6dde330469c50569892ae21815231c2e134c11f47487daba527fd4781ed"
+        },
+        {
+          "offsetMs": 600,
+          "file": "local-combo-after-600ms-346x640.png",
+          "sha256": "c58940ded1eb98514a3bb40bf7b3b3b39ff934adedd3fc9c5657b1bff116b920"
+        },
+        {
+          "offsetMs": 1000,
+          "file": "local-combo-after-1000ms-346x640.png",
+          "sha256": "2a998e4692d8c737fd3235e6486b5d65b32026c6463665a06115245d2f1051b7"
+        }
+      ],
+      "capture": {
+        "file": "local-level2-after-pair-3-346x640.png",
+        "sha256": "2a998e4692d8c737fd3235e6486b5d65b32026c6463665a06115245d2f1051b7"
+      }
+    }
+  ],
+  "runtimeErrors": [],
+  "status": "source-level2-hud-and-score-check-passed"
+}

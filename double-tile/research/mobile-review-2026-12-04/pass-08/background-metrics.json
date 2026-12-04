@@ -1,0 +1,217 @@
+{
+  "method": "Same 346x640 RGB frame; no crop alignment or color normalization. MAE is raw channel error on a 0..255 scale, not similarity.",
+  "source": {
+    "file": "source-12.6817s.png",
+    "requestedSeconds": 12.6817,
+    "actualSeconds": 12.681656,
+    "pts": "1141349/90000",
+    "sha256": "039f6511fb21273666e17989a6e439a8642943c8936da183c9d7fe7bf3a49b85"
+  },
+  "before": {
+    "file": "local-level2-opening-before-346x640.png",
+    "origin": "pass-07 local opening capture; same deterministic level-2 seed and viewport",
+    "sha256": "b0ba1a5dc0c31fff6aa61549fe7b59b639cbcf4e61a6d6ae539009f9f1fc1470"
+  },
+  "after": {
+    "file": "local-level2-opening-346x640.png",
+    "sha256": "e2d139fd640a5f47d309e6708c2f9b0e8aa9a04fd36b8e751bb1144f7702793d"
+  },
+  "allFrameMetricsFromComparisonJson": {
+    "fullRgbMae": {
+      "before": 55.503,
+      "after": 48.7974
+    },
+    "hudRgbMae": {
+      "before": 47.0541,
+      "after": 9.8988
+    },
+    "boardRgbMae": {
+      "before": 78.8823,
+      "after": 78.1971
+    },
+    "boostersRgbMae": {
+      "before": 31.3839,
+      "after": 21.4457
+    }
+  },
+  "backgroundRegions": {
+    "topBackground": {
+      "box": [
+        0,
+        0,
+        346,
+        20
+      ],
+      "beforeRgbMae": 53.4691,
+      "afterRgbMae": 1.8129
+    },
+    "leftFlank": {
+      "box": [
+        0,
+        60,
+        45,
+        570
+      ],
+      "beforeRgbMae": 8.4236,
+      "afterRgbMae": 3.0443
+    },
+    "rightFlank": {
+      "box": [
+        301,
+        60,
+        346,
+        570
+      ],
+      "beforeRgbMae": 9.6047,
+      "afterRgbMae": 6.0651
+    },
+    "bottomLeftCorner": {
+      "box": [
+        0,
+        585,
+        75,
+        640
+      ],
+      "beforeRgbMae": 36.1905,
+      "afterRgbMae": 9.454
+    },
+    "bottomRightCorner": {
+      "box": [
+        271,
+        585,
+        346,
+        640
+      ],
+      "beforeRgbMae": 36.4272,
+      "afterRgbMae": 10.001
+    }
+  },
+  "sampledPixels": [
+    {
+      "xy": [
+        8,
+        8
+      ],
+      "sourceRGB": [
+        125,
+        65,
+        31
+      ],
+      "beforeRGB": [
+        194,
+        125,
+        69
+      ],
+      "afterRGB": [
+        127,
+        66,
+        31
+      ]
+    },
+    {
+      "xy": [
+        8,
+        58
+      ],
+      "sourceRGB": [
+        139,
+        75,
+        37
+      ],
+      "beforeRGB": [
+        188,
+        117,
+        64
+      ],
+      "afterRGB": [
+        139,
+        75,
+        37
+      ]
+    },
+    {
+      "xy": [
+        8,
+        180
+      ],
+      "sourceRGB": [
+        173,
+        100,
+        54
+      ],
+      "beforeRGB": [
+        178,
+        106,
+        57
+      ],
+      "afterRGB": [
+        173,
+        100,
+        54
+      ]
+    },
+    {
+      "xy": [
+        8,
+        350
+      ],
+      "sourceRGB": [
+        173,
+        100,
+        54
+      ],
+      "beforeRGB": [
+        164,
+        92,
+        49
+      ],
+      "afterRGB": [
+        173,
+        100,
+        54
+      ]
+    },
+    {
+      "xy": [
+        8,
+        520
+      ],
+      "sourceRGB": [
+        142,
+        78,
+        41
+      ],
+      "beforeRGB": [
+        145,
+        81,
+        41
+      ],
+      "afterRGB": [
+        140,
+        77,
+        40
+      ]
+    },
+    {
+      "xy": [
+        15,
+        620
+      ],
+      "sourceRGB": [
+        53,
+        25,
+        16
+      ],
+      "beforeRGB": [
+        135,
+        75,
+        37
+      ],
+      "afterRGB": [
+        57,
+        27,
+        17
+      ]
+    }
+  ]
+}

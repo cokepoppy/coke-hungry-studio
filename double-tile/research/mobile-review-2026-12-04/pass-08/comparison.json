@@ -1,0 +1,270 @@
+{
+  "method": "Same-size RGB comparison only; no alignment, crop tuning, color correction, or inferred similarity percentage.",
+  "viewport": {
+    "width": 346,
+    "height": 640,
+    "dpr": 1
+  },
+  "pairs": [
+    {
+      "name": "level2-opening",
+      "source": {
+        "file": "source-12.6817s.png",
+        "requestedTimeSeconds": 12.6817,
+        "actualTimeSeconds": 12.681656,
+        "pts": "1141349/90000",
+        "sha256": "039f6511fb21273666e17989a6e439a8642943c8936da183c9d7fe7bf3a49b85"
+      },
+      "local": {
+        "file": "local-level2-opening-346x640.png",
+        "sha256": "e2d139fd640a5f47d309e6708c2f9b0e8aa9a04fd36b8e751bb1144f7702793d"
+      },
+      "diagnostics": {
+        "full": {
+          "rgb_mae": 48.7974,
+          "pixels_max_channel_delta_le_16_fraction": 0.436606
+        },
+        "hud": {
+          "rgb_mae": 9.8988,
+          "pixels_max_channel_delta_le_16_fraction": 0.877087
+        },
+        "board": {
+          "rgb_mae": 78.1971,
+          "pixels_max_channel_delta_le_16_fraction": 0.170793
+        },
+        "boosters": {
+          "rgb_mae": 21.4457,
+          "pixels_max_channel_delta_le_16_fraction": 0.40223
+        }
+      }
+    },
+    {
+      "name": "first-match-pop",
+      "source": {
+        "file": "source-14.0000s.png",
+        "requestedTimeSeconds": 14.0,
+        "actualTimeSeconds": 13.9841,
+        "pts": "1258569/90000",
+        "sha256": "d53875849b6213b0e00b644698821a831c83aa29c61c51592690ba2f3a2c6a98"
+      },
+      "local": {
+        "file": "local-match-1-after-200ms-346x640.png",
+        "sha256": "8d11c6aca6ea7409ef9d275e1bd0d512cad9b4b51fb4de19978c7b53da280dc8"
+      },
+      "diagnostics": {
+        "full": {
+          "rgb_mae": 48.8344,
+          "pixels_max_channel_delta_le_16_fraction": 0.431327
+        },
+        "hud": {
+          "rgb_mae": 9.8685,
+          "pixels_max_channel_delta_le_16_fraction": 0.877248
+        },
+        "board": {
+          "rgb_mae": 78.2648,
+          "pixels_max_channel_delta_le_16_fraction": 0.161445
+        },
+        "boosters": {
+          "rgb_mae": 21.4286,
+          "pixels_max_channel_delta_le_16_fraction": 0.403386
+        }
+      }
+    },
+    {
+      "name": "first-match-settled",
+      "source": {
+        "file": "source-15.0000s.png",
+        "requestedTimeSeconds": 15.0,
+        "actualTimeSeconds": 14.978067,
+        "pts": "1348026/90000",
+        "sha256": "8cdc042adbb0c170c26f827817d3da3154e5e2f728d26047411e1f09d06b1c33"
+      },
+      "local": {
+        "file": "local-level2-after-pair-1-346x640.png",
+        "sha256": "c268d6ea10536936fb8c0f3330273404390b6c2af05814f524ea4df2cf9959ae"
+      },
+      "diagnostics": {
+        "full": {
+          "rgb_mae": 49.213,
+          "pixels_max_channel_delta_le_16_fraction": 0.434104
+        },
+        "hud": {
+          "rgb_mae": 11.1478,
+          "pixels_max_channel_delta_le_16_fraction": 0.861874
+        },
+        "board": {
+          "rgb_mae": 78.6817,
+          "pixels_max_channel_delta_le_16_fraction": 0.169218
+        },
+        "boosters": {
+          "rgb_mae": 21.4305,
+          "pixels_max_channel_delta_le_16_fraction": 0.403179
+        }
+      }
+    },
+    {
+      "name": "second-match",
+      "source": {
+        "file": "source-16.0000s.png",
+        "requestedTimeSeconds": 16.0,
+        "actualTimeSeconds": 15.972033,
+        "pts": "1437483/90000",
+        "sha256": "13f9dbac803556e3df0712d5bb0412a4e27ee1afffc9ac654b3981e35f35493c"
+      },
+      "local": {
+        "file": "local-level2-after-pair-2-346x640.png",
+        "sha256": "576a32ab370948f32f1e235c94ca43b039d90eb73a30af89c7df729f4082bf99"
+      },
+      "diagnostics": {
+        "full": {
+          "rgb_mae": 49.4005,
+          "pixels_max_channel_delta_le_16_fraction": 0.42649
+        },
+        "hud": {
+          "rgb_mae": 11.36,
+          "pixels_max_channel_delta_le_16_fraction": 0.853725
+        },
+        "board": {
+          "rgb_mae": 78.841,
+          "pixels_max_channel_delta_le_16_fraction": 0.158151
+        },
+        "boosters": {
+          "rgb_mae": 21.3885,
+          "pixels_max_channel_delta_le_16_fraction": 0.406978
+        }
+      }
+    },
+    {
+      "name": "combo-start",
+      "source": {
+        "file": "source-17.0000s.png",
+        "requestedTimeSeconds": 17.0,
+        "actualTimeSeconds": 16.966,
+        "pts": "1526940/90000",
+        "sha256": "26b4fbd9228a5f9942c59cfcd88a0735c3177baf9c4e441514851ebde949bdd8"
+      },
+      "local": {
+        "file": "local-combo-after-200ms-346x640.png",
+        "sha256": "7458a6dde330469c50569892ae21815231c2e134c11f47487daba527fd4781ed"
+      },
+      "diagnostics": {
+        "full": {
+          "rgb_mae": 49.472,
+          "pixels_max_channel_delta_le_16_fraction": 0.427538
+        },
+        "hud": {
+          "rgb_mae": 11.2654,
+          "pixels_max_channel_delta_le_16_fraction": 0.858542
+        },
+        "board": {
+          "rgb_mae": 79.0821,
+          "pixels_max_channel_delta_le_16_fraction": 0.158024
+        },
+        "boosters": {
+          "rgb_mae": 21.3865,
+          "pixels_max_channel_delta_le_16_fraction": 0.407391
+        }
+      }
+    },
+    {
+      "name": "combo-peak",
+      "source": {
+        "file": "source-17.2000s.png",
+        "requestedTimeSeconds": 17.2,
+        "actualTimeSeconds": 17.171656,
+        "pts": "1545449/90000",
+        "sha256": "45086756740834276699f95b9259d0e54ad52898784cb06690eeff439fc1f6e7"
+      },
+      "local": {
+        "file": "local-combo-after-200ms-346x640.png",
+        "sha256": "7458a6dde330469c50569892ae21815231c2e134c11f47487daba527fd4781ed"
+      },
+      "diagnostics": {
+        "full": {
+          "rgb_mae": 49.492,
+          "pixels_max_channel_delta_le_16_fraction": 0.422715
+        },
+        "hud": {
+          "rgb_mae": 11.2961,
+          "pixels_max_channel_delta_le_16_fraction": 0.858502
+        },
+        "board": {
+          "rgb_mae": 79.0768,
+          "pixels_max_channel_delta_le_16_fraction": 0.151532
+        },
+        "boosters": {
+          "rgb_mae": 21.3869,
+          "pixels_max_channel_delta_le_16_fraction": 0.407391
+        }
+      }
+    },
+    {
+      "name": "combo-hold",
+      "source": {
+        "file": "source-17.6000s.png",
+        "requestedTimeSeconds": 17.6,
+        "actualTimeSeconds": 17.582944,
+        "pts": "1582465/90000",
+        "sha256": "765e3492711e1e4b4b3a28a1682bf322457a973cd944f8a74a900c461d04f849"
+      },
+      "local": {
+        "file": "local-combo-after-600ms-346x640.png",
+        "sha256": "c58940ded1eb98514a3bb40bf7b3b3b39ff934adedd3fc9c5657b1bff116b920"
+      },
+      "diagnostics": {
+        "full": {
+          "rgb_mae": 50.1246,
+          "pixels_max_channel_delta_le_16_fraction": 0.412094
+        },
+        "hud": {
+          "rgb_mae": 14.9684,
+          "pixels_max_channel_delta_le_16_fraction": 0.717646
+        },
+        "board": {
+          "rgb_mae": 79.5317,
+          "pixels_max_channel_delta_le_16_fraction": 0.157642
+        },
+        "boosters": {
+          "rgb_mae": 21.3884,
+          "pixels_max_channel_delta_le_16_fraction": 0.406895
+        }
+      }
+    },
+    {
+      "name": "combo-end",
+      "source": {
+        "file": "source-18.0000s.png",
+        "requestedTimeSeconds": 18.0,
+        "actualTimeSeconds": 17.994244,
+        "pts": "1619482/90000",
+        "sha256": "8f2b923df3c0b89d337af6abf74824af1dc18bd0dccf8837fefccff479009fb8"
+      },
+      "local": {
+        "file": "local-combo-after-1000ms-346x640.png",
+        "sha256": "2a998e4692d8c737fd3235e6486b5d65b32026c6463665a06115245d2f1051b7"
+      },
+      "diagnostics": {
+        "full": {
+          "rgb_mae": 50.3148,
+          "pixels_max_channel_delta_le_16_fraction": 0.408779
+        },
+        "hud": {
+          "rgb_mae": 14.8414,
+          "pixels_max_channel_delta_le_16_fraction": 0.711063
+        },
+        "board": {
+          "rgb_mae": 79.2675,
+          "pixels_max_channel_delta_le_16_fraction": 0.165375
+        },
+        "boosters": {
+          "rgb_mae": 21.3885,
+          "pixels_max_channel_delta_le_16_fraction": 0.406978
+        }
+      }
+    }
+  ],
+  "comparisonSheet": {
+    "file": "source-local-comparison-sheet.png",
+    "sha256": "c7bb9413bf7e14ae64128037d1350a33b4fa61ca3d163202770014336e83b837"
+  }
+}
