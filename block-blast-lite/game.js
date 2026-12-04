@@ -3,13 +3,13 @@ import { GameAudio } from './audio.js';
 const SIZE = 8;
 const STORAGE_KEY = 'hungry-studio-block-blast-lite-v1';
 const PALETTE = [
-  { name: 'cyan', light: '#9cf0ff', main: '#43c9f2', dark: '#1491cb' },
-  { name: 'blue', light: '#9db9ff', main: '#6288f8', dark: '#345bd1' },
-  { name: 'green', light: '#a4f6a1', main: '#59d66f', dark: '#2ca951' },
-  { name: 'orange', light: '#ffd198', main: '#ffad4d', dark: '#e47723' },
-  { name: 'yellow', light: '#fff3a5', main: '#ffd953', dark: '#dfa52c' },
-  { name: 'red', light: '#ffaaa0', main: '#ff665f', dark: '#d33c3e' },
-  { name: 'purple', light: '#e4b1ff', main: '#b674ed', dark: '#8349c9' }
+  { name: 'cyan', light: '#9bf2ff', main: '#17c3f0', dark: '#0876ad' },
+  { name: 'blue', light: '#9ab4ff', main: '#3560ee', dark: '#1b3b9c' },
+  { name: 'green', light: '#9ff78e', main: '#20c72e', dark: '#0a7020' },
+  { name: 'orange', light: '#ffd07a', main: '#ff8b1a', dark: '#bd4d00' },
+  { name: 'yellow', light: '#ffea70', main: '#f5c004', dark: '#a86c00' },
+  { name: 'red', light: '#ff7762', main: '#e22210', dark: '#a00e0a' },
+  { name: 'purple', light: '#d699ff', main: '#9e55ed', dark: '#6531a8' }
 ];
 
 function shape(name, cells) {
@@ -379,7 +379,7 @@ function drawBoard(now) {
   const gap = Math.max(1, cell * .026);
   const clearingProgress = state.clearing ? clamp((now - state.clearing.start) / state.clearing.duration, 0, 1) : 0;
 
-  boardContext.fillStyle = '#1a203b';
+  boardContext.fillStyle = '#18234a';
   boardContext.fillRect(0, 0, rect.width, rect.height);
   for (let row = 0; row < SIZE; row += 1) {
     for (let col = 0; col < SIZE; col += 1) {
@@ -394,7 +394,7 @@ function drawBoard(now) {
       if (value) {
         drawCube(boardContext, x, y, side, PALETTE[value.color], alpha, scale);
       } else {
-        boardContext.fillStyle = '#1d223e';
+        boardContext.fillStyle = '#242c54';
         boardContext.fillRect(x, y, side, side);
       }
     }

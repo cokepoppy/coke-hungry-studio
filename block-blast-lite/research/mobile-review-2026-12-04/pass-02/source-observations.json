@@ -1,0 +1,81 @@
+{
+  "checkedAt": "2026-12-04",
+  "officialListing": "https://play.google.com/store/apps/details?hl=en-US&id=com.blockblast.lite",
+  "officialStudioPage": "https://www.hungrystudio.com/en/games",
+  "videoReview": {
+    "searched": [
+      "YouTube HungryStudio Block Blast Lite",
+      "YouTube Block Blast Lite gameplay",
+      "YouTube @hungrystudio Block Blast Lite"
+    ],
+    "result": "No Lite-specific gameplay recording with verifiable screen, timing, and audio was found. The official-channel standard Block Blast clip documented in pass-01 is cross-mode and edited."
+  },
+  "assets": {
+    "google-play-02-official.png": {
+      "dimensions": [1080, 1920],
+      "sha256": "85e30407e9d4c111ed46a825f5a4ede6eb42b100288039c238b171eb4f3529c4"
+    },
+    "google-play-05-offline.png": {
+      "dimensions": [1080, 1920],
+      "sha256": "541bb02705ed4a2e87d4ae69d4012b91324d65ec985a700ce1e42673e2ddf4ad"
+    },
+    "google-play-06-anytime.png": {
+      "dimensions": [1080, 1920],
+      "sha256": "9771e89ffb64462b8c96066698aadc6960da6aaedd6d1ca2b25eb6bbad828645"
+    }
+  },
+  "sourceScreenshot05ApproximateGeometry": {
+    "phoneGameplayCropPx": { "x": 119, "y": 180, "width": 861, "height": 1415 },
+    "boardPx": { "x": 140, "y": 504, "width": 808, "height": 808 },
+    "scaledTo390CssPx": {
+      "sourceScale": 0.453,
+      "boardWidthCssPx": 366,
+      "boardTopCssPx": 147
+    },
+    "measurementNote": "The source is an advertising composition with a phone render and overlays; crop edges and resulting layout measurements are approximate."
+  },
+  "sourceSamples": {
+    "backgroundRgb": {
+      "samples": [[60, 86, 184], [59, 85, 184], [61, 86, 184], [61, 89, 190], [61, 89, 189]],
+      "meanRgb": [60, 87, 186]
+    },
+    "emptyCellRgb": [36, 44, 84],
+    "blockFaceRgb": {
+      "red": { "sample": [224, 29, 14], "localMain": [226, 34, 16] },
+      "yellow": { "sample": [245, 190, 7], "localMain": [245, 192, 4] },
+      "green": { "sample": [39, 202, 46], "localMain": [32, 199, 46] },
+      "cyan": { "sample": [23, 196, 240], "localMain": [23, 195, 240] },
+      "blue": { "sample": [53, 95, 238], "localMain": [53, 96, 238] },
+      "purple": { "sample": [160, 89, 238], "localMain": [158, 85, 237] }
+    },
+    "sampleCoordinatesPxInScreenshot05": {
+      "background": [[250, 420], [500, 430], [700, 420], [250, 480], [500, 480]],
+      "emptyCell": [[200, 550], [300, 550], [500, 550], [700, 550]],
+      "red": [190, 665],
+      "yellow": [300, 760],
+      "green": [500, 855],
+      "cyan": [500, 960],
+      "blue": [600, 1060],
+      "purple": [600, 1155]
+    }
+  },
+  "localReplay": {
+    "viewportCssPx": [390, 640],
+    "dpr": 2,
+    "emulatedTouchPoints": 1,
+    "physicalAndroidDevice": false,
+    "openingGeometry": {
+      "boardFrame": { "x": 16, "y": 146, "width": 358, "height": 358 },
+      "boardCanvas": { "x": 20, "y": 150, "width": 350, "height": 350 },
+      "topbar": { "x": 16, "y": 33, "width": 358, "height": 34 },
+      "scorePanel": { "x": 16, "y": 73, "width": 358, "height": 62 },
+      "tray": { "x": 16, "y": 517, "width": 358, "height": 87 }
+    },
+    "scoreTrace": [1, 2, 3, 4, 5, 6, 7, 8, 18],
+    "settledEmptyCellRgb": [36, 44, 84],
+    "runtimeErrors": [],
+    "consoleErrors": [],
+    "offlineVerified": false
+  },
+  "passResult": "not-passed"
+}

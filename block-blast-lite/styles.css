@@ -1,8 +1,8 @@
 :root {
   color-scheme: dark;
-  --bg-top: #30467f;
-  --bg-mid: #30427b;
-  --bg-bottom: #2f4178;
+  --bg-top: #3c56b7;
+  --bg-mid: #3d5ec6;
+  --bg-bottom: #4879ff;
   --navy: #142748;
   --board: #152849;
   --grid-line: rgba(121, 161, 219, .17);
@@ -286,7 +286,7 @@ button {
   padding: 3px;
   border: 1px solid rgba(5, 12, 31, .55);
   border-radius: 8px;
-  background: #111b35;
+  background: #18234a;
   box-shadow:
     0 4px 11px rgba(12, 27, 53, .24),
     inset 0 1px 0 rgba(255, 255, 255, .05),
@@ -982,11 +982,17 @@ button {
   .app-shell {
     grid-template-rows: 34px 62px minmax(110px, 1fr) 111px 18px;
     gap: 2px;
+    padding-top: max(33px, env(safe-area-inset-top));
   }
 
+  .score-panel { transform: translateY(4px); }
+
   .board-frame {
-    width: min(100%, 424px, 47svh);
+    width: min(100%, 424px, 56svh, calc(100svh - 280px));
+    transform: translateY(9px);
   }
+
+  .tray-area { transform: translateY(14px); }
 
   .piece-tray {
     height: 87px;
