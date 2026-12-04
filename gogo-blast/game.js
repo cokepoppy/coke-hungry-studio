@@ -207,10 +207,10 @@ function renderBoard() {
   const boardSize = gridSize * CELL + ORIGIN * 2;
   ui.board.setAttribute('viewBox', '0 0 ' + boardSize + ' ' + boardSize);
   ui.board.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-  // The source recording keeps Levels 1–3 compact; Level 3 is about 57% of
-  // the viewBox's natural size, while Level 4 expands to the full board.
-  const boardScale = state.level === 2 ? 0.78 : state.level === 3 ? 0.592 : state.level >= 4 ? 0.96 : 1;
-  const boardOffset = state.level === 3 ? { x: 14, y: 20 } : state.level >= 4 ? { x: 12, y: 10 } : { x: 0, y: 0 };
+  // Level 2 is fitted to its 6 s source frame; Level 3 is about 57% of the
+  // viewBox's natural size, while Level 4 expands to the full board.
+  const boardScale = state.level === 2 ? 0.802 : state.level === 3 ? 0.592 : state.level >= 4 ? 0.96 : 1;
+  const boardOffset = state.level === 2 ? { x: 0, y: -4 } : state.level === 3 ? { x: 14, y: 20 } : state.level >= 4 ? { x: 12, y: 10 } : { x: 0, y: 0 };
   const center = boardSize / 2;
   const dots = svgElement('g', { fill: '#d8e3f1', opacity: '.85', 'aria-hidden': 'true' });
   const allCells = activeArrows().flatMap((entry) => entry.cells);

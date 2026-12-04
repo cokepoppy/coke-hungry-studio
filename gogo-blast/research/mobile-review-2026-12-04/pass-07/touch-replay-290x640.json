@@ -1,0 +1,2029 @@
+{
+  "capturedAtLocal": "2026-12-04T08:08:29.561Z",
+  "runtime": {
+    "browser": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+    "viewportCssPx": [
+      290,
+      640
+    ],
+    "deviceScaleFactor": 1,
+    "mobileTouchEmulation": true,
+    "physicalAndroidChrome": false
+  },
+  "source": {
+    "title": "GOGO! Blast Gameplay | Line Up & Clear Arrows Effectively",
+    "creator": "Empty Fellow (third party)",
+    "url": "https://www.youtube.com/watch?v=FstZjKyfxXM",
+    "videoSha256": "04c7bf4294adb7f062194dfeed8e3479598693db728c9fc513946217bee719c7",
+    "correspondingOffsetsMs": [
+      0,
+      1000,
+      2000,
+      3000,
+      4000
+    ],
+    "contextualFrame": {
+      "offsetMs": 27000,
+      "pts": 414208,
+      "sha256": "63c9191152f61ee7709c09f491f0d445df02e1ffc7e09682ec9dc3620f8d9d38",
+      "observedState": "Level 3 victory card; Well done! / Level 4 / Normal / Back"
+    }
+  },
+  "setup": {
+    "note": "The app was loaded at its home screen, then the Play button was activated by emulated CDP touch. The subsequent Level 1 arrows were touched in the video-observed right, center, left order."
+  },
+  "opening": {
+    "now": 618,
+    "level": 1,
+    "progress": "0%",
+    "combo": "",
+    "arrows": [
+      {
+        "id": "a",
+        "dir": "up",
+        "cleared": false,
+        "leaving": false,
+        "cells": [
+          [
+            9.25,
+            3.4
+          ],
+          [
+            8.25,
+            3.4
+          ],
+          [
+            7.25,
+            3.4
+          ],
+          [
+            6.25,
+            3.4
+          ],
+          [
+            5.25,
+            3.4
+          ],
+          [
+            4.25,
+            3.4
+          ],
+          [
+            3.25,
+            3.4
+          ],
+          [
+            2.9,
+            3.4
+          ]
+        ],
+        "bounds": {
+          "x": 83.31538391113281,
+          "y": 261.46923828125,
+          "width": 17.76923370361328,
+          "height": 139.53076171875,
+          "top": 261.46923828125,
+          "right": 101.0846176147461,
+          "bottom": 401,
+          "left": 83.31538391113281
+        }
+      },
+      {
+        "id": "b",
+        "dir": "down",
+        "cleared": false,
+        "leaving": false,
+        "cells": [
+          [
+            2.6,
+            6
+          ],
+          [
+            3.6,
+            6
+          ],
+          [
+            4.6,
+            6
+          ],
+          [
+            5.6,
+            6
+          ],
+          [
+            6.6,
+            6
+          ],
+          [
+            7.6,
+            6
+          ],
+          [
+            8.6,
+            6
+          ],
+          [
+            8.9,
+            6
+          ]
+        ],
+        "bounds": {
+          "x": 136.11538696289062,
+          "y": 265.953857421875,
+          "width": 17.76922607421875,
+          "height": 138.515380859375,
+          "top": 265.953857421875,
+          "right": 153.88461303710938,
+          "bottom": 404.46923828125,
+          "left": 136.11538696289062
+        }
+      },
+      {
+        "id": "c",
+        "dir": "up",
+        "cleared": false,
+        "leaving": false,
+        "cells": [
+          [
+            9.25,
+            8.5
+          ],
+          [
+            8.25,
+            8.5
+          ],
+          [
+            7.25,
+            8.5
+          ],
+          [
+            6.25,
+            8.5
+          ],
+          [
+            5.25,
+            8.5
+          ],
+          [
+            4.25,
+            8.5
+          ],
+          [
+            3.25,
+            8.5
+          ],
+          [
+            2.9,
+            8.5
+          ]
+        ],
+        "bounds": {
+          "x": 186.88461303710938,
+          "y": 261.46923828125,
+          "width": 17.76922607421875,
+          "height": 139.53076171875,
+          "top": 261.46923828125,
+          "right": 204.65383911132812,
+          "bottom": 401,
+          "left": 186.88461303710938
+        }
+      }
+    ],
+    "resultVisible": false,
+    "resultTitle": "Well done!",
+    "boardBounds": {
+      "x": 13,
+      "y": 105,
+      "width": 264,
+      "height": 460,
+      "top": 105,
+      "right": 277,
+      "bottom": 565,
+      "left": 13
+    },
+    "modalClasses": "modal-layer",
+    "homeHidden": true,
+    "gameHidden": false,
+    "file": "level1-start-after-290x640.png",
+    "sha256": "daebaefa1d8f87348864b1699960418ed9997ac43fb4768a4a3c425c77289646"
+  },
+  "actionStartPageTimeMs": 660,
+  "firstTouch": {
+    "id": "c",
+    "point": {
+      "x": 195.76922607421875,
+      "y": 331.234619140625
+    },
+    "state": {
+      "now": 822.3000000007451,
+      "level": 1,
+      "progress": "33%",
+      "combo": "",
+      "arrows": [
+        {
+          "id": "a",
+          "dir": "up",
+          "cleared": false,
+          "leaving": false,
+          "cells": [
+            [
+              9.25,
+              3.4
+            ],
+            [
+              8.25,
+              3.4
+            ],
+            [
+              7.25,
+              3.4
+            ],
+            [
+              6.25,
+              3.4
+            ],
+            [
+              5.25,
+              3.4
+            ],
+            [
+              4.25,
+              3.4
+            ],
+            [
+              3.25,
+              3.4
+            ],
+            [
+              2.9,
+              3.4
+            ]
+          ],
+          "bounds": {
+            "x": 83.31538391113281,
+            "y": 261.46923828125,
+            "width": 17.76923370361328,
+            "height": 139.53076171875,
+            "top": 261.46923828125,
+            "right": 101.0846176147461,
+            "bottom": 401,
+            "left": 83.31538391113281
+          }
+        },
+        {
+          "id": "b",
+          "dir": "down",
+          "cleared": false,
+          "leaving": false,
+          "cells": [
+            [
+              2.6,
+              6
+            ],
+            [
+              3.6,
+              6
+            ],
+            [
+              4.6,
+              6
+            ],
+            [
+              5.6,
+              6
+            ],
+            [
+              6.6,
+              6
+            ],
+            [
+              7.6,
+              6
+            ],
+            [
+              8.6,
+              6
+            ],
+            [
+              8.9,
+              6
+            ]
+          ],
+          "bounds": {
+            "x": 136.11538696289062,
+            "y": 265.953857421875,
+            "width": 17.76922607421875,
+            "height": 138.515380859375,
+            "top": 265.953857421875,
+            "right": 153.88461303710938,
+            "bottom": 404.46923828125,
+            "left": 136.11538696289062
+          }
+        },
+        {
+          "id": "c",
+          "dir": "up",
+          "cleared": false,
+          "leaving": true,
+          "cells": [
+            [
+              9.25,
+              8.5
+            ],
+            [
+              8.25,
+              8.5
+            ],
+            [
+              7.25,
+              8.5
+            ],
+            [
+              6.25,
+              8.5
+            ],
+            [
+              5.25,
+              8.5
+            ],
+            [
+              4.25,
+              8.5
+            ],
+            [
+              3.25,
+              8.5
+            ],
+            [
+              2.9,
+              8.5
+            ]
+          ],
+          "bounds": {
+            "x": 186.88461303710938,
+            "y": 187.27719116210938,
+            "width": 17.76922607421875,
+            "height": 139.53076171875,
+            "top": 187.27719116210938,
+            "right": 204.65383911132812,
+            "bottom": 326.8079528808594,
+            "left": 186.88461303710938
+          }
+        }
+      ],
+      "resultVisible": false,
+      "resultTitle": "Well done!",
+      "boardBounds": {
+        "x": 13,
+        "y": 105,
+        "width": 264,
+        "height": 460,
+        "top": 105,
+        "right": 277,
+        "bottom": 565,
+        "left": 13
+      },
+      "modalClasses": "modal-layer",
+      "homeHidden": true,
+      "gameHidden": false
+    },
+    "elapsedMs": 162.30000000074506
+  },
+  "captures": [
+    {
+      "sourceOffsetMs": 1000,
+      "capturedElapsedMs": 1013.2000000001863,
+      "state": {
+        "now": 1661.7000000001863,
+        "level": 1,
+        "progress": "33%",
+        "combo": "",
+        "arrows": [
+          {
+            "id": "a",
+            "dir": "up",
+            "cleared": false,
+            "leaving": false,
+            "cells": [
+              [
+                9.25,
+                3.4
+              ],
+              [
+                8.25,
+                3.4
+              ],
+              [
+                7.25,
+                3.4
+              ],
+              [
+                6.25,
+                3.4
+              ],
+              [
+                5.25,
+                3.4
+              ],
+              [
+                4.25,
+                3.4
+              ],
+              [
+                3.25,
+                3.4
+              ],
+              [
+                2.9,
+                3.4
+              ]
+            ],
+            "bounds": {
+              "x": 83.31538391113281,
+              "y": 261.46923828125,
+              "width": 17.76923370361328,
+              "height": 139.53076171875,
+              "top": 261.46923828125,
+              "right": 101.0846176147461,
+              "bottom": 401,
+              "left": 83.31538391113281
+            }
+          },
+          {
+            "id": "b",
+            "dir": "down",
+            "cleared": false,
+            "leaving": false,
+            "cells": [
+              [
+                2.6,
+                6
+              ],
+              [
+                3.6,
+                6
+              ],
+              [
+                4.6,
+                6
+              ],
+              [
+                5.6,
+                6
+              ],
+              [
+                6.6,
+                6
+              ],
+              [
+                7.6,
+                6
+              ],
+              [
+                8.6,
+                6
+              ],
+              [
+                8.9,
+                6
+              ]
+            ],
+            "bounds": {
+              "x": 136.11538696289062,
+              "y": 265.953857421875,
+              "width": 17.76922607421875,
+              "height": 138.515380859375,
+              "top": 265.953857421875,
+              "right": 153.88461303710938,
+              "bottom": 404.46923828125,
+              "left": 136.11538696289062
+            }
+          },
+          {
+            "id": "c",
+            "dir": "up",
+            "cleared": true,
+            "leaving": false,
+            "cells": [
+              [
+                9.25,
+                8.5
+              ],
+              [
+                8.25,
+                8.5
+              ],
+              [
+                7.25,
+                8.5
+              ],
+              [
+                6.25,
+                8.5
+              ],
+              [
+                5.25,
+                8.5
+              ],
+              [
+                4.25,
+                8.5
+              ],
+              [
+                3.25,
+                8.5
+              ],
+              [
+                2.9,
+                8.5
+              ]
+            ]
+          }
+        ],
+        "resultVisible": false,
+        "resultTitle": "Well done!",
+        "boardBounds": {
+          "x": 13,
+          "y": 105,
+          "width": 264,
+          "height": 460,
+          "top": 105,
+          "right": 277,
+          "bottom": 565,
+          "left": 13
+        },
+        "modalClasses": "modal-layer",
+        "homeHidden": true,
+        "gameHidden": false
+      },
+      "file": "level1-01s-290x640.png",
+      "sha256": "47299a05fb870512790274f0820e03d96789478a7902392bccf88ebaf14a4d1f"
+    },
+    {
+      "sourceOffsetMs": 2000,
+      "capturedElapsedMs": 2056.300000000745,
+      "state": {
+        "now": 2664.800000000745,
+        "level": 1,
+        "progress": "67%",
+        "combo": "Combo 2",
+        "arrows": [
+          {
+            "id": "a",
+            "dir": "up",
+            "cleared": false,
+            "leaving": false,
+            "cells": [
+              [
+                9.25,
+                3.4
+              ],
+              [
+                8.25,
+                3.4
+              ],
+              [
+                7.25,
+                3.4
+              ],
+              [
+                6.25,
+                3.4
+              ],
+              [
+                5.25,
+                3.4
+              ],
+              [
+                4.25,
+                3.4
+              ],
+              [
+                3.25,
+                3.4
+              ],
+              [
+                2.9,
+                3.4
+              ]
+            ],
+            "bounds": {
+              "x": 83.31538391113281,
+              "y": 261.46923828125,
+              "width": 17.76923370361328,
+              "height": 139.53076171875,
+              "top": 261.46923828125,
+              "right": 101.0846176147461,
+              "bottom": 401,
+              "left": 83.31538391113281
+            }
+          },
+          {
+            "id": "b",
+            "dir": "down",
+            "cleared": true,
+            "leaving": false,
+            "cells": [
+              [
+                2.6,
+                6
+              ],
+              [
+                3.6,
+                6
+              ],
+              [
+                4.6,
+                6
+              ],
+              [
+                5.6,
+                6
+              ],
+              [
+                6.6,
+                6
+              ],
+              [
+                7.6,
+                6
+              ],
+              [
+                8.6,
+                6
+              ],
+              [
+                8.9,
+                6
+              ]
+            ]
+          },
+          {
+            "id": "c",
+            "dir": "up",
+            "cleared": true,
+            "leaving": false,
+            "cells": [
+              [
+                9.25,
+                8.5
+              ],
+              [
+                8.25,
+                8.5
+              ],
+              [
+                7.25,
+                8.5
+              ],
+              [
+                6.25,
+                8.5
+              ],
+              [
+                5.25,
+                8.5
+              ],
+              [
+                4.25,
+                8.5
+              ],
+              [
+                3.25,
+                8.5
+              ],
+              [
+                2.9,
+                8.5
+              ]
+            ]
+          }
+        ],
+        "resultVisible": false,
+        "resultTitle": "Well done!",
+        "boardBounds": {
+          "x": 13,
+          "y": 105,
+          "width": 264,
+          "height": 460,
+          "top": 105,
+          "right": 277,
+          "bottom": 565,
+          "left": 13
+        },
+        "modalClasses": "modal-layer",
+        "homeHidden": true,
+        "gameHidden": false
+      },
+      "file": "level1-02s-290x640.png",
+      "sha256": "84a2e3718c8f5d3d81a2fcdb70d3a6e128c9e5b8d94a511554b6d6073366cdc8"
+    },
+    {
+      "sourceOffsetMs": 3000,
+      "capturedElapsedMs": 3051.600000000559,
+      "state": {
+        "now": 3662.4000000003725,
+        "level": 1,
+        "progress": "100%",
+        "combo": "Combo 3",
+        "arrows": [
+          {
+            "id": "a",
+            "dir": "up",
+            "cleared": true,
+            "leaving": false,
+            "cells": [
+              [
+                9.25,
+                3.4
+              ],
+              [
+                8.25,
+                3.4
+              ],
+              [
+                7.25,
+                3.4
+              ],
+              [
+                6.25,
+                3.4
+              ],
+              [
+                5.25,
+                3.4
+              ],
+              [
+                4.25,
+                3.4
+              ],
+              [
+                3.25,
+                3.4
+              ],
+              [
+                2.9,
+                3.4
+              ]
+            ]
+          },
+          {
+            "id": "b",
+            "dir": "down",
+            "cleared": true,
+            "leaving": false,
+            "cells": [
+              [
+                2.6,
+                6
+              ],
+              [
+                3.6,
+                6
+              ],
+              [
+                4.6,
+                6
+              ],
+              [
+                5.6,
+                6
+              ],
+              [
+                6.6,
+                6
+              ],
+              [
+                7.6,
+                6
+              ],
+              [
+                8.6,
+                6
+              ],
+              [
+                8.9,
+                6
+              ]
+            ]
+          },
+          {
+            "id": "c",
+            "dir": "up",
+            "cleared": true,
+            "leaving": false,
+            "cells": [
+              [
+                9.25,
+                8.5
+              ],
+              [
+                8.25,
+                8.5
+              ],
+              [
+                7.25,
+                8.5
+              ],
+              [
+                6.25,
+                8.5
+              ],
+              [
+                5.25,
+                8.5
+              ],
+              [
+                4.25,
+                8.5
+              ],
+              [
+                3.25,
+                8.5
+              ],
+              [
+                2.9,
+                8.5
+              ]
+            ]
+          }
+        ],
+        "resultVisible": false,
+        "resultTitle": "Well done!",
+        "boardBounds": {
+          "x": 13,
+          "y": 105,
+          "width": 264,
+          "height": 460,
+          "top": 105,
+          "right": 277,
+          "bottom": 565,
+          "left": 13
+        },
+        "modalClasses": "modal-layer",
+        "homeHidden": true,
+        "gameHidden": false
+      },
+      "file": "level1-03s-290x640.png",
+      "sha256": "e49de291b9a09b288032c6a8fa9ad320b3d7b0c7ab11564b3c5dd885d95714a4"
+    },
+    {
+      "sourceOffsetMs": 4000,
+      "capturedElapsedMs": 4052.5,
+      "state": {
+        "now": 4661.9000000003725,
+        "level": 2,
+        "progress": "100%",
+        "combo": "Combo 3",
+        "arrows": [
+          {
+            "id": "a",
+            "dir": "up",
+            "cleared": true,
+            "leaving": false,
+            "cells": [
+              [
+                9.25,
+                3.4
+              ],
+              [
+                8.25,
+                3.4
+              ],
+              [
+                7.25,
+                3.4
+              ],
+              [
+                6.25,
+                3.4
+              ],
+              [
+                5.25,
+                3.4
+              ],
+              [
+                4.25,
+                3.4
+              ],
+              [
+                3.25,
+                3.4
+              ],
+              [
+                2.9,
+                3.4
+              ]
+            ]
+          },
+          {
+            "id": "b",
+            "dir": "down",
+            "cleared": true,
+            "leaving": false,
+            "cells": [
+              [
+                2.6,
+                6
+              ],
+              [
+                3.6,
+                6
+              ],
+              [
+                4.6,
+                6
+              ],
+              [
+                5.6,
+                6
+              ],
+              [
+                6.6,
+                6
+              ],
+              [
+                7.6,
+                6
+              ],
+              [
+                8.6,
+                6
+              ],
+              [
+                8.9,
+                6
+              ]
+            ]
+          },
+          {
+            "id": "c",
+            "dir": "up",
+            "cleared": true,
+            "leaving": false,
+            "cells": [
+              [
+                9.25,
+                8.5
+              ],
+              [
+                8.25,
+                8.5
+              ],
+              [
+                7.25,
+                8.5
+              ],
+              [
+                6.25,
+                8.5
+              ],
+              [
+                5.25,
+                8.5
+              ],
+              [
+                4.25,
+                8.5
+              ],
+              [
+                3.25,
+                8.5
+              ],
+              [
+                2.9,
+                8.5
+              ]
+            ]
+          }
+        ],
+        "resultVisible": true,
+        "resultTitle": "Well done!",
+        "boardBounds": {
+          "x": 13,
+          "y": 105,
+          "width": 264,
+          "height": 460,
+          "top": 105,
+          "right": 277,
+          "bottom": 565,
+          "left": 13
+        },
+        "modalClasses": "modal-layer open result-open",
+        "homeHidden": true,
+        "gameHidden": false
+      },
+      "file": "level1-04s-290x640.png",
+      "sha256": "e8a80cbb3d95cced0052ad0efe7e16c18af0bdc6f3bb4a6a5edb9512e57eaba5"
+    }
+  ],
+  "pointerTrace": [
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 661.6,
+      "x": 195.77,
+      "y": 331.23
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 717.8,
+      "x": 195.77,
+      "y": 331.23
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 1673.9,
+      "x": 145,
+      "y": 335.21
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 1721.8,
+      "x": 145,
+      "y": 335.21
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 2717.3,
+      "x": 92.2,
+      "y": 331.23
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 2782.2,
+      "x": 92.2,
+      "y": 331.23
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 4713.9,
+      "x": 145,
+      "y": 527.31
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 4770.6,
+      "x": 145,
+      "y": 527.31
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 4963.1,
+      "x": 153.14,
+      "y": 258.76
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 5016.3,
+      "x": 153.14,
+      "y": 258.76
+    }
+  ],
+  "finalState": {
+    "now": 4712.9000000003725,
+    "level": 2,
+    "progress": "100%",
+    "combo": "Combo 3",
+    "arrows": [
+      {
+        "id": "a",
+        "dir": "up",
+        "cleared": true,
+        "leaving": false,
+        "cells": [
+          [
+            9.25,
+            3.4
+          ],
+          [
+            8.25,
+            3.4
+          ],
+          [
+            7.25,
+            3.4
+          ],
+          [
+            6.25,
+            3.4
+          ],
+          [
+            5.25,
+            3.4
+          ],
+          [
+            4.25,
+            3.4
+          ],
+          [
+            3.25,
+            3.4
+          ],
+          [
+            2.9,
+            3.4
+          ]
+        ]
+      },
+      {
+        "id": "b",
+        "dir": "down",
+        "cleared": true,
+        "leaving": false,
+        "cells": [
+          [
+            2.6,
+            6
+          ],
+          [
+            3.6,
+            6
+          ],
+          [
+            4.6,
+            6
+          ],
+          [
+            5.6,
+            6
+          ],
+          [
+            6.6,
+            6
+          ],
+          [
+            7.6,
+            6
+          ],
+          [
+            8.6,
+            6
+          ],
+          [
+            8.9,
+            6
+          ]
+        ]
+      },
+      {
+        "id": "c",
+        "dir": "up",
+        "cleared": true,
+        "leaving": false,
+        "cells": [
+          [
+            9.25,
+            8.5
+          ],
+          [
+            8.25,
+            8.5
+          ],
+          [
+            7.25,
+            8.5
+          ],
+          [
+            6.25,
+            8.5
+          ],
+          [
+            5.25,
+            8.5
+          ],
+          [
+            4.25,
+            8.5
+          ],
+          [
+            3.25,
+            8.5
+          ],
+          [
+            2.9,
+            8.5
+          ]
+        ]
+      }
+    ],
+    "resultVisible": true,
+    "resultTitle": "Well done!",
+    "boardBounds": {
+      "x": 13,
+      "y": 105,
+      "width": 264,
+      "height": 460,
+      "top": 105,
+      "right": 277,
+      "bottom": 565,
+      "left": 13
+    },
+    "modalClasses": "modal-layer open result-open",
+    "homeHidden": true,
+    "gameHidden": false
+  },
+  "level2TouchReplay": {
+    "opening": {
+      "now": 4914.4000000003725,
+      "level": 2,
+      "progress": "0%",
+      "combo": "Combo 3",
+      "arrows": [
+        {
+          "id": "a",
+          "dir": "left",
+          "cleared": false,
+          "leaving": false,
+          "cells": [
+            [
+              11.5,
+              9.5
+            ],
+            [
+              11.5,
+              2.5
+            ],
+            [
+              2.5,
+              2.5
+            ],
+            [
+              2.5,
+              5.5
+            ],
+            [
+              3.5,
+              5.5
+            ],
+            [
+              3.5,
+              4.5
+            ],
+            [
+              3.5,
+              4
+            ]
+          ],
+          "bounds": {
+            "x": 87.99630737304688,
+            "y": 260.6116943359375,
+            "width": 114.00738525390625,
+            "height": 146.5809326171875,
+            "top": 260.6116943359375,
+            "right": 202.00369262695312,
+            "bottom": 407.192626953125,
+            "left": 87.99630737304688
+          }
+        },
+        {
+          "id": "b",
+          "dir": "up",
+          "cleared": false,
+          "leaving": false,
+          "cells": [
+            [
+              10.5,
+              8.5
+            ],
+            [
+              10.5,
+              5.5
+            ],
+            [
+              8.5,
+              5.5
+            ],
+            [
+              8.5,
+              4.5
+            ],
+            [
+              6.5,
+              4.5
+            ],
+            [
+              5.5,
+              4.5
+            ]
+          ],
+          "bounds": {
+            "x": 111.68522644042969,
+            "y": 298.89508056640625,
+            "width": 74.03169250488281,
+            "height": 92.01077270507812,
+            "top": 298.89508056640625,
+            "right": 185.7169189453125,
+            "bottom": 390.9058532714844,
+            "left": 111.68522644042969
+          }
+        },
+        {
+          "id": "c",
+          "dir": "up",
+          "cleared": false,
+          "leaving": false,
+          "cells": [
+            [
+              9.5,
+              9.5
+            ],
+            [
+              9.5,
+              6.5
+            ],
+            [
+              2.5,
+              6.5
+            ]
+          ],
+          "bounds": {
+            "x": 144.25875854492188,
+            "y": 250.03477478027344,
+            "width": 57.74493408203125,
+            "height": 124.58430480957031,
+            "top": 250.03477478027344,
+            "right": 202.00369262695312,
+            "bottom": 374.61907958984375,
+            "left": 144.25875854492188
+          }
+        },
+        {
+          "id": "d",
+          "dir": "left",
+          "cleared": false,
+          "leaving": false,
+          "cells": [
+            [
+              2.5,
+              7.5
+            ],
+            [
+              2.5,
+              9.5
+            ],
+            [
+              7.5,
+              9.5
+            ],
+            [
+              7.5,
+              8.5
+            ],
+            [
+              4.5,
+              8.5
+            ],
+            [
+              4.5,
+              8
+            ]
+          ],
+          "bounds": {
+            "x": 166.99661254882812,
+            "y": 260.6116943359375,
+            "width": 35.007080078125,
+            "height": 81.433837890625,
+            "top": 260.6116943359375,
+            "right": 202.00369262695312,
+            "bottom": 342.0455322265625,
+            "left": 166.99661254882812
+          }
+        },
+        {
+          "id": "e",
+          "dir": "left",
+          "cleared": false,
+          "leaving": false,
+          "cells": [
+            [
+              6.5,
+              7.5
+            ],
+            [
+              6.5,
+              9.5
+            ],
+            [
+              8.5,
+              9.5
+            ],
+            [
+              8.5,
+              8
+            ]
+          ],
+          "bounds": {
+            "x": 166.99661254882812,
+            "y": 325.7587585449219,
+            "width": 35.007080078125,
+            "height": 41.458160400390625,
+            "top": 325.7587585449219,
+            "right": 202.00369262695312,
+            "bottom": 367.2169189453125,
+            "left": 166.99661254882812
+          }
+        }
+      ],
+      "resultVisible": false,
+      "resultTitle": "Well done!",
+      "boardBounds": {
+        "x": 13,
+        "y": 91,
+        "width": 264,
+        "height": 460,
+        "top": 91,
+        "right": 277,
+        "bottom": 551,
+        "left": 13
+      },
+      "modalClasses": "modal-layer",
+      "homeHidden": true,
+      "gameHidden": false
+    },
+    "openingFile": "level2-opening-after-290x640.png",
+    "openingSha256": "d97dc67584b818ce7b807c85b470a41590d14e63067df6ee6075d428608f7e55",
+    "eligibleArrows": [
+      {
+        "id": "a",
+        "dir": "left",
+        "color": 1,
+        "clear": true,
+        "bounds": {
+          "x": 87.99630737304688,
+          "y": 260.6116943359375,
+          "width": 114.00738525390625,
+          "height": 146.5809326171875,
+          "top": 260.6116943359375,
+          "right": 202.00369262695312,
+          "bottom": 407.192626953125,
+          "left": 87.99630737304688
+        },
+        "headBounds": {
+          "x": 101.84953308105469,
+          "y": 268.01385498046875,
+          "width": 17.451927185058594,
+          "height": 17.76922607421875,
+          "top": 268.01385498046875,
+          "right": 119.30146026611328,
+          "bottom": 285.7830810546875,
+          "left": 101.84953308105469
+        }
+      },
+      {
+        "id": "b",
+        "dir": "up",
+        "color": 2,
+        "clear": false,
+        "bounds": {
+          "x": 111.68522644042969,
+          "y": 298.89508056640625,
+          "width": 74.03169250488281,
+          "height": 92.01077270507812,
+          "top": 298.89508056640625,
+          "right": 185.7169189453125,
+          "bottom": 390.9058532714844,
+          "left": 111.68522644042969
+        },
+        "headBounds": {
+          "x": 111.68522644042969,
+          "y": 298.89508056640625,
+          "width": 17.769241333007812,
+          "height": 17.451904296875,
+          "top": 298.89508056640625,
+          "right": 129.4544677734375,
+          "bottom": 316.34698486328125,
+          "left": 111.68522644042969
+        }
+      },
+      {
+        "id": "c",
+        "dir": "up",
+        "color": 2,
+        "clear": true,
+        "bounds": {
+          "x": 144.25875854492188,
+          "y": 250.03477478027344,
+          "width": 57.74493408203125,
+          "height": 124.58430480957031,
+          "top": 250.03477478027344,
+          "right": 202.00369262695312,
+          "bottom": 374.61907958984375,
+          "left": 144.25875854492188
+        },
+        "headBounds": {
+          "x": 144.25875854492188,
+          "y": 250.03477478027344,
+          "width": 17.769241333007812,
+          "height": 17.451919555664062,
+          "top": 250.03477478027344,
+          "right": 162.0279998779297,
+          "bottom": 267.4866943359375,
+          "left": 144.25875854492188
+        }
+      },
+      {
+        "id": "d",
+        "dir": "left",
+        "color": 0,
+        "clear": true,
+        "bounds": {
+          "x": 166.99661254882812,
+          "y": 260.6116943359375,
+          "width": 35.007080078125,
+          "height": 81.433837890625,
+          "top": 260.6116943359375,
+          "right": 202.00369262695312,
+          "bottom": 342.0455322265625,
+          "left": 166.99661254882812
+        },
+        "headBounds": {
+          "x": 166.99661254882812,
+          "y": 284.30059814453125,
+          "width": 17.451934814453125,
+          "height": 17.769256591796875,
+          "top": 284.30059814453125,
+          "right": 184.44854736328125,
+          "bottom": 302.0698547363281,
+          "left": 166.99661254882812
+        }
+      },
+      {
+        "id": "e",
+        "dir": "left",
+        "color": 2,
+        "clear": true,
+        "bounds": {
+          "x": 166.99661254882812,
+          "y": 325.7587585449219,
+          "width": 35.007080078125,
+          "height": 41.458160400390625,
+          "top": 325.7587585449219,
+          "right": 202.00369262695312,
+          "bottom": 367.2169189453125,
+          "left": 166.99661254882812
+        },
+        "headBounds": {
+          "x": 166.99661254882812,
+          "y": 349.44769287109375,
+          "width": 17.451934814453125,
+          "height": 17.76922607421875,
+          "top": 349.44769287109375,
+          "right": 184.44854736328125,
+          "bottom": 367.2169189453125,
+          "left": 166.99661254882812
+        }
+      }
+    ],
+    "touchedArrow": "c",
+    "touchPoint": {
+      "x": 153.14337921142578,
+      "y": 258.76073455810547
+    },
+    "flight200ms": {
+      "file": "level2-exit-200ms-after-290x640.png",
+      "sha256": "fb1af28907f3fd0b518a2d04aa178e22a9501fc397e13e21e2e22dbef6c683b9",
+      "elapsedMs": 253.6000000005588
+    },
+    "flight360ms": {
+      "file": "level2-exit-360ms-after-290x640.png",
+      "sha256": "fb1af28907f3fd0b518a2d04aa178e22a9501fc397e13e21e2e22dbef6c683b9",
+      "elapsedMs": 439.20000000018626
+    },
+    "settled": {
+      "file": "level2-after-first-exit-after-290x640.png",
+      "sha256": "1f7d77cebeb75bbc80ad218719232a7c3c79cc79b62181cd5fe84c8acd35e802",
+      "elapsedMs": 837.7999999998137,
+      "state": {
+        "now": 5862.9000000003725,
+        "level": 2,
+        "progress": "20%",
+        "combo": "Combo 3",
+        "arrows": [
+          {
+            "id": "a",
+            "dir": "left",
+            "cleared": false,
+            "leaving": false,
+            "cells": [
+              [
+                11.5,
+                9.5
+              ],
+              [
+                11.5,
+                2.5
+              ],
+              [
+                2.5,
+                2.5
+              ],
+              [
+                2.5,
+                5.5
+              ],
+              [
+                3.5,
+                5.5
+              ],
+              [
+                3.5,
+                4.5
+              ],
+              [
+                3.5,
+                4
+              ]
+            ],
+            "bounds": {
+              "x": 87.99630737304688,
+              "y": 260.6116943359375,
+              "width": 114.00738525390625,
+              "height": 146.5809326171875,
+              "top": 260.6116943359375,
+              "right": 202.00369262695312,
+              "bottom": 407.192626953125,
+              "left": 87.99630737304688
+            }
+          },
+          {
+            "id": "b",
+            "dir": "up",
+            "cleared": false,
+            "leaving": false,
+            "cells": [
+              [
+                10.5,
+                8.5
+              ],
+              [
+                10.5,
+                5.5
+              ],
+              [
+                8.5,
+                5.5
+              ],
+              [
+                8.5,
+                4.5
+              ],
+              [
+                6.5,
+                4.5
+              ],
+              [
+                5.5,
+                4.5
+              ]
+            ],
+            "bounds": {
+              "x": 111.68522644042969,
+              "y": 298.89508056640625,
+              "width": 74.03169250488281,
+              "height": 92.01077270507812,
+              "top": 298.89508056640625,
+              "right": 185.7169189453125,
+              "bottom": 390.9058532714844,
+              "left": 111.68522644042969
+            }
+          },
+          {
+            "id": "c",
+            "dir": "up",
+            "cleared": true,
+            "leaving": false,
+            "cells": [
+              [
+                9.5,
+                9.5
+              ],
+              [
+                9.5,
+                6.5
+              ],
+              [
+                2.5,
+                6.5
+              ]
+            ]
+          },
+          {
+            "id": "d",
+            "dir": "left",
+            "cleared": false,
+            "leaving": false,
+            "cells": [
+              [
+                2.5,
+                7.5
+              ],
+              [
+                2.5,
+                9.5
+              ],
+              [
+                7.5,
+                9.5
+              ],
+              [
+                7.5,
+                8.5
+              ],
+              [
+                4.5,
+                8.5
+              ],
+              [
+                4.5,
+                8
+              ]
+            ],
+            "bounds": {
+              "x": 166.99661254882812,
+              "y": 260.6116943359375,
+              "width": 35.007080078125,
+              "height": 81.433837890625,
+              "top": 260.6116943359375,
+              "right": 202.00369262695312,
+              "bottom": 342.0455322265625,
+              "left": 166.99661254882812
+            }
+          },
+          {
+            "id": "e",
+            "dir": "left",
+            "cleared": false,
+            "leaving": false,
+            "cells": [
+              [
+                6.5,
+                7.5
+              ],
+              [
+                6.5,
+                9.5
+              ],
+              [
+                8.5,
+                9.5
+              ],
+              [
+                8.5,
+                8
+              ]
+            ],
+            "bounds": {
+              "x": 166.99661254882812,
+              "y": 325.7587585449219,
+              "width": 35.007080078125,
+              "height": 41.458160400390625,
+              "top": 325.7587585449219,
+              "right": 202.00369262695312,
+              "bottom": 367.2169189453125,
+              "left": 166.99661254882812
+            }
+          }
+        ],
+        "resultVisible": false,
+        "resultTitle": "Well done!",
+        "boardBounds": {
+          "x": 13,
+          "y": 91,
+          "width": 264,
+          "height": 460,
+          "top": 91,
+          "right": 277,
+          "bottom": 551,
+          "left": 13
+        },
+        "modalClasses": "modal-layer",
+        "homeHidden": true,
+        "gameHidden": false
+      }
+    }
+  },
+  "level3ResultStyleProbe": {
+    "note": "A test-only hook opened the level 3 completion code path to verify its source-observed radial background remains scoped to that later result. It did not replay Level 3 gameplay.",
+    "state": {
+      "now": 5863.9000000003725,
+      "level": 4,
+      "progress": "20%",
+      "combo": "Combo 3",
+      "arrows": [
+        {
+          "id": "a",
+          "dir": "left",
+          "cleared": false,
+          "leaving": false,
+          "cells": [
+            [
+              11.5,
+              9.5
+            ],
+            [
+              11.5,
+              2.5
+            ],
+            [
+              2.5,
+              2.5
+            ],
+            [
+              2.5,
+              5.5
+            ],
+            [
+              3.5,
+              5.5
+            ],
+            [
+              3.5,
+              4.5
+            ],
+            [
+              3.5,
+              4
+            ]
+          ],
+          "bounds": {
+            "x": 87.99630737304688,
+            "y": 260.6116943359375,
+            "width": 114.00738525390625,
+            "height": 146.5809326171875,
+            "top": 260.6116943359375,
+            "right": 202.00369262695312,
+            "bottom": 407.192626953125,
+            "left": 87.99630737304688
+          }
+        },
+        {
+          "id": "b",
+          "dir": "up",
+          "cleared": false,
+          "leaving": false,
+          "cells": [
+            [
+              10.5,
+              8.5
+            ],
+            [
+              10.5,
+              5.5
+            ],
+            [
+              8.5,
+              5.5
+            ],
+            [
+              8.5,
+              4.5
+            ],
+            [
+              6.5,
+              4.5
+            ],
+            [
+              5.5,
+              4.5
+            ]
+          ],
+          "bounds": {
+            "x": 111.68522644042969,
+            "y": 298.89508056640625,
+            "width": 74.03169250488281,
+            "height": 92.01077270507812,
+            "top": 298.89508056640625,
+            "right": 185.7169189453125,
+            "bottom": 390.9058532714844,
+            "left": 111.68522644042969
+          }
+        },
+        {
+          "id": "c",
+          "dir": "up",
+          "cleared": true,
+          "leaving": false,
+          "cells": [
+            [
+              9.5,
+              9.5
+            ],
+            [
+              9.5,
+              6.5
+            ],
+            [
+              2.5,
+              6.5
+            ]
+          ]
+        },
+        {
+          "id": "d",
+          "dir": "left",
+          "cleared": false,
+          "leaving": false,
+          "cells": [
+            [
+              2.5,
+              7.5
+            ],
+            [
+              2.5,
+              9.5
+            ],
+            [
+              7.5,
+              9.5
+            ],
+            [
+              7.5,
+              8.5
+            ],
+            [
+              4.5,
+              8.5
+            ],
+            [
+              4.5,
+              8
+            ]
+          ],
+          "bounds": {
+            "x": 166.99661254882812,
+            "y": 260.6116943359375,
+            "width": 35.007080078125,
+            "height": 81.433837890625,
+            "top": 260.6116943359375,
+            "right": 202.00369262695312,
+            "bottom": 342.0455322265625,
+            "left": 166.99661254882812
+          }
+        },
+        {
+          "id": "e",
+          "dir": "left",
+          "cleared": false,
+          "leaving": false,
+          "cells": [
+            [
+              6.5,
+              7.5
+            ],
+            [
+              6.5,
+              9.5
+            ],
+            [
+              8.5,
+              9.5
+            ],
+            [
+              8.5,
+              8
+            ]
+          ],
+          "bounds": {
+            "x": 166.99661254882812,
+            "y": 325.7587585449219,
+            "width": 35.007080078125,
+            "height": 41.458160400390625,
+            "top": 325.7587585449219,
+            "right": 202.00369262695312,
+            "bottom": 367.2169189453125,
+            "left": 166.99661254882812
+          }
+        }
+      ],
+      "resultVisible": true,
+      "resultTitle": "Well done!",
+      "boardBounds": {
+        "x": 13,
+        "y": 91,
+        "width": 264,
+        "height": 460,
+        "top": 91,
+        "right": 277,
+        "bottom": 551,
+        "left": 13
+      },
+      "modalClasses": "modal-layer result-level-three open result-open",
+      "homeHidden": true,
+      "gameHidden": false
+    },
+    "file": "level3-result-style-probe-after-290x640.png",
+    "sha256": "739978afa3d85af67bf6e13cac7cfdd57dd2bf448efecafab54b010a4b621a49"
+  },
+  "runtimeErrors": []
+}

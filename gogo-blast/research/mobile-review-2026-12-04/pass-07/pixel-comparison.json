@@ -1,0 +1,208 @@
+{
+  "dimensionsPx": [
+    290,
+    640
+  ],
+  "metricLimit": "Raw still-frame diagnostics for sampled Level 2 states only; not a whole-game similarity score.",
+  "source": {
+    "youtubeUrl": "https://www.youtube.com/watch?v=FstZjKyfxXM",
+    "videoSha256": "04c7bf4294adb7f062194dfeed8e3479598693db728c9fc513946217bee719c7",
+    "timescale": 15360,
+    "frames": {
+      "opening": {
+        "seconds": 6,
+        "pts": 92160,
+        "sha256": "e8a63a36bb5ec20bf4e9640dafc614ff2f24bd510d97fb6796f4b1e737e42cd5"
+      },
+      "firstExit": {
+        "seconds": 7,
+        "pts": 107520,
+        "sha256": "d927a08f5210bcb79d70f75a6ef32a02e19da39afc59900ae9fa2e96c33f9a7e"
+      },
+      "cleared": {
+        "seconds": 8,
+        "pts": 122880,
+        "sha256": "abc449b3804dab0ad61ef20e30b800c673ba85f9b18e48ab9714f852b2827e7d"
+      }
+    }
+  },
+  "files": {
+    "openingSource": {
+      "name": "source-level2-06s-290x640.png",
+      "sha256": "e8a63a36bb5ec20bf4e9640dafc614ff2f24bd510d97fb6796f4b1e737e42cd5"
+    },
+    "openingBefore": {
+      "name": "level2-opening-after-290x640.png",
+      "sha256": "8ce91bac8853b1acbe2bf83e110839d946bcacd5a5b3758a9b2aa5b6f74e3c9b"
+    },
+    "openingAfter": {
+      "name": "level2-opening-after-290x640.png",
+      "sha256": "d97dc67584b818ce7b807c85b470a41590d14e63067df6ee6075d428608f7e55"
+    },
+    "exitSource": {
+      "name": "source-level2-07s-290x640.png",
+      "sha256": "d927a08f5210bcb79d70f75a6ef32a02e19da39afc59900ae9fa2e96c33f9a7e"
+    },
+    "exitBefore": {
+      "name": "level2-exit-200ms-after-290x640.png",
+      "sha256": "a78289b96183293d2e48e6bdea29f5036f58310e2c7eefec68a04def2b7898b2"
+    },
+    "exitAfter": {
+      "name": "level2-exit-200ms-after-290x640.png",
+      "sha256": "fb1af28907f3fd0b518a2d04aa178e22a9501fc397e13e21e2e22dbef6c683b9"
+    },
+    "clearedSource": {
+      "name": "source-level2-08s-290x640.png",
+      "sha256": "abc449b3804dab0ad61ef20e30b800c673ba85f9b18e48ab9714f852b2827e7d"
+    },
+    "clearedBefore": {
+      "name": "level2-after-first-exit-after-290x640.png",
+      "sha256": "32040e3986a746eb5bec3508f7d901be4734b5943540277ebb05db82b6a8f5f8"
+    },
+    "clearedAfter": {
+      "name": "level2-after-first-exit-after-290x640.png",
+      "sha256": "1f7d77cebeb75bbc80ad218719232a7c3c79cc79b62181cd5fe84c8acd35e802"
+    }
+  },
+  "cropsPx": {
+    "openingBoard": [
+      74,
+      245,
+      218,
+      425
+    ],
+    "firstExitTrail": [
+      142,
+      90,
+      165,
+      360
+    ]
+  },
+  "comparisons": {
+    "opening": {
+      "source": "openingSource",
+      "before": {
+        "frame": "openingBefore",
+        "full": {
+          "rgbMeanAbsoluteError": 7.9565,
+          "pixelsWithin16MaxChannelPct": 94.17,
+          "regionPx": [
+            290,
+            640
+          ]
+        },
+        "board": {
+          "rgbMeanAbsoluteError": 35.2483,
+          "pixelsWithin16MaxChannelPct": 70.62,
+          "regionPx": [
+            144,
+            180
+          ]
+        },
+        "darkPathDice": 0.54344
+      },
+      "after": {
+        "frame": "openingAfter",
+        "full": {
+          "rgbMeanAbsoluteError": 5.9513,
+          "pixelsWithin16MaxChannelPct": 95.1,
+          "regionPx": [
+            290,
+            640
+          ]
+        },
+        "board": {
+          "rgbMeanAbsoluteError": 20.8896,
+          "pixelsWithin16MaxChannelPct": 77.3,
+          "regionPx": [
+            144,
+            180
+          ]
+        },
+        "darkPathDice": 0.7462
+      }
+    },
+    "firstExit": {
+      "source": "exitSource",
+      "before": {
+        "frame": "exitBefore",
+        "full": {
+          "rgbMeanAbsoluteError": 8.7253,
+          "pixelsWithin16MaxChannelPct": 94.11,
+          "regionPx": [
+            290,
+            640
+          ]
+        },
+        "trail": {
+          "rgbMeanAbsoluteError": 8.5913,
+          "pixelsWithin16MaxChannelPct": 76.17,
+          "regionPx": [
+            23,
+            270
+          ]
+        }
+      },
+      "after": {
+        "frame": "exitAfter",
+        "full": {
+          "rgbMeanAbsoluteError": 7.7378,
+          "pixelsWithin16MaxChannelPct": 94.77,
+          "regionPx": [
+            290,
+            640
+          ]
+        },
+        "trail": {
+          "rgbMeanAbsoluteError": 7.8835,
+          "pixelsWithin16MaxChannelPct": 80.58,
+          "regionPx": [
+            23,
+            270
+          ]
+        }
+      }
+    },
+    "clearedBoard": {
+      "source": "clearedSource",
+      "before": {
+        "frame": "clearedBefore",
+        "full": {
+          "rgbMeanAbsoluteError": 8.4268,
+          "pixelsWithin16MaxChannelPct": 95.16,
+          "regionPx": [
+            290,
+            640
+          ]
+        },
+        "board": {
+          "rgbMeanAbsoluteError": 32.4897,
+          "pixelsWithin16MaxChannelPct": 78.28,
+          "regionPx": [
+            144,
+            180
+          ]
+        }
+      },
+      "after": {
+        "frame": "clearedAfter",
+        "full": {
+          "rgbMeanAbsoluteError": 7.55,
+          "pixelsWithin16MaxChannelPct": 95.58,
+          "regionPx": [
+            290,
+            640
+          ]
+        },
+        "board": {
+          "rgbMeanAbsoluteError": 26.2113,
+          "pixelsWithin16MaxChannelPct": 81.27,
+          "regionPx": [
+            144,
+            180
+          ]
+        }
+      }
+    }
+  }
+}

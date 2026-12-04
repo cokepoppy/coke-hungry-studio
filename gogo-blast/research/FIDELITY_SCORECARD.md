@@ -2,6 +2,10 @@
 
 Updated: 2026-12-04 · Branch: `codex/gogo-blast`
 
+## Pass 07 update
+
+Pass 07 calibrates the Level 2 board from the 6.000 s source frame: scale `0.78→0.802`, vertical offset `0→−4` viewBox units. In same-size 290×640 stills, the 144×180 board crop's RGB MAE improves `35.2483→20.8896`, dark-path Dice improves `0.54344→0.74620`, and the source 7 s first-exit trail crop MAE improves `8.5913→7.8835`. Touch replay at 390×844 Chrome mobile emulation still reaches Level 2's first move at 20% / four remaining arrows with zero runtime errors. See the [pass 07 report](mobile-review-2026-12-04/pass-07/README.md) and [comparison sheet](mobile-review-2026-12-04/pass-07/source-local-comparison.png). This is sampled-state evidence and does not change the whole-game **NOT PASSED** decision.
+
 ## Sources and evidence
 
 - First-party references: [Nebula Studio / HURELAX site](https://www.hurelax.com/), [Google Play listing](https://play.google.com/store/apps/details?gl=US&id=com.nebula.arrows), and [Apple App Store listing](https://apps.apple.com/us/app/gogo-blast/id6776522053). They identify the game with Nebula Studio and describe directional arrows, blocked paths, changing levels, and no time pressure. The HURELAX site lists GOGO! Blast in its games catalogue.

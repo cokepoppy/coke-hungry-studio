@@ -1,0 +1,37 @@
+{
+  "reference": {
+    "file": "../pass-06/source-level2-06s-290x640.png",
+    "sourceTimeSeconds": 6,
+    "pts": 92160,
+    "timescale": 15360,
+    "sha256": "e8a63a36bb5ec20bf4e9640dafc614ff2f24bd510d97fb6796f4b1e737e42cd5"
+  },
+  "local": {
+    "file": "level2-opening-after-290x640.png",
+    "viewportPx": [
+      290,
+      640
+    ]
+  },
+  "cropPx": [
+    74,
+    245,
+    218,
+    425
+  ],
+  "mask": "dark navy path pixels: R<100, G<110, B<150; pale lattice dots excluded",
+  "baseline": {
+    "dice": 0.7462,
+    "precision": 0.79623,
+    "recall": 0.70208
+  },
+  "bestRegistration": {
+    "scale": 0.996,
+    "dxPx": 0,
+    "dyPx": 0,
+    "dice": 0.7462,
+    "precision": 0.79623,
+    "recall": 0.70208
+  },
+  "limits": "The affine search is a diagnostic for board placement and scale. It cannot correct different route geometry, line weight, endpoint/head shapes, or source compression."
+}
