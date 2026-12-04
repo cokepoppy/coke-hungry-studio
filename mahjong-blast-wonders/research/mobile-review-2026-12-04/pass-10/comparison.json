@@ -1,0 +1,103 @@
+{
+  "method": "Raw RGB comparison at native source dimensions; no resize, crop registration, or color correction. Metrics are diagnostics, not perceptual similarity percentages.",
+  "source": {
+    "file": "source-39.000s.png",
+    "sha256": "b0a63cf3aa5acf3b229a24ed5537e936d11edcd6eeb63033b7f6ffc06f08ba63",
+    "size_px": [
+      294,
+      640
+    ],
+    "youtube_time_seconds": 39.0,
+    "pts": 1167000,
+    "timescale": 29939
+  },
+  "pass08_local": {
+    "file": "level-2-source-counter-opening-294x640-before.png",
+    "sha256": "92bcfecff8bbfac07753d32d19899ef4308507caabfbbb423e4631b76805a0f6"
+  },
+  "pass10_local": {
+    "file": "level-2-source-counter-opening-294x640.png",
+    "sha256": "725b9f046dc2f9a9e639b6729a1dc68e773e4b99ba77858c655845a383baaea6"
+  },
+  "regions": {
+    "full_frame": {
+      "crop_xyxy": [
+        0,
+        0,
+        294,
+        640
+      ],
+      "pass08": {
+        "rgb_mae_0_255": 31.9721,
+        "pixels_max_channel_delta_le_16": 0.370312,
+        "exact_pixels": 0.0
+      },
+      "pass10": {
+        "rgb_mae_0_255": 32.454,
+        "pixels_max_channel_delta_le_16": 0.369234,
+        "exact_pixels": 0.0
+      }
+    },
+    "top_hud": {
+      "crop_xyxy": [
+        0,
+        0,
+        294,
+        95
+      ],
+      "pass08": {
+        "rgb_mae_0_255": 22.2529,
+        "pixels_max_channel_delta_le_16": 0.070641,
+        "exact_pixels": 0.0
+      },
+      "pass10": {
+        "rgb_mae_0_255": 22.2529,
+        "pixels_max_channel_delta_le_16": 0.070641,
+        "exact_pixels": 0.0
+      }
+    },
+    "board_roi": {
+      "crop_xyxy": [
+        25,
+        105,
+        270,
+        510
+      ],
+      "pass08": {
+        "rgb_mae_0_255": 48.2735,
+        "pixels_max_channel_delta_le_16": 0.212436,
+        "exact_pixels": 0.0
+      },
+      "pass10": {
+        "rgb_mae_0_255": 49.1879,
+        "pixels_max_channel_delta_le_16": 0.210391,
+        "exact_pixels": 0.0
+      }
+    },
+    "lower_controls": {
+      "crop_xyxy": [
+        25,
+        490,
+        270,
+        590
+      ],
+      "pass08": {
+        "rgb_mae_0_255": 22.5761,
+        "pixels_max_channel_delta_le_16": 0.679633,
+        "exact_pixels": 0.0
+      },
+      "pass10": {
+        "rgb_mae_0_255": 22.949,
+        "pixels_max_channel_delta_le_16": 0.675061,
+        "exact_pixels": 0.0
+      }
+    }
+  },
+  "pass10_opening_geometry_css_px": {
+    "x": 46,
+    "y": 125.734375,
+    "width": 202,
+    "height": 369.515625
+  },
+  "interpretation": "Raw pixel error does not rate whole-game similarity. The board ROI is the measure relevant to this source-calibrated tile-size/overlap change."
+}
