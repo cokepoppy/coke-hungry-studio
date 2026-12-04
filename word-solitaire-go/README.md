@@ -8,15 +8,15 @@ Serve this directory as a static site, then open it in mobile Chrome. For local 
 
 ## Included
 
-- Four-column card tableau with face-down cards, a draw pile and waste, three- and four-group levels, and group foundations that accept matching word cards.
+- Four-column card tableau with face-down cards, a draw pile and waste, three- and four-group levels, and variable-size word foundations. The first three authored levels use category sizes seen in current store screenshots (3–8 words); their full source deals and most word lists remain unavailable.
 - Each authored level now uses a level-and-category-seeded deal, so replaying a level reproduces its opening cards and touch path.
 - Move counter, draw-pile recycle, column moves for same-category word runs, undo, manual hint, idle hints, and two jokers per level.
 - Win and out-of-moves flows, one in-round +10 move offer, level progression, saved preferences, and original Web Audio music/effects.
 
 ## Research
 
-Read [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for first-party sources, a six-image screenshot gap ledger, attempted YouTube searches, audio limits, and inferred mechanics. Idle card/target highlights follow a Google Play review that reports this behavior; switch them off in Settings if desired.
+Read [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for first-party sources, store-screen observations, attempted YouTube searches, audio limits, and inferred mechanics. The latest Apple screenshot retrieval and mobile review are in [Pass 05](research/mobile-review-2026-12-04/pass-05/README.md). Idle card/target highlights follow a Google Play review that reports this behavior; switch them off in Settings if desired.
 
 ## Fidelity limits
 
-The studio and app-store descriptions support the word-group sorting loop, draw/deal decisions, and limited moves. The exact available gameplay video could not be verified on YouTube; search returned similarly named but unrelated games. Exact source screenshot pixels were not available to the connected browser during the review. The level-seeded deal makes the current authored layout repeatable; it does not supply the original level data. This build is therefore **not** verified at 80–90% pixel-level fidelity. Exact card count, group size, level layout, move budgets, booster behavior, art, animation timing, and sound remain open because the sources do not disclose them.
+The studio and app-store descriptions support the word-group sorting loop, draw/deal decisions, and limited moves. Five official Apple store screenshots are now retrieved and visually reviewed; they expose the first three levels’ foundation capacities, broad portrait composition, and several card/control-art details. The exact gameplay video could not be verified on YouTube, and no source audio sample was available. The level-seeded deal makes the current authored layout repeatable; it does not supply original level data. This build is therefore **not** verified at 80–90% whole-game fidelity. Exact card deals, most word lists, move budgets, booster behavior, source art, animation timing, and sound remain open. See the evidence-backed [Pass 05 difference table](research/mobile-review-2026-12-04/pass-05/README.md).

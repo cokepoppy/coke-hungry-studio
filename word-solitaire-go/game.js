@@ -2,16 +2,23 @@ import { WordSolitaireAudio } from './audio.js';
 
 const SAVE_KEY = 'coke-hungry-word-solitaire-go-v1';
 const CATEGORIES = [
+  { id: 'SEA_LIFE', name: 'Sea life', words: ['SEAHORSE', 'WHALE', 'CORAL', 'SHARK', 'TIDE'] },
+  { id: 'NUMBERS', name: 'Numbers', words: ['HUNDRED', 'THOUSAND', 'MILLION'] },
   { id: 'FRUITS', words: ['APPLE', 'PEAR', 'PLUM', 'KIWI'] },
   { id: 'MUSIC', words: ['PIANO', 'DRUM', 'FLUTE', 'VIOLIN'] },
-  { id: 'OCEAN', words: ['WHALE', 'CORAL', 'SHARK', 'TIDE'] },
-  { id: 'KITCHEN', words: ['WHISK', 'KETTLE', 'LADLE', 'OVEN'] },
+  { id: 'OCEAN', name: 'Ocean', words: ['WHALE', 'CORAL', 'SHARK', 'TIDE', 'OCTOPUS', 'SEAL'] },
+  { id: 'KITCHEN', name: 'Kitchen', words: ['STOVE', 'COW', 'KETTLE', 'LADLE', 'OVEN', 'WHISK'] },
   { id: 'WEATHER', words: ['STORM', 'BREEZE', 'FROST', 'RAIN'] },
   { id: 'SPORTS', words: ['TENNIS', 'SOCCER', 'GOLF', 'RUGBY'] },
   { id: 'PLANETS', words: ['MARS', 'VENUS', 'SATURN', 'EARTH'] },
-  { id: 'FLOWERS', words: ['LOTUS', 'TULIP', 'DAISY', 'ORCHID'] },
+  { id: 'FLOWERS', name: 'Flowers', words: ['ROSE', 'TULIP', 'DAISY', 'ORCHID', 'HIBISCUS'] },
   { id: 'COLORS', words: ['CRIMSON', 'INDIGO', 'AMBER', 'TEAL'] },
-  { id: 'ANIMALS', words: ['OTTER', 'FALCON', 'PANDA', 'ZEBRA'] },
+  { id: 'ANIMALS', name: 'Animals', words: ['COW', 'BEAR', 'OTTER', 'FALCON', 'PANDA', 'ZEBRA', 'RABBIT'] },
+  { id: 'CAMPING', name: 'Camping', words: ['TENT', 'LANTERN', 'CAMPFIRE', 'COMPASS', 'BACKPACK'] },
+  { id: 'MAKEUP', name: 'Makeup', words: ['LIPSTICK', 'MASCARA', 'BLUSH', 'POWDER', 'EYELINER', 'LIPGLOSS'] },
+  { id: 'DRINKS', name: 'Drinks', words: ['TEA', 'COFFEE', 'JUICE', 'WATER', 'SODA', 'MILK'] },
+  { id: 'LANDMARKS', name: 'Landmark', words: ['SCHOOL', 'TOWER', 'BRIDGE', 'CASTLE', 'MUSEUM', 'TEMPLE'] },
+  { id: 'BIRDS', name: 'Birds', words: ['FLAMINGO', 'ROBIN', 'EAGLE', 'PARROT', 'SWAN', 'OWL', 'CRANE', 'HERON'] },
   { id: 'GEMS', words: ['RUBY', 'OPAL', 'JADE', 'GARNET'] },
   { id: 'DESSERTS', words: ['DONUT', 'ECLAIR', 'GELATO', 'TART'] },
   { id: 'TOOLS', words: ['HAMMER', 'WRENCH', 'CHISEL', 'PLIERS'] },
@@ -21,8 +28,8 @@ const CATEGORIES = [
 ];
 const CATEGORY_BY_ID = Object.fromEntries(CATEGORIES.map((category) => [category.id, category]));
 const LEVEL_SETS = [
-  ['FRUITS', 'MUSIC', 'OCEAN'], ['KITCHEN', 'WEATHER', 'SPORTS'],
-  ['PLANETS', 'FLOWERS', 'COLORS', 'ANIMALS'], ['GEMS', 'DESSERTS', 'TOOLS', 'FABRICS'],
+  ['SEA_LIFE', 'NUMBERS', 'FLOWERS'], ['KITCHEN', 'ANIMALS', 'CAMPING', 'MAKEUP'],
+  ['OCEAN', 'DRINKS', 'LANDMARKS', 'BIRDS'], ['GEMS', 'DESSERTS', 'TOOLS', 'FABRICS'],
   ['VEHICLES', 'INSECTS', 'OCEAN', 'FRUITS'], ['MUSIC', 'KITCHEN', 'ANIMALS', 'COLORS']
 ];
 
@@ -74,6 +81,59 @@ function copyCard(card) { return { ...card }; }
 
 function displayText(text) {
   return String(text).toLocaleLowerCase('en-US').replace(/(^|\s)\S/g, (character) => character.toLocaleUpperCase('en-US'));
+}
+
+function categoryName(groupId) {
+  return CATEGORY_BY_ID[groupId]?.name || displayText(groupId);
+}
+
+function categorySize(groupId) {
+  return CATEGORY_BY_ID[groupId].words.length;
+}
+
+function emptyFoundationFor(groupId) {
+  const groups = levelRules(state.level).groups;
+  return state.foundations.findIndex((foundation, index) => !foundation.groupId && groups[index] === groupId);
+}
+
+function makeArtwork(kind) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.classList.add('card-art', `${kind}-art`);
+  svg.setAttribute('viewBox', '0 0 64 64');
+  svg.setAttribute('aria-hidden', 'true');
+  if (kind === 'seahorse') {
+    const body = document.createElementNS(svg.namespaceURI, 'path');
+    body.setAttribute('d', 'M37 6c-9 0-16 7-16 16 0 4 2 7 5 9-7 5-10 13-8 20 1 6 6 9 12 8 5-1 8-4 8-8 0-3-2-5-5-5 6-3 10-8 10-14 0-5-3-9-7-12 2-2 5-3 9-3-1-6-4-11-8-11Z');
+    body.setAttribute('fill', '#43bfd0');
+    body.setAttribute('stroke', '#27899e');
+    body.setAttribute('stroke-width', '2');
+    const eye = document.createElementNS(svg.namespaceURI, 'circle');
+    eye.setAttribute('cx', '37'); eye.setAttribute('cy', '16'); eye.setAttribute('r', '1.8'); eye.setAttribute('fill', '#244c69');
+    svg.append(body, eye);
+  } else {
+    const stem = document.createElementNS(svg.namespaceURI, 'path');
+    stem.setAttribute('d', 'M32 31v25m0-10c-8-8-13-6-16-3 5 7 10 8 16 8m0-12c7-8 13-6 16-3-4 7-9 8-16 8');
+    stem.setAttribute('fill', 'none'); stem.setAttribute('stroke', '#55a76a'); stem.setAttribute('stroke-width', '4'); stem.setAttribute('stroke-linecap', 'round');
+    const colors = kind === 'hibiscus' ? ['#ef4d52', '#f06a59', '#e9424c', '#f58a62', '#df3d53'] : ['#d176d9', '#f29ac5', '#e279cb', '#d85bbd', '#f1b0d6'];
+    const petals = [];
+    for (let index = 0; index < 5; index += 1) {
+      const angle = (Math.PI * 2 * index) / 5 - Math.PI / 2;
+      const petal = document.createElementNS(svg.namespaceURI, 'ellipse');
+      petal.setAttribute('cx', String(32 + Math.cos(angle) * 10)); petal.setAttribute('cy', String(25 + Math.sin(angle) * 10));
+      petal.setAttribute('rx', '7'); petal.setAttribute('ry', '10'); petal.setAttribute('fill', colors[index]); petal.setAttribute('stroke', '#b94d76'); petal.setAttribute('stroke-width', '.8');
+      petal.setAttribute('transform', `rotate(${index * 72} ${petal.getAttribute('cx')} ${petal.getAttribute('cy')})`); petals.push(petal);
+    }
+    const center = document.createElementNS(svg.namespaceURI, 'circle'); center.setAttribute('cx', '32'); center.setAttribute('cy', '25'); center.setAttribute('r', '5'); center.setAttribute('fill', '#f7d04b');
+    svg.append(stem, ...petals, center);
+  }
+  return svg;
+}
+
+function artworkKind(word) {
+  if (word === 'SEAHORSE') return 'seahorse';
+  if (word === 'HIBISCUS') return 'hibiscus';
+  if (['ROSE', 'TULIP', 'DAISY', 'ORCHID'].includes(word)) return 'flower';
+  return '';
 }
 
 function loadPreferences() {
@@ -231,8 +291,8 @@ function canUseFoundation(foundationIndex, cards = selectedCards()) {
   if (!cards.length) return false;
   const foundation = state.foundations[foundationIndex];
   const first = cards[0];
-  if (first.isGroup) return cards.length === 1 && !foundation.groupId;
-  return foundation.groupId === first.groupId && foundation.words.length + cards.length <= 4 && cards.every((card) => !card.isGroup && card.groupId === foundation.groupId);
+  if (first.isGroup) return cards.length === 1 && !foundation.groupId && levelRules(state.level).groups[foundationIndex] === first.groupId;
+  return foundation.groupId === first.groupId && foundation.words.length + cards.length <= categorySize(foundation.groupId) && cards.every((card) => !card.isGroup && card.groupId === foundation.groupId);
 }
 
 function canMoveToColumn(columnIndex, cards = selectedCards()) {
@@ -283,7 +343,7 @@ function finishMove({ sound = 'place', check = true, animateIds = [], foundation
 
 function checkRoundEnd() {
   if (state.ended) return;
-  if (state.foundations.length && state.foundations.every((foundation) => foundation.groupId && foundation.words.length === 4)) {
+  if (state.foundations.length && state.foundations.every((foundation) => foundation.groupId && foundation.words.length === categorySize(foundation.groupId))) {
     state.ended = true;
     ui.wonLevel.textContent = String(state.level);
     ui.wonMoves.textContent = String(state.movesLeft);
@@ -342,12 +402,12 @@ function placeOnFoundation(foundationIndex) {
   removeSelectedSource(cards);
   if (lead.isGroup) {
     foundation.groupId = lead.groupId;
-    toast(`${lead.groupId} group opened`);
+    toast(`${categoryName(lead.groupId)} group opened`);
   } else {
     for (const card of cards) foundation.words.push(card.text);
-    if (foundation.words.length === 4) toast(`${foundation.groupId} complete!`);
+    if (foundation.words.length === categorySize(foundation.groupId)) toast(`${categoryName(foundation.groupId)} complete!`);
   }
-  finishMove({ sound: foundation.words.length === 4 ? 'group' : 'place', animateIds: cards.map((card) => card.id), foundationIndex });
+  finishMove({ sound: foundation.groupId && foundation.words.length === categorySize(foundation.groupId) ? 'group' : 'place', animateIds: cards.map((card) => card.id), foundationIndex });
 }
 
 function moveToColumn(columnIndex) {
@@ -433,11 +493,11 @@ function scheduleIdleHint() {
   state.idleHintTimer = setTimeout(() => {
     if (!state.autoHints || state.ended || !ui.modalLayer.hidden || state.selected) return;
     const options = allFaceUpCards();
-    let choice = options.find(({ card }) => card.isGroup && state.foundations.some((foundation) => !foundation.groupId));
-    let foundationIndex = choice ? state.foundations.findIndex((foundation) => !foundation.groupId) : -1;
+    let choice = options.find(({ card }) => card.isGroup && emptyFoundationFor(card.groupId) >= 0);
+    let foundationIndex = choice ? emptyFoundationFor(choice.card.groupId) : -1;
     if (!choice) {
       for (const candidate of options) {
-        const index = state.foundations.findIndex((foundation) => foundation.groupId === candidate.card.groupId && foundation.words.length < 4);
+        const index = state.foundations.findIndex((foundation) => foundation.groupId === candidate.card.groupId && foundation.words.length < categorySize(foundation.groupId));
         if (!candidate.card.isGroup && index >= 0) { choice = candidate; foundationIndex = index; break; }
       }
     }
@@ -464,11 +524,11 @@ function useHint() {
   if (state.ended) return;
   audio.unlock();
   const options = allFaceUpCards();
-  let choice = options.find(({ card }) => card.isGroup && state.foundations.some((foundation) => !foundation.groupId));
-  let foundationIndex = choice ? state.foundations.findIndex((foundation) => !foundation.groupId) : -1;
+  let choice = options.find(({ card }) => card.isGroup && emptyFoundationFor(card.groupId) >= 0);
+  let foundationIndex = choice ? emptyFoundationFor(choice.card.groupId) : -1;
   if (!choice) {
     for (const candidate of options) {
-      const index = state.foundations.findIndex((foundation) => foundation.groupId === candidate.card.groupId && foundation.words.length < 4);
+      const index = state.foundations.findIndex((foundation) => foundation.groupId === candidate.card.groupId && foundation.words.length < categorySize(foundation.groupId));
       if (!candidate.card.isGroup && index >= 0) { choice = candidate; foundationIndex = index; break; }
     }
   }
@@ -482,7 +542,7 @@ function useHint() {
   state.hintedFoundation = foundationIndex;
   state.hintSource = 'manual';
   renderAll();
-  toast(choice.card.isGroup ? `Open the ${choice.card.groupId} group` : `${choice.card.text} fits ${choice.card.groupId}`);
+  toast(choice.card.isGroup ? `Open the ${categoryName(choice.card.groupId)} group` : `${displayText(choice.card.text)} fits ${categoryName(choice.card.groupId)}`);
   clearTimeout(state.hintTimer);
   state.hintTimer = setTimeout(() => { state.hintIds = []; state.hintedFoundation = -1; state.hintSource = null; renderAll(); }, 2300);
 }
@@ -491,11 +551,11 @@ function useJoker() {
   if (state.ended || state.jokers <= 0) return;
   audio.unlock();
   const choices = allFaceUpCards();
-  let choice = choices.find(({ card }) => card.isGroup && state.foundations.some((foundation) => !foundation.groupId));
-  let foundationIndex = choice ? state.foundations.findIndex((foundation) => !foundation.groupId) : -1;
+  let choice = choices.find(({ card }) => card.isGroup && emptyFoundationFor(card.groupId) >= 0);
+  let foundationIndex = choice ? emptyFoundationFor(choice.card.groupId) : -1;
   if (!choice) {
-    choice = choices.find(({ card }) => !card.isGroup && state.foundations.some((foundation) => foundation.groupId === card.groupId && foundation.words.length < 4));
-    foundationIndex = choice ? state.foundations.findIndex((foundation) => foundation.groupId === choice.card.groupId && foundation.words.length < 4) : -1;
+    choice = choices.find(({ card }) => !card.isGroup && state.foundations.some((foundation) => foundation.groupId === card.groupId && foundation.words.length < categorySize(foundation.groupId)));
+    foundationIndex = choice ? state.foundations.findIndex((foundation) => foundation.groupId === choice.card.groupId && foundation.words.length < categorySize(foundation.groupId)) : -1;
   }
   if (!choice || foundationIndex < 0) return toast('No visible card can use the joker right now');
   state.selected = choice.source;
@@ -508,7 +568,7 @@ function useJoker() {
   if (cards[0].isGroup) foundation.groupId = cards[0].groupId;
   else foundation.words.push(cards[0].text);
   state.selected = null;
-  finishMove({ sound: foundation.words.length === 4 ? 'group' : 'place', animateIds: cards.map((card) => card.id), foundationIndex });
+  finishMove({ sound: foundation.groupId && foundation.words.length === categorySize(foundation.groupId) ? 'group' : 'place', animateIds: cards.map((card) => card.id), foundationIndex });
   toast('Joker placed a card');
 }
 
@@ -540,11 +600,11 @@ function renderCard(card, source) {
   if (!card.faceUp) {
     button.disabled = true;
     button.setAttribute('aria-label', 'Face-down word card');
-    const mark = document.createElement('span');
-    mark.className = 'card-back-mark'; mark.textContent = '🎓'; mark.setAttribute('aria-hidden', 'true'); button.append(mark);
     return button;
   }
-  button.setAttribute('aria-label', `${card.isGroup ? 'Group' : 'Word'} ${card.text}`);
+  button.setAttribute('aria-label', `${card.isGroup ? 'Group' : 'Word'} ${card.isGroup ? categoryName(card.groupId) : displayText(card.text)}`);
+  button.dataset.groupId = card.groupId;
+  button.dataset.groupCard = String(card.isGroup);
   button.dataset.cardId = String(card.id);
   if (source.loc === 'tableau') {
     button.dataset.columnIndex = String(source.col);
@@ -557,7 +617,11 @@ function renderCard(card, source) {
   if (card.isGroup) {
     const tag = document.createElement('span'); tag.className = 'card-tag'; tag.textContent = 'Group'; button.append(tag);
   }
-  const word = document.createElement('span'); word.className = 'card-word'; word.textContent = displayText(card.text); button.append(word);
+  const art = !card.isGroup && artworkKind(card.text);
+  if (art) button.append(makeArtwork(art));
+  else {
+    const word = document.createElement('span'); word.className = 'card-word'; word.textContent = card.isGroup ? categoryName(card.groupId) : displayText(card.text); button.append(word);
+  }
   if (source.loc === 'waste') button.dataset.wasteCard = 'true';
   return button;
 }
@@ -577,27 +641,35 @@ function renderFoundations() {
   state.foundations.forEach((foundation, index) => {
     const slot = document.createElement('button');
     slot.type = 'button'; slot.className = 'foundation-slot'; slot.dataset.foundationIndex = String(index);
+    if (foundation.groupId) slot.dataset.groupId = foundation.groupId;
     if (state.selected && selectedCards().length && canUseFoundation(index)) slot.classList.add('can-drop');
     if (state.hintedFoundation === index) slot.classList.add('hinted');
     if (state.animateFoundation === index) slot.classList.add('changed');
     if (!foundation.groupId) {
       slot.classList.add('empty');
       const groupId = levelRules(state.level).groups[index];
-      const groupName = displayText(groupId);
-      const total = CATEGORY_BY_ID[groupId].words.length;
+      slot.dataset.groupId = groupId;
+      const groupName = categoryName(groupId);
+      const total = categorySize(groupId);
       const label = document.createElement('span'); label.className = 'foundation-empty-label'; label.textContent = groupName;
       const progress = document.createElement('span'); progress.className = 'found-prog'; progress.textContent = `0/${total}`;
       slot.append(label,progress);
       slot.setAttribute('aria-label', `${groupName}, 0 of ${total} words; group slot ${index + 1}`);
     } else {
-      const total = CATEGORY_BY_ID[foundation.groupId].words.length;
+      const total = categorySize(foundation.groupId);
       if (foundation.words.length === total) slot.classList.add('done');
       const group = document.createElement('span'); group.className = 'card group-card-face';
-      const tag = document.createElement('span'); tag.className = 'card-tag'; tag.textContent = displayText(foundation.groupId);
-      const name = document.createElement('span'); name.className = 'card-word'; name.textContent = foundation.words.length ? displayText(foundation.words.at(-1)) : '';
+      const tag = document.createElement('span'); tag.className = 'card-tag'; tag.textContent = categoryName(foundation.groupId);
+      const lastWord = foundation.words.at(-1);
+      if (lastWord && artworkKind(lastWord)) group.append(makeArtwork(artworkKind(lastWord)));
+      else {
+        const name = document.createElement('span'); name.className = 'card-word'; name.textContent = lastWord ? displayText(lastWord) : '';
+        group.append(tag,name);
+      }
       const progress = document.createElement('span'); progress.className = 'found-prog'; progress.textContent = `${foundation.words.length}/${total}`;
-      group.append(tag,name,progress); slot.append(group);
-      slot.setAttribute('aria-label', `${displayText(foundation.groupId)}, ${foundation.words.length} of ${total} words`);
+      if (lastWord && artworkKind(lastWord)) group.prepend(tag);
+      group.append(progress); slot.append(group);
+      slot.setAttribute('aria-label', `${categoryName(foundation.groupId)}, ${foundation.words.length} of ${total} words`);
     }
     slot.disabled = state.ended;
     ui.foundations.append(slot);
@@ -632,7 +704,7 @@ function renderAll() {
   ui.joker.disabled = state.jokers <= 0 || state.ended;
   ui.draw.disabled = (!state.stock.length && !state.waste.length) || state.ended;
   ui.draw.querySelector('span').textContent = state.stock.length ? '↓' : '↻';
-  ui.instruction.textContent = state.selected ? 'Choose a glowing group or matching column' : 'Open a group card, then sort its four words';
+  ui.instruction.textContent = state.selected ? 'Choose a glowing group or matching column' : 'Open a group card, then match its words';
   renderStock();
   renderFoundations();
   renderTableau();
