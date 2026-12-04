@@ -121,14 +121,14 @@ const BLUEPRINTS = {
     rod('rose-rail', 192, 350, 112, 'red', 0, 85, [], ['rose-rail'], 'hook', [[-12, -8]]),
   ],
   11: [
-    ring('amber-north', 79, 133, 50, 'orange', 0, 0, 90, [], ['amber-north'], 'c', [{ angle: 40, offset: 3 }]),
-    ring('green-north', 266, 133, 51, 'green', 180, 0, 270, [], ['green-north'], 'c', [{ angle: 226, offset: 4 }, { angle: 48, offset: 4 }]),
-    ring('violet-west', 153, 196, 51, 'purple', 180, 0, 270, ['amber-north'], ['violet-west'], 'c', [{ angle: 225, offset: 4 }, { angle: 45, offset: 4 }, { angle: 108, offset: 3 }]),
-    ring('violet-east', 323, 196, 50, 'purple', 0, 0, 90, ['green-north'], ['violet-east'], 'c', [{ angle: 225, offset: 4 }, { angle: 180, offset: 3 }]),
-    ring('green-west', 78, 277, 50, 'green', 0, 0, 90, ['rose-u-lock'], ['green-west'], 'c', [{ angle: 305, offset: 4 }]),
-    ring('green-center', 207, 292, 50, 'green', 228, 0, 318, ['violet-west', 'green-west'], ['green-center'], 'c', [{ angle: 285, offset: 3 }, { angle: 40, offset: 4 }]),
-    ring('violet-south', 307, 317, 50, 'purple', 0, 0, 90, ['green-center', 'violet-east'], ['violet-south'], 'c', [{ angle: 225, offset: 4 }]),
-    rod('rose-u-lock', 137, 335, 160, 'red', 27, 117, ['violet-west', 'violet-east'], ['rose-u-lock'], 'u-lock'),
+    ring('amber-north', 73, 146, 50, 'orange', 0, 0, 90, ['green-north'], ['amber-north'], 'c', [{ angle: 40, offset: 3 }]),
+    ring('green-north', 251, 144, 51, 'green', 180, 0, 270, ['violet-east'], ['green-north'], 'c', [{ angle: 226, offset: 4 }, { angle: 48, offset: 4 }]),
+    ring('violet-west', 162, 194, 51, 'purple', 180, 0, 270, ['green-west'], ['violet-west'], 'c', [{ angle: 225, offset: 4 }, { angle: 45, offset: 4 }, { angle: 108, offset: 3 }]),
+    ring('violet-east', 334, 194, 50, 'purple', 0, 0, 90, ['rose-u-lock'], ['violet-east'], 'c', [{ angle: 225, offset: 4 }, { angle: 180, offset: 3 }]),
+    ring('green-west', 77, 250, 50, 'green', 0, 0, 90, ['amber-north'], ['green-west'], 'c', [{ angle: 305, offset: 4 }]),
+    ring('green-center', 201, 287, 50, 'green', 228, 0, 318, ['violet-west', 'green-west'], ['green-center', 'violet-south'], 'c', [{ angle: 285, offset: 3 }, { angle: 40, offset: 4 }]),
+    ring('violet-south', 299, 295, 50, 'purple', 0, 0, 90, ['green-center', 'violet-east'], ['violet-south'], 'c', [{ angle: 225, offset: 4 }]),
+    rod('rose-u-lock', 98, 363, 160, 'red', 27, 117, [], ['rose-u-lock'], 'u-lock'),
   ],
   12: [
     ring('amber-west', 82, 164, 51, 'orange', 0, 0, 90, ['green-rail-north'], ['amber-west'], 'c', [{ angle: 40, offset: 4 }, { angle: 305, offset: 3 }]),
@@ -144,12 +144,11 @@ const BLUEPRINTS = {
   ],
 };
 
-// The source's later boards use smaller tubes and more compact fittings than
-// the oversized opening tutorial pieces. Keep that material scale localized
-// to the source-calibrated Level 9–12 layouts.
+// The Level 11 source capture uses a smaller tube radius than the adjacent
+// levels. Keep that calibrated scale local to this board.
 for (const level of [9, 10, 11, 12]) {
   for (const piece of BLUEPRINTS[level]) {
-    if (piece.kind === 'ring') piece.radius *= 0.9;
+    if (piece.kind === 'ring') piece.radius *= level === 11 ? 0.82 : 0.9;
     else piece.length *= 0.9;
     piece.attachmentScale = 0.54;
   }
@@ -314,9 +313,13 @@ function pieceLabel(piece) {
 }
 
 function drawPiece(piece) {
+  const laterTones = { orange: '#de7e26', green: '#24b046', red: '#d33248', blue: '#3f79d7', cyan: '#26afbe', purple: '#813dcc' };
+  const tone = state.level >= 9 ? (laterTones[piece.color] || COLORS.orange.stroke) : COLORS[piece.color].stroke;
+  const outline = state.level >= 9 ? tone : COLORS[piece.color].dark;
   const group = svgEl('g', {
-    class: `puzzle-piece${state.level >= 9 ? ' is-later-level' : ''}${piece.id === state.selectedId ? ' is-selected' : ''}${piece.id === state.hintedId ? ' is-hinted' : ''}${piece.clearing ? ' is-clearing' : ''}`,
+    class: `puzzle-piece${state.level >= 9 ? ' is-later-level' : ''}${state.level === 11 ? ' is-level11-board' : ''}${piece.id === state.selectedId ? ' is-selected' : ''}${piece.id === state.hintedId ? ' is-hinted' : ''}${piece.clearing ? ' is-clearing' : ''}`,
     'data-piece-id': piece.id, role: 'button', tabindex: 0,
+    style: `--piece-tone:${tone};--piece-outline:${outline}`,
     'aria-label': `${pieceLabel(piece)}. Drag to rotate.`,
     transform: `translate(${piece.x} ${piece.y}) rotate(${piece.angle})`,
   });
@@ -376,6 +379,7 @@ function vibrate(pattern) {
 function openDialog(dialog) {
   ui.modal.hidden = false;
   ui.modal.classList.toggle('is-celebrating', dialog === ui.result);
+  ui.modal.classList.toggle('is-level11-reveal', dialog === ui.result && state.level === 11);
   document.querySelectorAll('.dialog').forEach((card) => { card.hidden = card !== dialog; });
 }
 
@@ -384,6 +388,7 @@ function closeDialog() {
   window.clearTimeout(state.detailsTimer);
   document.querySelectorAll('.dialog').forEach((card) => { card.hidden = true; });
   ui.modal.classList.remove('is-celebrating');
+  ui.modal.classList.remove('is-level11-reveal');
   ui.modal.hidden = true;
 }
 
@@ -488,7 +493,7 @@ function clearPieces(ids) {
     renderBoard();
     saveState();
     if (state.pieces.every((piece) => piece.removed)) completeLevel();
-    else showToast(ids.length > 1 ? `${ids.length} rings untied` : 'Ring untied');
+    else if (state.level < 9) showToast(ids.length > 1 ? `${ids.length} rings untied` : 'Ring untied');
   }, 380);
 }
 
@@ -535,10 +540,10 @@ function completeLevel() {
     ui.hand.classList.add('is-hidden');
   }, 550);
   // The Level 10 ribbon follows the 202.4s→203.7s source transition.
-  const resultDelay = state.level === 10 ? 785 : 920;
+  const resultDelay = state.level === 10 || state.level === 11 ? 785 : 920;
   state.resultTimer = window.setTimeout(() => {
     openDialog(ui.result);
-    const detailsDelay = state.level === 10 ? 300 : 1500;
+    const detailsDelay = state.level === 10 ? 300 : state.level === 11 ? 800 : 1500;
     state.detailsTimer = window.setTimeout(() => $('#resultDetails').classList.remove('is-hidden'), detailsDelay);
   }, resultDelay);
 }

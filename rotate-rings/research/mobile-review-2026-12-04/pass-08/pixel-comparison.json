@@ -1,0 +1,354 @@
+{
+  "source": {
+    "url": "https://www.youtube.com/watch?v=tJ0kVDFUmQU",
+    "video_sha256": "41a79e76cda16a56d5d2769e6802c125de112719aae725408c82ac7c5a8e2dd8",
+    "audio_sha256": "6ae3c17ac455347fc2d514f5c58d583839f85f1f6770402d43da6deb667f38ac",
+    "frame_hash_type": "SHA-256 of saved PNG bytes"
+  },
+  "local": {
+    "browser": "Chrome 158.0.8127.91 CDP mobile emulation",
+    "viewport_css_px": [
+      392,
+      853
+    ],
+    "device_scale_factor": 1.5,
+    "screenshot_px": [
+      588,
+      1280
+    ]
+  },
+  "opening_before_after": {
+    "source_seconds": 210.0,
+    "board_rect": [
+      20,
+      460,
+      568,
+      1010
+    ],
+    "pass_07_opening_board_rgb_mae": 37.6691,
+    "pass_08_opening_board_rgb_mae": 15.3491,
+    "pass_07_opening_full_frame_rgb_mae": 18.0863,
+    "pass_08_opening_full_frame_rgb_mae": 9.1474,
+    "interpretation": "RGB mean absolute error on same-size captures; this is not a fidelity percentage."
+  },
+  "state_comparisons": [
+    {
+      "source_seconds": 210.0,
+      "source_pts": 3225600,
+      "source_timescale": 15360,
+      "source_png": "frame-00000-req-210.000000-pts-3225600.png",
+      "source_png_sha256": "0b3040dce20ce7ab1b33d7c830ce8400bac37ba2c7627ecec36b18fa5617c19d",
+      "local_state": "opening",
+      "local_png": "local-level-11-opening-588x1280.png",
+      "local_png_sha256": "c6a87f283b37a7cc9a8360435b8e0e9b38e35abb60f27ba5c070e505b0707aab",
+      "score": 0,
+      "pieces_remaining": 8,
+      "visible_pieces_during_capture": 8,
+      "note": "Level 11 opens with eight pieces",
+      "full_frame_rgb_mae": 9.1474,
+      "board_rgb_mae_rect_20_460_568_1010": 15.3491
+    },
+    {
+      "source_seconds": 214.0,
+      "source_pts": 3287040,
+      "source_timescale": 15360,
+      "source_png": "frame-00004-req-214.000000-pts-3287040.png",
+      "source_png_sha256": "dce8e3c6537d3ea0c52e54adc87296e942ee468672b0347681ce86fa2583f441",
+      "local_state": "afterULock",
+      "local_png": "local-level-11-after-u-lock-588x1280.png",
+      "local_png_sha256": "3157bcb16ab31822528e2d03bce2c58276317e1bdbb81b34e1effbbcf79d7761",
+      "score": 100,
+      "pieces_remaining": 7,
+      "visible_pieces_during_capture": 7,
+      "note": "Red U-lock clears first",
+      "full_frame_rgb_mae": 8.2375,
+      "board_rgb_mae_rect_20_460_568_1010": 12.8312
+    },
+    {
+      "source_seconds": 222.0,
+      "source_pts": 3409920,
+      "source_timescale": 15360,
+      "source_png": "frame-00012-req-222.000000-pts-3409920.png",
+      "source_png_sha256": "d9c59ca4760d4e3d60518341fce0b84dc6359aaaa0c7701f124bb7c733e107ad",
+      "local_state": "afterVioletEast",
+      "local_png": "local-level-11-after-violet-east-588x1280.png",
+      "local_png_sha256": "f80f46f8fbedfc2634f9be654a9fbbb59075a34ad29527c1d89daf12434dd56a",
+      "score": 200,
+      "pieces_remaining": 6,
+      "visible_pieces_during_capture": 6,
+      "note": "Violet east clears second",
+      "full_frame_rgb_mae": 7.7893,
+      "board_rgb_mae_rect_20_460_568_1010": 11.5611
+    },
+    {
+      "source_seconds": 224.0,
+      "source_pts": 3440640,
+      "source_timescale": 15360,
+      "source_png": "frame-00014-req-224.000000-pts-3440640.png",
+      "source_png_sha256": "0c6d23e3c125d98d4dd1c421d4b9bbe1e24e23e0edca4213318ec582b491982f",
+      "local_state": "afterGreenNorth",
+      "local_png": "local-level-11-after-green-north-588x1280.png",
+      "local_png_sha256": "68d422c228bb809c7759032dbee77863683ba5faac2952465573b84d680488fc",
+      "score": 300,
+      "pieces_remaining": 5,
+      "visible_pieces_during_capture": 5,
+      "note": "Green north clears third",
+      "full_frame_rgb_mae": 7.1571,
+      "board_rgb_mae_rect_20_460_568_1010": 9.9682
+    },
+    {
+      "source_seconds": 230.0,
+      "source_pts": 3532800,
+      "source_timescale": 15360,
+      "source_png": "frame-00020-req-230.000000-pts-3532800.png",
+      "source_png_sha256": "7869ef050afb34f293671356df016e5b4005869c3e1870d780b2a7a6b1667fe9",
+      "local_state": "afterAmberNorth",
+      "local_png": "local-level-11-after-amber-north-588x1280.png",
+      "local_png_sha256": "d0e6dfcf2c91031ae4ece9e5661453a510cc96a0e1c3d8959542f32ae534ac9c",
+      "score": 400,
+      "pieces_remaining": 4,
+      "visible_pieces_during_capture": 4,
+      "note": "Amber north clears fourth",
+      "full_frame_rgb_mae": 6.9168,
+      "board_rgb_mae_rect_20_460_568_1010": 9.3858
+    },
+    {
+      "source_seconds": 232.0,
+      "source_pts": 3563520,
+      "source_timescale": 15360,
+      "source_png": "frame-00022-req-232.000000-pts-3563520.png",
+      "source_png_sha256": "411ec874f7554a7d858c989ca658fe3a955c52f57b0a0cb3492c8cffdd323dfc",
+      "local_state": "afterGreenWest",
+      "local_png": "local-level-11-after-green-west-588x1280.png",
+      "local_png_sha256": "2c6d932ce2ae16b498f66bb748d43c37a4cfdcb24c92c962dbae63ef1fe7eba7",
+      "score": 500,
+      "pieces_remaining": 3,
+      "visible_pieces_during_capture": 3,
+      "note": "Green west clears fifth",
+      "full_frame_rgb_mae": 6.1416,
+      "board_rgb_mae_rect_20_460_568_1010": 7.4482
+    },
+    {
+      "source_seconds": 234.0,
+      "source_pts": 3594240,
+      "source_timescale": 15360,
+      "source_png": "frame-00024-req-234.000000-pts-3594240.png",
+      "source_png_sha256": "3b6bab1269f312d9d4eebfb2eee88fac7de03a3a8243581d134c2a32fe03f289",
+      "local_state": "afterVioletWest",
+      "local_png": "local-level-11-after-violet-west-fade-588x1280.png",
+      "local_png_sha256": "552d0d7e20bcaa0aae65b08e3d54f604e5e50a1225b563ec1db451739c7d0f6e",
+      "score": 600,
+      "pieces_remaining": 2,
+      "visible_pieces_during_capture": 3,
+      "note": "Violet west clears sixth",
+      "full_frame_rgb_mae": 5.2422,
+      "board_rgb_mae_rect_20_460_568_1010": 5.1611
+    },
+    {
+      "source_seconds": 236.0,
+      "source_pts": 3624960,
+      "source_timescale": 15360,
+      "source_png": "frame-00026-req-236.000000-pts-3624960.png",
+      "source_png_sha256": "ee1e476744de0a8718048f5e2aca0890d8859a350f09b1cae823bac3c6f36a81",
+      "local_state": "afterFinalPair",
+      "local_png": "local-level-11-after-final-pair-fade-588x1280.png",
+      "local_png_sha256": "43b28d1e274ffe866bb4bf99d0dc5be777aa9301a557dd84a5fc1975dcfccf80",
+      "score": 800,
+      "pieces_remaining": 0,
+      "visible_pieces_during_capture": 2,
+      "note": "Final green and violet pair clears together",
+      "full_frame_rgb_mae": 4.4115,
+      "board_rgb_mae_rect_20_460_568_1010": 3.1153
+    }
+  ],
+  "result_comparisons": {
+    "reveal": {
+      "source_seconds": 237.0,
+      "source_pts": 3640320,
+      "source_png_sha256": "3319c71e2b1a0d03226eaf9e47c665fd64c02db2f17dca70a44c6479730840e5",
+      "local_png": "local-level-11-result-reveal-588x1280.png",
+      "local_png_sha256": "ad6ae03b73cf4b35f7f7c8c78053a2000c2cbf384fa92e5882e0e99c049df37e",
+      "local_elapsed_from_final_touch_ms": 1365,
+      "full_frame_rgb_mae": 11.463,
+      "result_region_rgb_mae_rect_0_200_588_800": 20.0166
+    },
+    "stable": {
+      "source_seconds": 238.0,
+      "source_pts": 3655680,
+      "source_png_sha256": "32753e361ea6b44733ac5318334725396a4092f5e42ca65a2e55dd57587a12d0",
+      "local_png": "local-level-11-result-588x1280.png",
+      "local_png_sha256": "a5d8fb66d8a1b8ea944271aceae074f40f0987f7ede4139d94537fc5f7230d82",
+      "local_elapsed_from_final_touch_ms": 2244,
+      "score_details_revealed_elapsed_ms": 2107,
+      "full_frame_rgb_mae": 11.2629,
+      "result_region_rgb_mae_rect_0_200_588_800": 18.8852
+    }
+  },
+  "level10_adjacent_spot_check": [
+    {
+      "source_seconds": 185.0,
+      "source_pts": 2841600,
+      "source_png": "frame-00000-req-185.000000-pts-2841600.png",
+      "source_png_sha256": "be6a743fe92a5f947d8d2328b4276956b84ef578db70b205067f546eb6a0003a",
+      "state": "opening",
+      "score": 0,
+      "pieces_remaining": 8,
+      "prior_local_png": "pass-06/local-level-10-opening-588x1280.png",
+      "prior_local_sha256": "980c92654ecf4c128ca98ecccf478367eb5840aa8b2b6ea916e93bd9c3afc959",
+      "current_local_png": "level-10-opening-current-588x1280.png",
+      "current_local_sha256": "efe52391aed47986f3b14537e334780dd8ea930b6aefe16e0dc48969a00e7991",
+      "prior_full_frame_rgb_mae": 12.3711,
+      "current_full_frame_rgb_mae": 12.3829,
+      "prior_board_rgb_mae": 24.3174,
+      "current_board_rgb_mae": 24.3473
+    },
+    {
+      "source_seconds": 195.8,
+      "source_pts": 3007488,
+      "source_png": "frame-00000-req-195.800000-pts-3007488.png",
+      "source_png_sha256": "88357bc4b01809bb51fd26f2d69305d96ad534a33f4529f8334710399f88bf50",
+      "state": "four-piece state",
+      "score": 400,
+      "pieces_remaining": 4,
+      "prior_local_png": "pass-06/local-level-10-after-blue-cyan-pair-588x1280.png",
+      "prior_local_sha256": "3f2cbe625cdf46648df43fb79c2df360f4b7a3f85ccaade1b634735d34980a66",
+      "current_local_png": "level-10-after-blue-cyan-pair-current-588x1280.png",
+      "current_local_sha256": "e04bb25062a35c57082d14c2ae8317526dd4bff6e16021435f5c56532e07159f",
+      "prior_full_frame_rgb_mae": 8.8369,
+      "current_full_frame_rgb_mae": 8.5456,
+      "prior_board_rgb_mae": 14.3661,
+      "current_board_rgb_mae": 14.3708
+    },
+    {
+      "source_seconds": 204.5,
+      "source_pts": 3141120,
+      "source_png": "frame-00000-req-204.500000-pts-3141120.png",
+      "source_png_sha256": "074bbce170907fa3b4ca9e86c7298ba98f53bc9d750ffb430fc34b79affc82a7",
+      "state": "stable result",
+      "score": 800,
+      "pieces_remaining": 0,
+      "prior_local_png": "pass-07/local-level-10-result-588x1280.png",
+      "prior_local_sha256": "c38e8aea017206ab081177aa50369ff6b7f580dd1db6eb73203b9bf143b13519",
+      "current_local_png": "level-10-result-current-588x1280.png",
+      "current_local_sha256": "d8e2ce1639a2c6b2c4294a08866ed0388e1e94a579847bc564a045bafaa56ada",
+      "prior_full_frame_rgb_mae": 11.3995,
+      "current_full_frame_rgb_mae": 11.3541,
+      "prior_board_rgb_mae": 8.6714,
+      "current_board_rgb_mae": 8.6298
+    }
+  ],
+  "source_frame_counts": {
+    "one_second_window_210_240": 31,
+    "dense_final_sequence_234_3_236_2_at_20fps": 39
+  },
+  "touch_replay": [
+    {
+      "piece_id": "rose-u-lock",
+      "score": 100,
+      "pieces_remaining": 7,
+      "angle_before_deg": 27,
+      "release_deg": 117,
+      "touch_start_css_px": {
+        "x": 90.76215362548828,
+        "y": 610.985595703125
+      },
+      "touch_end_css_px": {
+        "x": 80.9169921875,
+        "y": 580.6852493286133
+      }
+    },
+    {
+      "piece_id": "violet-east",
+      "score": 200,
+      "pieces_remaining": 6,
+      "angle_before_deg": 0,
+      "release_deg": 90,
+      "touch_start_css_px": {
+        "x": 332.1487121582031,
+        "y": 384.24102783203125
+      },
+      "touch_end_css_px": {
+        "x": 373.28717041015625,
+        "y": 425.3794860839844
+      }
+    },
+    {
+      "piece_id": "green-north",
+      "score": 300,
+      "pieces_remaining": 5,
+      "angle_before_deg": 0,
+      "release_deg": 270,
+      "touch_start_css_px": {
+        "x": 250.85128784179688,
+        "y": 335.26666259765625
+      },
+      "touch_end_css_px": {
+        "x": 209.71282958984375,
+        "y": 376.4051208496094
+      }
+    },
+    {
+      "piece_id": "amber-north",
+      "score": 400,
+      "pieces_remaining": 4,
+      "angle_before_deg": 0,
+      "release_deg": 90,
+      "touch_start_css_px": {
+        "x": 76.5025634765625,
+        "y": 337.22564697265625
+      },
+      "touch_end_css_px": {
+        "x": 117.64102172851562,
+        "y": 378.3641052246094
+      }
+    },
+    {
+      "piece_id": "green-west",
+      "score": 500,
+      "pieces_remaining": 3,
+      "angle_before_deg": 0,
+      "release_deg": 90,
+      "touch_start_css_px": {
+        "x": 80.4205093383789,
+        "y": 439.0923156738281
+      },
+      "touch_end_css_px": {
+        "x": 121.55896759033203,
+        "y": 480.23077392578125
+      }
+    },
+    {
+      "piece_id": "violet-west",
+      "score": 600,
+      "pieces_remaining": 3,
+      "angle_before_deg": 0,
+      "release_deg": 270,
+      "touch_start_css_px": {
+        "x": 163.6769256591797,
+        "y": 384.24102783203125
+      },
+      "touch_end_css_px": {
+        "x": 122.53846740722656,
+        "y": 425.3794860839844
+      }
+    },
+    {
+      "piece_id": "green-center",
+      "score": 800,
+      "pieces_remaining": 2,
+      "angle_before_deg": 0,
+      "release_deg": 318,
+      "touch_start_css_px": {
+        "x": 201.87692260742188,
+        "y": 475.3333435058594
+      },
+      "touch_end_css_px": {
+        "x": 174.3499210926239,
+        "y": 485.8999693797557
+      }
+    }
+  ],
+  "runtime_errors": [],
+  "audio_limit": "M4A is the mixed recording track. Original game music and per-effect stems cannot be isolated or matched; local audio was muted for deterministic touch capture.",
+  "whole_game_status": "NOT PASSED: gameplay evidence covers Levels 10\u201311 only; other campaign levels, physical Android touch, complete 3D collision behavior, and source-separated audio remain unverified."
+}

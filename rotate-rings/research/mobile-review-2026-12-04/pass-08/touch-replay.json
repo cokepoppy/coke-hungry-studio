@@ -1,0 +1,502 @@
+{
+  "source": {
+    "url": "https://www.youtube.com/watch?v=tJ0kVDFUmQU",
+    "attribution": "IOSTouchplayHD third-party real-play capture, downloaded 588x1280 at 60 fps",
+    "sourceVideoSha256": "41a79e76cda16a56d5d2769e6802c125de112719aae725408c82ac7c5a8e2dd8",
+    "sourceAudioSha256": "6ae3c17ac455347fc2d514f5c58d583839f85f1f6770402d43da6deb667f38ac",
+    "sourceAudioLimit": "M4A is the mixed recording track. Original game music and per-effect stems cannot be isolated or matched; local audio was muted for deterministic touch capture."
+  },
+  "local": {
+    "browser": "Chrome 158 headless CDP mobile touch emulation",
+    "viewportCssPx": [
+      392,
+      853
+    ],
+    "dpr": 1.5,
+    "screenshotPx": [
+      588,
+      1280
+    ],
+    "states": {
+      "opening": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 11",
+        "score": 0,
+        "pieces": [
+          "amber-north",
+          "green-north",
+          "violet-west",
+          "violet-east",
+          "green-west",
+          "green-center",
+          "violet-south",
+          "rose-u-lock"
+        ],
+        "tutorialDisplay": "none",
+        "toast": "",
+        "modalHidden": true,
+        "resultDetailsHidden": true,
+        "resultScore": "200",
+        "nextButton": "Level 2"
+      },
+      "afterULock": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 11",
+        "score": 100,
+        "pieces": [
+          "amber-north",
+          "green-north",
+          "violet-west",
+          "violet-east",
+          "green-west",
+          "green-center",
+          "violet-south"
+        ],
+        "tutorialDisplay": "none",
+        "toast": "",
+        "modalHidden": true,
+        "resultDetailsHidden": true,
+        "resultScore": "200",
+        "nextButton": "Level 2"
+      },
+      "afterVioletEast": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 11",
+        "score": 200,
+        "pieces": [
+          "amber-north",
+          "green-north",
+          "violet-west",
+          "green-west",
+          "green-center",
+          "violet-south"
+        ],
+        "tutorialDisplay": "none",
+        "toast": "",
+        "modalHidden": true,
+        "resultDetailsHidden": true,
+        "resultScore": "200",
+        "nextButton": "Level 2"
+      },
+      "afterGreenNorth": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 11",
+        "score": 300,
+        "pieces": [
+          "amber-north",
+          "violet-west",
+          "green-west",
+          "green-center",
+          "violet-south"
+        ],
+        "tutorialDisplay": "none",
+        "toast": "",
+        "modalHidden": true,
+        "resultDetailsHidden": true,
+        "resultScore": "200",
+        "nextButton": "Level 2"
+      },
+      "afterAmberNorth": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 11",
+        "score": 400,
+        "pieces": [
+          "violet-west",
+          "green-west",
+          "green-center",
+          "violet-south"
+        ],
+        "tutorialDisplay": "none",
+        "toast": "",
+        "modalHidden": true,
+        "resultDetailsHidden": true,
+        "resultScore": "200",
+        "nextButton": "Level 2"
+      },
+      "afterGreenWest": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 11",
+        "score": 500,
+        "pieces": [
+          "violet-west",
+          "green-center",
+          "violet-south"
+        ],
+        "tutorialDisplay": "none",
+        "toast": "",
+        "modalHidden": true,
+        "resultDetailsHidden": true,
+        "resultScore": "200",
+        "nextButton": "Level 2"
+      },
+      "afterVioletWest": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 11",
+        "score": 600,
+        "pieces": [
+          "violet-west",
+          "green-center",
+          "violet-south"
+        ],
+        "tutorialDisplay": "none",
+        "toast": "",
+        "modalHidden": true,
+        "resultDetailsHidden": true,
+        "resultScore": "200",
+        "nextButton": "Level 2"
+      },
+      "afterVioletWestStable": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 11",
+        "score": 600,
+        "pieces": [
+          "green-center",
+          "violet-south"
+        ],
+        "tutorialDisplay": "none",
+        "toast": "",
+        "modalHidden": true,
+        "resultDetailsHidden": true,
+        "resultScore": "200",
+        "nextButton": "Level 2"
+      },
+      "afterFinalPair": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 11",
+        "score": 800,
+        "pieces": [
+          "green-center",
+          "violet-south"
+        ],
+        "tutorialDisplay": "none",
+        "toast": "",
+        "modalHidden": true,
+        "resultDetailsHidden": true,
+        "resultScore": "200",
+        "nextButton": "Level 2"
+      },
+      "afterFinalPairStable": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 11",
+        "score": 800,
+        "pieces": [],
+        "tutorialDisplay": "none",
+        "toast": "",
+        "modalHidden": true,
+        "resultDetailsHidden": true,
+        "resultScore": "800",
+        "nextButton": "Level 12"
+      },
+      "resultReveal": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 11",
+        "score": 800,
+        "pieces": [],
+        "tutorialDisplay": "none",
+        "toast": "",
+        "modalHidden": false,
+        "resultDetailsHidden": true,
+        "resultScore": "800",
+        "nextButton": "Level 12",
+        "elapsedFromFinalTouchMs": 1365
+      },
+      "result": {
+        "viewportCssPx": [
+          392,
+          853
+        ],
+        "dpr": 1.5,
+        "level": "Level 11",
+        "score": 800,
+        "pieces": [],
+        "tutorialDisplay": "none",
+        "toast": "",
+        "modalHidden": false,
+        "resultDetailsHidden": false,
+        "resultScore": "800",
+        "nextButton": "Level 12",
+        "elapsedFromFinalTouchMs": 2244
+      }
+    },
+    "screenshots": {
+      "opening": {
+        "filename": "local-level-11-opening-588x1280.png",
+        "sha256": "c6a87f283b37a7cc9a8360435b8e0e9b38e35abb60f27ba5c070e505b0707aab"
+      },
+      "afterULock": {
+        "filename": "local-level-11-after-u-lock-588x1280.png",
+        "sha256": "3157bcb16ab31822528e2d03bce2c58276317e1bdbb81b34e1effbbcf79d7761"
+      },
+      "afterVioletEast": {
+        "filename": "local-level-11-after-violet-east-588x1280.png",
+        "sha256": "f80f46f8fbedfc2634f9be654a9fbbb59075a34ad29527c1d89daf12434dd56a"
+      },
+      "afterGreenNorth": {
+        "filename": "local-level-11-after-green-north-588x1280.png",
+        "sha256": "68d422c228bb809c7759032dbee77863683ba5faac2952465573b84d680488fc"
+      },
+      "afterAmberNorth": {
+        "filename": "local-level-11-after-amber-north-588x1280.png",
+        "sha256": "d0e6dfcf2c91031ae4ece9e5661453a510cc96a0e1c3d8959542f32ae534ac9c"
+      },
+      "afterGreenWest": {
+        "filename": "local-level-11-after-green-west-588x1280.png",
+        "sha256": "2c6d932ce2ae16b498f66bb748d43c37a4cfdcb24c92c962dbae63ef1fe7eba7"
+      },
+      "afterVioletWest": {
+        "filename": "local-level-11-after-violet-west-fade-588x1280.png",
+        "sha256": "552d0d7e20bcaa0aae65b08e3d54f604e5e50a1225b563ec1db451739c7d0f6e"
+      },
+      "afterVioletWestStable": {
+        "filename": "local-level-11-after-violet-west-stable-588x1280.png",
+        "sha256": "76ddd89aedeeb0bd3b452c86db734ddad6b6ecb4803c0ddd3865abd68e374757"
+      },
+      "afterFinalPair": {
+        "filename": "local-level-11-after-final-pair-fade-588x1280.png",
+        "sha256": "43b28d1e274ffe866bb4bf99d0dc5be777aa9301a557dd84a5fc1975dcfccf80"
+      },
+      "afterFinalPairStable": {
+        "filename": "local-level-11-after-final-pair-stable-588x1280.png",
+        "sha256": "b7af03d9ba9f781ab3350916d69becd442c2be9d1dda6371616c9720bb917fc1"
+      },
+      "resultReveal": {
+        "filename": "local-level-11-result-reveal-588x1280.png",
+        "sha256": "ad6ae03b73cf4b35f7f7c8c78053a2000c2cbf384fa92e5882e0e99c049df37e"
+      },
+      "result": {
+        "filename": "local-level-11-result-588x1280.png",
+        "sha256": "a5d8fb66d8a1b8ea944271aceae074f40f0987f7ede4139d94537fc5f7230d82"
+      }
+    }
+  },
+  "replay": {
+    "method": "CDP Input.dispatchTouchEvent; one pointer; 30 interpolated move events per drag",
+    "touchEvents": [
+      {
+        "pieceId": "rose-u-lock",
+        "input": "30 mobile touch-move events with pointer release",
+        "touchStartCssPx": {
+          "x": 90.76215362548828,
+          "y": 610.985595703125
+        },
+        "touchEndCssPx": {
+          "x": 80.9169921875,
+          "y": 580.6852493286133
+        },
+        "centerCssPx": {
+          "x": 100.98974609375,
+          "y": 590.912841796875
+        },
+        "hitId": "rose-u-lock",
+        "angleBefore": 27,
+        "requestedReleaseAngle": 117,
+        "angleDelta": 90,
+        "touchEndWallTimeMs": 1796385680860,
+        "resultingScore": 100,
+        "remainingPieces": 7,
+        "toast": ""
+      },
+      {
+        "pieceId": "violet-east",
+        "input": "30 mobile touch-move events with pointer release",
+        "touchStartCssPx": {
+          "x": 332.1487121582031,
+          "y": 384.24102783203125
+        },
+        "touchEndCssPx": {
+          "x": 373.28717041015625,
+          "y": 425.3794860839844
+        },
+        "centerCssPx": {
+          "x": 332.1487121582031,
+          "y": 425.3794860839844
+        },
+        "hitId": "violet-east",
+        "angleBefore": 0,
+        "requestedReleaseAngle": 90,
+        "angleDelta": 90,
+        "touchEndWallTimeMs": 1796385682174,
+        "resultingScore": 200,
+        "remainingPieces": 6,
+        "toast": ""
+      },
+      {
+        "pieceId": "green-north",
+        "input": "30 mobile touch-move events with pointer release",
+        "touchStartCssPx": {
+          "x": 250.85128784179688,
+          "y": 335.26666259765625
+        },
+        "touchEndCssPx": {
+          "x": 209.71282958984375,
+          "y": 376.4051208496094
+        },
+        "centerCssPx": {
+          "x": 250.85128784179688,
+          "y": 376.4051208496094
+        },
+        "hitId": "green-north",
+        "angleBefore": 0,
+        "requestedReleaseAngle": 270,
+        "angleDelta": -90,
+        "touchEndWallTimeMs": 1796385683559,
+        "resultingScore": 300,
+        "remainingPieces": 5,
+        "toast": ""
+      },
+      {
+        "pieceId": "amber-north",
+        "input": "30 mobile touch-move events with pointer release",
+        "touchStartCssPx": {
+          "x": 76.5025634765625,
+          "y": 337.22564697265625
+        },
+        "touchEndCssPx": {
+          "x": 117.64102172851562,
+          "y": 378.3641052246094
+        },
+        "centerCssPx": {
+          "x": 76.5025634765625,
+          "y": 378.3641052246094
+        },
+        "hitId": "amber-north",
+        "angleBefore": 0,
+        "requestedReleaseAngle": 90,
+        "angleDelta": 90,
+        "touchEndWallTimeMs": 1796385684960,
+        "resultingScore": 400,
+        "remainingPieces": 4,
+        "toast": ""
+      },
+      {
+        "pieceId": "green-west",
+        "input": "30 mobile touch-move events with pointer release",
+        "touchStartCssPx": {
+          "x": 80.4205093383789,
+          "y": 439.0923156738281
+        },
+        "touchEndCssPx": {
+          "x": 121.55896759033203,
+          "y": 480.23077392578125
+        },
+        "centerCssPx": {
+          "x": 80.4205093383789,
+          "y": 480.23077392578125
+        },
+        "hitId": "green-west",
+        "angleBefore": 0,
+        "requestedReleaseAngle": 90,
+        "angleDelta": 90,
+        "touchEndWallTimeMs": 1796385686342,
+        "resultingScore": 500,
+        "remainingPieces": 3,
+        "toast": ""
+      },
+      {
+        "pieceId": "violet-west",
+        "input": "30 mobile touch-move events with pointer release",
+        "touchStartCssPx": {
+          "x": 163.6769256591797,
+          "y": 384.24102783203125
+        },
+        "touchEndCssPx": {
+          "x": 122.53846740722656,
+          "y": 425.3794860839844
+        },
+        "centerCssPx": {
+          "x": 163.6769256591797,
+          "y": 425.3794860839844
+        },
+        "hitId": "violet-west",
+        "angleBefore": 0,
+        "requestedReleaseAngle": 270,
+        "angleDelta": -90,
+        "touchEndWallTimeMs": 1796385687779,
+        "resultingScore": 600,
+        "remainingPieces": 3,
+        "toast": ""
+      },
+      {
+        "pieceId": "green-center",
+        "input": "30 mobile touch-move events with pointer release",
+        "touchStartCssPx": {
+          "x": 201.87692260742188,
+          "y": 475.3333435058594
+        },
+        "touchEndCssPx": {
+          "x": 174.3499210926239,
+          "y": 485.8999693797557
+        },
+        "centerCssPx": {
+          "x": 201.87692260742188,
+          "y": 516.4718017578125
+        },
+        "hitId": "green-center",
+        "angleBefore": 0,
+        "requestedReleaseAngle": 318,
+        "angleDelta": -42,
+        "touchEndWallTimeMs": 1796385689258,
+        "resultingScore": 800,
+        "remainingPieces": 2,
+        "toast": ""
+      }
+    ],
+    "revealEvents": [
+      {
+        "type": "resultModalOpened",
+        "wallTimeMs": 1796385690563,
+        "elapsedFromFinalTouchMs": 1305
+      },
+      {
+        "type": "scoreDetailsShown",
+        "wallTimeMs": 1796385691365,
+        "elapsedFromFinalTouchMs": 2107
+      }
+    ],
+    "runtimeErrors": []
+  }
+}

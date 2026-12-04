@@ -1,0 +1,27 @@
+{
+  "crop" : null,
+  "frame_count" : 1,
+  "frame_hash_type" : "SHA-256 of the saved PNG file bytes",
+  "frames" : [
+    {
+      "actual_seconds" : 185,
+      "filename" : "frame-00000-req-185.000000-pts-2841600.png",
+      "index" : 0,
+      "png_sha256" : "be6a743fe92a5f947d8d2328b4276956b84ef578db70b205067f546eb6a0003a",
+      "requested_seconds" : 185,
+      "source_pts" : 2841600
+    }
+  ],
+  "requested_window_seconds" : {
+    "end" : 185,
+    "start" : 185,
+    "step" : 0.10000000000000001
+  },
+  "source_file_name" : "rotate-rings-source-720p60.mp4",
+  "source_natural_size" : {
+    "height" : 1280,
+    "width" : 588
+  },
+  "source_sha256" : "41a79e76cda16a56d5d2769e6802c125de112719aae725408c82ac7c5a8e2dd8",
+  "source_time_scale" : 15360
+}
