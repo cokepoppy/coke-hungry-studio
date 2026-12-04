@@ -1,0 +1,25 @@
+{
+  "video": "https://www.youtube.com/watch?v=H10hwYY9xy0",
+  "videoSha256": "b5438280f1fbb9400510ecbcc8c56b459527cb4e4fc30ba40af57f4c9e9bbc45",
+  "frameSize": [720, 1280],
+  "timescale": 38050,
+  "avAssetReportedDurationSeconds": 244.64,
+  "selectedFrames": [
+    {"requestedSeconds": 112.5, "actualSeconds": 112.47492772667543, "pts": 4279671, "sha256": "0554a5b8dd0886bab4294d66541cc8be8fbe649e6a8e48a19c19011c3f0a0845", "observation": "Last stable Level 3 gameplay state in this recording: the second hand is available; heart/leaf goals remain 28/27."},
+    {"requestedSeconds": 112.8, "actualSeconds": 112.79639947437582, "pts": 4291903, "sha256": "b69d35e8632279e638982810759bef403edf58c780848b0bda160952af8cefd1", "observation": "Black transition frame; the Level 3 board is no longer visible."},
+    {"requestedSeconds": 113.0, "actualSeconds": 112.99731931668856, "pts": 4299548, "sha256": "8fc4a421b20c6d1c6243b118d53053a095e9097ce4a2cff8163d0584a9765bc9", "observation": "Black transition continues."},
+    {"requestedSeconds": 113.2, "actualSeconds": 113.19823915900132, "pts": 4307193, "sha256": "15066fd5aa2e76bd3448f7dd1f4d8267bd7efdf00acca7c902ebd5bd3f547481", "observation": "A separate illustrated chapter scene titled Heart of Light appears; no Level 3 result card or trigger is visible."},
+    {"requestedSeconds": 115.0, "actualSeconds": 114.96633377135348, "pts": 4374469, "sha256": "a2344133cc10a68b80e2cfafa9b57e3d7eceee62d67eb456551c7d4f3cd01511", "observation": "Heart of Light chapter animation/progress ring remains on screen."},
+    {"requestedSeconds": 120.0, "actualSeconds": 119.98932982917214, "pts": 4565594, "sha256": "3d8aa9e36bee5479ff8865a6eb9919a8d7bef313f7d538ff271dffd3bca618b6", "observation": "Block Journey / Classic mode selector appears."},
+    {"requestedSeconds": 122.28, "actualSeconds": 122.27981603153745, "pts": 4652747, "sha256": "094df94d761bd8e2df8e56f30458eb4a1921d0aba6b517e988bd4feff367b518", "observation": "Last distinct decoded image found by the extractor; black."}
+  ],
+  "tailProbe": {
+    "requestedSeconds": [125, 130, 140, 160, 180, 200, 220, 240],
+    "actualSecondsForAll": 122.27981603153745,
+    "ptsForAll": 4652747,
+    "sha256ForAll": "094df94d761bd8e2df8e56f30458eb4a1921d0aba6b517e988bd4feff367b518",
+    "observation": "All later requests resolve to the same last black frame; no later Level 3 gameplay/result frame was recoverable."
+  },
+  "trackProbe": "AVAsset reported an overall duration of 244.64s. This pass records the extractor's repeated last-frame behavior after PTS 4652747 rather than treating the longer asset duration as later gameplay.",
+  "sourceLimit": "The video changes away from the Level 3 board, and no visible input identifies whether this is a chapter navigation, manual exit, or edited cut. The trigger and subsequent Level 3 hand/result are unknown."
+}

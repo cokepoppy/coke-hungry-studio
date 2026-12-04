@@ -1,0 +1,61 @@
+{
+  "source": {
+    "file": "source-frames/source-req-112.500-pts-4279671.png",
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "0554a5b8dd0886bab4294d66541cc8be8fbe649e6a8e48a19c19011c3f0a0845"
+  },
+  "local": {
+    "file": "pass07-level3-after-opening-hand-390x844.png",
+    "size": [
+      390,
+      844
+    ],
+    "sha256": "5a09bbb9eec471737672b87f7fc121a256739e6bf99f52fc57585b0d82bd7541"
+  },
+  "normalizedSource": {
+    "file": "source-level3-after-hand-390x844.png",
+    "size": [
+      390,
+      844
+    ],
+    "sha256": "aa155ddb4eb11b02e0413e6e10eed2f20a66bdbc78b9876ebc1583a9bb623920",
+    "method": "Scale source to local viewport width, keep top edge aligned, pad only the bottom to 844px using the source bottom-center color; no crop or color correction.",
+    "scale": 0.5416666666666666,
+    "scaledHeight": 693,
+    "bottomPaddingPx": 151
+  },
+  "boardGeometry": {
+    "sourcePx": {
+      "x": 69,
+      "y": 339,
+      "width": 582,
+      "height": 582
+    },
+    "sourceScaledTo390": {
+      "x": 37.375,
+      "y": 183.625,
+      "width": 315.25,
+      "height": 315.25
+    },
+    "localCssPx": {
+      "x": 37.046875,
+      "y": 183.40625,
+      "width": 315.890625,
+      "height": 315.890625
+    },
+    "absoluteDifferencesPx": {
+      "x": 0.328,
+      "y": 0.219,
+      "width": 0.641,
+      "height": 0.641
+    }
+  },
+  "contactSheet": {
+    "file": "source-timeline-contact.png",
+    "sha256": "4c2ea4f79ba35026ffdf34e7a69d9e2d8350c37a0267e3476c069879c7fef960"
+  },
+  "note": "Canvas dimensions are matched for review. The source was width-scaled and bottom-padded to preserve the observed board's screen coordinates; this is not a full-screen pixel-similarity score."
+}
