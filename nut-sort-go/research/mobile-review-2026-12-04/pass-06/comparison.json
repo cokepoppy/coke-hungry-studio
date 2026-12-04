@@ -1,0 +1,201 @@
+{
+  "method": "Unscaled raw RGB MAE on source/local 392x854 PNGs. MAE is a pixel-error diagnostic, not a visual similarity percentage. No registration or color correction.",
+  "source_video": "https://www.youtube.com/watch?v=IMDGCcRem4s",
+  "source_video_sha256": "31b8e31b5959a0096927fd99e47e4c1c61464f28909e470625652c67ef826fb0",
+  "states": [
+    {
+      "source_seconds": 58.1,
+      "source_pts": 1737000,
+      "timescale": 29909,
+      "state": "wallet 12 / x16",
+      "source_file": "result-wallet12-58.1-pts-1737000.png",
+      "source_sha256": "92df3cc3fa8562d9bdfcaa53bfd622549abd8482adce7b717b0599a435376826",
+      "pass05_local": {
+        "file": "level4-result-wallet12-local-392x854.png",
+        "sha256": "cb6f1c3a5e8a602e9abfe436344622695a9819f58a8ad6b5652f3956f96bf5e0",
+        "full_frame_rgb_mae_0_255": 41.9584
+      },
+      "pass06_local": {
+        "file": "pass06-level4-result-wallet12-local-392x854.png",
+        "sha256": "e5fd87d78c9df698c739dfd195107fe75a6e5ccce2ac60fd2ae772e1255bbccb",
+        "full_frame_rgb_mae_0_255": 24.9661
+      },
+      "reward_wheel_geometry": {
+        "source": {
+          "visible": true,
+          "colored_sector_bbox_xyxy_inclusive": [
+            161,
+            446,
+            229,
+            516
+          ],
+          "colored_sector_size_px": [
+            69,
+            71
+          ],
+          "mask_pixel_count": 3079,
+          "mask_definition": "392x854 RGB frame converted to PIL HSV; hue <100 or >240, saturation >85, value >80, within 38px of (196,480)"
+        },
+        "pass06_local": {
+          "visible": true,
+          "colored_sector_bbox_xyxy_inclusive": [
+            161,
+            447,
+            230,
+            516
+          ],
+          "colored_sector_size_px": [
+            70,
+            70
+          ],
+          "mask_pixel_count": 3528,
+          "mask_definition": "392x854 RGB frame converted to PIL HSV; hue <100 or >240, saturation >85, value >80, within 38px of (196,480)"
+        },
+        "css_box_px": [
+          70,
+          70
+        ],
+        "note": "Detected colored-sector bounds exclude the blue center; anti-aliased edge pixels are threshold-dependent."
+      },
+      "regions_rgb_mae_0_255": {
+        "title_and_glow": {
+          "crop_xyxy": [
+            10,
+            190,
+            382,
+            360
+          ],
+          "pass05": 56.6876,
+          "pass06": 36.0099
+        },
+        "reward": {
+          "crop_xyxy": [
+            95,
+            390,
+            297,
+            575
+          ],
+          "pass05": 29.6872,
+          "pass06": 16.2164
+        },
+        "reward_badge": {
+          "crop_xyxy": [
+            157,
+            442,
+            235,
+            524
+          ],
+          "pass05": 74.07,
+          "pass06": 30.5344
+        },
+        "reward_label": {
+          "crop_xyxy": [
+            166,
+            522,
+            226,
+            557
+          ],
+          "pass05": 32.9517,
+          "pass06": 30.3948
+        },
+        "lower_buttons": {
+          "crop_xyxy": [
+            25,
+            635,
+            367,
+            780
+          ],
+          "pass05": 38.0532,
+          "pass06": 30.9947
+        }
+      }
+    },
+    {
+      "source_seconds": 60.0,
+      "source_pts": 1794000,
+      "timescale": 29909,
+      "state": "wallet 28 / settled",
+      "source_file": "settled-wallet28-60.0-pts-1794000.png",
+      "source_sha256": "36a6f4f2cddbae6f32761f7c18225c02e7ca82311168dbe6f08fe9d1f222d8d3",
+      "pass05_local": {
+        "file": "level4-result-wallet28-local-392x854.png",
+        "sha256": "7a3fa2897c5ad7231f63690867ef455c965b9eee76240240fe10aeb211f60ec3",
+        "full_frame_rgb_mae_0_255": 40.4744
+      },
+      "pass06_local": {
+        "file": "pass06-level4-result-wallet28-local-392x854.png",
+        "sha256": "ab194a5177ab645c5b38851d3010545fd673dfbf08175717a2a1ca514607bf49",
+        "full_frame_rgb_mae_0_255": 24.8108
+      },
+      "reward_wheel_geometry": {
+        "source": {
+          "visible": false,
+          "mask_pixel_count": 0,
+          "mask_definition": "392x854 RGB frame converted to PIL HSV; hue <100 or >240, saturation >85, value >80, within 38px of (196,480)"
+        },
+        "pass06_local": {
+          "visible": false,
+          "mask_pixel_count": 0,
+          "mask_definition": "392x854 RGB frame converted to PIL HSV; hue <100 or >240, saturation >85, value >80, within 38px of (196,480)"
+        },
+        "css_box_px": [
+          70,
+          70
+        ],
+        "note": "Detected colored-sector bounds exclude the blue center; anti-aliased edge pixels are threshold-dependent."
+      },
+      "regions_rgb_mae_0_255": {
+        "title_and_glow": {
+          "crop_xyxy": [
+            10,
+            190,
+            382,
+            360
+          ],
+          "pass05": 55.6065,
+          "pass06": 34.4898
+        },
+        "reward": {
+          "crop_xyxy": [
+            95,
+            390,
+            297,
+            575
+          ],
+          "pass05": 14.5951,
+          "pass06": 11.8127
+        },
+        "reward_badge": {
+          "crop_xyxy": [
+            157,
+            442,
+            235,
+            524
+          ],
+          "pass05": 16.0448,
+          "pass06": 11.4282
+        },
+        "reward_label": {
+          "crop_xyxy": [
+            166,
+            522,
+            226,
+            557
+          ],
+          "pass05": 15.4248,
+          "pass06": 12.0489
+        },
+        "lower_buttons": {
+          "crop_xyxy": [
+            25,
+            635,
+            367,
+            780
+          ],
+          "pass05": 39.9606,
+          "pass06": 32.4683
+        }
+      }
+    }
+  ]
+}

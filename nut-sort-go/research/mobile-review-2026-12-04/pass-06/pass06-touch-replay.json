@@ -1,0 +1,788 @@
+{
+  "date": "2026-12-04T13:53:48.646Z",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "touchReplay": {
+    "viewport": [
+      392,
+      854,
+      1
+    ],
+    "mobile": true,
+    "touch": true,
+    "event": "CDP Input.dispatchTouchEvent",
+    "sourceCadenceDelaysMs": [
+      545,
+      545,
+      545,
+      545,
+      545,
+      545,
+      280,
+      280,
+      280,
+      330,
+      330,
+      330,
+      361
+    ],
+    "sourceCadenceNote": "Harness waits align move 6/9/13 with observed Level 4 source milestones at 52.0/54.1/57.1 seconds after the 46.3 second opening; they do not assert original per-move animation durations.",
+    "moves": [
+      {
+        "move": 1,
+        "from": 2,
+        "to": 4,
+        "sourceCenter": [
+          291.39,
+          354
+        ],
+        "destinationCenter": [
+          212.98,
+          489
+        ],
+        "selectionEvent": "touchStart/touchEnd",
+        "destinationEvent": "touchStart/touchEnd"
+      },
+      {
+        "move": 2,
+        "from": 2,
+        "to": 4,
+        "sourceCenter": [
+          291.39,
+          354
+        ],
+        "destinationCenter": [
+          212.98,
+          489
+        ],
+        "selectionEvent": "touchStart/touchEnd",
+        "destinationEvent": "touchStart/touchEnd"
+      },
+      {
+        "move": 3,
+        "from": 2,
+        "to": 4,
+        "sourceCenter": [
+          291.39,
+          354
+        ],
+        "destinationCenter": [
+          212.98,
+          489
+        ],
+        "selectionEvent": "touchStart/touchEnd",
+        "destinationEvent": "touchStart/touchEnd"
+      },
+      {
+        "move": 4,
+        "from": 0,
+        "to": 2,
+        "sourceCenter": [
+          134.59,
+          354
+        ],
+        "destinationCenter": [
+          291.39,
+          354
+        ],
+        "selectionEvent": "touchStart/touchEnd",
+        "destinationEvent": "touchStart/touchEnd"
+      },
+      {
+        "move": 5,
+        "from": 0,
+        "to": 2,
+        "sourceCenter": [
+          134.59,
+          354
+        ],
+        "destinationCenter": [
+          291.39,
+          354
+        ],
+        "selectionEvent": "touchStart/touchEnd",
+        "destinationEvent": "touchStart/touchEnd"
+      },
+      {
+        "move": 6,
+        "from": 0,
+        "to": 2,
+        "sourceCenter": [
+          134.59,
+          354
+        ],
+        "destinationCenter": [
+          291.39,
+          354
+        ],
+        "selectionEvent": "touchStart/touchEnd",
+        "destinationEvent": "touchStart/touchEnd"
+      },
+      {
+        "move": 7,
+        "from": 3,
+        "to": 0,
+        "sourceCenter": [
+          134.59,
+          489
+        ],
+        "destinationCenter": [
+          134.59,
+          354
+        ],
+        "selectionEvent": "touchStart/touchEnd",
+        "destinationEvent": "touchStart/touchEnd"
+      },
+      {
+        "move": 8,
+        "from": 3,
+        "to": 0,
+        "sourceCenter": [
+          134.59,
+          489
+        ],
+        "destinationCenter": [
+          134.59,
+          354
+        ],
+        "selectionEvent": "touchStart/touchEnd",
+        "destinationEvent": "touchStart/touchEnd"
+      },
+      {
+        "move": 9,
+        "from": 3,
+        "to": 4,
+        "sourceCenter": [
+          134.59,
+          489
+        ],
+        "destinationCenter": [
+          212.98,
+          489
+        ],
+        "selectionEvent": "touchStart/touchEnd",
+        "destinationEvent": "touchStart/touchEnd"
+      },
+      {
+        "move": 10,
+        "from": 1,
+        "to": 3,
+        "sourceCenter": [
+          212.98,
+          354
+        ],
+        "destinationCenter": [
+          134.59,
+          489
+        ],
+        "selectionEvent": "touchStart/touchEnd",
+        "destinationEvent": "touchStart/touchEnd"
+      },
+      {
+        "move": 11,
+        "from": 1,
+        "to": 3,
+        "sourceCenter": [
+          212.98,
+          354
+        ],
+        "destinationCenter": [
+          134.59,
+          489
+        ],
+        "selectionEvent": "touchStart/touchEnd",
+        "destinationEvent": "touchStart/touchEnd"
+      },
+      {
+        "move": 12,
+        "from": 1,
+        "to": 0,
+        "sourceCenter": [
+          212.98,
+          354
+        ],
+        "destinationCenter": [
+          134.59,
+          354
+        ],
+        "selectionEvent": "touchStart/touchEnd",
+        "destinationEvent": "touchStart/touchEnd"
+      },
+      {
+        "move": 13,
+        "from": 1,
+        "to": 3,
+        "sourceCenter": [
+          212.98,
+          354
+        ],
+        "destinationCenter": [
+          134.59,
+          489
+        ],
+        "selectionEvent": "touchStart/touchEnd",
+        "destinationEvent": "touchStart/touchEnd"
+      }
+    ],
+    "checkpoints": [
+      {
+        "move": 1,
+        "elapsedMs": 961.1,
+        "progress": "0",
+        "counts": [
+          4,
+          4,
+          3,
+          4,
+          1,
+          0
+        ],
+        "clear": false,
+        "winVisible": false
+      },
+      {
+        "move": 2,
+        "elapsedMs": 1910.6,
+        "progress": "0",
+        "counts": [
+          4,
+          4,
+          2,
+          4,
+          2,
+          0
+        ],
+        "clear": false,
+        "winVisible": false
+      },
+      {
+        "move": 3,
+        "elapsedMs": 2862.2,
+        "progress": "0",
+        "counts": [
+          4,
+          4,
+          1,
+          4,
+          3,
+          0
+        ],
+        "clear": false,
+        "winVisible": false
+      },
+      {
+        "move": 4,
+        "elapsedMs": 3808.9,
+        "progress": "0",
+        "counts": [
+          3,
+          4,
+          2,
+          4,
+          3,
+          0
+        ],
+        "clear": false,
+        "winVisible": false
+      },
+      {
+        "move": 5,
+        "elapsedMs": 4757.2,
+        "progress": "0",
+        "counts": [
+          2,
+          4,
+          3,
+          4,
+          3,
+          0
+        ],
+        "clear": false,
+        "winVisible": false
+      },
+      {
+        "move": 6,
+        "elapsedMs": 5710.2,
+        "progress": "4",
+        "counts": [
+          1,
+          4,
+          4,
+          4,
+          3,
+          0
+        ],
+        "clear": false,
+        "winVisible": false
+      },
+      {
+        "move": 7,
+        "elapsedMs": 6442.2,
+        "progress": "4",
+        "counts": [
+          2,
+          4,
+          4,
+          3,
+          3,
+          0
+        ],
+        "clear": false,
+        "winVisible": false
+      },
+      {
+        "move": 8,
+        "elapsedMs": 7124.8,
+        "progress": "4",
+        "counts": [
+          3,
+          4,
+          4,
+          2,
+          3,
+          0
+        ],
+        "clear": false,
+        "winVisible": false
+      },
+      {
+        "move": 9,
+        "elapsedMs": 7809.2,
+        "progress": "8",
+        "counts": [
+          3,
+          4,
+          4,
+          1,
+          4,
+          0
+        ],
+        "clear": false,
+        "winVisible": false
+      },
+      {
+        "move": 10,
+        "elapsedMs": 8590,
+        "progress": "8",
+        "counts": [
+          3,
+          3,
+          4,
+          2,
+          4,
+          0
+        ],
+        "clear": false,
+        "winVisible": false
+      },
+      {
+        "move": 11,
+        "elapsedMs": 9341.7,
+        "progress": "8",
+        "counts": [
+          3,
+          2,
+          4,
+          3,
+          4,
+          0
+        ],
+        "clear": false,
+        "winVisible": false
+      },
+      {
+        "move": 12,
+        "elapsedMs": 10076,
+        "progress": "12",
+        "counts": [
+          4,
+          1,
+          4,
+          3,
+          4,
+          0
+        ],
+        "clear": false,
+        "winVisible": false
+      },
+      {
+        "move": 13,
+        "elapsedMs": 10843.2,
+        "progress": "16",
+        "counts": [
+          4,
+          0,
+          4,
+          4,
+          4,
+          0
+        ],
+        "clear": true,
+        "winVisible": false
+      }
+    ]
+  },
+  "opening": {
+    "title": "LEVEL 4",
+    "viewport": [
+      392,
+      854,
+      1,
+      1
+    ],
+    "board": {
+      "title": "LEVEL 4",
+      "progress": "0",
+      "bolts": [
+        {
+          "i": 0,
+          "colors": [
+            "red",
+            "yellow",
+            "yellow",
+            "yellow"
+          ],
+          "x": 134.59,
+          "y": 354
+        },
+        {
+          "i": 1,
+          "colors": [
+            "green",
+            "red",
+            "green",
+            "green"
+          ],
+          "x": 212.98,
+          "y": 354
+        },
+        {
+          "i": 2,
+          "colors": [
+            "yellow",
+            "cyan",
+            "cyan",
+            "cyan"
+          ],
+          "x": 291.39,
+          "y": 354
+        },
+        {
+          "i": 3,
+          "colors": [
+            "green",
+            "cyan",
+            "red",
+            "red"
+          ],
+          "x": 134.59,
+          "y": 489
+        },
+        {
+          "i": 4,
+          "colors": [],
+          "x": 212.98,
+          "y": 489
+        },
+        {
+          "i": 5,
+          "colors": [],
+          "x": 291.39,
+          "y": 489
+        }
+      ]
+    },
+    "mobileScreenshot": "pass06-level4-opening-local-392x854.png"
+  },
+  "resultAtWallet12": {
+    "elapsedMs": 11939.1,
+    "wallet": "12",
+    "reward": "x16",
+    "visible": true,
+    "viewport": [
+      392,
+      854,
+      1
+    ]
+  },
+  "resultAtWallet28": {
+    "elapsedMs": 13895,
+    "wallet": "28",
+    "reward": "x16",
+    "settled": true
+  },
+  "milestones": {
+    "clearEffectAt": 10830.7,
+    "resultAt": 11880.9,
+    "rewardSettledAt": 13431.1
+  },
+  "winOscillatorEvents": [
+    {
+      "frequency": 523.25,
+      "contextTime": 11.119,
+      "wallMs": 11994.6,
+      "elapsedMs": 10690.2
+    },
+    {
+      "frequency": 523.25,
+      "contextTime": 11.243,
+      "wallMs": 12134.7,
+      "elapsedMs": 10830.3
+    },
+    {
+      "frequency": 659.25,
+      "contextTime": 11.333,
+      "wallMs": 12134.7,
+      "elapsedMs": 10830.3
+    },
+    {
+      "frequency": 783.99,
+      "contextTime": 11.423,
+      "wallMs": 12134.7,
+      "elapsedMs": 10830.3
+    },
+    {
+      "frequency": 1046.5,
+      "contextTime": 11.513,
+      "wallMs": 12134.7,
+      "elapsedMs": 10830.3
+    },
+    {
+      "frequency": 1318.51,
+      "contextTime": 11.603,
+      "wallMs": 12134.7,
+      "elapsedMs": 10830.3
+    },
+    {
+      "frequency": 392,
+      "contextTime": 11.711,
+      "wallMs": 12582.5,
+      "elapsedMs": 11278.1
+    },
+    {
+      "frequency": 196,
+      "contextTime": 11.781,
+      "wallMs": 12582.5,
+      "elapsedMs": 11278.1
+    },
+    {
+      "frequency": 784,
+      "contextTime": 11.861,
+      "wallMs": 12582.5,
+      "elapsedMs": 11278.1
+    }
+  ],
+  "audioEvidence": {
+    "file": "pass06-level4-local-audio-capture-392x854.webm",
+    "mime": "audio/webm;codecs=opus",
+    "bytes": 198385,
+    "durationMs": 14003,
+    "settings": {
+      "channelCount": 2,
+      "deviceId": "WebAudio-c818fb98-7ce0-41ee-bcf1-ec7647d70be1",
+      "latency": 0.01,
+      "sampleRate": 48000,
+      "sampleSize": 16
+    },
+    "sha256": "4dad28f0895d4b322ec60f7a5df655df6ed97e7793db3c82f59d52588b43e78a",
+    "startOffsetMs": 1.4,
+    "analysis": {
+      "sampleRate": 48000,
+      "channels": 2,
+      "durationSeconds": 13.92,
+      "windowMs": 100,
+      "rms100ms": [
+        0.00004,
+        0.00032,
+        0.00009,
+        0.00002,
+        0.00001,
+        0.00223,
+        0.00209,
+        0.00351,
+        0.00012,
+        0.00004,
+        0.00001,
+        0,
+        0.0002,
+        0.00026,
+        0.00006,
+        0.00257,
+        0.00389,
+        0.00014,
+        0.00024,
+        0.00034,
+        0.00021,
+        0.00011,
+        0.00005,
+        0.00003,
+        0.00227,
+        0.00117,
+        0.0038,
+        0.00002,
+        0,
+        0,
+        0.00028,
+        0.00017,
+        0.00004,
+        0.00001,
+        0.00254,
+        0.00383,
+        0.00031,
+        0.00015,
+        0.00004,
+        0.00001,
+        0,
+        0,
+        0.0003,
+        0.00232,
+        0.00273,
+        0.00288,
+        0.00004,
+        0.00002,
+        0.00031,
+        0.00011,
+        0.00003,
+        0.00001,
+        0,
+        0.00253,
+        0.00757,
+        0.00644,
+        0.00436,
+        0.00075,
+        0.00005,
+        0.00001,
+        0.00255,
+        0.00346,
+        0.00173,
+        0.00001,
+        0,
+        0.00012,
+        0.00037,
+        0.00258,
+        0.00384,
+        0.00044,
+        0.00003,
+        0.00018,
+        0.00027,
+        0.00007,
+        0.00254,
+        0.00757,
+        0.00653,
+        0.00415,
+        0.00072,
+        0.00013,
+        0.00003,
+        0,
+        0.00253,
+        0.00388,
+        0.0002,
+        0.00005,
+        0.00001,
+        0,
+        0,
+        0.00253,
+        0.00352,
+        0.00181,
+        0.00009,
+        0.00005,
+        0.00002,
+        0.0003,
+        0.00175,
+        0.00181,
+        0.0085,
+        0.00569,
+        0.00358,
+        0.00043,
+        0.00013,
+        0.00003,
+        0.00252,
+        0.00648,
+        0.00622,
+        0.00587,
+        0.00836,
+        0.00693,
+        0.00706,
+        0.00527,
+        0.00543,
+        0.00108,
+        0.00035,
+        0.00015,
+        0.00007,
+        0.00004,
+        0.00002,
+        0.00032,
+        0.00009,
+        0.00002,
+        0.00001,
+        0,
+        0.00013,
+        0.0003,
+        0.00007,
+        0.00002,
+        0,
+        0,
+        0.00019,
+        0.00027,
+        0.00012,
+        0.00003,
+        0.00001,
+        0,
+        0.00023,
+        0.00034,
+        0.00021,
+        0.00014
+      ],
+      "peakWindows": [
+        {
+          "startMs": 5400,
+          "rms": 0.00757
+        },
+        {
+          "startMs": 5500,
+          "rms": 0.00644
+        },
+        {
+          "startMs": 7500,
+          "rms": 0.00757
+        },
+        {
+          "startMs": 7600,
+          "rms": 0.00653
+        },
+        {
+          "startMs": 9800,
+          "rms": 0.0085
+        },
+        {
+          "startMs": 9900,
+          "rms": 0.00569
+        },
+        {
+          "startMs": 10500,
+          "rms": 0.00648
+        },
+        {
+          "startMs": 10600,
+          "rms": 0.00622
+        },
+        {
+          "startMs": 10700,
+          "rms": 0.00587
+        },
+        {
+          "startMs": 10800,
+          "rms": 0.00836
+        },
+        {
+          "startMs": 10900,
+          "rms": 0.00693
+        },
+        {
+          "startMs": 11000,
+          "rms": 0.00706
+        }
+      ]
+    }
+  },
+  "errors": []
+}

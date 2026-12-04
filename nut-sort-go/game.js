@@ -640,7 +640,10 @@ function showWinDialog() {
     state.resultTimer = window.setTimeout(() => {
       $('#winWalletValue').textContent = String(state.screws);
       ui.win.classList.add('reward-settled');
-    }, 1900);
+    // Source Level 4 has the x16 reward visible at 58.1 s, then fully gone by
+    // 60.0 s. Leave the 220 ms fade in that observed window after the 11.8 s
+    // result reveal instead of starting it late enough to remain visible at 60 s.
+    }, 1550);
   }
 }
 
