@@ -1,0 +1,131 @@
+{
+  "method": "Raw RGB comparison at native source dimensions; no resize, crop registration, or color correction. Metrics are diagnostics, not perceptual similarity percentages.",
+  "source": {
+    "file": "source-39.000s.png",
+    "sha256": "b0a63cf3aa5acf3b229a24ed5537e936d11edcd6eeb63033b7f6ffc06f08ba63",
+    "size_px": [
+      294,
+      640
+    ]
+  },
+  "before": {
+    "file": "level-2-source-counter-opening-294x640-before.png",
+    "sha256": "8ef5d6a32de26107ebd01f111ba2a63637e9daf89ec082578e9fab8e0a553403"
+  },
+  "after": {
+    "file": "level-2-source-counter-opening-294x640.png",
+    "sha256": "92bcfecff8bbfac07753d32d19899ef4308507caabfbbb423e4631b76805a0f6"
+  },
+  "regions": {
+    "full_frame": {
+      "crop_xyxy": [
+        0,
+        0,
+        294,
+        640
+      ],
+      "before": {
+        "rgb_mae_0_255": 60.9061,
+        "pixels_max_channel_delta_le_16": 0.212665,
+        "exact_pixels": 1.1e-05
+      },
+      "after": {
+        "rgb_mae_0_255": 31.9721,
+        "pixels_max_channel_delta_le_16": 0.370312,
+        "exact_pixels": 0.0
+      }
+    },
+    "top_hud": {
+      "crop_xyxy": [
+        0,
+        0,
+        294,
+        95
+      ],
+      "before": {
+        "rgb_mae_0_255": 47.1589,
+        "pixels_max_channel_delta_le_16": 0.061404,
+        "exact_pixels": 0.0
+      },
+      "after": {
+        "rgb_mae_0_255": 22.2529,
+        "pixels_max_channel_delta_le_16": 0.070641,
+        "exact_pixels": 0.0
+      }
+    },
+    "board_roi": {
+      "crop_xyxy": [
+        25,
+        105,
+        270,
+        510
+      ],
+      "before": {
+        "rgb_mae_0_255": 78.8874,
+        "pixels_max_channel_delta_le_16": 0.036846,
+        "exact_pixels": 2e-05
+      },
+      "after": {
+        "rgb_mae_0_255": 48.2735,
+        "pixels_max_channel_delta_le_16": 0.212436,
+        "exact_pixels": 0.0
+      }
+    },
+    "lower_controls": {
+      "crop_xyxy": [
+        25,
+        490,
+        270,
+        590
+      ],
+      "before": {
+        "rgb_mae_0_255": 51.7223,
+        "pixels_max_channel_delta_le_16": 0.361265,
+        "exact_pixels": 0.0
+      },
+      "after": {
+        "rgb_mae_0_255": 22.5761,
+        "pixels_max_channel_delta_le_16": 0.679633,
+        "exact_pixels": 0.0
+      }
+    }
+  },
+  "opening_geometry_css_px": {
+    "before": {
+      "board": {
+        "x": 14.703125,
+        "y": 52.8125,
+        "width": 264.59375,
+        "height": 487.359375
+      },
+      "tool_centers": [
+        [
+          69.953125,
+          508
+        ],
+        [
+          232.03125,
+          508
+        ]
+      ]
+    },
+    "after": {
+      "board": {
+        "x": 45.953125,
+        "y": 125.3125,
+        "width": 202.09375,
+        "height": 370.359375
+      },
+      "tool_centers": [
+        [
+          76.953125,
+          540
+        ],
+        [
+          225.03125,
+          540
+        ]
+      ]
+    }
+  }
+}

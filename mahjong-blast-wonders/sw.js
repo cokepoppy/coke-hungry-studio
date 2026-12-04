@@ -1,5 +1,5 @@
-const CACHE = 'mahjong-blast-wonders-v16';
-const FILES = ['./', './index.html', './styles.css', './game.js?v=16', './audio.js', './manifest.webmanifest', './assets/icon.svg'];
+const CACHE = 'mahjong-blast-wonders-v19';
+const FILES = ['./', './index.html', './styles.css', './game.js?v=19', './audio.js', './manifest.webmanifest', './assets/icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
