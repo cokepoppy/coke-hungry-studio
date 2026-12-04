@@ -1,0 +1,91 @@
+{
+  "method": "Raw same-resolution RGB comparison; no alignment, crop, scale, or color correction.",
+  "source": {
+    "file": "source-level5-88-5-294x640.png",
+    "size": [
+      294,
+      640
+    ],
+    "sha256": "971a8e914198a424c143b78b67d8192fd226e49277b8805fa79c6a6df05c1d07"
+  },
+  "local": {
+    "file": "level-5-opening-294x640.png",
+    "size": [
+      294,
+      640
+    ],
+    "sha256": "0e967d6d860ffc98f0fa0a6c28f9faa0dbe4f0bebbad9a9ae6838e10c4a12187"
+  },
+  "whole_frame": {
+    "box_xyxy": [
+      0,
+      0,
+      294,
+      640
+    ],
+    "rgb_mae_0_255": 18.1517,
+    "pixels_with_any_channel_difference": 188159,
+    "pixel_count": 188160,
+    "different_pixel_share": 0.999995,
+    "max_channel_deltas": [
+      214,
+      229,
+      215
+    ]
+  },
+  "header_hud": {
+    "box_xyxy": [
+      0,
+      45,
+      294,
+      121
+    ],
+    "rgb_mae_0_255": 27.9295,
+    "pixels_with_any_channel_difference": 22344,
+    "pixel_count": 22344,
+    "different_pixel_share": 1.0,
+    "max_channel_deltas": [
+      173,
+      195,
+      198
+    ]
+  },
+  "puzzle_board": {
+    "box_xyxy": [
+      30,
+      125,
+      264,
+      410
+    ],
+    "rgb_mae_0_255": 17.4545,
+    "pixels_with_any_channel_difference": 66689,
+    "pixel_count": 66690,
+    "different_pixel_share": 0.999985,
+    "max_channel_deltas": [
+      214,
+      229,
+      215
+    ]
+  },
+  "tile_shelf": {
+    "box_xyxy": [
+      0,
+      418,
+      294,
+      540
+    ],
+    "rgb_mae_0_255": 26.722,
+    "pixels_with_any_channel_difference": 35868,
+    "pixel_count": 35868,
+    "different_pixel_share": 1.0,
+    "max_channel_deltas": [
+      212,
+      181,
+      185
+    ]
+  },
+  "outputs": {
+    "comparison-native-294x640.png": "4f64c954347943e18686c71dd14f5194eca78d1fcbce59a4228648299978fa55",
+    "difference-native-294x640.png": "172db189ccf22ef60ef0e5bd48770462b571fd421a1166ceae25290534148e49"
+  }
+}

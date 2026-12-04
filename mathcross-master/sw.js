@@ -1,4 +1,4 @@
-const CACHE = 'mathcross-master-v9';
+const CACHE = 'mathcross-master-v10';
 const FILES = ['./', './index.html', './styles.css', './game.js', './audio.js', './manifest.webmanifest', './assets/icon.svg', './assets/rose-pot-3d.png'];
 self.addEventListener('install', (event) => {
   self.skipWaiting();
