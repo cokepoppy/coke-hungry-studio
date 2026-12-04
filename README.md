@@ -13,7 +13,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 3 | Block Journey! | [block-journey/](block-journey/) | Classic plus sampled Journey result/Level 3 checkpoints; not at fidelity target |
 | 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | Level 1→2 touch path and gap ledger; not yet at fidelity target |
 | 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | Pass 05 aligns Level 1/3 win-ray gating and a source-specific touch-completion frame; whole game remains below target |
-| 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | Pass 06 improves Level 2 tile depth; source/frame match and whole-game fidelity remain far below target |
+| 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | Pass 07 aligns Level 2 board footprint and tools; source art, deal and whole-game fidelity remain open |
 | 7 | Match Out! — Triple 3D Puzzle | [match-out/](match-out/) | Pass 04 compares a recovered Level 2 frame and replays touch/offline loading; board art remains below fidelity target |
 | 8 | MathCross Master! | [mathcross-master/](mathcross-master/) | First playable cross-math slice with touch placement, progression, hints, and audio |
 | 9 | Nut Sort GO! | [nut-sort-go/](nut-sort-go/) | First playable nut-and-bolt sort slice with room building, moves, boosters, and rewards |
