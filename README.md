@@ -11,7 +11,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 1 | Block Blast! | [block-blast/](block-blast/) | Classic + opening Adventure; fidelity retrofit in progress |
 | 2 | Block Blast Lite | [block-blast-lite/](block-blast-lite/) | Classic with Beta skin; first playable slice |
 | 3 | Block Journey! | [block-journey/](block-journey/) | Classic plus sampled Journey result/Level 3 checkpoints; not at fidelity target |
-| 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | Level 1→2 touch path and gap ledger; not yet at fidelity target |
+| 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | Pass 07 records exact Level 2 source PTS, native-size diffs, 3-pair touch/score trace, and offline v29 open; major board/art/audio gaps remain |
 | 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | Pass 05 aligns Level 1/3 win-ray gating and a source-specific touch-completion frame; whole game remains below target |
 | 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | Pass 07 aligns Level 2 board footprint and tools; source art, deal and whole-game fidelity remain open |
 | 7 | Match Out! — Triple 3D Puzzle | [match-out/](match-out/) | Pass 04 compares a recovered Level 2 frame and replays touch/offline loading; board art remains below fidelity target |
