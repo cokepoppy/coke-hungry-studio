@@ -25,7 +25,7 @@ const state = {
   vibrationEnabled: true, tubes: [], colors: [], capacity: CAPACITY, selectedBolt: null, solutionPath: [],
   undoStack: [], lastMovedTo: -1, hintMove: null, won: false, pendingWin: false, pendingReward: 0,
   suppressClick: false, suppressPlayClick: false, suppressPlayClickTimer: null, toastId: null, tutorialStep: 0, tutorialTimer: null, buildTimer: null, buildStartedAt: 0, draggingBolt: undefined,
-  currentLevelKey: '', savedRun: null,
+  currentLevelKey: '', savedRun: null, resultTimer: null,
 };
 
 function randomFor(seedText) {
@@ -629,12 +629,23 @@ function completeLevel() {
 function showWinDialog() {
   ui.clearEffect.hidden = true;
   $('#winLevel').textContent = String(state.level);
-  $('#rewardValue').textContent = 'x' + state.screws;
+  const levelFour = state.level === 4;
+  $('#winWalletValue').textContent = String(levelFour ? Math.max(0, state.screws - state.runScrews) : state.screws);
+  $('#rewardValue').textContent = 'x' + (levelFour ? state.runScrews : state.screws);
+  ui.win.classList.remove('reward-settled');
   renderWinBoard();
   openDialog(ui.win);
+  window.clearTimeout(state.resultTimer);
+  if (levelFour) {
+    state.resultTimer = window.setTimeout(() => {
+      $('#winWalletValue').textContent = String(state.screws);
+      ui.win.classList.add('reward-settled');
+    }, 1900);
+  }
 }
 
 function continueToRoom() {
+  window.clearTimeout(state.resultTimer);
   closeDialog();
   state.level += state.level === 1 ? 2 : 1;
   state.sublevel = 1;

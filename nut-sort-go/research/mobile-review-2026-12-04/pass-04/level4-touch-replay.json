@@ -1,0 +1,545 @@
+{
+  "date": "2026-12-04",
+  "browser": "Chrome headless with CDP mobile touch emulation",
+  "viewport": {
+    "width": 392,
+    "height": 854,
+    "dpr": 1,
+    "mobile": true,
+    "touch": true
+  },
+  "storagePreset": {
+    "level": 4,
+    "screws": 0,
+    "tutorialSeen": true,
+    "reason": "Reproduce source Level 4 at its zero score; result uses the observed +12 award and +16 run score."
+  },
+  "timing": {
+    "finalDestinationTouchEndAt": 1796352820244,
+    "clearEffectVisibleAt": 1796352820485,
+    "resultVisibleAt": 1796352821532,
+    "resultVisibleAfterClearMs": 1047,
+    "rewardSettledAt": 1796352823434,
+    "rewardSettledAfterResultMs": 1902
+  },
+  "actions": [
+    {
+      "move": 1,
+      "from": 2,
+      "to": 4,
+      "sourceCenter": {
+        "x": 274.390625,
+        "y": 354
+      },
+      "destinationCenter": {
+        "x": 195.984375,
+        "y": 489
+      },
+      "selectionEvent": "touchStart/touchEnd",
+      "destinationEvent": "touchStart/touchEnd"
+    },
+    {
+      "move": 2,
+      "from": 2,
+      "to": 4,
+      "sourceCenter": {
+        "x": 274.390625,
+        "y": 354
+      },
+      "destinationCenter": {
+        "x": 195.984375,
+        "y": 489
+      },
+      "selectionEvent": "touchStart/touchEnd",
+      "destinationEvent": "touchStart/touchEnd"
+    },
+    {
+      "move": 3,
+      "from": 2,
+      "to": 4,
+      "sourceCenter": {
+        "x": 274.390625,
+        "y": 354
+      },
+      "destinationCenter": {
+        "x": 195.984375,
+        "y": 489
+      },
+      "selectionEvent": "touchStart/touchEnd",
+      "destinationEvent": "touchStart/touchEnd"
+    },
+    {
+      "move": 4,
+      "from": 0,
+      "to": 2,
+      "sourceCenter": {
+        "x": 117.59375,
+        "y": 354
+      },
+      "destinationCenter": {
+        "x": 274.390625,
+        "y": 354
+      },
+      "selectionEvent": "touchStart/touchEnd",
+      "destinationEvent": "touchStart/touchEnd"
+    },
+    {
+      "move": 5,
+      "from": 0,
+      "to": 2,
+      "sourceCenter": {
+        "x": 117.59375,
+        "y": 354
+      },
+      "destinationCenter": {
+        "x": 274.390625,
+        "y": 354
+      },
+      "selectionEvent": "touchStart/touchEnd",
+      "destinationEvent": "touchStart/touchEnd"
+    },
+    {
+      "move": 6,
+      "from": 0,
+      "to": 2,
+      "sourceCenter": {
+        "x": 117.59375,
+        "y": 354
+      },
+      "destinationCenter": {
+        "x": 274.390625,
+        "y": 354
+      },
+      "selectionEvent": "touchStart/touchEnd",
+      "destinationEvent": "touchStart/touchEnd"
+    },
+    {
+      "move": 7,
+      "from": 3,
+      "to": 0,
+      "sourceCenter": {
+        "x": 117.59375,
+        "y": 489
+      },
+      "destinationCenter": {
+        "x": 117.59375,
+        "y": 354
+      },
+      "selectionEvent": "touchStart/touchEnd",
+      "destinationEvent": "touchStart/touchEnd"
+    },
+    {
+      "move": 8,
+      "from": 3,
+      "to": 0,
+      "sourceCenter": {
+        "x": 117.59375,
+        "y": 489
+      },
+      "destinationCenter": {
+        "x": 117.59375,
+        "y": 354
+      },
+      "selectionEvent": "touchStart/touchEnd",
+      "destinationEvent": "touchStart/touchEnd"
+    },
+    {
+      "move": 9,
+      "from": 3,
+      "to": 4,
+      "sourceCenter": {
+        "x": 117.59375,
+        "y": 489
+      },
+      "destinationCenter": {
+        "x": 195.984375,
+        "y": 489
+      },
+      "selectionEvent": "touchStart/touchEnd",
+      "destinationEvent": "touchStart/touchEnd"
+    },
+    {
+      "move": 10,
+      "from": 1,
+      "to": 3,
+      "sourceCenter": {
+        "x": 195.984375,
+        "y": 354
+      },
+      "destinationCenter": {
+        "x": 117.59375,
+        "y": 489
+      },
+      "selectionEvent": "touchStart/touchEnd",
+      "destinationEvent": "touchStart/touchEnd"
+    },
+    {
+      "move": 11,
+      "from": 1,
+      "to": 3,
+      "sourceCenter": {
+        "x": 195.984375,
+        "y": 354
+      },
+      "destinationCenter": {
+        "x": 117.59375,
+        "y": 489
+      },
+      "selectionEvent": "touchStart/touchEnd",
+      "destinationEvent": "touchStart/touchEnd"
+    },
+    {
+      "move": 12,
+      "from": 1,
+      "to": 0,
+      "sourceCenter": {
+        "x": 195.984375,
+        "y": 354
+      },
+      "destinationCenter": {
+        "x": 117.59375,
+        "y": 354
+      },
+      "selectionEvent": "touchStart/touchEnd",
+      "destinationEvent": "touchStart/touchEnd"
+    },
+    {
+      "move": 13,
+      "from": 1,
+      "to": 3,
+      "sourceCenter": {
+        "x": 195.984375,
+        "y": 354
+      },
+      "destinationCenter": {
+        "x": 117.59375,
+        "y": 489
+      },
+      "selectionEvent": "touchStart/touchEnd",
+      "destinationEvent": "touchStart/touchEnd"
+    }
+  ],
+  "checkpoints": [
+    {
+      "move": 1,
+      "from": 2,
+      "to": 4,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        3,
+        4,
+        1,
+        0
+      ],
+      "win": false,
+      "clear": false
+    },
+    {
+      "move": 2,
+      "from": 2,
+      "to": 4,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        2,
+        4,
+        2,
+        0
+      ],
+      "win": false,
+      "clear": false
+    },
+    {
+      "move": 3,
+      "from": 2,
+      "to": 4,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        1,
+        4,
+        3,
+        0
+      ],
+      "win": false,
+      "clear": false
+    },
+    {
+      "move": 4,
+      "from": 0,
+      "to": 2,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        2,
+        4,
+        3,
+        0
+      ],
+      "win": false,
+      "clear": false
+    },
+    {
+      "move": 5,
+      "from": 0,
+      "to": 2,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        3,
+        4,
+        3,
+        0
+      ],
+      "win": false,
+      "clear": false
+    },
+    {
+      "move": 6,
+      "from": 0,
+      "to": 2,
+      "progress": "4",
+      "counts": [
+        1,
+        4,
+        4,
+        4,
+        3,
+        0
+      ],
+      "win": false,
+      "clear": false
+    },
+    {
+      "move": 7,
+      "from": 3,
+      "to": 0,
+      "progress": "4",
+      "counts": [
+        2,
+        4,
+        4,
+        3,
+        3,
+        0
+      ],
+      "win": false,
+      "clear": false
+    },
+    {
+      "move": 8,
+      "from": 3,
+      "to": 0,
+      "progress": "4",
+      "counts": [
+        3,
+        4,
+        4,
+        2,
+        3,
+        0
+      ],
+      "win": false,
+      "clear": false
+    },
+    {
+      "move": 9,
+      "from": 3,
+      "to": 4,
+      "progress": "8",
+      "counts": [
+        3,
+        4,
+        4,
+        1,
+        4,
+        0
+      ],
+      "win": false,
+      "clear": false
+    },
+    {
+      "move": 10,
+      "from": 1,
+      "to": 3,
+      "progress": "8",
+      "counts": [
+        3,
+        3,
+        4,
+        2,
+        4,
+        0
+      ],
+      "win": false,
+      "clear": false
+    },
+    {
+      "move": 11,
+      "from": 1,
+      "to": 3,
+      "progress": "8",
+      "counts": [
+        3,
+        2,
+        4,
+        3,
+        4,
+        0
+      ],
+      "win": false,
+      "clear": false
+    },
+    {
+      "move": 12,
+      "from": 1,
+      "to": 0,
+      "progress": "12",
+      "counts": [
+        4,
+        1,
+        4,
+        3,
+        4,
+        0
+      ],
+      "win": false,
+      "clear": false
+    },
+    {
+      "move": 13,
+      "from": 1,
+      "to": 3,
+      "progress": "28",
+      "counts": [
+        4,
+        0,
+        4,
+        4,
+        4,
+        0
+      ],
+      "win": false,
+      "clear": true
+    }
+  ],
+  "opening": {
+    "title": "LEVEL 4",
+    "progress": "0",
+    "bolts": [
+      {
+        "i": 0,
+        "colors": [
+          "red",
+          "yellow",
+          "yellow",
+          "yellow"
+        ],
+        "x": 117.59,
+        "y": 354
+      },
+      {
+        "i": 1,
+        "colors": [
+          "green",
+          "red",
+          "green",
+          "green"
+        ],
+        "x": 195.98,
+        "y": 354
+      },
+      {
+        "i": 2,
+        "colors": [
+          "yellow",
+          "cyan",
+          "cyan",
+          "cyan"
+        ],
+        "x": 274.39,
+        "y": 354
+      },
+      {
+        "i": 3,
+        "colors": [
+          "green",
+          "cyan",
+          "red",
+          "red"
+        ],
+        "x": 117.59,
+        "y": 489
+      },
+      {
+        "i": 4,
+        "colors": [],
+        "x": 195.98,
+        "y": 489
+      },
+      {
+        "i": 5,
+        "colors": [],
+        "x": 274.39,
+        "y": 489
+      }
+    ],
+    "screen": [
+      392,
+      854,
+      1
+    ],
+    "gameVisible": true,
+    "savedKey": "level-4-reference-2026-12-03"
+  },
+  "resultAtWallet12": {
+    "progress": "28",
+    "wallet": "12",
+    "reward": "x16",
+    "rewardOpacity": "1",
+    "winVisible": true,
+    "level": "4",
+    "bolts": [
+      [
+        "red",
+        "red",
+        "red",
+        "red"
+      ],
+      [],
+      [
+        "yellow",
+        "yellow",
+        "yellow",
+        "yellow"
+      ],
+      [
+        "green",
+        "green",
+        "green",
+        "green"
+      ],
+      [
+        "cyan",
+        "cyan",
+        "cyan",
+        "cyan"
+      ],
+      []
+    ]
+  },
+  "resultAtWallet28": {
+    "wallet": "28",
+    "reward": "x16",
+    "rewardOpacity": "0",
+    "rewardSettled": true,
+    "winVisible": true
+  },
+  "errors": []
+}

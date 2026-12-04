@@ -142,6 +142,7 @@ body { color:var(--ink); } button { color:inherit;font:inherit;touch-action:mani
 .win-card { position:absolute;inset:0;width:100%;height:100%;max-height:none;overflow:hidden;padding:0;border:0;border-radius:0;background:radial-gradient(ellipse at 50% 31%,rgba(21,178,205,.34),transparent 46%),radial-gradient(ellipse at 92% 58%,rgba(40,98,205,.22),transparent 39%),linear-gradient(180deg,#087c8d 0%,#075f7b 48%,#053b63 100%);box-shadow:none;text-align:center; }
 .win-card::before { position:absolute;inset:0;background-image:radial-gradient(circle at 8% 30%,#fff 0 1px,transparent 2px),radial-gradient(circle at 93% 44%,#ffdf52 0 1.5px,transparent 3px),radial-gradient(circle at 17% 64%,#9ff5ff 0 1.5px,transparent 3px),radial-gradient(circle at 85% 72%,#fff 0 1px,transparent 2px);background-size:57px 71px,83px 91px,109px 113px,137px 131px;content:"";opacity:.68;pointer-events:none; }
 .win-card .win-confetti,.win-card .dialog-kicker,.win-card .win-board { display:none; }
+.win-card .win-wallet { position:absolute;top:5.5%;left:5%;z-index:2; }
 .win-card h1 { position:absolute;top:25.5%;right:0;left:0;display:flex;align-items:center;justify-content:center;gap:0;margin:0;color:#ffbd24;font-family:Impact,"Arial Black",sans-serif;font-size:clamp(39px,12.5vw,51px);letter-spacing:.015em;line-height:.95;text-shadow:0 3px 0 #d85b1c,0 6px 1px rgba(2,19,75,.5);transform:rotate(-3deg); }
 .win-card h1 span { color:#ffbf32;-webkit-text-stroke:2px #fff3b5;paint-order:stroke fill;filter:drop-shadow(0 2px 0 #bc4b1c); }
 .win-card h1 span:first-child { transform:rotate(-5deg) translateY(-2px); }.win-card h1 span:last-child { transform:rotate(4deg) translateY(2px); }
@@ -149,6 +150,7 @@ body { color:var(--ink); } button { color:inherit;font:inherit;touch-action:mani
 .win-logo-nut::before { position:absolute;inset:10px;border:5px solid #0c5eae;border-radius:50%;background:#09254c;box-shadow:inset 0 2px 3px rgba(0,0,0,.5);content:""; }
 .win-board { display:none; }
 .screw-reward { position:absolute;top:49%;left:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin:0;transform:translateX(-50%);color:#fff4ca; }.screw-reward span { display:grid;width:62px;height:62px;place-items:center;border:4px solid rgba(255,255,255,.86);border-radius:50%;background:radial-gradient(circle,#143d82 0 18%,transparent 20%),conic-gradient(#ffd72f 0 25%,#0ba9e0 25% 48%,#e62c4b 48% 72%,#ff9d17 72%);box-shadow:0 4px 0 rgba(4,60,135,.3),0 0 15px rgba(255,242,130,.5); }
+.win-card.reward-settled .screw-reward { transform:translate(-50%,-10px);opacity:0;transition:opacity .22s ease,transform .22s ease;pointer-events:none; }
 .screw-reward b { color:#fff;font-size:16px;font-weight:900;text-shadow:0 2px rgba(16,59,128,.55); }.screw-reward small { display:none; }
 .win-actions { position:absolute;right:0;bottom:14%;left:0;display:flex;align-items:center;justify-content:center;gap:18px;padding:0 8%; }
 .win-pointer { position:absolute;top:48px;left:calc(8% + 23px);width:42px;height:42px;transform:rotate(-24deg);filter:drop-shadow(0 2px 1px rgba(7,36,81,.5));pointer-events:none;animation:hand-tap .7s ease-in-out infinite alternate; }
