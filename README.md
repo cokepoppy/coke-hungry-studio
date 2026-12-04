@@ -12,7 +12,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 2 | Block Blast Lite | [block-blast-lite/](block-blast-lite/) | Pass 01 matches delayed Combo/reward feedback to shared official gameplay frames; Lite-specific full-flow fidelity remains open |
 | 3 | Block Journey! | [block-journey/](block-journey/) | Pass 07 pins the Level 3 recording boundary; the clip does not show a third hand or result, so the full level remains unverified |
 | 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | Pass 08 tunes the Level 2 background to the source frame; 3-pair scoring replay still passes, while board/art/audio gaps remain |
-| 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | Pass 05 aligns Level 1/3 win-ray gating and a source-specific touch-completion frame; whole game remains below target |
+| 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | Pass 06 aligns the Level 2 first-bolt orange tail and verifies arrowhead touch to 20%; full game remains below target |
 | 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | Pass 07 aligns Level 2 board footprint and tools; source art, deal and whole-game fidelity remain open |
 | 7 | Match Out! — Triple 3D Puzzle | [match-out/](match-out/) | Pass 07 verifies per-hit target decrement and flight-to-tray animation; 3D pile art and full campaign remain below fidelity target |
 | 8 | MathCross Master! | [mathcross-master/](mathcross-master/) | Pass 05 aligns the Level 5 tile bank to the native source layout and verifies touch drag plus offline launch; whole-game art/audio remain below target |
