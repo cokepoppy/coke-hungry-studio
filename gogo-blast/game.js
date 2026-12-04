@@ -332,12 +332,38 @@ function tapArrow(id) {
     const dy = vector.row > 0
       ? (window.innerHeight - bounds.top + margin) / scaleY
       : vector.row < 0 ? -(bounds.bottom + margin) / scaleY : 0;
-    const leavingColor = state.level <= 3 ? '#171a45' : COLOR_SETS[state.palette][entry.color];
-    group.querySelector('.arrow-path')?.setAttribute('stroke', leavingColor);
-    group.querySelector('.arrow-head')?.setAttribute('fill', leavingColor);
-    group.setAttribute('transform', 'translate(' + dx + ' ' + dy + ')');
-    group.classList.add('leaving');
+    const sourceLevelTwoLead = state.level === 2 && entry.id === 'c';
+    const leavingColor = sourceLevelTwoLead ? '#f18f0c' : state.level <= 3 ? '#171a45' : COLOR_SETS[state.palette][entry.color];
+    const path = group.querySelector('.arrow-path');
+    const head = group.querySelector('.arrow-head');
+    path?.setAttribute('stroke', leavingColor);
+    head?.setAttribute('fill', leavingColor);
+    if (sourceLevelTwoLead && head && path) {
+      const [tipX, tipY] = head.getAttribute('points').trim().split(/\s+/)[0].split(',').map(Number);
+      const tip = ui.board.createSVGPoint();
+      tip.x = tipX; tip.y = tipY;
+      const screenTip = tip.matrixTransform(matrix);
+      const edge = ui.board.createSVGPoint();
+      const stageBounds = ui.stage.getBoundingClientRect();
+      edge.x = screenTip.x; edge.y = stageBounds.top - 1;
+      const localEdge = edge.matrixTransform(matrix.inverse());
+      const trail = svgElement('line', {
+        class: 'level-two-exit-trail', x1: tipX, y1: tipY, x2: localEdge.x, y2: localEdge.y,
+        stroke: leavingColor, 'stroke-width': 4.0, 'stroke-linecap': 'round'
+      });
+      const length = Math.hypot(localEdge.x - tipX, localEdge.y - tipY);
+      trail.style.strokeDasharray = String(length);
+      trail.style.strokeDashoffset = String(length);
+      group.insertBefore(trail, path);
+      head.setAttribute('opacity', '0');
+      group.classList.add('level-two-exit');
+      requestAnimationFrame(() => { trail.style.transition = 'stroke-dashoffset 180ms ease-out'; trail.style.strokeDashoffset = '0'; });
+    } else {
+      group.setAttribute('transform', 'translate(' + dx + ' ' + dy + ')');
+      group.classList.add('leaving');
+    }
   }
+  const exitDuration = state.level === 2 && entry.id === 'c' ? 760 : 360;
   state.cleared += 1;
   state.combo += 1;
   state.coins += 1;
@@ -353,7 +379,7 @@ function tapArrow(id) {
     ui.stage.classList.remove('exiting');
     renderBoard();
     if (state.cleared >= state.total) window.setTimeout(completeLevel, 620);
-  }, 360);
+  }, exitDuration);
 }
 
 function completeLevel() {

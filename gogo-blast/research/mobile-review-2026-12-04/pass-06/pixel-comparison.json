@@ -1,0 +1,206 @@
+{
+  "viewportPx": [
+    290,
+    640
+  ],
+  "metricsAre": "raw still-frame pixel diagnostics; not an overall game similarity score",
+  "files": {
+    "openingSource": {
+      "file": "source-level2-06s-290x640.png",
+      "sha256": "e8a63a36bb5ec20bf4e9640dafc614ff2f24bd510d97fb6796f4b1e737e42cd5"
+    },
+    "openingBefore": {
+      "file": "level2-opening-before-290x640.png",
+      "sha256": "8ce91bac8853b1acbe2bf83e110839d946bcacd5a5b3758a9b2aa5b6f74e3c9b"
+    },
+    "openingAfter": {
+      "file": "level2-opening-after-290x640.png",
+      "sha256": "8ce91bac8853b1acbe2bf83e110839d946bcacd5a5b3758a9b2aa5b6f74e3c9b"
+    },
+    "exitSource": {
+      "file": "source-level2-07s-290x640.png",
+      "sha256": "d927a08f5210bcb79d70f75a6ef32a02e19da39afc59900ae9fa2e96c33f9a7e"
+    },
+    "exitBefore": {
+      "file": "level2-exit-200ms-before-290x640.png",
+      "sha256": "ceaaffbfb86cda000c2348f347ccd52fab4358de5214dd39ee8728c599f2b535"
+    },
+    "exitAfter": {
+      "file": "level2-exit-200ms-after-290x640.png",
+      "sha256": "a78289b96183293d2e48e6bdea29f5036f58310e2c7eefec68a04def2b7898b2"
+    },
+    "clearedSource": {
+      "file": "source-level2-08s-290x640.png",
+      "sha256": "abc449b3804dab0ad61ef20e30b800c673ba85f9b18e48ab9714f852b2827e7d"
+    },
+    "clearedAfter": {
+      "file": "level2-after-first-exit-after-290x640.png",
+      "sha256": "32040e3986a746eb5bec3508f7d901be4734b5943540277ebb05db82b6a8f5f8"
+    }
+  },
+  "pairs": {
+    "level2Opening": {
+      "source": "openingSource",
+      "after": "openingAfter",
+      "crop": [
+        74,
+        245,
+        218,
+        425
+      ],
+      "fullScreenAfter": {
+        "rgbMeanAbsoluteError": 7.9565,
+        "pixelsWithin16MaxChannelPct": 94.17,
+        "pixelsWithin32MaxChannelPct": 95.54,
+        "regionPx": [
+          290,
+          640
+        ]
+      },
+      "boardOrTrailAfter": {
+        "rgbMeanAbsoluteError": 35.2483,
+        "pixelsWithin16MaxChannelPct": 70.62,
+        "pixelsWithin32MaxChannelPct": 76.83,
+        "regionPx": [
+          144,
+          180
+        ]
+      },
+      "before": "openingBefore",
+      "fullScreenBefore": {
+        "rgbMeanAbsoluteError": 7.9565,
+        "pixelsWithin16MaxChannelPct": 94.17,
+        "pixelsWithin32MaxChannelPct": 95.54,
+        "regionPx": [
+          290,
+          640
+        ]
+      },
+      "boardOrTrailBefore": {
+        "rgbMeanAbsoluteError": 35.2483,
+        "pixelsWithin16MaxChannelPct": 70.62,
+        "pixelsWithin32MaxChannelPct": 76.83,
+        "regionPx": [
+          144,
+          180
+        ]
+      }
+    },
+    "level2FirstExitAtSource7s": {
+      "source": "exitSource",
+      "after": "exitAfter",
+      "crop": [
+        142,
+        90,
+        165,
+        360
+      ],
+      "fullScreenAfter": {
+        "rgbMeanAbsoluteError": 8.7253,
+        "pixelsWithin16MaxChannelPct": 94.11,
+        "pixelsWithin32MaxChannelPct": 95.3,
+        "regionPx": [
+          290,
+          640
+        ]
+      },
+      "boardOrTrailAfter": {
+        "rgbMeanAbsoluteError": 8.5913,
+        "pixelsWithin16MaxChannelPct": 76.17,
+        "pixelsWithin32MaxChannelPct": 84.43,
+        "regionPx": [
+          23,
+          270
+        ]
+      },
+      "before": "exitBefore",
+      "fullScreenBefore": {
+        "rgbMeanAbsoluteError": 9.721,
+        "pixelsWithin16MaxChannelPct": 93.55,
+        "pixelsWithin32MaxChannelPct": 94.55,
+        "regionPx": [
+          290,
+          640
+        ]
+      },
+      "boardOrTrailBefore": {
+        "rgbMeanAbsoluteError": 21.8283,
+        "pixelsWithin16MaxChannelPct": 72.13,
+        "pixelsWithin32MaxChannelPct": 74.78,
+        "regionPx": [
+          23,
+          270
+        ]
+      }
+    },
+    "level2AfterFirstExitAtSource8s": {
+      "source": "clearedSource",
+      "after": "clearedAfter",
+      "crop": [
+        74,
+        245,
+        218,
+        425
+      ],
+      "fullScreenAfter": {
+        "rgbMeanAbsoluteError": 8.4268,
+        "pixelsWithin16MaxChannelPct": 95.16,
+        "pixelsWithin32MaxChannelPct": 96.06,
+        "regionPx": [
+          290,
+          640
+        ]
+      },
+      "boardOrTrailAfter": {
+        "rgbMeanAbsoluteError": 32.4897,
+        "pixelsWithin16MaxChannelPct": 78.28,
+        "pixelsWithin32MaxChannelPct": 81.15,
+        "regionPx": [
+          144,
+          180
+        ]
+      }
+    }
+  },
+  "orangeExitTrailRoi": {
+    "roiPx": [
+      142,
+      90,
+      165,
+      360
+    ],
+    "exitSource": {
+      "count": 767,
+      "bbox": [
+        152,
+        103,
+        155,
+        360
+      ],
+      "medianRgb": [
+        230,
+        146,
+        37
+      ]
+    },
+    "exitBefore": {
+      "count": 0,
+      "bbox": null,
+      "medianRgb": null
+    },
+    "exitAfter": {
+      "count": 840,
+      "bbox": [
+        151,
+        103,
+        155,
+        360
+      ],
+      "medianRgb": [
+        241,
+        143,
+        12
+      ]
+    }
+  }
+}
