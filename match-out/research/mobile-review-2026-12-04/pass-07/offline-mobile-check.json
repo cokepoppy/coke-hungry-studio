@@ -1,0 +1,58 @@
+{
+  "serviceWorker": {
+    "cacheNames": [
+      "match-out-v20"
+    ],
+    "controlled": true,
+    "entries": [
+      {
+        "path": "/match-out/",
+        "cached": true
+      },
+      {
+        "path": "/match-out/index.html",
+        "cached": true
+      },
+      {
+        "path": "/match-out/styles.css?v=17",
+        "cached": true
+      },
+      {
+        "path": "/match-out/game.js?v=17",
+        "cached": true
+      },
+      {
+        "path": "/match-out/audio.js",
+        "cached": true
+      },
+      {
+        "path": "/match-out/assets/items/bunny.svg",
+        "cached": true
+      },
+      {
+        "path": "/match-out/assets/items/broccoli.svg",
+        "cached": true
+      }
+    ],
+    "allCached": true
+  },
+  "offlineMobileReplay": {
+    "controlled": true,
+    "level": "2",
+    "goal": "Bunny: 18 left",
+    "itemCount": 63,
+    "allImagesLoaded": true,
+    "broken": [],
+    "overflow": false
+  },
+  "viewportCssPx": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+  },
+  "screenshot": {
+    "file": "offline-level-2-390x844.png",
+    "bytes": 296357,
+    "sha256": "993b42ca3fead616f9eea2456478002f0355171084dbd68f5f26c310cc610259"
+  }
+}

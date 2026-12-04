@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-04T03:21:22.638Z",
+  "stage": "before",
+  "browser": "Chrome/158.0.8127.108",
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "deviceScaleFactor": 1,
+  "input": "Chrome DevTools Protocol touchStart/touchEnd; 45ms contact per tap",
+  "firstTap": {
+    "id": "0",
+    "x": 309.796875,
+    "y": 388.0625
+  },
+  "midAction": {
+    "level": "2",
+    "timer": "05:00",
+    "goals": [
+      "Bunny: 18 left"
+    ],
+    "objectCount": 63,
+    "filledSlots": 1,
+    "arrivingSlots": 0,
+    "flightCount": 0,
+    "flightRect": null,
+    "overflow": false
+  },
+  "settledAfterFirstTap": {
+    "level": "2",
+    "timer": "04:59",
+    "goals": [
+      "Bunny: 18 left"
+    ],
+    "objectCount": 62,
+    "filledSlots": 1,
+    "arrivingSlots": 0,
+    "flightCount": 0,
+    "flightRect": null,
+    "overflow": false
+  },
+  "nextBunnyTaps": [
+    {
+      "id": "1",
+      "x": 294.53125,
+      "y": 503
+    },
+    {
+      "id": "2",
+      "x": 207.53125,
+      "y": 397.734375
+    }
+  ],
+  "finalState": {
+    "level": "2",
+    "timer": "04:58",
+    "goals": [
+      "Bunny: 15 left"
+    ],
+    "objectCount": 60,
+    "filledSlots": 0,
+    "arrivingSlots": 0,
+    "flightCount": 0,
+    "flightRect": null,
+    "overflow": false
+  },
+  "screenshots": [
+    {
+      "file": "before-level-2-opening-390x844.png",
+      "sha256": "a40bde99907a2fd2136e80a9d2d20e54f66936873e42f1f02ceb78d645249fdd",
+      "bytes": 296362
+    },
+    {
+      "file": "before-level-2-first-pick-mid-action-390x844.png",
+      "sha256": "19848fbfa1eddcd75da7f7870740437872350af345796db624ff9ad84aed411c",
+      "bytes": 297951
+    },
+    {
+      "file": "before-level-2-first-pick-settled-390x844.png",
+      "sha256": "a5b99af1aa02b684613e7032a0fdefc31e6856304f04090f0ccaf6a986e59f69",
+      "bytes": 296552
+    },
+    {
+      "file": "before-level-2-after-bunny-triple-390x844.png",
+      "sha256": "3f8ac89d3e102f74885ab25894eb35a8e5b3fd3a8727063a463d2d9eb5d91091",
+      "bytes": 293459
+    }
+  ],
+  "touchTrace": [
+    {
+      "label": "start-level-2",
+      "x": 195,
+      "y": 755.921875,
+      "startedAt": "2026-12-04T03:21:20.070Z",
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "label": "pick-bunny-0",
+      "x": 309.796875,
+      "y": 388.0625,
+      "startedAt": "2026-12-04T03:21:20.789Z",
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "label": "pick-bunny-1",
+      "x": 294.53125,
+      "y": 503,
+      "startedAt": "2026-12-04T03:21:21.554Z",
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "label": "pick-bunny-2",
+      "x": 207.53125,
+      "y": 397.734375,
+      "startedAt": "2026-12-04T03:21:22.043Z",
+      "method": "CDP Input.dispatchTouchEvent"
+    }
+  ],
+  "exceptions": [],
+  "note": "Captured from the unmodified pass-06 implementation before pass-07 changes."
+}

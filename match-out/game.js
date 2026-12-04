@@ -41,7 +41,7 @@ const state = {
   timeLeft: 300, timerId: 0, timePaused: false, processing: false, tileWidth: 0, shape: null,
   hintCount: 3, gloveCount: 3, shuffleCount: 3, timeCount: 3,
   music: true, sound: true, vibration: false, tutorialSeen: false, tutorialStage: 0, tutorialTimer: 0,
-  highlighted: [], hintTimer: 0, toastTimer: 0
+  highlighted: [], hintTimer: 0, toastTimer: 0, arrivingIds: new Set()
 };
 
 function type(id) { return TYPE_BY_ID[id]; }
@@ -165,6 +165,7 @@ function beginLevel() {
   state.processing = false;
   state.timePaused = false;
   state.tray = [];
+  state.arrivingIds.clear();
   state.matched = 0;
   state.combo = 0;
   state.lastMatchAt = 0;
@@ -275,7 +276,7 @@ function renderBoard() {
     const available = isAvailable(object);
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = `object-item${available ? ' is-available' : ' is-covered'}${state.highlighted.includes(object.id) ? ' is-hinted' : ''}${object.id === state.pickingId ? ' is-picked' : ''}`;
+    button.className = `object-item${available ? ' is-available' : ' is-covered'}${state.highlighted.includes(object.id) ? ' is-hinted' : ''}`;
     button.setAttribute('aria-label', `${type(object.typeId).label}${available ? ', available' : ', covered'}`);
     button.dataset.objectId = String(object.id);
     button.style.width = `${tileWidth}px`;
@@ -297,7 +298,9 @@ function renderTray() {
     slot.className = `collection-slot${state.tray[index] ? ' has-item' : ''}`;
     slot.setAttribute('role', 'listitem');
     if (state.tray[index]) {
-      const item = itemVisual(state.tray[index].typeId, 'slot-emoji');
+      const trayItem = state.tray[index];
+      const item = itemVisual(trayItem.typeId, 'slot-emoji');
+      if (state.arrivingIds.has(trayItem.id)) item.classList.add('is-arriving');
       if (state.clearingIds?.includes(state.tray[index].id)) item.classList.add('is-clearing');
       slot.appendChild(item);
     }
@@ -315,18 +318,23 @@ function pickObject(id) {
     if (state.vibration && navigator.vibrate) navigator.vibrate(14);
     return;
   }
+  const sourceElement = ui.pile.querySelector(`[data-object-id="${id}"]`);
+  const sourceRect = sourceElement?.getBoundingClientRect();
   object.taken = true;
-  state.pickingId = object.id;
+  object.gone = true;
+  state.arrivingIds.add(object.id);
   state.tray.push({ id: object.id, typeId: object.typeId });
+  const goal = state.goals.find((item) => item.id === object.typeId);
+  if (goal) {
+    goal.remaining = Math.max(0, goal.remaining - 1);
+    renderGoals();
+  }
   audio.playPick();
   if (state.vibration && navigator.vibrate) navigator.vibrate(8);
   renderBoard();
   renderTray();
-  window.setTimeout(() => {
-    object.gone = true;
-    if (state.pickingId === object.id) state.pickingId = -1;
-    renderBoard();
-  }, 280);
+  if (sourceRect) animatePickToTray(object, sourceRect, state.tray.length - 1);
+  else state.arrivingIds.delete(object.id);
 
   const matchingItems = state.tray.filter((item) => item.typeId === object.typeId);
   if (matchingItems.length >= 3) {
@@ -334,6 +342,43 @@ function pickObject(id) {
   } else if (state.tray.length >= 7) {
     window.setTimeout(() => showFail('The bar is full'), 300);
   }
+}
+
+function animatePickToTray(object, sourceRect, trayIndex) {
+  const target = ui.bar.children[trayIndex];
+  if (!target) {
+    state.arrivingIds.delete(object.id);
+    renderTray();
+    return;
+  }
+  const targetRect = target.getBoundingClientRect();
+  const startX = sourceRect.left + sourceRect.width / 2;
+  const startY = sourceRect.top + sourceRect.height / 2;
+  const endX = targetRect.left + targetRect.width / 2;
+  const endY = targetRect.top + targetRect.height / 2;
+  const flight = document.createElement('span');
+  flight.className = 'pick-flight';
+  flight.setAttribute('aria-hidden', 'true');
+  flight.style.left = `${sourceRect.left}px`;
+  flight.style.top = `${sourceRect.top}px`;
+  flight.style.width = `${sourceRect.width}px`;
+  flight.style.height = `${sourceRect.height}px`;
+  flight.style.setProperty('--flight-x', `${endX - startX}px`);
+  flight.style.setProperty('--flight-y', `${endY - startY}px`);
+  flight.style.setProperty('--flight-mid-x', `${(endX - startX) * 0.52}px`);
+  flight.style.setProperty('--flight-mid-y', `${(endY - startY) * 0.52 - 18}px`);
+  flight.style.setProperty('--flight-scale', '0.56');
+  flight.style.setProperty('--tilt', `${object.tilt}deg`);
+  flight.appendChild(itemVisual(object.typeId, 'pick-flight-art'));
+  document.body.appendChild(flight);
+  const finish = () => {
+    if (!flight.isConnected) return;
+    flight.remove();
+    state.arrivingIds.delete(object.id);
+    renderTray();
+  };
+  flight.addEventListener('animationend', finish, { once: true });
+  window.setTimeout(finish, 550);
 }
 
 function completeTriple(triple) {
@@ -350,14 +395,10 @@ function completeTriple(triple) {
   showScore(points);
   if (state.combo >= 2) burstSparks();
   window.setTimeout(() => {
-    const clearedType = triple[0].typeId;
     const clearedIds = new Set(triple.map((item) => item.id));
     state.tray = state.tray.filter((item) => !clearedIds.has(item.id));
     state.clearingIds = [];
     state.matched += 1;
-    state.goals.forEach((goal) => {
-      if (goal.id === clearedType) goal.remaining = Math.max(0, goal.remaining - 3);
-    });
     renderGoals();
     renderTray();
     saveState();

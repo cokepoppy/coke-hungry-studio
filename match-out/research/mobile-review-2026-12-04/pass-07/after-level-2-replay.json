@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-04T03:23:16.555Z",
+  "stage": "after",
+  "browser": "Chrome/158.0.8127.108",
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "deviceScaleFactor": 1,
+  "input": "Chrome DevTools Protocol touchStart/touchEnd; 45ms contact per tap",
+  "firstTap": {
+    "id": "0",
+    "x": 309.796875,
+    "y": 388.0625
+  },
+  "midAction": {
+    "level": "2",
+    "timer": "05:00",
+    "goals": [
+      "Bunny: 17 left"
+    ],
+    "objectCount": 62,
+    "filledSlots": 1,
+    "arrivingSlots": 1,
+    "flightCount": 1,
+    "flightRect": {
+      "x": 50.388092041015625,
+      "y": 254.3908233642578,
+      "width": 37.875282287597656,
+      "height": 37.87528991699219
+    },
+    "overflow": false
+  },
+  "settledAfterFirstTap": {
+    "level": "2",
+    "timer": "04:59",
+    "goals": [
+      "Bunny: 17 left"
+    ],
+    "objectCount": 62,
+    "filledSlots": 1,
+    "arrivingSlots": 0,
+    "flightCount": 0,
+    "flightRect": null,
+    "overflow": false
+  },
+  "nextBunnyTaps": [
+    {
+      "id": "1",
+      "x": 294.53125,
+      "y": 503
+    },
+    {
+      "id": "2",
+      "x": 207.53125,
+      "y": 397.734375
+    }
+  ],
+  "finalState": {
+    "level": "2",
+    "timer": "04:58",
+    "goals": [
+      "Bunny: 15 left"
+    ],
+    "objectCount": 60,
+    "filledSlots": 0,
+    "arrivingSlots": 0,
+    "flightCount": 0,
+    "flightRect": null,
+    "overflow": false
+  },
+  "screenshots": [
+    {
+      "file": "after-level-2-opening-390x844.png",
+      "sha256": "fe1ad98692c545cd1e2c2f35141f0cf5481b394000dfcaa5f3d2d0ed9c321c4e",
+      "bytes": 296365
+    },
+    {
+      "file": "after-level-2-first-pick-mid-action-390x844.png",
+      "sha256": "3fbe7a41254f0fc488d3a84f04a5e20ad123508b7ef544639bffb8635e15e6be",
+      "bytes": 297877
+    },
+    {
+      "file": "after-level-2-first-pick-settled-390x844.png",
+      "sha256": "329ea548423bbe61f06066222e57ec2dde507094eaf2f9c901845b56d9cd25f7",
+      "bytes": 296491
+    },
+    {
+      "file": "after-level-2-after-bunny-triple-390x844.png",
+      "sha256": "07d13008d26e61cfc1a549d981cffdd012aa0260a0fad0d0e20d558683425054",
+      "bytes": 293472
+    }
+  ],
+  "touchTrace": [
+    {
+      "label": "start-level-2",
+      "x": 195,
+      "y": 755.921875,
+      "startedAt": "2026-12-04T03:23:14.159Z",
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "label": "pick-bunny-0",
+      "x": 309.796875,
+      "y": 388.0625,
+      "startedAt": "2026-12-04T03:23:14.674Z",
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "label": "pick-bunny-1",
+      "x": 294.53125,
+      "y": 503,
+      "startedAt": "2026-12-04T03:23:15.467Z",
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "label": "pick-bunny-2",
+      "x": 207.53125,
+      "y": 397.734375,
+      "startedAt": "2026-12-04T03:23:15.954Z",
+      "method": "CDP Input.dispatchTouchEvent"
+    }
+  ],
+  "exceptions": [],
+  "note": "Captured from the pass-07 implementation after source-backed pick-flow changes."
+}

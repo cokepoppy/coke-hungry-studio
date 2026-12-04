@@ -1,0 +1,77 @@
+{
+  "method": "Same-size PNG comparisons only; RGB MAE is a raw pixel delta, not a similarity percentage.",
+  "pairs": {
+    "opening": {
+      "dimensions": [
+        390,
+        844
+      ],
+      "before": {
+        "file": "before-level-2-opening-390x844.png",
+        "sha256": "a40bde99907a2fd2136e80a9d2d20e54f66936873e42f1f02ceb78d645249fdd"
+      },
+      "after": {
+        "file": "after-level-2-opening-390x844.png",
+        "sha256": "fe1ad98692c545cd1e2c2f35141f0cf5481b394000dfcaa5f3d2d0ed9c321c4e"
+      },
+      "rgbMae": 0.0002,
+      "pixelsWithinMaxChannelDelta16Percent": 100.0,
+      "differenceImage": "opening-before-after-diff-x3.png",
+      "differenceSha256": "18323ddbcf623b3b9943e0fe14e661333f4ec65f55c68b21957f24755e92a6e6"
+    },
+    "first_pick_mid_action": {
+      "dimensions": [
+        390,
+        844
+      ],
+      "before": {
+        "file": "before-level-2-first-pick-mid-action-390x844.png",
+        "sha256": "19848fbfa1eddcd75da7f7870740437872350af345796db624ff9ad84aed411c"
+      },
+      "after": {
+        "file": "after-level-2-first-pick-mid-action-390x844.png",
+        "sha256": "3fbe7a41254f0fc488d3a84f04a5e20ad123508b7ef544639bffb8635e15e6be"
+      },
+      "rgbMae": 1.1058,
+      "pixelsWithinMaxChannelDelta16Percent": 98.39,
+      "differenceImage": "first_pick_mid_action-before-after-diff-x3.png",
+      "differenceSha256": "10829a8cf7bfa557d0043c99e3db4a9bed9486e6f84db2da48a9f82efaf31c11"
+    },
+    "first_pick_settled": {
+      "dimensions": [
+        390,
+        844
+      ],
+      "before": {
+        "file": "before-level-2-first-pick-settled-390x844.png",
+        "sha256": "a5b99af1aa02b684613e7032a0fdefc31e6856304f04090f0ccaf6a986e59f69"
+      },
+      "after": {
+        "file": "after-level-2-first-pick-settled-390x844.png",
+        "sha256": "329ea548423bbe61f06066222e57ec2dde507094eaf2f9c901845b56d9cd25f7"
+      },
+      "rgbMae": 0.0224,
+      "pixelsWithinMaxChannelDelta16Percent": 99.98,
+      "differenceImage": "first_pick_settled-before-after-diff-x3.png",
+      "differenceSha256": "71c8dca0a906b2ecf84eaf783afc80c480cfea481a7c15b1ff46f3ef0dd83dbc"
+    },
+    "after_bunny_triple": {
+      "dimensions": [
+        390,
+        844
+      ],
+      "before": {
+        "file": "before-level-2-after-bunny-triple-390x844.png",
+        "sha256": "3f8ac89d3e102f74885ab25894eb35a8e5b3fd3a8727063a463d2d9eb5d91091"
+      },
+      "after": {
+        "file": "after-level-2-after-bunny-triple-390x844.png",
+        "sha256": "07d13008d26e61cfc1a549d981cffdd012aa0260a0fad0d0e20d558683425054"
+      },
+      "rgbMae": 0.0374,
+      "pixelsWithinMaxChannelDelta16Percent": 99.84,
+      "differenceImage": "after_bunny_triple-before-after-diff-x3.png",
+      "differenceSha256": "ac07754a457b21b5a2b8ff129131fd6c2035d0f960e7d9217abe49b4b5982adb"
+    }
+  }
+}
