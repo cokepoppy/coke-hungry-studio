@@ -1,5 +1,5 @@
-const CACHE = 'match-out-v20';
-const FILES = ['./', './index.html', './styles.css?v=17', './game.js?v=17', './audio.js', './manifest.webmanifest', './assets/icon.svg', './assets/items/strawberry.svg', './assets/items/avocado.svg', './assets/items/robot.svg', './assets/items/bear.svg', './assets/items/bunny.svg', './assets/items/carrot.svg', './assets/items/corn.svg', './assets/items/broccoli.svg', './assets/items/egg.svg', './assets/items/donut.svg', './assets/items/pineapple.svg', './assets/items/apple.svg', './assets/items/orange.svg', './assets/items/pear.svg'];
+const CACHE = 'match-out-v21';
+const FILES = ['./', './index.html', './styles.css?v=18', './game.js?v=18', './audio.js', './manifest.webmanifest', './assets/icon.svg', './assets/items/strawberry.svg', './assets/items/avocado.svg', './assets/items/robot.svg', './assets/items/bear.svg', './assets/items/bunny.svg', './assets/items/carrot.svg', './assets/items/corn.svg', './assets/items/broccoli.svg', './assets/items/egg.svg', './assets/items/donut.svg', './assets/items/pineapple.svg', './assets/items/apple.svg', './assets/items/orange.svg', './assets/items/pear.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));

@@ -1,0 +1,70 @@
+{
+  "serviceWorker": {
+    "cacheNames": [
+      "match-out-v21"
+    ],
+    "controlled": true,
+    "entries": [
+      {
+        "path": "/match-out/",
+        "cached": true
+      },
+      {
+        "path": "/match-out/index.html",
+        "cached": true
+      },
+      {
+        "path": "/match-out/styles.css?v=18",
+        "cached": true
+      },
+      {
+        "path": "/match-out/game.js?v=18",
+        "cached": true
+      },
+      {
+        "path": "/match-out/audio.js",
+        "cached": true
+      },
+      {
+        "path": "/match-out/assets/items/bunny.svg",
+        "cached": true
+      },
+      {
+        "path": "/match-out/assets/items/carrot.svg",
+        "cached": true
+      },
+      {
+        "path": "/match-out/assets/items/corn.svg",
+        "cached": true
+      },
+      {
+        "path": "/match-out/assets/items/broccoli.svg",
+        "cached": true
+      },
+      {
+        "path": "/match-out/assets/items/egg.svg",
+        "cached": true
+      }
+    ],
+    "allCached": true
+  },
+  "offlineMobileReplay": {
+    "controlled": true,
+    "level": "2",
+    "goal": "Bunny: 18 left",
+    "itemCount": 63,
+    "allImagesLoaded": true,
+    "broken": [],
+    "overflow": false
+  },
+  "viewportCssPx": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+  },
+  "screenshot": {
+    "file": "offline-level-2-390x844.png",
+    "bytes": 271642,
+    "sha256": "5bc95d1edb61bbdc9bd784ef9f085da6b9e552d3d65a9dfdd195c2af0566d858"
+  }
+}

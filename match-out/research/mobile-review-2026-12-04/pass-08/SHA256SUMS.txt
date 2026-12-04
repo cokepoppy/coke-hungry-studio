@@ -1,0 +1,15 @@
+4656cfa860cf84db01cbde9bd57e3a0f5c94bbb8e4b0e3e2602e7e2ec82e4c48  match-out/research/mobile-review-2026-12-04/pass-08/README.md
+3c8aa6888989f4c4611d775a73ad750d31e7df258981277f9ca1a68166e0e2ea  match-out/research/mobile-review-2026-12-04/pass-08/absolute-difference-opening-x3.png
+2e560f55a08ee88f52366cc275f9656ed51ca92b3aa0aeb07a64e6aeed0e7d18  match-out/research/mobile-review-2026-12-04/pass-08/aligned-local-opening-294x640.png
+a1efbd77af1817a745316eb88006723035842e6703cc4b4e6ad556b84efdae60  match-out/research/mobile-review-2026-12-04/pass-08/compare_frames.py
+2ae2e33d798b8f842a3f40af08f5c8f8f8df827a52c7f8e04b97ce65a4ffd130  match-out/research/mobile-review-2026-12-04/pass-08/comparison.json
+fe302e074d304e4b707c910f3ddbbba244be72c6c9795cf4fcda6df86cd594b5  match-out/research/mobile-review-2026-12-04/pass-08/mobile-touch-replay.mjs
+5bc95d1edb61bbdc9bd784ef9f085da6b9e552d3d65a9dfdd195c2af0566d858  match-out/research/mobile-review-2026-12-04/pass-08/offline-level-2-390x844.png
+9bd11d23c4f411e274baa0b8efd17ab906d7c44090f54d69971d8bf727f3c329  match-out/research/mobile-review-2026-12-04/pass-08/offline-mobile-check.json
+146adf1fae5b164062b12484128ee74c01e0eb5b43fd3e202d97c4c99f4b154c  match-out/research/mobile-review-2026-12-04/pass-08/offline-mobile-check.mjs
+def310ed3f3bc22bed9b0f57f78242bfe32db95b5893ccbe2368684f78beb736  match-out/research/mobile-review-2026-12-04/pass-08/pass08-level-2-after-bunny-triple-390x844.png
+50a8e1cf8b1fbb8bd89e380764b5036352a3074ed5748107beefdcfa7ada9ed9  match-out/research/mobile-review-2026-12-04/pass-08/pass08-level-2-first-pick-mid-action-390x844.png
+8addf1668fc255e136d5bae911c811641a7aafbe12d97fca88bfaf7e06628ad4  match-out/research/mobile-review-2026-12-04/pass-08/pass08-level-2-first-pick-settled-390x844.png
+5bc95d1edb61bbdc9bd784ef9f085da6b9e552d3d65a9dfdd195c2af0566d858  match-out/research/mobile-review-2026-12-04/pass-08/pass08-level-2-opening-390x844.png
+687b8e89349c2e00c8750f3ca50a1436ce531ce4a9bef6fb1eb763772c846780  match-out/research/mobile-review-2026-12-04/pass-08/pass08-level-2-replay.json
+6c29c2e9bba430f4e3f96c2363fb2309ecd79e98ad6b114fc0f4b982f856f04c  match-out/research/mobile-review-2026-12-04/pass-08/source-level-2-25.9853.png

@@ -184,8 +184,13 @@ function beginLevel() {
   state.objects = cells.map((cell, index) => ({
     id: index, ...cell, typeId: pieces[index], taken: false, gone: false,
     tilt: Math.round((random() - .5) * (state.level === 2 ? 44 : 14)),
-    jitterX: state.level === 2 ? (random() - .5) * .38 : state.level > 1 ? (random() - .5) * .14 : 0,
-    jitterY: state.level === 2 ? (random() - .5) * .34 : state.level > 1 ? (random() - .5) * .12 : 0
+    // The source Level 2 board is a loose, overlapping mound rather than a
+    // set of aligned rows. Keep the scatter seeded so frame comparisons and
+    // touch replays remain reproducible, while the button grid still defines
+    // the approximate cover relationships used by this lightweight remake.
+    jitterX: state.level === 2 ? (random() - .5) * 1.08 : state.level > 1 ? (random() - .5) * .14 : 0,
+    jitterY: state.level === 2 ? (random() - .5) * 1.42 : state.level > 1 ? (random() - .5) * .12 : 0,
+    visualScale: state.level === 2 ? .84 + random() * .32 : 1
   }));
   ui.home.hidden = true;
   ui.game.hidden = false;
@@ -285,6 +290,7 @@ function renderBoard() {
     button.style.top = `${object.row * stepY - object.layer * 6 + object.jitterY * tileWidth}px`;
     button.style.zIndex = String(object.layer * 1000 + object.row * 20 + object.col);
     button.style.setProperty('--tilt', `${object.tilt}deg`);
+    button.style.setProperty('--item-scale', String(object.visualScale || 1));
     button.appendChild(itemVisual(object.typeId, 'object-emoji'));
     button.addEventListener('click', () => pickObject(object.id));
     ui.pile.appendChild(button);

@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-04T07:36:01.118Z",
+  "stage": "pass08",
+  "browser": "Chrome/158.0.8127.108",
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "deviceScaleFactor": 1,
+  "input": "Chrome DevTools Protocol touchStart/touchEnd; 45ms contact per tap",
+  "firstTap": {
+    "id": "1",
+    "x": 276.921875,
+    "y": 531.296875
+  },
+  "midAction": {
+    "level": "2",
+    "timer": "05:00",
+    "goals": [
+      "Bunny: 17 left"
+    ],
+    "objectCount": 62,
+    "filledSlots": 1,
+    "arrivingSlots": 1,
+    "flightCount": 1,
+    "flightRect": {
+      "x": 21.201828002929688,
+      "y": 246.36973571777344,
+      "width": 34.10575485229492,
+      "height": 34.10575866699219
+    },
+    "overflow": false
+  },
+  "settledAfterFirstTap": {
+    "level": "2",
+    "timer": "04:59",
+    "goals": [
+      "Bunny: 17 left"
+    ],
+    "objectCount": 62,
+    "filledSlots": 1,
+    "arrivingSlots": 0,
+    "flightCount": 0,
+    "flightRect": null,
+    "overflow": false
+  },
+  "nextBunnyTaps": [
+    {
+      "id": "3",
+      "x": 217.5625,
+      "y": 377.25
+    },
+    {
+      "id": "2",
+      "x": 222.890625,
+      "y": 349.5625
+    }
+  ],
+  "finalState": {
+    "level": "2",
+    "timer": "04:58",
+    "goals": [
+      "Bunny: 15 left"
+    ],
+    "objectCount": 60,
+    "filledSlots": 0,
+    "arrivingSlots": 0,
+    "flightCount": 0,
+    "flightRect": null,
+    "overflow": false
+  },
+  "screenshots": [
+    {
+      "file": "pass08-level-2-opening-390x844.png",
+      "sha256": "5bc95d1edb61bbdc9bd784ef9f085da6b9e552d3d65a9dfdd195c2af0566d858",
+      "bytes": 271642
+    },
+    {
+      "file": "pass08-level-2-first-pick-mid-action-390x844.png",
+      "sha256": "50a8e1cf8b1fbb8bd89e380764b5036352a3074ed5748107beefdcfa7ada9ed9",
+      "bytes": 271512
+    },
+    {
+      "file": "pass08-level-2-first-pick-settled-390x844.png",
+      "sha256": "8addf1668fc255e136d5bae911c811641a7aafbe12d97fca88bfaf7e06628ad4",
+      "bytes": 271703
+    },
+    {
+      "file": "pass08-level-2-after-bunny-triple-390x844.png",
+      "sha256": "def310ed3f3bc22bed9b0f57f78242bfe32db95b5893ccbe2368684f78beb736",
+      "bytes": 269108
+    }
+  ],
+  "touchTrace": [
+    {
+      "label": "start-level-2",
+      "x": 195,
+      "y": 755.921875,
+      "startedAt": "2026-12-04T07:35:58.493Z",
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "label": "pick-bunny-1",
+      "x": 276.921875,
+      "y": 531.296875,
+      "startedAt": "2026-12-04T07:35:59.053Z",
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "label": "pick-bunny-3",
+      "x": 217.5625,
+      "y": 377.25,
+      "startedAt": "2026-12-04T07:35:59.989Z",
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "label": "pick-bunny-2",
+      "x": 222.890625,
+      "y": 349.5625,
+      "startedAt": "2026-12-04T07:36:00.488Z",
+      "method": "CDP Input.dispatchTouchEvent"
+    }
+  ],
+  "exceptions": [],
+  "note": "Captured after the pass-08 seeded Level 2 pile-scatter update; the pick flow retains the pass-07 source-backed immediate target decrement and flight-to-tray behavior."
+}
