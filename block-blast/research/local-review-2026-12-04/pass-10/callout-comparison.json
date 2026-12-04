@@ -1,0 +1,98 @@
+{
+  "method": "Source Combo 7 callout widths/centers are approximate manual readings from the official video frames; local measurements use the rendered DOM bounding box at 390x844 CSS px, DPR 1. This is geometry comparison, not pixel MAE or a similarity percentage.",
+  "source_video": {
+    "url": "https://www.youtube.com/watch?v=v1fSYaYFghE",
+    "original_video_sha256": "57d438a879d984f98e038bec6dcda1e32dfa03f3e8d98b12e944336e22b3b045",
+    "source_frame_ledger": "../pass-07/source-frames.csv"
+  },
+  "previous_local": {
+    "file": "../pass-09/pass09-touch-replay.json",
+    "width_percent": [
+      49.11,
+      78.19,
+      65.2
+    ]
+  },
+  "current_local": {
+    "file": "pass10-touch-replay.json",
+    "width_percent": [
+      47.14,
+      78.19,
+      65.2
+    ]
+  },
+  "states": [
+    {
+      "animation_elapsed_ms": 0,
+      "source": {
+        "video_seconds": 27.5,
+        "pts": 422400,
+        "timescale": 15360,
+        "frame": 37,
+        "png_sha256": "72c77a0624d2471c41b5b66e61b6c8b9191b609a63e9f0754c4c85f060f812cc",
+        "width_percent_of_board_approx": 47,
+        "center_x_percent_of_board_approx": 55
+      },
+      "pass09_local": {
+        "width_percent_of_board": 49.11,
+        "center_x_percent_of_board": 55.09,
+        "screenshot": "pass09-combo-000ms-390x844.png",
+        "screenshot_sha256": "f138c45d02152e433a0351dac7b57869900a792586e8d72952dd0abad96360c8"
+      },
+      "pass10_local": {
+        "width_percent_of_board": 47.14,
+        "center_x_percent_of_board": 55.09,
+        "screenshot": "pass10-combo-000ms-390x844.png",
+        "screenshot_sha256": "6911d9d185efcf7ba12f7da07413a4f28beded946d8b01d9350d590de83bc191"
+      }
+    },
+    {
+      "animation_elapsed_ms": 33,
+      "source": {
+        "video_seconds": 27.533333333,
+        "pts": 422912,
+        "timescale": 15360,
+        "frame": 38,
+        "png_sha256": "47a601a2d37c92207806d607930aadf17927c97f003e46223d22686951a8e669",
+        "width_percent_of_board_approx": 79,
+        "center_x_percent_of_board_approx": 60
+      },
+      "pass09_local": {
+        "width_percent_of_board": 78.19,
+        "center_x_percent_of_board": 60.12,
+        "screenshot": "pass09-combo-033ms-390x844.png",
+        "screenshot_sha256": "bbd2200cdcd8dadb858e3894576ef10e2c4a38f724f6f6a3671b8d9b17ca5a92"
+      },
+      "pass10_local": {
+        "width_percent_of_board": 78.19,
+        "center_x_percent_of_board": 60.12,
+        "screenshot": "pass10-combo-033ms-390x844.png",
+        "screenshot_sha256": "e5c9baced628822f41811abbd77eadfb8fd5fb3983f804dfe5050fb5bce3d7d1"
+      }
+    },
+    {
+      "animation_elapsed_ms": 67,
+      "source": {
+        "video_seconds": 27.566666666,
+        "pts": 423424,
+        "timescale": 15360,
+        "frame": 39,
+        "png_sha256": "248463580300b33e9ee1f76da507363f61e44f86402295b870855f68a0f3df14",
+        "width_percent_of_board_approx": 64,
+        "center_x_percent_of_board_approx": 58
+      },
+      "pass09_local": {
+        "width_percent_of_board": 65.2,
+        "center_x_percent_of_board": 58.19,
+        "screenshot": "pass09-combo-067ms-390x844.png",
+        "screenshot_sha256": "aaf87333638869a1595ace04f4fd25be41a3d5f671bd7c47d0bc2b0b1a3ef0df"
+      },
+      "pass10_local": {
+        "width_percent_of_board": 65.2,
+        "center_x_percent_of_board": 58.19,
+        "screenshot": "pass10-combo-067ms-390x844.png",
+        "screenshot_sha256": "26251b432935a8670827276ef1d99d3b2e1de0fd5cb26d4bb3e7317c9c322221"
+      }
+    }
+  ]
+}
