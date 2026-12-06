@@ -10,7 +10,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 |---|---|---|---|
 | 1 | Block Blast! | [block-blast/](block-blast/) | Pass 10 calibrates Combo 7's initial callout width to the official clip; the one transient label check does not verify full-game fidelity |
 | 2 | Block Blast Lite | [block-blast-lite/](block-blast-lite/) | Pass 04 calibrates short-screen board size to an official promo image and verifies row-clear plus offline play; Lite gameplay/audio fidelity remains open |
-| 3 | Block Journey! | [block-journey/](block-journey/) | Pass 07 pins the Level 3 recording boundary; the clip does not show a third hand or result, so the full level remains unverified |
+| 3 | Block Journey! | [block-journey/](block-journey/) | Pass 08 aligns the 120-second mode selector and verifies Journey/Classic touch paths at two phone sizes; logo, background texture, and full campaign remain below target |
 | 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | Pass 10 reconstructs eight visible Level 2 foreground faces and verifies three pair clears; concealed map, 3D tile art, and source audio remain below target |
 | 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | Pass 08 matches the Level 3 first-exit blue trail and verifies the nine-arrow route through Level 4; full-game and audio fidelity remain below target |
 | 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | Pass 09 verifies offline Level 2 play; Pass 10 records a rejected tile-geometry experiment; source deal/art and whole-game fidelity remain open |
@@ -20,7 +20,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 10 | Rotate Rings | [rotate-rings/](rotate-rings/) | Pass 09 aligns the Level 12 opening to the source frame and replays a local ten-piece clear; the recorded source shows no Level 12 solution, so full-game fidelity remains below target |
 | 11 | Splash Buster — Cannon Smash 3D | [splash-buster/](splash-buster/) | Pass 06 calibrates the shared cannon silhouette to an official store still and checks first-shot touch at two phone sizes; full 3D fidelity and audio remain open |
 | 12 | Sudoku Blast! — Classic 9×9 Puzzle | [sudoku-blast/](sudoku-blast/) | Pass 05 matches short-screen 9×9 board geometry and corrects row/column highlights and pencil-note color to one Google Play still; the puzzle state, full modes, and original audio remain unverified |
-| 13 | Tap Tile! | [tap-tile/](tap-tile/) | Pass 07 calibrates Level 3 tray/tools and verifies responsive bounds at 390×844; the full deal, 3D art and original audio remain open |
+| 13 | Tap Tile! | [tap-tile/](tap-tile/) | Pass 08 places 28 source-visible Level 3 faces within 0.9 px of annotated centers and verifies a three-match; remaining cover cards are inferred and full-board fidelity remains open |
 | 14 | Word Solitaire Go | [word-solitaire-go/](word-solitaire-go/) | Pass 06 matches official toolbar control scale and verifies the core touch path at two phone sizes; exact tool rules, full campaign, and source audio remain open |
 | 15 | Zoodoku! | [zoodoku/](zoodoku/) | Pass 04 matches the first tutorial victory reveal timing and verifies touch handoff into Level 1; full visuals, puzzle catalog and original audio remain below target |
 
