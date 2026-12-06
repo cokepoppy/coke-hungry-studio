@@ -24,5 +24,7 @@ The short store trailer is an ad edit, but the current Google Play listing also 
 
 The follow-up comparison pass aligns the visible game toolbar, remaining-life display, selected row/column, tool row, and text-only number pad against the official store screenshots. Touch replay verifies keypad entry, pause/resume, notes, undo, wrong-entry life loss, hint use, and puzzle completion. This remains below the requested 80–90% whole-game fidelity target because the source does not reveal complete menu and variant flows, the end-of-round sequence, or isolated gameplay audio. See [the comparison notes and replay evidence](research/REFERENCE_NOTES.md#official-store-screen-comparison-and-touch-replay--2026-12-02).
 
+The current Apple listing was rechecked through iTunes lookup on 2026-12-06 (version 2.6.8). Its screenshot 6 exposes a current Sudoku Master board plus per-number remaining counts on the keypad. [Pass 06](research/mobile-review-2026-12-06/pass-06/README.md) reconstructs that exact 41-clue board, adds live count badges, and verifies touch entry, undo, app-view ROI comparisons, and a cached offline reload. Apple screenshots 1 and 6 are separate promotional states, and the full-game fidelity decision remains **NOT PASSED**.
+
 
 The 2026-12-03 second pass reran the current mobile touch flow and archived new screenshots/hashes under [mobile-review-2026-12-03/pass-02](research/mobile-review-2026-12-03/pass-02/README.md). It found no new source-supported gameplay change and still does not establish the requested 80–90% whole-game fidelity.

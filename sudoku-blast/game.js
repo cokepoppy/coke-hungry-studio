@@ -438,7 +438,10 @@
       if (game.initial[cell]) button.classList.add('is-given');
       if (selected >= 0 && (row === Math.floor(selected / 9) || col === selected % 9)) button.classList.add('is-axis-peer');
       if (selected >= 0 && arePeers(cell, selected)) button.classList.add('is-peer');
-      if (selected === cell) button.classList.add('is-selected');
+      if (selected === cell) {
+        button.classList.add('is-selected');
+        if (value) button.classList.add('has-value');
+      }
       if (selectedValue && value === selectedValue && selected !== cell) button.classList.add('is-same');
       if (game.wrong[cell]) button.classList.add('is-error');
       if (game.flashCell === cell) button.classList.add('is-flash');
@@ -483,7 +486,10 @@
     for (let number = 1; number <= 9; number += 1) {
       const button = document.createElement('button'); button.type = 'button'; button.className = 'number-key'; button.dataset.number = String(number);
       button.setAttribute('aria-label', 'Enter ' + number);
-      button.innerHTML = '<span>' + number + '</span>';
+      const remaining = Math.max(0, 9 - game.board.filter((value) => value === number).length);
+      button.innerHTML = '<span>' + number + '</span><small aria-hidden="true">' + remaining + '</small>';
+      button.setAttribute('aria-label', 'Enter ' + number + ', ' + remaining + ' remaining');
+      if (!remaining) button.disabled = true;
       button.addEventListener('click', () => enterNumber(number));
       fragment.append(button);
     }
@@ -497,6 +503,8 @@
     $('#hintCount').textContent = game.hints;
     $('#notesButton').setAttribute('aria-pressed', String(game.notesMode));
     $('#notesState').textContent = game.notesMode ? 'On' : 'Off';
+    $('#undoButton').disabled = game.history.length === 0;
+    $('#eraseButton').disabled = game.selected < 0 || game.initial[game.selected] !== 0 || game.board[game.selected] === 0;
     $('#gameModeTitle').textContent = MODE_LABELS[game.mode];
     $('#gameLevelTitle').textContent = game.isDaily ? 'DAILY CHALLENGE · ' + game.dailyKey : DIFFICULTIES[game.difficulty].name.toUpperCase() + ' · PUZZLE ' + game.puzzleNumber;
     $('#gameDifficultyLabel').textContent = DIFFICULTIES[game.difficulty].name;

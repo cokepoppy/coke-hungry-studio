@@ -1,0 +1,149 @@
+{
+  "interpretation": "Raw RGB MAE per channel after resizing each local app crop to its official-source ROI; a screen-region error diagnostic, not a fidelity percentage.",
+  "source": {
+    "listing": "https://apps.apple.com/us/app/sudoku-blast/id1618041797",
+    "version": "2.6.8",
+    "board_asset_sha256": "9131f5ffeeab66affa87e94810442f8daa3fbcbae7dc95a7c8e50c7c87a6a0c0",
+    "header_asset_sha256": "b629b59c9e6aaabe48261148ea424b2a0790bdb6f3fe4eaa2b7d08be122faa94",
+    "assets": "Apple CDN 1200x1200bb JPEG variants, delivered at 552\u00d71200; full image includes promotional title and phone mock-up."
+  },
+  "local": {
+    "size": [
+      1080,
+      2370
+    ],
+    "viewport": {
+      "width": 360,
+      "height": 790,
+      "dpr": 3
+    },
+    "sha256": "156148552a6c442137fa96e2c49bcc7e75dfa2a65080383c9606cba6d9e9f788"
+  },
+  "regions": [
+    {
+      "name": "board",
+      "source_box_pixels": [
+        70,
+        388,
+        485,
+        802
+      ],
+      "local_dom_box_css_px": {
+        "x": 9,
+        "y": 179,
+        "width": 342,
+        "height": 342
+      },
+      "source_roi_size": [
+        415,
+        414
+      ],
+      "local_roi_before_resize": [
+        1026,
+        1026
+      ],
+      "rgb_mae_0_to_255": 23.2387,
+      "note": "Screenshot 6 exact clue layout and selected 3; promotional phone frame excluded."
+    },
+    {
+      "name": "tools",
+      "source_box_pixels": [
+        68,
+        807,
+        486,
+        879
+      ],
+      "local_dom_box_css_px": {
+        "x": 9,
+        "y": 529,
+        "width": 342,
+        "height": 56
+      },
+      "source_roi_size": [
+        418,
+        72
+      ],
+      "local_roi_before_resize": [
+        1026,
+        168
+      ],
+      "rgb_mae_0_to_255": 9.7735,
+      "note": "Screenshot 6 tool row; app crop only."
+    },
+    {
+      "name": "number_pad",
+      "source_box_pixels": [
+        67,
+        887,
+        486,
+        974
+      ],
+      "local_dom_box_css_px": {
+        "x": 9,
+        "y": 595,
+        "width": 342,
+        "height": 61.1875
+      },
+      "source_roi_size": [
+        419,
+        87
+      ],
+      "local_roi_before_resize": [
+        1026,
+        184
+      ],
+      "rgb_mae_0_to_255": 22.1385,
+      "note": "Screenshot 6 keypad with the same 41-given puzzle and per-number remaining counts."
+    },
+    {
+      "name": "header",
+      "source_box_pixels": [
+        70,
+        254,
+        484,
+        309
+      ],
+      "local_dom_box_css_px": {
+        "x": 16,
+        "y": 68,
+        "width": 328,
+        "height": 49
+      },
+      "source_roi_size": [
+        414,
+        55
+      ],
+      "local_roi_before_resize": [
+        984,
+        147
+      ],
+      "rgb_mae_0_to_255": 15.8173,
+      "note": "Screenshot 1 top controls and 00:13 timer; marketing title, phone frame, and OS status excluded."
+    },
+    {
+      "name": "status",
+      "source_box_pixels": [
+        62,
+        310,
+        492,
+        343
+      ],
+      "local_dom_box_css_px": {
+        "x": 9,
+        "y": 137,
+        "width": 342,
+        "height": 42
+      },
+      "source_roi_size": [
+        430,
+        33
+      ],
+      "local_roi_before_resize": [
+        1026,
+        126
+      ],
+      "rgb_mae_0_to_255": 11.3727,
+      "note": "Screenshot 1 Master, star 0, and 3/3 lives; marketing board overlay begins below this crop."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Sudoku Blast! reference notes
 
-Research date: 2026-11-30; updated 2026-12-03. This slice is on branch `codex/sudoku-blast` under the project's maximum-two-day-per-game limit.
+Research date: 2026-11-30; updated 2026-12-06. This slice is on branch `codex/sudoku-blast` under the project's maximum-two-day-per-game limit.
 
 ## First-party sources
 
@@ -94,3 +94,9 @@ The current [Apple listing](https://apps.apple.com/us/app/sudoku-blast/id1618041
 Pass 04 adds Start actions to the previously informational mini-game cards. Arrow Master is interpreted as a 4×4 board where arrows can be tapped once their ray to the edge is clear. One Line is interpreted as a 3×3 all-dot path traced in one touch from start to finish. These rules and layouts are free interpretations of the store's broad themes and must not be treated as source-verified mechanics.
 
 Mobile touch replay at 390×844 CSS pixels, DPR 2, completed all three Arrow Master levels, verified blocked-arrow feedback, and completed one One Line drag across all nine nodes. It recorded no runtime exceptions or console errors. The complete replay, screenshots, hashes, and source-backed gap ledger are in [pass-04](mobile-review-2026-12-04/pass-04/README.md). This proves touch operability for the implementation, not fidelity to the unavailable original mini-games. The overall Sudoku Blast remake remains **not passed** at 80–90% fidelity.
+
+## Current Apple board and keypad counts — 2026-12-06
+
+The official [iTunes lookup API](https://itunes.apple.com/lookup?id=1618041797&country=us) still reports version 2.6.8 (release date 2026-11-26) and six iPhone screenshots. Current screenshot 6, [“Sudoku Master”](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d0/fb/c6/d0fbc616-cbf2-1f13-c34b-63ddebd85f0b/2.png/1200x1200bb.jpg), exposes a fixed board, a selected blue 3, and per-digit remainder counts. The 41-given clue layout yields `[4, 4, 3, 7, 6, 2, 3, 5, 6]` remaining. The count behavior is inferred as nine minus the visible instances because the static source does not show a tap sequence.
+
+[Pass 06](mobile-review-2026-12-06/pass-06/README.md) reconstructs that board and compares only app-view crops; it excludes the promo title and phone frame. Screenshot 1 (`Classic Sudoku`) and screenshot 6 (`Sudoku Master`) are different promo states, so their header/status and board/keypad cues are reported separately. Touch emulation confirms a correct entry decrements a count and Undo restores it. The current source set still does not establish the full home/mode/win flow or isolated gameplay audio; the game remains **not passed** at the requested whole-game fidelity target.
