@@ -1,0 +1,118 @@
+{
+  "capturedAt": "2026-12-06T07:18:49.627Z",
+  "source": {
+    "officialGooglePlay": "https://play.google.com/store/apps/details?id=com.blockblast.lite",
+    "screenshotUrl": "https://play-lh.googleusercontent.com/X-Wq5Ium2WcYhPYKYQ6Q82ze4lybbSUYnArFXBNiNZ6j_8YvHqIyM6pP48wWPQvqNnD0XUnER6_FoKeYHYBHYw=w1080-h1920",
+    "screenshot": "google-play-screenshot-02-2026-12-06.png"
+  },
+  "environment": {
+    "browser": "Chrome headless via CDP",
+    "cdpPort": 19420,
+    "viewportCssPx": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "touch": "CDP touchStart/touchMove/touchEnd; mobile viewport emulation, not a physical Android device",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "fixture": "Fresh game seeded to show three yellow single-cell pieces. This makes the tray slots easy to identify and permits one consistent touch placement; the seed is capture-only and does not alter product randomness.",
+  "initial": {
+    "score": 0,
+    "best": 0,
+    "pieces": [
+      "Block 1: single, yellow",
+      "Block 2: single, yellow",
+      "Block 3: single, yellow"
+    ],
+    "board": {
+      "x": 20,
+      "y": 233.5,
+      "width": 350,
+      "height": 350
+    },
+    "tray": {
+      "x": 16,
+      "y": 689,
+      "width": 358,
+      "height": 96
+    },
+    "traySlots": [
+      {
+        "x": 16,
+        "y": 689,
+        "width": 114.65625,
+        "height": 92
+      },
+      {
+        "x": 137.65625,
+        "y": 689,
+        "width": 114.671875,
+        "height": 92
+      },
+      {
+        "x": 259.328125,
+        "y": 689,
+        "width": 114.65625,
+        "height": 92
+      }
+    ]
+  },
+  "placement": {
+    "targetCell": [
+      0,
+      0
+    ],
+    "geometry": {
+      "start": {
+        "x": 73.328125,
+        "y": 735
+      },
+      "end": {
+        "x": 41.875,
+        "y": 255.375
+      },
+      "board": {
+        "x": 20,
+        "y": 233.5,
+        "width": 350,
+        "height": 350
+      }
+    },
+    "state": {
+      "score": 1,
+      "best": 1,
+      "pieces": [
+        "Block 1 used",
+        "Block 2: single, yellow",
+        "Block 3: single, yellow"
+      ],
+      "placed": [
+        245,
+        192,
+        4,
+        255
+      ]
+    },
+    "screenshot": {
+      "file": "after-844x390-after-touch.png",
+      "sha256": "0e0038407b42d7e01f8f8f5da88f4bce287e318a5d860bcbbfea5f0f93af7250",
+      "bytes": 156103
+    }
+  },
+  "screenshots": [
+    {
+      "file": "after-844x390-before-touch.png",
+      "sha256": "02b1cf6da107bfd6a33937ae3abc898930bbf2ba7ec7f072c301ff9c7a7a11d1",
+      "bytes": 64131
+    },
+    {
+      "file": "after-844x390-after-touch.png",
+      "sha256": "0e0038407b42d7e01f8f8f5da88f4bce287e318a5d860bcbbfea5f0f93af7250",
+      "bytes": 156103
+    }
+  ],
+  "runtimeErrors": [],
+  "consoleErrors": [],
+  "status": "touch-placement-passed"
+}

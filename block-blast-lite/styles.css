@@ -994,8 +994,13 @@ button {
 
   .tray-area { transform: translateY(14px); }
 
+  /* The current Play crop places the three tray group centers near
+     x=92/190/289 at 390px width; keep this row tighter on short screens. */
   .piece-tray {
     height: 87px;
+    width: calc(100% - 58px);
+    margin-inline: auto;
+    transform: translateX(-4px);
   }
 
   .piece-slot {

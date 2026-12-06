@@ -1,0 +1,204 @@
+{
+  "status": "focused-tray-layout-comparison; whole-game fidelity not passed",
+  "source": {
+    "official_listing": "https://play.google.com/store/apps/details?id=com.blockblast.lite",
+    "official_gallery_item": "Screenshot 2 of 15, current gallery observed 2026-12-06",
+    "image_url": "https://play-lh.googleusercontent.com/X-Wq5Ium2WcYhPYKYQ6Q82ze4lybbSUYnArFXBNiNZ6j_8YvHqIyM6pP48wWPQvqNnD0XUnER6_FoKeYHYBHYw=w1080-h1920",
+    "image_file": "google-play-screenshot-02-2026-12-06.png",
+    "sha256": "11ba320d507f0400ac57071af46ddfb6449f7652f4bec45677b04df3b9ec24c4",
+    "dimensions_px": [
+      1080,
+      1920
+    ],
+    "approximate_phone_screen_crop_px": {
+      "x": 119,
+      "y": 180,
+      "width": 861,
+      "height": 1415
+    },
+    "source_board_rect_px": {
+      "x": 140,
+      "y": 504,
+      "width": 808,
+      "height": 808
+    },
+    "source_board_rect_css_estimate": {
+      "x": 9.51,
+      "y": 146.54,
+      "width": 365.99,
+      "height": 365.46
+    },
+    "tray_clusters": [
+      {
+        "piece": "red 2\u00d72",
+        "source_x_bounds_px": [
+          269,
+          374
+        ],
+        "source_center_px": 321.5,
+        "screen_crop_center_css_px": 91.72,
+        "method": "color-mask horizontal extent; source ROI y=1350..1529 px"
+      },
+      {
+        "piece": "yellow line",
+        "source_x_bounds_px": [
+          457,
+          622
+        ],
+        "source_center_px": 539.5,
+        "screen_crop_center_css_px": 190.47,
+        "method": "color-mask horizontal extent; source ROI y=1350..1529 px"
+      },
+      {
+        "piece": "purple corner",
+        "source_x_bounds_px": [
+          705,
+          810
+        ],
+        "source_center_px": 757.5,
+        "screen_crop_center_css_px": 289.22,
+        "method": "color-mask horizontal extent; source ROI y=1350..1529 px"
+      }
+    ],
+    "tray_center_uncertainty_css_px": 5,
+    "limitations": "Promotional phone composite, not a live app capture. Crop, board rectangle, and tray cluster interpretation are estimates; source state and piece shapes differ from the local opening fixture."
+  },
+  "local": {
+    "browser": "Chrome 158 headless via CDP, mobile/touch emulation; not a physical Android device",
+    "viewport_css_px": [
+      390,
+      640
+    ],
+    "dpr": 2,
+    "comparison_images": {
+      "before": "baseline-640x390-before-touch.png",
+      "before_sha256": "7deb7de808f758e1d4f4c1a598f87f0fe892dd09b13c68a5d61f31a4d4dd68d1",
+      "after": "after-640x390-before-touch.png",
+      "after_sha256": "0607e138f340d750b6c63692e5ce47453c8ce7a89594e3d9b0fba59893477eac",
+      "triptych": "screen-tray-triptych-390x640.png"
+    },
+    "before_tray_piece_centers_css_px": [
+      73.25,
+      194.5,
+      316.25
+    ],
+    "before_tray_color_bounds": [
+      {
+        "left_px": 124,
+        "right_px": 169,
+        "center_px": 146.5,
+        "center_css_px": 73.25,
+        "vertical_bounds_px": [
+          1103,
+          1137
+        ]
+      },
+      {
+        "left_px": 367,
+        "right_px": 411,
+        "center_px": 389.0,
+        "center_css_px": 194.5,
+        "vertical_bounds_px": [
+          1103,
+          1137
+        ]
+      },
+      {
+        "left_px": 610,
+        "right_px": 655,
+        "center_px": 632.5,
+        "center_css_px": 316.25,
+        "vertical_bounds_px": [
+          1103,
+          1137
+        ]
+      }
+    ],
+    "after_tray_piece_centers_css_px": [
+      88.25,
+      190.5,
+      293.25
+    ],
+    "after_tray_color_bounds": [
+      {
+        "left_px": 154,
+        "right_px": 199,
+        "center_px": 176.5,
+        "center_css_px": 88.25,
+        "vertical_bounds_px": [
+          1103,
+          1137
+        ]
+      },
+      {
+        "left_px": 359,
+        "right_px": 403,
+        "center_px": 381.0,
+        "center_css_px": 190.5,
+        "vertical_bounds_px": [
+          1103,
+          1137
+        ]
+      },
+      {
+        "left_px": 564,
+        "right_px": 609,
+        "center_px": 586.5,
+        "center_css_px": 293.25,
+        "vertical_bounds_px": [
+          1103,
+          1137
+        ]
+      }
+    ],
+    "before_delta_from_source_centers_css_px": [
+      -18.47,
+      4.03,
+      27.03
+    ],
+    "after_delta_from_source_centers_css_px": [
+      -3.47,
+      0.03,
+      4.03
+    ],
+    "center_error_rms_css_px": {
+      "before": 19.04,
+      "after": 3.07
+    },
+    "center_error_rms_reduction_percent": 83.9,
+    "board_canvas_css_px": {
+      "x": 12,
+      "y": 147,
+      "width": 366,
+      "height": 366
+    },
+    "board_minus_source_estimate_css_px": {
+      "x": 2.49,
+      "y": 0.46,
+      "width": 0.01,
+      "height": 0.54
+    },
+    "tray_slots_after": [
+      {
+        "x": 41,
+        "y": 517,
+        "width": 95.328125,
+        "height": 84
+      },
+      {
+        "x": 143.328125,
+        "y": 517,
+        "width": 95.328125,
+        "height": 84
+      },
+      {
+        "x": 245.65625,
+        "y": 517,
+        "width": 95.34375,
+        "height": 84
+      }
+    ]
+  },
+  "pixel_mae": null,
+  "pixel_mae_note": "Not calculated. The official image is a promotional mid-session composite while the local image is a deterministic blank-board opening; this pass compares tray center geometry only."
+}
