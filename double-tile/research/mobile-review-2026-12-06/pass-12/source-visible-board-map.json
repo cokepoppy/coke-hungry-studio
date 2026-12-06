@@ -1,0 +1,1318 @@
+{
+  "source": {
+    "video": "https://www.youtube.com/watch?v=SMKgqPO_QaE",
+    "uploader": "KHG third-party gameplay recording",
+    "requestedSeconds": 12.6817,
+    "decodedSeconds": 12.681656,
+    "pts": "1141349/90000",
+    "image": "double-tile/research/mobile-review-2026-12-04/pass-10/source-12.6817s.png",
+    "sha256": "039f6511fb21273666e17989a6e439a8642943c8936da183c9d7fe7bf3a49b85",
+    "viewport": [
+      346,
+      640
+    ]
+  },
+  "method": "Manual visible-card rect estimates from the native 346x640 source frame, compared against Pass 12 pre-edit DOM capture; sourceRect is [left,top,right,bottom] in source CSS pixels. IDs identify local deterministic fixture tiles only, not source-game IDs.",
+  "boardOriginApprox": [
+    50.5,
+    94.1
+  ],
+  "nominalCardSize": [
+    48,
+    53
+  ],
+  "cards": [
+    {
+      "localFixtureTileId": 0,
+      "face": "C-red",
+      "faceConfidence": "medium",
+      "sourceRect": [
+        52,
+        95,
+        100,
+        148
+      ],
+      "currentBeforeRect": [
+        50.5,
+        94.1,
+        98.5,
+        147.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        1.5,
+        0.9
+      ],
+      "rectConfidence": "medium",
+      "note": "face visible through card overlap; fixture ID association follows Pass 11",
+      "currentAfterRect": [
+        50.5,
+        94.1,
+        98.5,
+        147.1
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        1.5,
+        0.9
+      ]
+    },
+    {
+      "localFixtureTileId": 1,
+      "face": "P-green",
+      "faceConfidence": "medium",
+      "sourceRect": [
+        101,
+        95,
+        149,
+        148
+      ],
+      "currentBeforeRect": [
+        99.75,
+        94.1,
+        147.75,
+        147.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        1.25,
+        0.9
+      ],
+      "rectConfidence": "medium",
+      "note": "partial face visible between upper cards",
+      "currentAfterRect": [
+        99.75,
+        94.1,
+        147.75,
+        147.1
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        1.25,
+        0.9
+      ]
+    },
+    {
+      "localFixtureTileId": 4,
+      "face": "Y",
+      "faceConfidence": "high",
+      "sourceRect": [
+        249,
+        95,
+        297,
+        148
+      ],
+      "currentBeforeRect": [
+        247.5,
+        94.1,
+        295.5,
+        147.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        1.5,
+        0.9
+      ],
+      "rectConfidence": "high",
+      "note": "blue Y face visible at upper-right edge",
+      "currentAfterRect": [
+        247.5,
+        94.1,
+        295.5,
+        147.1
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        1.5,
+        0.9
+      ]
+    },
+    {
+      "localFixtureTileId": 10,
+      "face": "F-green",
+      "faceConfidence": "high",
+      "sourceRect": [
+        52,
+        215,
+        100,
+        268
+      ],
+      "currentBeforeRect": [
+        50.5,
+        214.1,
+        98.5,
+        267.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        1.5,
+        0.9
+      ],
+      "rectConfidence": "high",
+      "note": "green F face visible below source snowflake card",
+      "currentAfterRect": [
+        50.5,
+        214.1,
+        98.5,
+        267.1
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        1.5,
+        0.9
+      ]
+    },
+    {
+      "localFixtureTileId": 12,
+      "face": "snowflakeOrb",
+      "faceConfidence": "high",
+      "sourceRect": [
+        150,
+        215,
+        198,
+        268
+      ],
+      "currentBeforeRect": [
+        149,
+        214.1,
+        197,
+        267.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        1,
+        0.9
+      ],
+      "rectConfidence": "high",
+      "note": "blue orb and snowflake face visible",
+      "currentAfterRect": [
+        149,
+        214.1,
+        197,
+        267.1
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        1,
+        0.9
+      ]
+    },
+    {
+      "localFixtureTileId": 13,
+      "face": "stocking",
+      "faceConfidence": "high",
+      "sourceRect": [
+        198,
+        215,
+        246,
+        268
+      ],
+      "currentBeforeRect": [
+        198.25,
+        214.1,
+        246.25,
+        267.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        -0.25,
+        0.9
+      ],
+      "rectConfidence": "high",
+      "note": "stocking face visible",
+      "currentAfterRect": [
+        198.25,
+        214.1,
+        246.25,
+        267.1
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        -0.25,
+        0.9
+      ]
+    },
+    {
+      "localFixtureTileId": 14,
+      "face": "K-green",
+      "faceConfidence": "high",
+      "sourceRect": [
+        249,
+        215,
+        297,
+        268
+      ],
+      "currentBeforeRect": [
+        247.5,
+        214.1,
+        295.5,
+        267.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        1.5,
+        0.9
+      ],
+      "rectConfidence": "high",
+      "note": "green K face visible",
+      "currentAfterRect": [
+        247.5,
+        214.1,
+        295.5,
+        267.1
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        1.5,
+        0.9
+      ]
+    },
+    {
+      "localFixtureTileId": 15,
+      "face": "apple",
+      "faceConfidence": "medium",
+      "sourceRect": [
+        52,
+        275,
+        100,
+        328
+      ],
+      "currentBeforeRect": [
+        50.5,
+        274.1,
+        98.5,
+        327.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        1.5,
+        0.9
+      ],
+      "rectConfidence": "medium",
+      "note": "apple face partly overlapped by candy cane",
+      "currentAfterRect": [
+        50.5,
+        274.1,
+        98.5,
+        327.1
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        1.5,
+        0.9
+      ]
+    },
+    {
+      "localFixtureTileId": 16,
+      "face": "V",
+      "faceConfidence": "medium",
+      "sourceRect": [
+        120,
+        273,
+        168,
+        326
+      ],
+      "currentBeforeRect": [
+        99.75,
+        274.1,
+        147.75,
+        327.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        20.25,
+        -1.1
+      ],
+      "rectConfidence": "medium",
+      "note": "blue V visible beside/behind candy cane; card edge is partly obscured",
+      "currentAfterRect": [
+        120,
+        272.99,
+        168,
+        325.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 19,
+      "face": "V",
+      "faceConfidence": "high",
+      "sourceRect": [
+        249,
+        275,
+        297,
+        328
+      ],
+      "currentBeforeRect": [
+        247.5,
+        274.1,
+        295.5,
+        327.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        1.5,
+        0.9
+      ],
+      "rectConfidence": "high",
+      "note": "blue V face visible at right",
+      "currentAfterRect": [
+        247.5,
+        274.1,
+        295.5,
+        327.1
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        1.5,
+        0.9
+      ]
+    },
+    {
+      "localFixtureTileId": 24,
+      "face": "tree",
+      "faceConfidence": "high",
+      "sourceRect": [
+        247,
+        326,
+        295,
+        379
+      ],
+      "currentBeforeRect": [
+        247.5,
+        334.1,
+        295.5,
+        387.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        -0.5,
+        -8.1
+      ],
+      "rectConfidence": "high",
+      "note": "tree card visible at right",
+      "currentAfterRect": [
+        247,
+        325.99,
+        295,
+        378.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 27,
+      "face": "reindeer",
+      "faceConfidence": "medium",
+      "sourceRect": [
+        150,
+        395,
+        198,
+        448
+      ],
+      "currentBeforeRect": [
+        149,
+        394.1,
+        197,
+        447.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        1,
+        0.9
+      ],
+      "rectConfidence": "medium",
+      "note": "reindeer face visible below bell; card edges are occluded",
+      "currentAfterRect": [
+        149,
+        394.1,
+        197,
+        447.1
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        1,
+        0.9
+      ]
+    },
+    {
+      "localFixtureTileId": 28,
+      "face": "S-red",
+      "faceConfidence": "high",
+      "sourceRect": [
+        190,
+        376,
+        238,
+        429
+      ],
+      "currentBeforeRect": [
+        198.25,
+        394.1,
+        246.25,
+        447.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        -8.25,
+        -18.1
+      ],
+      "rectConfidence": "high",
+      "note": "red S card visible in middle-right stack",
+      "currentAfterRect": [
+        190,
+        375.99,
+        238,
+        428.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 30,
+      "face": "snowman",
+      "faceConfidence": "high",
+      "sourceRect": [
+        52,
+        443,
+        100,
+        496
+      ],
+      "currentBeforeRect": [
+        50.5,
+        454.1,
+        98.5,
+        507.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        1.5,
+        -11.1
+      ],
+      "rectConfidence": "high",
+      "note": "Santa-hat snowman card visible",
+      "currentAfterRect": [
+        52,
+        442.99,
+        100,
+        495.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 31,
+      "face": "H-blue",
+      "faceConfidence": "high",
+      "sourceRect": [
+        74,
+        490,
+        122,
+        543
+      ],
+      "currentBeforeRect": [
+        99.75,
+        454.1,
+        147.75,
+        507.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        -25.75,
+        35.9
+      ],
+      "rectConfidence": "high",
+      "note": "blue H card visible at lower-left",
+      "currentAfterRect": [
+        74,
+        489.99,
+        122,
+        542.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 32,
+      "face": "apple",
+      "faceConfidence": "high",
+      "sourceRect": [
+        149,
+        477,
+        197,
+        530
+      ],
+      "currentBeforeRect": [
+        149,
+        454.1,
+        197,
+        507.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        0,
+        22.9
+      ],
+      "rectConfidence": "high",
+      "note": "apple card visible near bottom-center",
+      "currentAfterRect": [
+        149,
+        476.99,
+        197,
+        529.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 33,
+      "face": "S-red",
+      "faceConfidence": "high",
+      "sourceRect": [
+        213,
+        433,
+        261,
+        486
+      ],
+      "currentBeforeRect": [
+        198.25,
+        454.1,
+        246.25,
+        507.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        14.75,
+        -21.1
+      ],
+      "rectConfidence": "high",
+      "note": "red S card visible on lower-right",
+      "currentAfterRect": [
+        213,
+        432.99,
+        261,
+        485.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 34,
+      "face": "bell",
+      "faceConfidence": "high",
+      "sourceRect": [
+        194,
+        433,
+        242,
+        486
+      ],
+      "currentBeforeRect": [
+        247.5,
+        454.1,
+        295.5,
+        507.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        -53.5,
+        -21.1
+      ],
+      "rectConfidence": "high",
+      "note": "bell card visible beside lower-right S; edges overlap",
+      "currentAfterRect": [
+        194,
+        432.99,
+        242,
+        485.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 35,
+      "face": "candy",
+      "faceConfidence": "high",
+      "sourceRect": [
+        52,
+        515,
+        100,
+        568
+      ],
+      "currentBeforeRect": [
+        50.5,
+        514.1,
+        98.5,
+        567.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        1.5,
+        0.9
+      ],
+      "rectConfidence": "high",
+      "note": "bottom-left candy cane",
+      "currentAfterRect": [
+        50.5,
+        514.1,
+        98.5,
+        567.1
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        1.5,
+        0.9
+      ]
+    },
+    {
+      "localFixtureTileId": 36,
+      "face": "V",
+      "faceConfidence": "high",
+      "sourceRect": [
+        101,
+        515,
+        149,
+        568
+      ],
+      "currentBeforeRect": [
+        99.75,
+        514.1,
+        147.75,
+        567.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        1.25,
+        0.9
+      ],
+      "rectConfidence": "high",
+      "note": "bottom-row blue V",
+      "currentAfterRect": [
+        99.75,
+        514.1,
+        147.75,
+        567.1
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        1.25,
+        0.9
+      ]
+    },
+    {
+      "localFixtureTileId": 37,
+      "face": "stocking",
+      "faceConfidence": "high",
+      "sourceRect": [
+        150,
+        515,
+        198,
+        568
+      ],
+      "currentBeforeRect": [
+        149,
+        514.1,
+        197,
+        567.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        1,
+        0.9
+      ],
+      "rectConfidence": "high",
+      "note": "bottom-row stocking",
+      "currentAfterRect": [
+        149,
+        514.1,
+        197,
+        567.1
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        1,
+        0.9
+      ]
+    },
+    {
+      "localFixtureTileId": 38,
+      "face": "A-red",
+      "faceConfidence": "high",
+      "sourceRect": [
+        199,
+        515,
+        247,
+        568
+      ],
+      "currentBeforeRect": [
+        198.25,
+        514.1,
+        246.25,
+        567.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        0.75,
+        0.9
+      ],
+      "rectConfidence": "high",
+      "note": "bottom-row red A",
+      "currentAfterRect": [
+        198.25,
+        514.1,
+        246.25,
+        567.1
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0.75,
+        0.9
+      ]
+    },
+    {
+      "localFixtureTileId": 39,
+      "face": "C-green",
+      "faceConfidence": "high",
+      "sourceRect": [
+        249,
+        515,
+        297,
+        568
+      ],
+      "currentBeforeRect": [
+        247.5,
+        514.1,
+        295.5,
+        567.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        1.5,
+        0.9
+      ],
+      "rectConfidence": "high",
+      "note": "bottom-row green C",
+      "currentAfterRect": [
+        247.5,
+        514.1,
+        295.5,
+        567.1
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        1.5,
+        0.9
+      ]
+    },
+    {
+      "localFixtureTileId": 40,
+      "face": "snowflake",
+      "faceConfidence": "high",
+      "sourceRect": [
+        50,
+        178,
+        98,
+        232
+      ],
+      "currentBeforeRect": [
+        50.5,
+        178.1,
+        98.5,
+        231.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        -0.5,
+        -0.1
+      ],
+      "rectConfidence": "high",
+      "note": "Pass 10 annotated front-stack card",
+      "currentAfterRect": [
+        50,
+        177.99,
+        98,
+        231.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 41,
+      "face": "K",
+      "faceConfidence": "high",
+      "sourceRect": [
+        120,
+        179,
+        168,
+        233
+      ],
+      "currentBeforeRect": [
+        120,
+        178.1,
+        168,
+        231.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        0,
+        0.9
+      ],
+      "rectConfidence": "high",
+      "note": "Pass 10 annotated front-stack card",
+      "currentAfterRect": [
+        120,
+        178.99,
+        168,
+        232.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 42,
+      "face": "reindeer",
+      "faceConfidence": "high",
+      "sourceRect": [
+        167,
+        179,
+        215,
+        233
+      ],
+      "currentBeforeRect": [
+        167,
+        178.1,
+        215,
+        231.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        0,
+        0.9
+      ],
+      "rectConfidence": "high",
+      "note": "Pass 10 annotated front-stack card",
+      "currentAfterRect": [
+        167,
+        178.99,
+        215,
+        232.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 43,
+      "face": "ornament",
+      "faceConfidence": "high",
+      "sourceRect": [
+        243,
+        179,
+        291,
+        233
+      ],
+      "currentBeforeRect": [
+        244,
+        178.1,
+        292,
+        231.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        -1,
+        0.9
+      ],
+      "rectConfidence": "high",
+      "note": "Pass 10 annotated front-stack card",
+      "currentAfterRect": [
+        243,
+        178.99,
+        291,
+        232.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 44,
+      "face": "candy",
+      "faceConfidence": "high",
+      "sourceRect": [
+        73,
+        269,
+        121,
+        322
+      ],
+      "currentBeforeRect": [
+        58.5,
+        264.1,
+        106.5,
+        317.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        14.5,
+        4.9
+      ],
+      "rectConfidence": "high",
+      "note": "candy cane card; exact local fixture identity assigned by visible face",
+      "currentAfterRect": [
+        73,
+        268.99,
+        121,
+        321.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 45,
+      "face": "V",
+      "faceConfidence": "medium",
+      "sourceRect": [
+        120,
+        269,
+        168,
+        322
+      ],
+      "currentBeforeRect": [
+        107.75,
+        264.1,
+        155.75,
+        317.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        12.25,
+        4.9
+      ],
+      "rectConfidence": "medium",
+      "note": "blue V face partly visible beneath/next to candy cane",
+      "currentAfterRect": [
+        120,
+        268.99,
+        168,
+        321.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 46,
+      "face": "P-red",
+      "faceConfidence": "medium",
+      "sourceRect": [
+        145,
+        267,
+        193,
+        320
+      ],
+      "currentBeforeRect": [
+        157,
+        264.1,
+        205,
+        317.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        -12,
+        2.9
+      ],
+      "rectConfidence": "medium",
+      "note": "red P glyph partly blocked by bell; card edge estimated",
+      "currentAfterRect": [
+        145,
+        266.99,
+        193,
+        319.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 47,
+      "face": "H-blue",
+      "faceConfidence": "high",
+      "sourceRect": [
+        219,
+        269,
+        267,
+        322
+      ],
+      "currentBeforeRect": [
+        206.25,
+        264.1,
+        254.25,
+        317.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        12.75,
+        4.9
+      ],
+      "rectConfidence": "high",
+      "note": "blue H card visible at right",
+      "currentAfterRect": [
+        219,
+        268.99,
+        267,
+        321.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 48,
+      "face": "I-green",
+      "faceConfidence": "high",
+      "sourceRect": [
+        52,
+        354,
+        100,
+        407
+      ],
+      "currentBeforeRect": [
+        58.5,
+        324.1,
+        106.5,
+        377.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        -6.5,
+        29.9
+      ],
+      "rectConfidence": "high",
+      "note": "green I card visible at lower-left",
+      "currentAfterRect": [
+        52,
+        353.99,
+        100,
+        406.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 49,
+      "face": "snowman",
+      "faceConfidence": "high",
+      "sourceRect": [
+        101,
+        375,
+        149,
+        428
+      ],
+      "currentBeforeRect": [
+        107.75,
+        324.1,
+        155.75,
+        377.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        -6.75,
+        50.9
+      ],
+      "rectConfidence": "high",
+      "note": "Santa-hat snowman card visible",
+      "currentAfterRect": [
+        101,
+        374.99,
+        149,
+        427.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 50,
+      "face": "bell",
+      "faceConfidence": "high",
+      "sourceRect": [
+        143,
+        317,
+        191,
+        370
+      ],
+      "currentBeforeRect": [
+        157,
+        324.1,
+        205,
+        377.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        -14,
+        -7.1
+      ],
+      "rectConfidence": "high",
+      "note": "front bell card visible in center",
+      "currentAfterRect": [
+        143,
+        316.99,
+        191,
+        369.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 51,
+      "face": "gift",
+      "faceConfidence": "medium",
+      "sourceRect": [
+        197,
+        324,
+        245,
+        377
+      ],
+      "currentBeforeRect": [
+        206.25,
+        324.1,
+        254.25,
+        377.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        -9.25,
+        -0.1
+      ],
+      "rectConfidence": "medium",
+      "note": "bow/gift face partly covered by tree and bell",
+      "currentAfterRect": [
+        197,
+        323.99,
+        245,
+        376.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 52,
+      "face": "snowman",
+      "faceConfidence": "high",
+      "sourceRect": [
+        96,
+        123,
+        144,
+        177
+      ],
+      "currentBeforeRect": [
+        96,
+        124.1,
+        144,
+        177.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        0,
+        -1.1
+      ],
+      "rectConfidence": "high",
+      "note": "Pass 10 annotated cap card",
+      "currentAfterRect": [
+        96,
+        122.99,
+        144,
+        176.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 53,
+      "face": "snowflake",
+      "faceConfidence": "high",
+      "sourceRect": [
+        143,
+        123,
+        191,
+        177
+      ],
+      "currentBeforeRect": [
+        143.75,
+        124.1,
+        191.75,
+        177.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        -0.75,
+        -1.1
+      ],
+      "rectConfidence": "high",
+      "note": "Pass 10 annotated cap card",
+      "currentAfterRect": [
+        143,
+        122.99,
+        191,
+        176.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 54,
+      "face": "snowman",
+      "faceConfidence": "high",
+      "sourceRect": [
+        190,
+        123,
+        238,
+        177
+      ],
+      "currentBeforeRect": [
+        191.5,
+        124.1,
+        239.5,
+        177.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        -1.5,
+        -1.1
+      ],
+      "rectConfidence": "high",
+      "note": "Pass 10 annotated cap card",
+      "currentAfterRect": [
+        190,
+        122.99,
+        238,
+        176.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "localFixtureTileId": 55,
+      "face": "ornament",
+      "faceConfidence": "high",
+      "sourceRect": [
+        237,
+        123,
+        285,
+        177
+      ],
+      "currentBeforeRect": [
+        239.25,
+        124.1,
+        287.25,
+        177.1
+      ],
+      "sourceMinusCurrentTopLeft": [
+        -2.25,
+        -1.1
+      ],
+      "rectConfidence": "high",
+      "note": "Pass 10 annotated cap card",
+      "currentAfterRect": [
+        237,
+        122.99,
+        285,
+        176.99
+      ],
+      "sourceMinusCurrentAfterTopLeft": [
+        0,
+        0.01
+      ]
+    }
+  ],
+  "limits": [
+    "Only pixels visible in this one source frame are mapped. Occluded identities and the original source game IDs are unknown.",
+    "Some geometry rectangles follow visible card edges, while partially covered cards have medium confidence and approximate edges.",
+    "The third-party recording does not establish the full source deal, exact game rules, or hidden cover graph."
+  ]
+}

@@ -51,6 +51,34 @@ const TUTORIAL_TYPES = {
   letterT: { id: 'T', glyph: 'T', ink: '#146898', kind: 'letter' }
 };
 
+// Rectangles are source CSS pixels from the 346x640 Level 2 opening frame.
+// These are local fixture anchors, not recovered game tile IDs. Unreadable
+// cards stay generated and their identities are not inferred from overlap.
+const LEVEL_TWO_SOURCE_RECTS = new Map([
+  [40, [50, 178, 98, 232]], [41, [120, 179, 168, 233]],
+  [42, [167, 179, 215, 233]], [43, [243, 179, 291, 233]],
+  [44, [73, 269, 121, 322]], [45, [120, 269, 168, 322]],
+  [46, [145, 267, 193, 320]], [47, [219, 269, 267, 322]],
+  [48, [52, 354, 100, 407]], [49, [101, 375, 149, 428]],
+  [50, [143, 317, 191, 370]], [51, [197, 324, 245, 377]],
+  [52, [96, 123, 144, 177]], [53, [143, 123, 191, 177]],
+  [54, [190, 123, 238, 177]], [55, [237, 123, 285, 177]],
+  [16, [120, 273, 168, 326]], [24, [247, 326, 295, 379]],
+  [28, [190, 376, 238, 429]], [30, [52, 443, 100, 496]],
+  [31, [74, 490, 122, 543]], [32, [149, 477, 197, 530]],
+  [33, [213, 433, 261, 486]], [34, [194, 433, 242, 486]]
+]);
+
+const LEVEL_TWO_SOURCE_ORIGIN = { x: 50.5, y: 94.1, width: 48, height: 53 };
+
+function levelTwoSourceRect(tile) {
+  const sourceRect = LEVEL_TWO_SOURCE_RECTS.get(tile.id);
+  if (sourceRect) return sourceRect;
+  const left = 50.5 + tile.col * 49.25 + tile.layer * 8;
+  const top = 94.1 + tile.row * 60 - tile.layer * 10;
+  return [left, top, left + 48, top + 53];
+}
+
 const ui = {
   home: document.getElementById('homeScreen'),
   game: document.getElementById('gameScreen'),
@@ -249,7 +277,8 @@ function createTiles(level) {
     const sourceLetter = (id, ink) => ({ id, glyph: id.split('-')[0], ink, kind: 'letter' });
     [
       ['K', '#267fab'], ['C-red', '#b6204b'], ['C-green', '#30964d'], ['P-green', '#30964d'],
-      ['F-green', '#30964d'], ['K-green', '#30964d'], ['A-red', '#b6204b'], ['S-red', '#b6204b']
+      ['F-green', '#30964d'], ['K-green', '#30964d'], ['A-red', '#b6204b'], ['S-red', '#b6204b'],
+      ['P-red', '#b6204b'], ['H-blue', '#267fab'], ['I-green', '#30964d']
     ].forEach(([id, ink]) => typeById.set(id, sourceLetter(id, ink)));
     typeById.set('snowflakeOrb', { id: 'snowflakeOrb', glyph: '', ink: '#1688d5', svg: TILE_ART.snowflakeOrb });
     typeById.set('stocking', { id: 'stocking', glyph: '', ink: '#d83f3f', svg: TILE_ART.stocking });
@@ -263,7 +292,10 @@ function createTiles(level) {
       [15, 'apple'], [16, 'V'], [19, 'V'], [24, 'tree'],
       [27, 'reindeer'], [28, 'S-red'], [30, 'snowman'],
       [32, 'apple'], [33, 'S-red'], [35, 'candy'], [36, 'V'],
-      [37, 'stocking'], [38, 'A-red'], [39, 'C-green']
+      [37, 'stocking'], [38, 'A-red'], [39, 'C-green'],
+      [31, 'H-blue'], [34, 'bell'],
+      [44, 'candy'], [45, 'V'], [46, 'P-red'], [47, 'H-blue'],
+      [48, 'I-green'], [49, 'snowman'], [50, 'bell'], [51, 'gift']
     ]);
     for (const [tileId, typeId] of visibleAssignments) {
       const tile = tiles.find((entry) => entry.id === tileId);
@@ -291,13 +323,36 @@ function createTiles(level) {
 function availableTiles() {
   return state.tiles.filter((tile) => {
     if (tile.removed) return false;
-    const covered = state.tiles.some((other) => !other.removed && other.layer > tile.layer &&
-      (other.covers?.includes(tile.id) || (other.row === tile.row && other.col === tile.col)));
+    const tileRect = state.level === 2 ? levelTwoSourceRect(tile) : null;
+    const covered = state.tiles.some((other) => {
+      if (other.removed || other.layer <= tile.layer) return false;
+      if (other.covers?.includes(tile.id) || (other.row === tile.row && other.col === tile.col)) return true;
+      if (!tileRect || state.level !== 2) return false;
+      const otherRect = levelTwoSourceRect(other);
+      const width = Math.max(0, Math.min(tileRect[2], otherRect[2]) - Math.max(tileRect[0], otherRect[0]));
+      const height = Math.max(0, Math.min(tileRect[3], otherRect[3]) - Math.max(tileRect[1], otherRect[1]));
+      return width * height >= LEVEL_TWO_SOURCE_ORIGIN.width * LEVEL_TWO_SOURCE_ORIGIN.height * .16;
+    });
     if (covered) return false;
-    const hasLeft = state.tiles.some((other) => !other.removed && other.layer === tile.layer && other.row === tile.row &&
-      other.col < tile.col && tile.col - other.col < 1.01);
-    const hasRight = state.tiles.some((other) => !other.removed && other.layer === tile.layer && other.row === tile.row &&
-      other.col > tile.col && other.col - tile.col < 1.01);
+    const rect = tileRect;
+    const hasSideBlocker = (direction) => state.tiles.some((other) => {
+      if (other.removed || other.id === tile.id || other.layer !== tile.layer) return false;
+      if (state.level !== 2) {
+        return other.row === tile.row && (direction < 0
+          ? other.col < tile.col && tile.col - other.col < 1.01
+          : other.col > tile.col && other.col - tile.col < 1.01);
+      }
+      const otherRect = levelTwoSourceRect(other);
+      const verticalOverlap = Math.max(0, Math.min(rect[3], otherRect[3]) - Math.max(rect[1], otherRect[1]));
+      if (verticalOverlap < LEVEL_TWO_SOURCE_ORIGIN.height * .55) return false;
+      const tileCenter = (rect[0] + rect[2]) / 2;
+      const otherCenter = (otherRect[0] + otherRect[2]) / 2;
+      if ((otherCenter - tileCenter) * direction <= 0) return false;
+      const gap = direction < 0 ? rect[0] - otherRect[2] : otherRect[0] - rect[2];
+      return gap >= -22 && gap <= 8;
+    });
+    const hasLeft = hasSideBlocker(-1);
+    const hasRight = hasSideBlocker(1);
     return !(hasLeft && hasRight);
   });
 }
@@ -363,6 +418,14 @@ function renderBoard() {
       ? tile.row * stepY - tileSize * (30 / 44)
       : tile.row * stepY - tile.layer * (shape.tutorial ? (tile.tutorialFocus ? 2 : 11) : 10);
     let tileZ = Math.round(tile.layer * 100 + tile.row * shape.cols + tile.col);
+    const sourceRect = state.level === 2 ? LEVEL_TWO_SOURCE_RECTS.get(tile.id) : null;
+    if (sourceRect) {
+      const scale = tileSize / 44;
+      tileLeft = (sourceRect[0] - LEVEL_TWO_SOURCE_ORIGIN.x) * scale;
+      tileTop = (sourceRect[1] - LEVEL_TWO_SOURCE_ORIGIN.y) * scale;
+      tileWidth = (sourceRect[2] - sourceRect[0]) * scale;
+      tileHeight = (sourceRect[3] - sourceRect[1]) * scale;
+    }
     if (tutorialClearedTop && !tutorialFinalPair) {
       const tutorialLayoutScaleX = Math.min(1, boardWidth / 322);
       const unlockedPosition = {

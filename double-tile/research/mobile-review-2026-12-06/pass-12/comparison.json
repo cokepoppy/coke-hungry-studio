@@ -1,0 +1,90 @@
+{
+  "method": "Same 346x640 RGB frames, no alignment or color correction; errors are diagnostics and not similarity scores.",
+  "viewport": {
+    "width": 346,
+    "height": 640,
+    "dpr": 1
+  },
+  "source": {
+    "file": "source-12.6817s.png",
+    "requestedTimeSeconds": 12.6817,
+    "actualTimeSeconds": 12.681656,
+    "pts": "1141349/90000",
+    "sha256": "039f6511fb21273666e17989a6e439a8642943c8936da183c9d7fe7bf3a49b85"
+  },
+  "before": {
+    "file": "local-before-346x640.png",
+    "source": "Pass 12 pre-edit local opening capture, copied without recompression",
+    "sha256": "d89b3da2d087106b2fc152258a480db33b930a6ce5939a325d6aa40c51b8fc8e"
+  },
+  "after": {
+    "file": "local-after-346x640.png",
+    "sha256": "6a56006bcfd599bd91a531f90c769326d24399509224d9b692dfe6d3aa865245"
+  },
+  "comparisons": {
+    "before": {
+      "full": {
+        "rgb_mae": 47.116,
+        "pixels_max_channel_delta_le_16_fraction": 0.432212
+      },
+      "hud": {
+        "rgb_mae": 9.8525,
+        "pixels_max_channel_delta_le_16_fraction": 0.877609
+      },
+      "board": {
+        "rgb_mae": 75.2369,
+        "pixels_max_channel_delta_le_16_fraction": 0.163084
+      },
+      "tile-footprint": {
+        "rgb_mae": 79.7715,
+        "pixels_max_channel_delta_le_16_fraction": 0.127646
+      },
+      "annotated-front-stack": {
+        "rgb_mae": 73.0925,
+        "pixels_max_channel_delta_le_16_fraction": 0.166991
+      },
+      "mapped-lower-stack": {
+        "rgb_mae": 82.5464,
+        "pixels_max_channel_delta_le_16_fraction": 0.127642
+      },
+      "boosters": {
+        "rgb_mae": 21.4758,
+        "pixels_max_channel_delta_le_16_fraction": 0.400537
+      }
+    },
+    "after": {
+      "full": {
+        "rgb_mae": 45.808,
+        "pixels_max_channel_delta_le_16_fraction": 0.435784
+      },
+      "hud": {
+        "rgb_mae": 9.8525,
+        "pixels_max_channel_delta_le_16_fraction": 0.877609
+      },
+      "board": {
+        "rgb_mae": 72.9353,
+        "pixels_max_channel_delta_le_16_fraction": 0.169337
+      },
+      "tile-footprint": {
+        "rgb_mae": 77.2855,
+        "pixels_max_channel_delta_le_16_fraction": 0.134781
+      },
+      "annotated-front-stack": {
+        "rgb_mae": 71.7212,
+        "pixels_max_channel_delta_le_16_fraction": 0.172449
+      },
+      "mapped-lower-stack": {
+        "rgb_mae": 79.2408,
+        "pixels_max_channel_delta_le_16_fraction": 0.137083
+      },
+      "boosters": {
+        "rgb_mae": 21.4758,
+        "pixels_max_channel_delta_le_16_fraction": 0.400537
+      }
+    }
+  },
+  "sheet": {
+    "file": "source-before-after-sheet.png",
+    "sha256": "ba035d1ac1dd28913ac235f23a06cdeefea752c675242befdeca5dcd487d0641"
+  }
+}
