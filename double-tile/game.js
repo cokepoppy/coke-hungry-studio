@@ -30,6 +30,8 @@ const TILE_ART = {
   snowman: '<svg viewBox="0 0 80 80" aria-hidden="true"><g stroke="#476d86" stroke-width="2.5" stroke-linejoin="round"><circle cx="40" cy="48" r="19" fill="#fffdf2"/><circle cx="40" cy="23" r="13" fill="#fffdf2"/><path d="M27 21h26l-3-11H31Z" fill="#c74345"/><path d="M29 17h22" fill="none" stroke="#f4d483" stroke-width="3"/><path d="M29 39c7 5 15 5 22 0l-2 7c-6 4-13 4-19 0Z" fill="#cf3d48"/><circle cx="36" cy="21" r="1.7" fill="#34495b" stroke="none"/><circle cx="45" cy="21" r="1.7" fill="#34495b" stroke="none"/><path d="m40 25 8 3-8 2Z" fill="#ed9c36"/><circle cx="40" cy="49" r="2" fill="#e0a53c" stroke="none"/><circle cx="40" cy="58" r="2" fill="#e0a53c" stroke="none"/><path d="M23 73h34" fill="none" stroke="#9dc5d8" stroke-width="3" stroke-linecap="round"/></g></svg>',
   snowflake: '<svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#2889bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 10v60M14 25l52 30M14 55l52-30"/><path d="m31 18 9 9 9-9M31 62l9-9 9 9M15 36l12-2 3-12M65 44l-12 2-3 12M27 64l3-12-12-3M53 16l-3 12 12 3M15 44l12-2M65 36l-12 2"/></g><circle cx="40" cy="40" r="4" fill="#75c9e4"/></svg>',
   tree: '<svg viewBox="0 0 80 80" aria-hidden="true"><g stroke="#286b48" stroke-width="2.5" stroke-linejoin="round"><path d="m40 7 6 10h-4l12 15h-7l15 17H18l15-17h-7l12-15h-4Z" fill="#38a15c"/><path d="M34 48h12v18H34Z" fill="#98613d"/><path d="m40 6 2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4Z" fill="#ffd34e"/></g><circle cx="31" cy="44" r="2.5" fill="#e64c58"/><circle cx="49" cy="37" r="2.5" fill="#f7d34c"/><circle cx="39" cy="31" r="2" fill="#f67b57"/><circle cx="52" cy="48" r="2.4" fill="#e94c59"/></svg>',
+  snowflakeOrb: '<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="29" fill="#1688d5"/><circle cx="40" cy="40" r="28" fill="none" stroke="#8ad3f0" stroke-width="2"/><g fill="none" stroke="#f7fdff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 17v46M20 28.5l40 23M20 51.5l40-23"/><path d="m33 21 7 8 7-8M33 59l7-8 7 8M21 36l9-2 2-9m27 27-9 2-2 9M30 55l2-9-9-2m36-15-9 2-2 9"/></g></svg>',
+  stocking: '<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M31 13h24v34c0 7 5 9 11 13 6 5 2 12-5 12H29c-11 0-16-6-16-14 0-6 5-11 11-15V13Z" fill="#d83f3f" stroke="#a8333b" stroke-width="3" stroke-linejoin="round"/><path d="M27 13h32v11H27z" fill="#fff9e8" stroke="#b6ac98" stroke-width="2"/><path d="M31 31h18v23c0 5 3 7 9 12H28c-4 0-6-3-6-6 0-4 4-6 9-10V31Z" fill="#29884f"/><circle cx="41" cy="39" r="7" fill="#fff6df"/><path d="M36 39h10m-5-5v10" stroke="#e2ae36" stroke-width="2" stroke-linecap="round"/></svg>',
   candy: '<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M25 66V31a16 16 0 1 1 30 8" fill="none" stroke="#b8313c" stroke-width="17" stroke-linecap="round"/><path d="M25 66V31a16 16 0 1 1 30 8" fill="none" stroke="#fffaf0" stroke-width="10" stroke-linecap="round"/><path d="m18 52 14 7M18 37l14 7M25 23l13 8m10-12 9 13" stroke="#cf3946" stroke-width="5" stroke-linecap="round"/><path d="m18 64 7 7 7-7" fill="#fffaf0" stroke="#b8313c" stroke-width="2" stroke-linejoin="round"/></svg>',
   ornament: '<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="43" r="22" fill="none" stroke="#258652" stroke-width="10"/><path d="M34 16h12l3 9H31Z" fill="#d9ae39" stroke="#8d712f" stroke-width="2"/><path d="M40 16v-5h10v6" fill="none" stroke="#8d712f" stroke-width="2.5" stroke-linecap="round"/><path d="m39 13-8-5 1 9-8 5 10 1 5 8 3-9 9-3-9-3Z" fill="#e94f4d" stroke="#aa3038" stroke-width="1.5"/><circle cx="23" cy="39" r="3" fill="#dc464c"/><circle cx="54" cy="34" r="3" fill="#e4ba3c"/><circle cx="48" cy="58" r="3" fill="#dc464c"/><circle cx="28" cy="54" r="3" fill="#e4ba3c"/></svg>',
   bell: '<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M20 55c6-7 5-14 6-23 2-13 8-19 14-19s12 6 14 19c1 9 0 16 6 23l5 6H15Z" fill="#f4c344" stroke="#9e7429" stroke-width="3" stroke-linejoin="round"/><path d="M31 14h18" stroke="#c89128" stroke-width="5" stroke-linecap="round"/><path d="M33 62a7 7 0 0 0 14 0" fill="#c1393f" stroke="#8f2c32" stroke-width="2"/><path d="M33 32c1-7 3-10 7-12" fill="none" stroke="#fff0a2" stroke-width="3" stroke-linecap="round"/></svg>',
@@ -243,19 +245,34 @@ function createTiles(level) {
     });
   });
   if (level === 2) {
-    const typeById = new Map(THEMES[shape.theme].map((type) => [type.id, type]));
-    typeById.set('K', { id: 'K', glyph: 'K', ink: '#267fab', kind: 'letter' });
+    const typeById = new Map(THEMES.flat().map((type) => [type.id, type]));
+    const sourceLetter = (id, ink) => ({ id, glyph: id.split('-')[0], ink, kind: 'letter' });
+    [
+      ['K', '#267fab'], ['C-red', '#b6204b'], ['C-green', '#30964d'], ['P-green', '#30964d'],
+      ['F-green', '#30964d'], ['K-green', '#30964d'], ['A-red', '#b6204b'], ['S-red', '#b6204b']
+    ].forEach(([id, ink]) => typeById.set(id, sourceLetter(id, ink)));
+    typeById.set('snowflakeOrb', { id: 'snowflakeOrb', glyph: '', ink: '#1688d5', svg: TILE_ART.snowflakeOrb });
+    typeById.set('stocking', { id: 'stocking', glyph: '', ink: '#d83f3f', svg: TILE_ART.stocking });
     const visibleAssignments = new Map([
       [40, 'snowflake'], [41, 'K'], [42, 'reindeer'], [43, 'ornament'],
-      [52, 'snowman'], [53, 'snowflake'], [54, 'snowman'], [55, 'ornament']
+      [52, 'snowman'], [53, 'snowflake'], [54, 'snowman'], [55, 'ornament'],
+      // Additional faces read from visible portions of the same source frame.
+      // Partly covered cells are only assigned where the remaining glyph is identifiable.
+      [0, 'C-red'], [1, 'P-green'], [4, 'Y'], [10, 'F-green'],
+      [12, 'snowflakeOrb'], [13, 'stocking'], [14, 'K-green'],
+      [15, 'apple'], [16, 'V'], [19, 'V'], [24, 'tree'],
+      [27, 'reindeer'], [28, 'S-red'], [30, 'snowman'],
+      [32, 'apple'], [33, 'S-red'], [35, 'candy'], [36, 'V'],
+      [37, 'stocking'], [38, 'A-red'], [39, 'C-green']
     ]);
     for (const [tileId, typeId] of visibleAssignments) {
       const tile = tiles.find((entry) => entry.id === tileId);
-      if (tile) tile.type = typeById.get(typeId);
+      if (!tile || !typeById.has(typeId)) throw new Error('Invalid Level 2 source mapping: ' + tileId + ' → ' + typeId);
+      tile.type = typeById.get(typeId);
     }
 
-    // Keep all types paired after assigning the eight faces readable in the
-    // source frame; only hidden tiles are eligible for balancing swaps.
+    // Keep types paired after source-visible face assignments; only unassigned
+    // generated tiles are eligible for balancing swaps.
     const hiddenTiles = tiles.filter((tile) => !visibleAssignments.has(tile.id));
     const counts = new Map();
     tiles.forEach((tile) => counts.set(tile.type.id, (counts.get(tile.type.id) || 0) + 1));

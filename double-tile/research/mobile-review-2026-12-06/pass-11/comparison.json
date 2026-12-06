@@ -1,0 +1,82 @@
+{
+  "method": "Same 346x640 RGB frames, no alignment or color correction; errors are diagnostics and not similarity scores.",
+  "viewport": {
+    "width": 346,
+    "height": 640,
+    "dpr": 1
+  },
+  "source": {
+    "file": "source-12.6817s.png",
+    "requestedTimeSeconds": 12.6817,
+    "actualTimeSeconds": 12.681656,
+    "pts": "1141349/90000",
+    "sha256": "039f6511fb21273666e17989a6e439a8642943c8936da183c9d7fe7bf3a49b85"
+  },
+  "before": {
+    "file": "local-after-346x640.png",
+    "source": "Pass 09 local opening capture, copied without recompression",
+    "sha256": "57e0cdf96a95a7046c497a78ffdb408e5f098545cbb67d5648f9f05b61390ea0"
+  },
+  "after": {
+    "file": "local-after-346x640.png",
+    "sha256": "d89b3da2d087106b2fc152258a480db33b930a6ce5939a325d6aa40c51b8fc8e"
+  },
+  "comparisons": {
+    "before": {
+      "full": {
+        "rgb_mae": 47.7155,
+        "pixels_max_channel_delta_le_16_fraction": 0.432347
+      },
+      "hud": {
+        "rgb_mae": 9.8525,
+        "pixels_max_channel_delta_le_16_fraction": 0.877609
+      },
+      "board": {
+        "rgb_mae": 76.2932,
+        "pixels_max_channel_delta_le_16_fraction": 0.163323
+      },
+      "tile-footprint": {
+        "rgb_mae": 80.9101,
+        "pixels_max_channel_delta_le_16_fraction": 0.127903
+      },
+      "annotated-front-stack": {
+        "rgb_mae": 73.0243,
+        "pixels_max_channel_delta_le_16_fraction": 0.170641
+      },
+      "boosters": {
+        "rgb_mae": 21.4758,
+        "pixels_max_channel_delta_le_16_fraction": 0.400537
+      }
+    },
+    "after": {
+      "full": {
+        "rgb_mae": 47.116,
+        "pixels_max_channel_delta_le_16_fraction": 0.432212
+      },
+      "hud": {
+        "rgb_mae": 9.8525,
+        "pixels_max_channel_delta_le_16_fraction": 0.877609
+      },
+      "board": {
+        "rgb_mae": 75.2369,
+        "pixels_max_channel_delta_le_16_fraction": 0.163084
+      },
+      "tile-footprint": {
+        "rgb_mae": 79.7715,
+        "pixels_max_channel_delta_le_16_fraction": 0.127646
+      },
+      "annotated-front-stack": {
+        "rgb_mae": 73.0925,
+        "pixels_max_channel_delta_le_16_fraction": 0.166991
+      },
+      "boosters": {
+        "rgb_mae": 21.4758,
+        "pixels_max_channel_delta_le_16_fraction": 0.400537
+      }
+    }
+  },
+  "sheet": {
+    "file": "source-before-after-sheet.png",
+    "sha256": "d32a186aa1bcc4a361afb36ee6252e61286ccb09debb5196b744910f0148b127"
+  }
+}

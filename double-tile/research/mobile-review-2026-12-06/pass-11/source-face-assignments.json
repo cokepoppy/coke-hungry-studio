@@ -1,0 +1,41 @@
+{
+  "source": {
+    "video": "https://www.youtube.com/watch?v=SMKgqPO_QaE",
+    "uploader": "KHG (third-party gameplay recording)",
+    "requestedSeconds": 12.6817,
+    "decodedSeconds": 12.681656,
+    "pts": "1141349/90000",
+    "sha256": "039f6511fb21273666e17989a6e439a8642943c8936da183c9d7fe7bf3a49b85",
+    "viewport": [346, 640]
+  },
+  "method": "Manually read faces in source-12.6817s.png at the calibrated local 5x8 backfield coordinates; assignments are deterministic local fixture IDs. Face IDs are not source game tile IDs. Partially visible/occluded faces are explicitly labeled. No covered face is inferred when it cannot be identified.",
+  "assignments": [
+    {"localTileId": 0, "face": "C-red", "confidence": "medium", "sourceRect": [52, 95, 100, 148], "note": "red C badge partly visible behind an overlapping blue tile"},
+    {"localTileId": 1, "face": "P-green", "confidence": "medium", "sourceRect": [101, 95, 149, 148], "note": "green P badge partly visible between upper cards"},
+    {"localTileId": 4, "face": "Y", "confidence": "high", "sourceRect": [249, 95, 297, 148], "note": "blue Y badge visible at the upper-right edge"},
+    {"localTileId": 10, "face": "F-green", "confidence": "high", "sourceRect": [52, 215, 100, 268], "note": "green F badge partly visible below the source snowflake card"},
+    {"localTileId": 12, "face": "snowflakeOrb", "confidence": "high", "sourceRect": [150, 215, 198, 268], "note": "blue orb with a white snowflake"},
+    {"localTileId": 13, "face": "stocking", "confidence": "high", "sourceRect": [199, 215, 247, 268], "note": "red-and-green stocking"},
+    {"localTileId": 14, "face": "K-green", "confidence": "high", "sourceRect": [249, 215, 297, 268], "note": "green K badge below the source wreath card"},
+    {"localTileId": 15, "face": "apple", "confidence": "medium", "sourceRect": [52, 275, 100, 328], "note": "apple face partly visible behind candy cane card"},
+    {"localTileId": 16, "face": "V", "confidence": "high", "sourceRect": [101, 275, 149, 328], "note": "blue V badge"},
+    {"localTileId": 19, "face": "V", "confidence": "high", "sourceRect": [249, 275, 297, 328], "note": "blue V badge"},
+    {"localTileId": 24, "face": "tree", "confidence": "high", "sourceRect": [249, 335, 297, 388], "note": "green Christmas tree"},
+    {"localTileId": 27, "face": "reindeer", "confidence": "medium", "sourceRect": [150, 395, 198, 448], "note": "reindeer face partly visible below bell"},
+    {"localTileId": 28, "face": "S-red", "confidence": "high", "sourceRect": [199, 395, 247, 448], "note": "red S badge"},
+    {"localTileId": 30, "face": "snowman", "confidence": "high", "sourceRect": [52, 455, 100, 508], "note": "Santa-hat snowman"},
+    {"localTileId": 32, "face": "apple", "confidence": "high", "sourceRect": [150, 455, 198, 508], "note": "red apple"},
+    {"localTileId": 33, "face": "S-red", "confidence": "high", "sourceRect": [199, 455, 247, 508], "note": "red S badge"},
+    {"localTileId": 35, "face": "candy", "confidence": "high", "sourceRect": [52, 515, 100, 568], "note": "red-and-white candy cane"},
+    {"localTileId": 36, "face": "V", "confidence": "high", "sourceRect": [101, 515, 149, 568], "note": "blue V badge"},
+    {"localTileId": 37, "face": "stocking", "confidence": "high", "sourceRect": [150, 515, 198, 568], "note": "red-and-green stocking"},
+    {"localTileId": 38, "face": "A-red", "confidence": "high", "sourceRect": [199, 515, 247, 568], "note": "red A badge"},
+    {"localTileId": 39, "face": "C-green", "confidence": "high", "sourceRect": [249, 515, 297, 568], "note": "green C badge"}
+  ],
+  "limits": [
+    "This is one third-party video frame, not a first-party game capture.",
+    "Most source cards overlap; sourceRect gives the calibrated local grid footprint, not a tight annotation of every visible source card edge.",
+    "The complete board geometry, hidden tile faces and game-provided tile identifiers remain unknown. The source frame only shows the opening state.",
+    "Local matching remains playable by balancing face counts only among unassigned generated tiles; this is a local fixture rule, not a recovered source shuffle/deal algorithm."
+  ]
+}
