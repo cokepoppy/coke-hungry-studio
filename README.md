@@ -21,7 +21,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 11 | Splash Buster — Cannon Smash 3D | [splash-buster/](splash-buster/) | Pass 07 adds an official-still-inspired orange/yellow projectile trail and impact flash; it is a localized effect match, while 3D gameplay and audio remain open |
 | 12 | Sudoku Blast! — Classic 9×9 Puzzle | [sudoku-blast/](sudoku-blast/) | Pass 05 matches short-screen 9×9 board geometry and corrects row/column highlights and pencil-note color to one Google Play still; the puzzle state, full modes, and original audio remain unverified |
 | 13 | Tap Tile! | [tap-tile/](tap-tile/) | Pass 08 places 28 source-visible Level 3 faces within 0.9 px of annotated centers and verifies a three-match; remaining cover cards are inferred and full-board fidelity remains open |
-| 14 | Word Solitaire Go | [word-solitaire-go/](word-solitaire-go/) | Pass 06 matches official toolbar control scale and verifies the core touch path at two phone sizes; exact tool rules, full campaign, and source audio remain open |
+| 14 | Word Solitaire Go | [word-solitaire-go/](word-solitaire-go/) | Pass 07 adjusts five official-still toolbar symbols; only three icon-core regions improve, while the full toolbar and game still lack source-matched evidence |
 | 15 | Zoodoku! | [zoodoku/](zoodoku/) | Pass 04 matches the first tutorial victory reveal timing and verifies touch handoff into Level 1; full visuals, puzzle catalog and original audio remain below target |
 
 See [RESEARCH_PLAYBOOK.md](RESEARCH_PLAYBOOK.md) for the reusable video, rules, animation, and audio study process.
