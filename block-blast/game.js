@@ -148,6 +148,14 @@ function cssColor(palette) {
   return '--light:' + palette.light + ';--main:' + palette.main + ';--dark:' + palette.dark;
 }
 
+function colorWithAlpha(color, alpha) {
+  const value = String(color || '#ffffff').replace('#', '');
+  const red = parseInt(value.slice(0, 2), 16) || 0;
+  const green = parseInt(value.slice(2, 4), 16) || 0;
+  const blue = parseInt(value.slice(4, 6), 16) || 0;
+  return 'rgba(' + red + ',' + green + ',' + blue + ',' + alpha + ')';
+}
+
 function piecePalette(color) {
   if (state.mode !== 'adventure') return PALETTE[color];
   return color === 4
@@ -294,27 +302,41 @@ function drawClassicClearBeam(ctx, rect, cell, axis, line, progress) {
     if (pulse < .015) return;
     const center = (line + .5) * cell;
     const vertical = axis === 'column';
+    const beam = state.clearing?.beam || { main: '#ffffff', light: '#ffffff' };
+    const outerHalf = cell * .92;
+    const coreHalf = cell * .035;
     const outer = vertical
-      ? ctx.createLinearGradient(center - cell * .48, 0, center + cell * .48, 0)
-      : ctx.createLinearGradient(0, center - cell * .48, 0, center + cell * .48);
+      ? ctx.createLinearGradient(center - outerHalf, 0, center + outerHalf, 0)
+      : ctx.createLinearGradient(0, center - outerHalf, 0, center + outerHalf);
     outer.addColorStop(0, 'rgba(255,255,255,0)');
-    outer.addColorStop(.5, state.clearing?.beam.main || '#fff');
+    outer.addColorStop(.14, colorWithAlpha(beam.main, .08));
+    outer.addColorStop(.3, colorWithAlpha(beam.main, .3));
+    outer.addColorStop(.42, colorWithAlpha(beam.light, .42));
+    outer.addColorStop(.5, colorWithAlpha(beam.light, .52));
+    outer.addColorStop(.58, colorWithAlpha(beam.light, .42));
+    outer.addColorStop(.7, colorWithAlpha(beam.main, .3));
+    outer.addColorStop(.86, colorWithAlpha(beam.main, .08));
     outer.addColorStop(1, 'rgba(255,255,255,0)');
     const core = vertical
-      ? ctx.createLinearGradient(center - cell * .1, 0, center + cell * .1, 0)
-      : ctx.createLinearGradient(0, center - cell * .1, 0, center + cell * .1);
+      ? ctx.createLinearGradient(center - coreHalf, 0, center + coreHalf, 0)
+      : ctx.createLinearGradient(0, center - coreHalf, 0, center + coreHalf);
     core.addColorStop(0, 'rgba(255,255,255,0)');
+    core.addColorStop(.35, colorWithAlpha(beam.light, .8));
     core.addColorStop(.5, '#fff');
+    core.addColorStop(.65, colorWithAlpha(beam.light, .8));
     core.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
     ctx.fillStyle = outer;
-    ctx.globalAlpha = .44 * pulse;
+    ctx.globalAlpha = .9 * pulse;
+    ctx.shadowColor = colorWithAlpha(beam.main, .86);
+    ctx.shadowBlur = cell * .48;
     ctx.fillRect(0, 0, rect.width, rect.height);
+    ctx.shadowBlur = 0;
     ctx.fillStyle = core;
-    ctx.globalAlpha = .7 * pulse;
-    ctx.shadowColor = state.clearing?.beam.light || '#fff';
-    ctx.shadowBlur = cell * .2;
+    ctx.globalAlpha = .42 * pulse;
+    ctx.shadowColor = beam.light || '#fff';
+    ctx.shadowBlur = cell * .18;
     ctx.fillRect(0, 0, rect.width, rect.height);
     ctx.restore();
     return;

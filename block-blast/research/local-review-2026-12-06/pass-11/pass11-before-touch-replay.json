@@ -1,0 +1,593 @@
+{
+  "capturedAtLocal": "2026-12-06T07:55:55.270Z",
+  "prefix": "pass11-before",
+  "runtime": {
+    "browser": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+    "viewportCssPx": [
+      390,
+      693
+    ],
+    "deviceScaleFactor": 1,
+    "mobileTouchEmulation": true,
+    "physicalAndroidChrome": false,
+    "comboAnchorVariant": "pass11-green-single-column",
+    "comboAnimationStartMs": 1296
+  },
+  "reference": {
+    "url": "https://www.youtube.com/watch?v=v1fSYaYFghE",
+    "originalVideoSha256": "57d438a879d984f98e038bec6dcda1e32dfa03f3e8d98b12e944336e22b3b045",
+    "reviewCopy": "/private/tmp/block-blast-official.mp4 (not required to replay)",
+    "reviewCopySha256": "796ff0495e4489e6a70482a1bec425e1c5691d095782b1d4cd7dd140ce62adc5",
+    "reviewCopySize": [
+      608,
+      1080
+    ],
+    "sourceTimescale": 15360,
+    "frameRate": 30,
+    "sourceFrameLedger": "../../local-review-2026-12-04/pass-07/source-frames.csv",
+    "eventTimesSeconds": [
+      26.833333,
+      26.866667,
+      26.9,
+      26.933333,
+      26.966667,
+      27,
+      27.033333,
+      27.066667,
+      27.1,
+      27.133333,
+      27.166667,
+      27.2,
+      27.233333,
+      27.266667,
+      27.3,
+      27.333333,
+      27.366667,
+      27.4,
+      27.433333,
+      27.466667,
+      27.5,
+      27.533333,
+      27.566667
+    ],
+    "sourceEventNote": "The official Block Blast challenge clip source frame 33 is at 27.366667 s / PTS 420352 on the 15360 timescale. It shows a green vertical piece and a colored vertical clear glow. The banner obscures the upper board, so this replay only measures one inferred green-column clear effect; it does not claim a full source-matched board state or a score-rule match."
+  },
+  "fixture": {
+    "method": "A test-only suffix seeded the visible lower board arrangement and inferred three upper seed cells in column 4, which are hidden by the source banner. A green vertical five piece was touch-dragged to row 3, column 4, clearing that single column. This is an effect-timing fixture, not an exact source deal reconstruction."
+  },
+  "opening": {
+    "now": 938.5,
+    "score": "471",
+    "combo": "6",
+    "feedback": "",
+    "clearElapsedMs": null,
+    "clearDurationMs": null,
+    "rows": [],
+    "cols": [],
+    "clearingCells": [],
+    "board": [
+      [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    ],
+    "boardRect": {
+      "x": 24.859375,
+      "y": 184.859375,
+      "width": 340.265625,
+      "height": 340.265625
+    },
+    "comboRect": {
+      "x": 129.931884765625,
+      "y": 405.28936767578125,
+      "width": 164.72998046875,
+      "height": 37.8900146484375
+    },
+    "pieceCount": 3
+  },
+  "touch": {
+    "start": {
+      "x": 73.328125,
+      "y": 601
+    },
+    "end": {
+      "x": 216.2587890625,
+      "y": 333.7255859375
+    },
+    "destinationRow": 3,
+    "destinationCol": 4,
+    "trace": [
+      {
+        "type": "pointerdown",
+        "pointerType": "touch",
+        "x": 73.33,
+        "y": 601
+      },
+      {
+        "type": "pointermove",
+        "pointerType": "touch",
+        "x": 144.79,
+        "y": 467.36
+      },
+      {
+        "type": "pointermove",
+        "pointerType": "touch",
+        "x": 216.26,
+        "y": 333.73
+      },
+      {
+        "type": "pointerup",
+        "pointerType": "touch",
+        "x": 216.26,
+        "y": 333.73
+      }
+    ]
+  },
+  "comboSnapshots": [
+    {
+      "targetElapsedFromAnimationMs": 0,
+      "file": "pass11-before-combo-000ms-390x693.png",
+      "sha256": "e041d34181acce6b3665b2648ac042454eb7ee1611cb96458de30dfad4678f21",
+      "actualElapsedFromAnimationMs": 0,
+      "comboRect": {
+        "x": 132.0918731689453,
+        "y": 405.28936767578125,
+        "width": 160.41001892089844,
+        "height": 37.8900146484375
+      },
+      "widthToBoard": 0.4714258718343895,
+      "centerInBoard": {
+        "x": 0.5508564305589039,
+        "y": 0.703494512559122
+      },
+      "numberRect": {
+        "x": 280.28363037109375,
+        "y": 413.81463623046875,
+        "width": 12.21826171875,
+        "height": 20.8394775390625
+      },
+      "numberWidthToBoard": 0.03590801074528172,
+      "numberHeightToBoard": 0.06124473354915737,
+      "numberCenterInBoard": {
+        "x": 0.7686153611034577,
+        "y": 0.703494512559122
+      },
+      "numberTransform": "matrix(0.55, 0, 0, 0.55, 0, 0)",
+      "left": "190.438px",
+      "transform": "matrix(0.96, 0, 0, 0.96, -83.5469, -19.7344)",
+      "animationName": "combo-pop"
+    },
+    {
+      "targetElapsedFromAnimationMs": 33,
+      "file": "pass11-before-combo-033ms-390x693.png",
+      "sha256": "4d1e1afe7681717de11fe274930f91a355a9f9ba17fe30a6e05d633b3a8ee48b",
+      "actualElapsedFromAnimationMs": 33,
+      "comboRect": {
+        "x": 96.39668273925781,
+        "y": 392.8128662109375,
+        "width": 266.0504150390625,
+        "height": 62.843017578125
+      },
+      "widthToBoard": 0.781890368852459,
+      "centerInBoard": {
+        "x": 0.601184781033315,
+        "y": 0.703494512559122
+      },
+      "numberRect": {
+        "x": 303.6997375488281,
+        "y": 374.134521484375,
+        "width": 58.747344970703125,
+        "height": 100.19970703125
+      },
+      "numberWidthToBoard": 0.17265142481172796,
+      "numberHeightToBoard": 0.29447496211599394,
+      "numberCenterInBoard": {
+        "x": 0.9058042082099234,
+        "y": 0.703494512559122
+      },
+      "numberTransform": "matrix(1.59444, 0, 0, 1.59444, 0, 0)",
+      "left": "207.562px",
+      "transform": "matrix(1.59222, 0, 0, 1.59222, -83.5469, -19.7344)",
+      "animationName": "combo-pop"
+    },
+    {
+      "targetElapsedFromAnimationMs": 67,
+      "file": "pass11-before-combo-067ms-390x693.png",
+      "sha256": "2d4514b814fda8b5731227212b94fad8d66d66102f22d754f4e65537408c865e",
+      "actualElapsedFromAnimationMs": 67,
+      "comboRect": {
+        "x": 111.94332122802734,
+        "y": 398.031494140625,
+        "width": 221.86334228515625,
+        "height": 52.405731201171875
+      },
+      "widthToBoard": 0.652029843699775,
+      "centerInBoard": {
+        "x": 0.5819442306892019,
+        "y": 0.7034944677153648
+      },
+      "numberRect": {
+        "x": 290.6201477050781,
+        "y": 387.40478515625,
+        "width": 43.1865234375,
+        "height": 73.6591796875
+      },
+      "numberWidthToBoard": 0.12692003030720486,
+      "numberHeightToBoard": 0.21647552463608394,
+      "numberCenterInBoard": {
+        "x": 0.8444991598073656,
+        "y": 0.703494512559122
+      },
+      "numberTransform": "matrix(1.40556, 0, 0, 1.40556, 0, 0)",
+      "left": "201.016px",
+      "transform": "matrix(1.32778, 0, 0, 1.32778, -83.5469, -19.7344)",
+      "animationName": "combo-pop"
+    }
+  ],
+  "captures": [
+    {
+      "targetElapsedMs": 0,
+      "actualElapsedMs": 13.799999982118607,
+      "state": {
+        "score": "476",
+        "combo": "7",
+        "clearElapsedMs": 18.399999976158142,
+        "clearDurationMs": 250,
+        "rows": [],
+        "cols": [
+          4
+        ]
+      },
+      "file": "pass11-before-board-000ms-540x540.png",
+      "sha256": "d96e362316e0f4c41b709e101358581bba59f8238ff01081f6662fc62ea45e41"
+    },
+    {
+      "targetElapsedMs": 33,
+      "actualElapsedMs": 35.5,
+      "state": {
+        "score": "476",
+        "combo": "7",
+        "clearElapsedMs": 38.39999997615814,
+        "clearDurationMs": 250,
+        "rows": [],
+        "cols": [
+          4
+        ]
+      },
+      "file": "pass11-before-board-033ms-540x540.png",
+      "sha256": "3270f5bd7ad251d879f74b043f76021f528e6e45f75b2b93b68d717750b3a6a4"
+    },
+    {
+      "targetElapsedMs": 67,
+      "actualElapsedMs": 80.7999999821186,
+      "state": {
+        "score": "476",
+        "combo": "7",
+        "clearElapsedMs": 83.59999999403954,
+        "clearDurationMs": 250,
+        "rows": [],
+        "cols": [
+          4
+        ]
+      },
+      "file": "pass11-before-board-067ms-540x540.png",
+      "sha256": "b989a0814a118ef9b5c9af7090e41432c5efecb90dad38bf40c6ca40c3d8c1b3"
+    },
+    {
+      "targetElapsedMs": 100,
+      "actualElapsedMs": 113.7999999821186,
+      "state": {
+        "score": "476",
+        "combo": "7",
+        "clearElapsedMs": 116.5,
+        "clearDurationMs": 250,
+        "rows": [],
+        "cols": [
+          4
+        ]
+      },
+      "file": "pass11-before-board-100ms-540x540.png",
+      "sha256": "2835aeafcd1f614a59a55641b35aea9d15b7bd996d8b41b6dfcea3d61e9e8437"
+    },
+    {
+      "targetElapsedMs": 133,
+      "actualElapsedMs": 147.09999999403954,
+      "state": {
+        "score": "476",
+        "combo": "7",
+        "clearElapsedMs": 149.69999998807907,
+        "clearDurationMs": 250,
+        "rows": [],
+        "cols": [
+          4
+        ]
+      },
+      "file": "pass11-before-board-133ms-540x540.png",
+      "sha256": "bd899a51c92868157c2837ff6865bcbb8fd1ff07db685ab92127ddba30aeba28"
+    },
+    {
+      "targetElapsedMs": 167,
+      "actualElapsedMs": 180.5,
+      "state": {
+        "score": "476",
+        "combo": "7",
+        "clearElapsedMs": 183.5,
+        "clearDurationMs": 250,
+        "rows": [],
+        "cols": [
+          4
+        ]
+      },
+      "file": "pass11-before-board-167ms-540x540.png",
+      "sha256": "cc07e303943550adac0532e5db79367b005015b6e1566521eed452352e678aa0"
+    },
+    {
+      "targetElapsedMs": 200,
+      "actualElapsedMs": 213.69999998807907,
+      "state": {
+        "score": "476",
+        "combo": "7",
+        "clearElapsedMs": 216.89999997615814,
+        "clearDurationMs": 250,
+        "rows": [],
+        "cols": [
+          4
+        ]
+      },
+      "file": "pass11-before-board-200ms-540x540.png",
+      "sha256": "80cf25990e89c37a437022d5669468687e91731f5986dfad6a9cf908f03077e3"
+    },
+    {
+      "targetElapsedMs": 233,
+      "actualElapsedMs": 247.09999999403954,
+      "state": {
+        "score": "476",
+        "combo": "7",
+        "clearElapsedMs": 249.59999999403954,
+        "clearDurationMs": 250,
+        "rows": [],
+        "cols": [
+          4
+        ]
+      },
+      "file": "pass11-before-board-233ms-540x540.png",
+      "sha256": "1d02084007f9a7eab5efc90d93727f0265116b57e2e24b884302aabe97319f0f"
+    },
+    {
+      "targetElapsedMs": 267,
+      "actualElapsedMs": 280.39999997615814,
+      "state": {
+        "score": "546",
+        "combo": "7",
+        "clearElapsedMs": null,
+        "clearDurationMs": null,
+        "rows": [],
+        "cols": []
+      },
+      "file": "pass11-before-board-267ms-540x540.png",
+      "sha256": "715620416065b94165f918d436c6cb38df9f030948827a4bb090230cddaadfcc"
+    },
+    {
+      "targetElapsedMs": 300,
+      "actualElapsedMs": 313.59999999403954,
+      "state": {
+        "score": "546",
+        "combo": "7",
+        "clearElapsedMs": null,
+        "clearDurationMs": null,
+        "rows": [],
+        "cols": []
+      },
+      "file": "pass11-before-board-300ms-540x540.png",
+      "sha256": "6f6271a68b92ab40973c8f1ca37eef311f2180af2498451bb52be7141ae784d5"
+    },
+    {
+      "targetElapsedMs": 333,
+      "actualElapsedMs": 346.89999997615814,
+      "state": {
+        "score": "546",
+        "combo": "7",
+        "clearElapsedMs": null,
+        "clearDurationMs": null,
+        "rows": [],
+        "cols": []
+      },
+      "file": "pass11-before-board-333ms-540x540.png",
+      "sha256": "642c7627dc57d0bd86ad0df7b478291c4decc878cf7e9fb56058670d9dc15a9e"
+    }
+  ],
+  "finalState": {
+    "now": 1744.7999999821186,
+    "score": "546",
+    "combo": "7",
+    "feedback": "",
+    "clearElapsedMs": null,
+    "clearDurationMs": null,
+    "rows": [],
+    "cols": [],
+    "clearingCells": [],
+    "board": [
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    ],
+    "boardRect": {
+      "x": 24.859375,
+      "y": 184.859375,
+      "width": 340.265625,
+      "height": 340.265625
+    },
+    "comboRect": {
+      "x": 111.94332122802734,
+      "y": 398.031494140625,
+      "width": 221.86334228515625,
+      "height": 52.405731201171875
+    },
+    "pieceCount": 2
+  },
+  "runtimeErrors": [],
+  "screenshots": {
+    "opening": {
+      "file": "pass11-before-opening-390x693.png",
+      "sha256": "98fbcfed9927b78a171193667eda2fc14968bdfb42dfaa8ae255b1620d16dd62"
+    },
+    "end": {
+      "file": "pass11-before-end-390x693.png",
+      "sha256": "f9bb27cd552af6c7256e0018dd4e10c455326edb1aca2cb33bd666ef66a42f32"
+    }
+  }
+}

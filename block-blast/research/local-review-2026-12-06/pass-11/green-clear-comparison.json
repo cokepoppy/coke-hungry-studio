@@ -1,0 +1,66 @@
+{
+  "status": "focused green-column clear effect comparison; whole-game fidelity not passed",
+  "source": {
+    "url": "https://www.youtube.com/watch?v=v1fSYaYFghE",
+    "frame": "../../local-review-2026-12-04/pass-07/source-frames/frame-33.png",
+    "time_seconds": 27.366667,
+    "pts": 420352,
+    "timescale": 15360,
+    "sha256": "8b7ff2faf153201dde6595866bdaf8d18a76fec1a8526fa04d446572dd122911",
+    "board_crop_source_px": [
+      34,
+      284,
+      578,
+      828
+    ],
+    "banner_overlap": "The promotional banner covers upper board rows; only the lower visible board is used for the numeric comparison."
+  },
+  "local": {
+    "browser": "Chrome 158 Android/Pixel 8 user-agent emulation with touch, not a physical handset",
+    "viewport_css_px": [
+      390,
+      693
+    ],
+    "dpr": 1,
+    "fixture_note": "Three upper seed cells and the exact prior state are inferred because the source banner hides them. The green vertical five-piece touch-clears column 4; this is an effect fixture, not a full source-deal reconstruction.",
+    "before": "pass11-before-board-067ms-540x540.png",
+    "after": "pass11-green-board-067ms-540x540.png",
+    "touch_trace": "pass11-green-touch-replay.json"
+  },
+  "method": "Resize the approximate 544 px square source board crop to 540x540, then report green-chroma and bright-green pixel occupancy in a selected source-visible lane ROI. The banner hides upper cells, local seed cells are inferred, and the source also has an adjacent amber glow. This is color-distribution evidence only, not a same-state pixel error or whole-screen similarity score.",
+  "green_effect_roi": {
+    "mask_thresholds": "green_chroma: G>55, G>1.18R, G>1.08B, G-R>18; bright_green: G>110, G>1.2R, G>1.15B, G-R>35",
+    "source": {
+      "roi_xyxy_px": [
+        240,
+        160,
+        365,
+        540
+      ],
+      "green_chroma_fraction": 0.7567,
+      "bright_green_fraction": 0.5279
+    },
+    "local_before": {
+      "roi_xyxy_px": [
+        240,
+        160,
+        365,
+        540
+      ],
+      "green_chroma_fraction": 0.3796,
+      "bright_green_fraction": 0.3335
+    },
+    "local_after": {
+      "roi_xyxy_px": [
+        240,
+        160,
+        365,
+        540
+      ],
+      "green_chroma_fraction": 0.4423,
+      "bright_green_fraction": 0.3951
+    },
+    "green_chroma_increase_percent_from_local_before": 16.52,
+    "bright_green_increase_percent_from_local_before": 18.47
+  }
+}
