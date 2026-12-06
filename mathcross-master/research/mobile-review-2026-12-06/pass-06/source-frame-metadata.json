@@ -1,0 +1,22 @@
+{
+  "sourceUrl": "https://www.youtube.com/watch?v=ytm2llCmpsk",
+  "title": "MathCross Master! (by Nebula Studio) IOS Gameplay Video (HD)",
+  "uploader": "IOSTouchplayHD",
+  "publishedDateListed": "2025-12-21",
+  "captureType": "third-party gameplay recording",
+  "sourceVideo": {
+    "stream": "video-only format 134",
+    "dimensionsPx": [294, 640],
+    "framesPerSecond": 29.97,
+    "timeBase": 11988,
+    "frameDurationTicks": 400,
+    "sha256": "58959f17cc5bd91d5fe2797f7b7889eda4654759f20c0a6e5294176a123f976d"
+  },
+  "selectedFrame": {
+    "ptsSeconds": 88.521855,
+    "file": "source-level5-88-5-294x640.png",
+    "sha256": "971a8e914198a424c143b78b67d8192fd226e49277b8805fa79c6a6df05c1d07"
+  },
+  "sourceFrameAudit": "91 decoded frames from PTS 87.521855 through 90.527; opening board stable 88.521855 through 89.489 seconds; see Pass04 REVIEW.md",
+  "versionBoundary": "Source visual style is materially different from the pale-blue/white Google Play screenshot gallery documented in Pass05. No shared app build identifier is available; do not treat this frame as current official artwork."
+}

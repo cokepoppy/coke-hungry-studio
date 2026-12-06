@@ -1,0 +1,13 @@
+{
+  "source": "source-level5-88-5-294x640.png",
+  "local": "level-5-opening-294x640.png",
+  "dimensionsPx": [
+    294,
+    640
+  ],
+  "registration": "none",
+  "crop": "none",
+  "scaling": "none",
+  "fullFrameRgbMeanAbsoluteError": 18.1517,
+  "interpretation": "Pixel difference diagnostic only; not a similarity percentage or global fidelity score."
+}
