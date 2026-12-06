@@ -44,10 +44,12 @@ body { color:var(--white); } button { color:inherit;font:inherit; } button:focus
 .object-pile { position:relative;z-index:4;top:2vh;flex:none; }
 .object-pile.level-one-pile { top:15.8%; }
 .object-pile.level-two-pile { top:4.5vh;transform:translateY(1.65vh) scale(.92,1.03);transform-origin:50% 50%; }
+.object-pile.level-two-source-map { position:absolute;inset:0;top:0;left:0;transform:none; }
 .object-item { position:absolute;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:white;cursor:pointer;transform-origin:center;transition:filter .12s ease; }
 .object-item::before { position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.16),transparent 47%);content:"";pointer-events:none; }
 .object-emoji { position:relative;display:block;line-height:1;filter:drop-shadow(0 3px 1px rgba(14,25,60,.36)) drop-shadow(0 7px 2px rgba(17,27,58,.21));font-size:clamp(32px,13vw,52px);transform:rotate(var(--tilt,0deg)); }
 .object-emoji.item-art { width:116%;height:116%;object-fit:contain;transform:scale(calc(1.08 * var(--item-scale,1))) rotate(var(--tilt,0deg)); }
+.level-two-source-map .object-emoji.item-art { transform:scale(calc(1.20 * var(--item-scale,1))) rotate(var(--tilt,0deg)); }
 .goal-chip .goal-emoji.item-art { width:29px;height:29px;object-fit:contain; }
 .slot-emoji.item-art { width:27px;height:27px;object-fit:contain; }
 .object-item.is-covered { filter:brightness(.78) saturate(.82); }.object-item.is-hinted { z-index:20000!important;animation:hint-glow .72s ease-in-out infinite alternate;filter:drop-shadow(0 0 9px #fff065) brightness(1.15); }.object-item:active { filter:brightness(1.13); }

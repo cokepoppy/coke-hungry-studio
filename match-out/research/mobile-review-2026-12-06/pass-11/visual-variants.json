@@ -1,0 +1,72 @@
+{
+  "source": {
+    "file": "source-level-2-25.9853.png",
+    "sha256": "6c29c2e9bba430f4e3f96c2363fb2309ecd79e98ad6b114fc0f4b982f856f04c",
+    "size": [294, 640]
+  },
+  "control": {
+    "description": "Pass 10 seed and pile transform; captured in the same Pass 11 Chrome session before changing the layout.",
+    "file": "pass11-baseline-level-2-opening-390x844.png",
+    "fullFrameRgbMae": 36.8705,
+    "boardCollectionRgbMae": 49.4088,
+    "boardPixelsWithin16Percent": 26.43,
+    "coloredPilePixelCount": 19951
+  },
+  "variants": [
+    {
+      "name": "rejected-yaw-pitch",
+      "file": "pass11-candidate-level-2-opening-390x844.png",
+      "description": "Seeded CSS perspective with yaw up to +/-17 degrees and pitch up to +/-12 degrees; reverted after board error increased.",
+      "fullFrameRgbMae": 37.9544,
+      "boardCollectionRgbMae": 51.1344,
+      "boardPixelsWithin16Percent": 25.74
+    },
+    {
+      "name": "small-art-offset-6-5",
+      "file": "pass11-source-map-390-level-2-opening-390x844.png",
+      "description": "42 source-anchored front objects; 21 rear pieces offset 6x5 source pixels; image multiplier 1.08.",
+      "fullFrameRgbMae": 32.6633,
+      "boardCollectionRgbMae": 42.7491,
+      "boardPixelsWithin16Percent": 27.51,
+      "coloredPileEnvelopeXYXY": [2, 244, 286, 528],
+      "coloredPilePixelCount": 19044,
+      "note": "Best board MAE, but only 67% of the source colored-pile pixels; it reads visibly too sparse beside the source."
+    },
+    {
+      "name": "selected-medium-art-offset-12-8",
+      "file": "pass11-source-map-mid-390-level-2-opening-390x844.png",
+      "description": "42 source-anchored front objects; 21 inferred rear pieces offset inward up to 12x8 source pixels; image multiplier 1.20.",
+      "fullFrameRgbMae": 33.789,
+      "boardCollectionRgbMae": 44.5317,
+      "boardPixelsWithin16Percent": 26.71,
+      "coloredPileEnvelopeXYXY": [0, 241, 287, 529],
+      "coloredPilePixelCount": 22760,
+      "sourceColoredPilePixelCount": 28477,
+      "selected": true,
+      "note": "Selected as a visual-density/error compromise: 80% of source colored-pile pixels while retaining a 4.88/255 board-MAE gain over the Pass 10 control."
+    },
+    {
+      "name": "large-art-offset-14-10",
+      "file": "pass11-source-map-large-390-level-2-opening-390x844.png",
+      "description": "42 source-anchored front objects; 21 inferred rear pieces offset inward up to 14x10 source pixels; image multiplier 1.30.",
+      "fullFrameRgbMae": 34.8412,
+      "boardCollectionRgbMae": 46.195,
+      "boardPixelsWithin16Percent": 26.04,
+      "coloredPileEnvelopeXYXY": [0, 241, 289, 531],
+      "coloredPilePixelCount": 25162,
+      "note": "88% of source colored-pile pixels, but larger than the selected compromise and worse source-frame board error."
+    },
+    {
+      "name": "tall-art-offset-12-8",
+      "file": "pass11-source-map-tall-390-level-2-opening-390x844.png",
+      "description": "42 source-anchored front objects; 21 inferred rear pieces offset inward up to 12x8 source pixels; horizontal multiplier 1.05 and vertical multiplier 1.40.",
+      "fullFrameRgbMae": 34.2395,
+      "boardCollectionRgbMae": 45.2335,
+      "boardPixelsWithin16Percent": 26.22,
+      "coloredPileEnvelopeXYXY": [3, 239, 285, 533],
+      "coloredPilePixelCount": 22809,
+      "note": "Rejected after the selected medium scale: it worsens both frame errors and still places the upper/lower bounds away from the source."
+    }
+  ],
+  "method": "All frame errors compare source-level-2-25.9853.png with the local 390x844 opening resized to 294x640 using Pillow Lanczos and no registration or color correction. MAE is a diagnostic, not a similarity percentage."
+}

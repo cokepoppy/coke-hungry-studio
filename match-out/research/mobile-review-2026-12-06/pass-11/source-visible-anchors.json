@@ -1,0 +1,18 @@
+{
+  "source": {
+    "file": "source-level-2-25.9853.png",
+    "decodedTimeSeconds": 25.9853039412,
+    "dimensions": [294, 640],
+    "annotationMethod": "Manual center estimates from the retained Level 2 source frame. A center is included only where the item family can be identified; crowded/partly hidden pieces can be omitted or misclassified. Estimated center uncertainty is about ±4 px.",
+    "families": {
+      "Bunny": [[112, 269], [164, 269], [239, 315], [47, 405], [146, 405], [102, 488], [191, 498], [263, 502]],
+      "Carrot": [[24, 257], [211, 262], [184, 303], [24, 348], [125, 361], [104, 372], [180, 431], [258, 420], [73, 450]],
+      "Corn": [[66, 261], [80, 303], [169, 342], [146, 363], [30, 442], [140, 448], [270, 454], [183, 500]],
+      "Broccoli": [[24, 327], [164, 309], [141, 351], [187, 359], [212, 365], [118, 444], [61, 450], [213, 507]],
+      "Egg": [[31, 300], [74, 344], [255, 355], [225, 418], [193, 430], [168, 459], [88, 478], [80, 502], [151, 512]]
+    }
+  },
+  "baselineLocalReplay": "pass10-baseline-layout-level-2-replay.json",
+  "localReplay": "pass10-seed-scale92-level-2-replay.json",
+  "note": "Source annotations are visual estimates, not a recovered board data file. The full game image remains a 2D SVG approximation to source 3D models."
+}

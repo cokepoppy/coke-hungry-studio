@@ -1,0 +1,175 @@
+{
+  "method": "The 294x640 official-reference still is compared with 390x844 local captures resized to 294x640 using Pillow Lanczos. No registration, crop, or color correction.",
+  "source": {
+    "file": "source-level-2-25.9853.png",
+    "sha256": "6c29c2e9bba430f4e3f96c2363fb2309ecd79e98ad6b114fc0f4b982f856f04c",
+    "size": [
+      294,
+      640
+    ],
+    "decodedTimeSeconds": 25.9853039412,
+    "annotationUncertainty": "Manual visible centers are approximately +/-4 source pixels."
+  },
+  "baseline": {
+    "file": "pass11-baseline-level-2-opening-390x844.png",
+    "sha256": "6bd25f920cfae1bc7d91086011a45b1667c02f69404c0ac4f5ecc2cf5e244995",
+    "nativeSize": [
+      390,
+      844
+    ],
+    "alignedSize": [
+      294,
+      640
+    ],
+    "regions": {
+      "fullFrame": {
+        "rgbMae": 36.8705,
+        "pixelsWithin16MaxChannelPercent": 45.11
+      },
+      "headerGoal": {
+        "rgbMae": 9.423,
+        "pixelsWithin16MaxChannelPercent": 89.58
+      },
+      "boardCollection": {
+        "rgbMae": 49.4088,
+        "pixelsWithin16MaxChannelPercent": 26.43
+      },
+      "boosters": {
+        "rgbMae": 29.6589,
+        "pixelsWithin16MaxChannelPercent": 46.22
+      },
+      "bottomInset": {
+        "rgbMae": 10.0323,
+        "pixelsWithin16MaxChannelPercent": 91.12
+      }
+    },
+    "coloredPileEnvelope": {
+      "mask": "HSV saturation >160, value >60, y in [200,550)",
+      "xyxy": [
+        6,
+        232,
+        289,
+        529
+      ],
+      "pixelCount": 19951
+    }
+  },
+  "candidate": {
+    "file": "pass11-source-map-mid-390-level-2-opening-390x844.png",
+    "sha256": "5e25be3f34dd8407ccee81c6d67ded2692efe181361c9ae7cf22e65db99bda2e",
+    "nativeSize": [
+      390,
+      844
+    ],
+    "alignedSize": [
+      294,
+      640
+    ],
+    "regions": {
+      "fullFrame": {
+        "rgbMae": 33.789,
+        "pixelsWithin16MaxChannelPercent": 45.29
+      },
+      "headerGoal": {
+        "rgbMae": 9.4213,
+        "pixelsWithin16MaxChannelPercent": 89.56
+      },
+      "boardCollection": {
+        "rgbMae": 44.5317,
+        "pixelsWithin16MaxChannelPercent": 26.71
+      },
+      "boosters": {
+        "rgbMae": 29.6367,
+        "pixelsWithin16MaxChannelPercent": 46.33
+      },
+      "bottomInset": {
+        "rgbMae": 10.0323,
+        "pixelsWithin16MaxChannelPercent": 91.12
+      }
+    },
+    "coloredPileEnvelope": {
+      "mask": "HSV saturation >160, value >60, y in [200,550)",
+      "xyxy": [
+        0,
+        241,
+        287,
+        529
+      ],
+      "pixelCount": 22760
+    }
+  },
+  "regions": {
+    "fullFrame": {
+      "baselineRgbMae": 36.8705,
+      "candidateRgbMae": 33.789,
+      "deltaCandidateMinusBaseline": -3.0815,
+      "baselineWithin16Percent": 45.11,
+      "candidateWithin16Percent": 45.29
+    },
+    "headerGoal": {
+      "baselineRgbMae": 9.423,
+      "candidateRgbMae": 9.4213,
+      "deltaCandidateMinusBaseline": -0.0017,
+      "baselineWithin16Percent": 89.58,
+      "candidateWithin16Percent": 89.56
+    },
+    "boardCollection": {
+      "baselineRgbMae": 49.4088,
+      "candidateRgbMae": 44.5317,
+      "deltaCandidateMinusBaseline": -4.8771,
+      "baselineWithin16Percent": 26.43,
+      "candidateWithin16Percent": 26.71
+    },
+    "boosters": {
+      "baselineRgbMae": 29.6589,
+      "candidateRgbMae": 29.6367,
+      "deltaCandidateMinusBaseline": -0.0222,
+      "baselineWithin16Percent": 46.22,
+      "candidateWithin16Percent": 46.33
+    },
+    "bottomInset": {
+      "baselineRgbMae": 10.0323,
+      "candidateRgbMae": 10.0323,
+      "deltaCandidateMinusBaseline": 0.0,
+      "baselineWithin16Percent": 91.12,
+      "candidateWithin16Percent": 91.12
+    }
+  },
+  "sourceAnchorResidualByFamily": {
+    "Bunny": {
+      "sourceAnnotations": 8,
+      "baselineUniqueCenterMeanPx": 20.22,
+      "candidateFrontLayerUniqueCenterMeanPx": 0.01,
+      "annotationUncertaintyPx": 4
+    },
+    "Carrot": {
+      "sourceAnnotations": 9,
+      "baselineUniqueCenterMeanPx": 40.92,
+      "candidateFrontLayerUniqueCenterMeanPx": 0.01,
+      "annotationUncertaintyPx": 4
+    },
+    "Corn": {
+      "sourceAnnotations": 8,
+      "baselineUniqueCenterMeanPx": 26.17,
+      "candidateFrontLayerUniqueCenterMeanPx": 0.01,
+      "annotationUncertaintyPx": 4
+    },
+    "Broccoli": {
+      "sourceAnnotations": 8,
+      "baselineUniqueCenterMeanPx": 39.48,
+      "candidateFrontLayerUniqueCenterMeanPx": 0.01,
+      "annotationUncertaintyPx": 4
+    },
+    "Egg": {
+      "sourceAnnotations": 9,
+      "baselineUniqueCenterMeanPx": 39.44,
+      "candidateFrontLayerUniqueCenterMeanPx": 0.01,
+      "annotationUncertaintyPx": 4
+    }
+  },
+  "limits": [
+    "This compares one Level 2 opening still, not whole-game fidelity.",
+    "The visible-center coordinates are manual annotations reused as local positions, so the near-zero residual measures implementation alignment to the annotation, not independent annotation accuracy.",
+    "The remaining 21 local objects are inferred rear objects paired behind selected front objects; source data does not expose their complete locations or families."
+  ]
+}

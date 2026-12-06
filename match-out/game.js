@@ -18,6 +18,13 @@ const ITEM_TYPES = [
 ];
 const TYPE_BY_ID = Object.fromEntries(ITEM_TYPES.map((type) => [type.id, type]));
 const ART_ITEMS = new Set(['strawberry', 'avocado', 'robot', 'bear', 'bunny', 'corn', 'carrot', 'broccoli', 'egg', 'donut', 'pineapple', 'apple', 'orange', 'pear']);
+const LEVEL_TWO_SOURCE_FAMILIES = {
+  bunny: [[112,269],[164,269],[239,315],[47,405],[146,405],[102,488],[191,498],[263,502]],
+  carrot: [[24,257],[211,262],[184,303],[24,348],[125,361],[104,372],[180,431],[258,420],[73,450]],
+  corn: [[66,261],[80,303],[169,342],[146,363],[30,442],[140,448],[270,454],[183,500]],
+  broccoli: [[24,327],[164,309],[141,351],[187,359],[212,365],[118,444],[61,450],[213,507]],
+  egg: [[31,300],[74,344],[255,355],[225,418],[193,430],[168,459],[88,478],[80,502],[151,512]]
+};
 
 const ui = {
   home: document.getElementById('homeScreen'), game: document.getElementById('gameScreen'),
@@ -159,6 +166,34 @@ function createPieces(goals, total, level, random = Math.random) {
   return [...leading, ...remainder];
 }
 
+function sourceFittedLevelTwo(random) {
+  const visible = Object.entries(LEVEL_TWO_SOURCE_FAMILIES).flatMap(([typeId, points]) => points.map((point) => ({ typeId, point })));
+  const visibleCounts = Object.fromEntries(Object.keys(LEVEL_TWO_SOURCE_FAMILIES).map((id) => [id, LEVEL_TWO_SOURCE_FAMILIES[id].length]));
+  const totalCounts = { bunny: 18, carrot: 12, corn: 12, broccoli: 12, egg: 9 };
+  const hiddenTypes = [];
+  for (const [typeId, total] of Object.entries(totalCounts)) {
+    for (let index = visibleCounts[typeId]; index < total; index += 1) hiddenTypes.push(typeId);
+  }
+  shuffle(hiddenTypes, random);
+  const hiddenParents = visible.filter((_, index) => index % 2 === 0);
+  const sourceObject = (typeId, point, layer, id) => ({
+    id, typeId, layer,
+    sourcePoint: point,
+    row: point[1] / 48,
+    col: point[0] / 42,
+    tilt: Math.round((random() - .5) * 36),
+    visualScale: .88 + random() * .24,
+    taken: false, gone: false
+  });
+  const front = visible.map(({ typeId, point }, index) => sourceObject(typeId, point, 1, index));
+  const rear = hiddenTypes.map((typeId, index) => {
+    const [x, y] = hiddenParents[index].point;
+    const point = [x + Math.sign(147 - x) * 12, y + Math.sign(380 - y) * 8];
+    return sourceObject(typeId, point, 0, front.length + index);
+  });
+  return [...front, ...rear];
+}
+
 function beginLevel() {
   closeModal();
   stopTimer();
@@ -173,27 +208,26 @@ function beginLevel() {
   state.highlighted = [];
   const random = state.level === 2 ? seededRandom(0x0998EA88) : Math.random;
   state.goals = levelGoals(state.level);
-  state.shape = boardShape(state.level);
   ui.game.classList.toggle('level-two-mode', state.level === 2);
-  let cells = createCells(state.shape);
-  if (state.level > 1) {
-    const surface = shuffle(cells.filter((cell) => cell.layer === 1), random);
-    cells = [...surface, ...cells.filter((cell) => cell.layer !== 1)];
+  if (state.level === 2) {
+    state.shape = { rows: 1, cols: 1, layers: [{ rows: 1, cols: 1, row: 0, col: 0, layer: 0 }, { rows: 1, cols: 1, row: 0, col: 0, layer: 1 }] };
+    state.objects = sourceFittedLevelTwo(random);
+  } else {
+    state.shape = boardShape(state.level);
+    let cells = createCells(state.shape);
+    if (state.level > 1) {
+      const surface = shuffle(cells.filter((cell) => cell.layer === 1), random);
+      cells = [...surface, ...cells.filter((cell) => cell.layer !== 1)];
+    }
+    const pieces = createPieces(state.goals, cells.length, state.level, random);
+    state.objects = cells.map((cell, index) => ({
+      id: index, ...cell, typeId: pieces[index], taken: false, gone: false,
+      tilt: Math.round((random() - .5) * 14),
+      jitterX: state.level > 1 ? (random() - .5) * .14 : 0,
+      jitterY: state.level > 1 ? (random() - .5) * .12 : 0,
+      visualScale: 1
+    }));
   }
-  const pieces = createPieces(state.goals, cells.length, state.level, random);
-  state.objects = cells.map((cell, index) => ({
-    id: index, ...cell, typeId: pieces[index], taken: false, gone: false,
-    tilt: Math.round((random() - .5) * (state.level === 2 ? 44 : 14)),
-    // The source Level 2 board is a loose, overlapping mound rather than a
-    // set of aligned rows. Keep the scatter seeded so frame comparisons and
-    // touch replays remain reproducible, while the button grid still defines
-    // the approximate cover relationships used by this lightweight remake.
-    jitterX: state.level === 2 ? (random() - .5) * 1.08 : state.level > 1 ? (random() - .5) * .14 : 0,
-    // In the captured Level 2 frame the pile is a compact mound. Reduce the
-    // previous scatter so its top and bottom stay within the source silhouette.
-    jitterY: state.level === 2 ? (random() - .5) * .9 : state.level > 1 ? (random() - .5) * .12 : 0,
-    visualScale: state.level === 2 ? .84 + random() * .32 : 1
-  }));
   ui.home.hidden = true;
   ui.game.hidden = false;
   updateHUD();
@@ -251,7 +285,13 @@ function renderGoals() {
 }
 
 function isCovered(object) {
-  return state.objects.some((other) => !other.gone && !other.taken && other.layer > object.layer && Math.abs(other.row - object.row) < .86 && Math.abs(other.col - object.col) < .86);
+  return state.objects.some((other) => {
+    if (other.gone || other.taken || other.layer <= object.layer) return false;
+    if (object.sourcePoint && other.sourcePoint) {
+      return Math.abs(other.sourcePoint[0] - object.sourcePoint[0]) < 37 && Math.abs(other.sourcePoint[1] - object.sourcePoint[1]) < 42;
+    }
+    return Math.abs(other.row - object.row) < .86 && Math.abs(other.col - object.col) < .86;
+  });
 }
 
 function isAvailable(object) { return !object.gone && !object.taken && !isCovered(object); }
@@ -260,6 +300,8 @@ function renderBoard() {
   if (ui.game.hidden || !state.shape) return;
   const rect = ui.stage.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
+  const shellRect = ui.game.getBoundingClientRect();
+  const sourceMapped = state.level === 2 && state.objects.length === 63 && state.objects.every((object) => Array.isArray(object.sourcePoint));
   const maxLayer = Math.max(...state.shape.layers.map((layer) => layer.layer));
   const levelOneGrid = state.level === 1 && state.shape.rows === 3 && state.shape.cols === 3;
   const spacingX = levelOneGrid ? 2.4 : .86;
@@ -267,16 +309,23 @@ function renderBoard() {
   const widthInset = levelOneGrid ? 60 : state.level === 2 ? 10 : 30;
   const widthLimit = (rect.width - widthInset - maxLayer * 5) / ((state.shape.cols - 1) * spacingX + 1);
   const heightLimit = (rect.height - 28 - maxLayer * 6) / ((state.shape.rows - 1) * spacingY + 1);
-  const tileWidth = Math.min(levelOneGrid ? 52 : 64, widthLimit, heightLimit);
+  const scaleX = shellRect.width / 294;
+  const scaleY = shellRect.height / 640;
+  const tileWidth = sourceMapped ? 42.22 * scaleX : Math.min(levelOneGrid ? 52 : 64, widthLimit, heightLimit);
+  const tileHeight = sourceMapped ? 47.55 * scaleY : tileWidth;
   const stepX = tileWidth * spacingX;
   const stepY = tileWidth * spacingY;
   state.tileWidth = tileWidth;
-  const width = (state.shape.cols - 1) * stepX + tileWidth + maxLayer * 5;
-  const height = (state.shape.rows - 1) * stepY + tileWidth + maxLayer * 6;
+  const width = sourceMapped ? rect.width : (state.shape.cols - 1) * stepX + tileWidth + maxLayer * 5;
+  const height = sourceMapped ? rect.height : (state.shape.rows - 1) * stepY + tileWidth + maxLayer * 6;
   ui.pile.style.width = `${width}px`;
   ui.pile.style.height = `${height}px`;
   ui.pile.classList.toggle('level-one-pile', levelOneGrid);
-  ui.pile.classList.toggle('level-two-pile', state.level === 2);
+  ui.pile.classList.toggle('level-two-pile', state.level === 2 && !sourceMapped);
+  ui.pile.classList.toggle('level-two-source-map', sourceMapped);
+  ui.pile.style.left = sourceMapped ? '0px' : '';
+  ui.pile.style.top = sourceMapped ? '0px' : '';
+  ui.pile.style.transform = sourceMapped ? 'none' : '';
   ui.pile.replaceChildren();
   const shown = state.objects.filter((object) => !object.gone);
   for (const object of shown) {
@@ -286,11 +335,22 @@ function renderBoard() {
     button.className = `object-item${available ? ' is-available' : ' is-covered'}${state.highlighted.includes(object.id) ? ' is-hinted' : ''}`;
     button.setAttribute('aria-label', `${type(object.typeId).label}${available ? ', available' : ', covered'}`);
     button.dataset.objectId = String(object.id);
+    button.dataset.layer = String(object.layer);
+    if (sourceMapped) button.dataset.sourcePoint = object.sourcePoint.join(',');
     button.style.width = `${tileWidth}px`;
-    button.style.height = `${tileWidth}px`;
-    button.style.left = `${object.col * stepX + object.layer * 5 + object.jitterX * tileWidth}px`;
-    button.style.top = `${object.row * stepY - object.layer * 6 + object.jitterY * tileWidth}px`;
-    button.style.zIndex = String(object.layer * 1000 + object.row * 20 + object.col);
+    button.style.height = `${tileHeight}px`;
+    if (sourceMapped) {
+      const [sourceX, sourceY] = object.sourcePoint;
+      const x = shellRect.left + sourceX * scaleX;
+      const y = shellRect.top + sourceY * scaleY;
+      button.style.left = `${x - rect.left - tileWidth / 2}px`;
+      button.style.top = `${y - rect.top - tileHeight / 2}px`;
+      button.style.zIndex = String(object.layer * 100000 + Math.round(sourceY * 1000) + Math.round(sourceX * 10));
+    } else {
+      button.style.left = `${object.col * stepX + object.layer * 5 + object.jitterX * tileWidth}px`;
+      button.style.top = `${object.row * stepY - object.layer * 6 + object.jitterY * tileWidth}px`;
+      button.style.zIndex = String(object.layer * 1000 + object.row * 20 + object.col);
+    }
     button.style.setProperty('--tilt', `${object.tilt}deg`);
     button.style.setProperty('--item-scale', String(object.visualScale || 1));
     button.appendChild(itemVisual(object.typeId, 'object-emoji'));

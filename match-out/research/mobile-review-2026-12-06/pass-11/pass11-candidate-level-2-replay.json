@@ -1,0 +1,1005 @@
+{
+  "date": "2026-12-06T09:15:05.408Z",
+  "stage": "pass11-candidate",
+  "browser": "Chrome/158.0.8127.108",
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "deviceScaleFactor": 1,
+  "input": "Chrome DevTools Protocol touchStart/touchEnd; 45ms contact per tap",
+  "firstTap": {
+    "id": "1",
+    "x": 110.38874816894531,
+    "y": 512.7966003417969
+  },
+  "midAction": {
+    "level": "2",
+    "timer": "04:58",
+    "goals": [
+      "Bunny: 17 left"
+    ],
+    "objectCount": 62,
+    "filledSlots": 1,
+    "arrivingSlots": 0,
+    "flightCount": 0,
+    "flightRect": null,
+    "overflow": false
+  },
+  "settledAfterFirstTap": {
+    "level": "2",
+    "timer": "04:57",
+    "goals": [
+      "Bunny: 17 left"
+    ],
+    "objectCount": 62,
+    "filledSlots": 1,
+    "arrivingSlots": 0,
+    "flightCount": 0,
+    "flightRect": null,
+    "overflow": false
+  },
+  "nextBunnyTaps": [
+    {
+      "id": "0",
+      "x": 97.96875,
+      "y": 493.3714294433594
+    },
+    {
+      "id": "2",
+      "x": 317.04376220703125,
+      "y": 403.03724670410156
+    }
+  ],
+  "finalState": {
+    "level": "2",
+    "timer": "04:54",
+    "goals": [
+      "Bunny: 15 left"
+    ],
+    "objectCount": 60,
+    "filledSlots": 0,
+    "arrivingSlots": 0,
+    "flightCount": 0,
+    "flightRect": null,
+    "overflow": false
+  },
+  "screenshots": [
+    {
+      "file": "pass11-candidate-level-2-opening-390x844.png",
+      "sha256": "6961e855e379bb257dab5ed3b0fa83f5e664bf7b50f6a0be0aa7752b3927f6d7",
+      "bytes": 280420
+    },
+    {
+      "file": "pass11-candidate-level-2-first-pick-mid-action-390x844.png",
+      "sha256": "bb731e8fd0aa86b757282086f7fb6e24b071c5259fc8f64f0098eef9bb5aed20",
+      "bytes": 198165
+    },
+    {
+      "file": "pass11-candidate-level-2-first-pick-settled-390x844.png",
+      "sha256": "9345456ef3b522e9e42088b2f075dbba2fddbd4566aa7312f77232ffd8e6b4a4",
+      "bytes": 281455
+    },
+    {
+      "file": "pass11-candidate-level-2-after-bunny-triple-390x844.png",
+      "sha256": "305e51c66e7bd035dcb331470de4518a7f76ae855ff162c47c744aa18e89dfed",
+      "bytes": 279296
+    }
+  ],
+  "openingItems": [
+    {
+      "id": 0,
+      "family": "Bunny",
+      "availability": "available",
+      "center294x640": [
+        73.85,
+        374.12
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 1,
+      "family": "Bunny",
+      "availability": "available",
+      "center294x640": [
+        83.22,
+        388.85
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 2,
+      "family": "Bunny",
+      "availability": "available",
+      "center294x640": [
+        239,
+        305.62
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 3,
+      "family": "Bunny",
+      "availability": "available",
+      "center294x640": [
+        58.27,
+        414.03
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 4,
+      "family": "Bunny",
+      "availability": "available",
+      "center294x640": [
+        158.97,
+        318.76
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 5,
+      "family": "Bunny",
+      "availability": "available",
+      "center294x640": [
+        108.74,
+        342.94
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 6,
+      "family": "Carrot",
+      "availability": "available",
+      "center294x640": [
+        244.16,
+        394.02
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 7,
+      "family": "Broccoli",
+      "availability": "available",
+      "center294x640": [
+        78.07,
+        310.42
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 8,
+      "family": "Corn",
+      "availability": "available",
+      "center294x640": [
+        197.38,
+        406.73
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 9,
+      "family": "Bunny",
+      "availability": "available",
+      "center294x640": [
+        127.35,
+        390.42
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 10,
+      "family": "Carrot",
+      "availability": "available",
+      "center294x640": [
+        54.62,
+        354.48
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 11,
+      "family": "Egg",
+      "availability": "available",
+      "center294x640": [
+        202.1,
+        347.31
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 12,
+      "family": "Broccoli",
+      "availability": "available",
+      "center294x640": [
+        163.76,
+        322.13
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 13,
+      "family": "Egg",
+      "availability": "available",
+      "center294x640": [
+        47.37,
+        302.61
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 14,
+      "family": "Broccoli",
+      "availability": "available",
+      "center294x640": [
+        257.75,
+        364.24
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 15,
+      "family": "Corn",
+      "availability": "available",
+      "center294x640": [
+        118.71,
+        320.47
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 16,
+      "family": "Corn",
+      "availability": "available",
+      "center294x640": [
+        206.05,
+        419.75
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 17,
+      "family": "Carrot",
+      "availability": "available",
+      "center294x640": [
+        242.63,
+        324.16
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 18,
+      "family": "Carrot",
+      "availability": "available",
+      "center294x640": [
+        128.96,
+        340.32
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 19,
+      "family": "Corn",
+      "availability": "available",
+      "center294x640": [
+        192.75,
+        369.71
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 20,
+      "family": "Bunny",
+      "availability": "available",
+      "center294x640": [
+        117.67,
+        416.58
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 21,
+      "family": "Broccoli",
+      "availability": "available",
+      "center294x640": [
+        19.18,
+        289.19
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 22,
+      "family": "Corn",
+      "availability": "available",
+      "center294x640": [
+        69.96,
+        275.98
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 23,
+      "family": "Corn",
+      "availability": "available",
+      "center294x640": [
+        104.41,
+        250.62
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 24,
+      "family": "Bunny",
+      "availability": "available",
+      "center294x640": [
+        133.83,
+        249.28
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 25,
+      "family": "Bunny",
+      "availability": "available",
+      "center294x640": [
+        183.45,
+        288.25
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 26,
+      "family": "Bunny",
+      "availability": "available",
+      "center294x640": [
+        222.03,
+        277.43
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 27,
+      "family": "Broccoli",
+      "availability": "available",
+      "center294x640": [
+        244.6,
+        288.63
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 28,
+      "family": "Corn",
+      "availability": "covered",
+      "center294x640": [
+        21.06,
+        328.45
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 29,
+      "family": "Egg",
+      "availability": "covered",
+      "center294x640": [
+        80.56,
+        311.21
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 30,
+      "family": "Carrot",
+      "availability": "covered",
+      "center294x640": [
+        86.79,
+        295.16
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 31,
+      "family": "Carrot",
+      "availability": "covered",
+      "center294x640": [
+        133.14,
+        302.76
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 32,
+      "family": "Broccoli",
+      "availability": "covered",
+      "center294x640": [
+        186.79,
+        300.09
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 33,
+      "family": "Bunny",
+      "availability": "covered",
+      "center294x640": [
+        227.4,
+        304.86
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 34,
+      "family": "Corn",
+      "availability": "covered",
+      "center294x640": [
+        266.8,
+        306.79
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 35,
+      "family": "Broccoli",
+      "availability": "covered",
+      "center294x640": [
+        50.63,
+        353.06
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 36,
+      "family": "Broccoli",
+      "availability": "covered",
+      "center294x640": [
+        89.53,
+        377.77
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 37,
+      "family": "Bunny",
+      "availability": "covered",
+      "center294x640": [
+        89.84,
+        357.05
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 38,
+      "family": "Bunny",
+      "availability": "covered",
+      "center294x640": [
+        166.29,
+        337.97
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 39,
+      "family": "Broccoli",
+      "availability": "covered",
+      "center294x640": [
+        184.67,
+        378.05
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 40,
+      "family": "Egg",
+      "availability": "covered",
+      "center294x640": [
+        211.67,
+        358.41
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 41,
+      "family": "Carrot",
+      "availability": "covered",
+      "center294x640": [
+        236.2,
+        347.41
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 42,
+      "family": "Carrot",
+      "availability": "covered",
+      "center294x640": [
+        56.89,
+        404.45
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 43,
+      "family": "Carrot",
+      "availability": "covered",
+      "center294x640": [
+        58.26,
+        384.9
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 44,
+      "family": "Egg",
+      "availability": "covered",
+      "center294x640": [
+        108.13,
+        390.47
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 45,
+      "family": "Bunny",
+      "availability": "covered",
+      "center294x640": [
+        147.76,
+        417.98
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 46,
+      "family": "Broccoli",
+      "availability": "covered",
+      "center294x640": [
+        200.11,
+        414.33
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 47,
+      "family": "Egg",
+      "availability": "covered",
+      "center294x640": [
+        231.66,
+        403.39
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 48,
+      "family": "Carrot",
+      "availability": "covered",
+      "center294x640": [
+        239.75,
+        392.17
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 49,
+      "family": "Corn",
+      "availability": "available",
+      "center294x640": [
+        37.59,
+        446.22
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 50,
+      "family": "Carrot",
+      "availability": "available",
+      "center294x640": [
+        84.8,
+        432.89
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 51,
+      "family": "Broccoli",
+      "availability": "available",
+      "center294x640": [
+        131.1,
+        440.46
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 52,
+      "family": "Corn",
+      "availability": "available",
+      "center294x640": [
+        139.85,
+        447.98
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 53,
+      "family": "Carrot",
+      "availability": "available",
+      "center294x640": [
+        178.25,
+        445.48
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 54,
+      "family": "Broccoli",
+      "availability": "available",
+      "center294x640": [
+        217.69,
+        434.41
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 55,
+      "family": "Egg",
+      "availability": "available",
+      "center294x640": [
+        264.37,
+        431.12
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 56,
+      "family": "Egg",
+      "availability": "available",
+      "center294x640": [
+        17.85,
+        501.61
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 57,
+      "family": "Corn",
+      "availability": "available",
+      "center294x640": [
+        73.21,
+        483.34
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 58,
+      "family": "Bunny",
+      "availability": "available",
+      "center294x640": [
+        106.97,
+        493.64
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": false
+    },
+    {
+      "id": 59,
+      "family": "Egg",
+      "availability": "available",
+      "center294x640": [
+        129.04,
+        496.92
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 60,
+      "family": "Corn",
+      "availability": "available",
+      "center294x640": [
+        170.43,
+        486.97
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 61,
+      "family": "Bunny",
+      "availability": "available",
+      "center294x640": [
+        202.45,
+        479.87
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    },
+    {
+      "id": 62,
+      "family": "Bunny",
+      "availability": "available",
+      "center294x640": [
+        245.14,
+        488.31
+      ],
+      "box294x640": [
+        42.22,
+        47.55
+      ],
+      "centerIsTopmost": true
+    }
+  ],
+  "touchTrace": [
+    {
+      "label": "start-level-2",
+      "x": 195,
+      "y": 755.921875,
+      "startedAt": "2026-12-06T09:14:59.031Z",
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "label": "pick-bunny-1",
+      "x": 110.38874816894531,
+      "y": 512.7966003417969,
+      "startedAt": "2026-12-06T09:15:00.905Z",
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "label": "pick-bunny-0",
+      "x": 97.96875,
+      "y": 493.3714294433594,
+      "startedAt": "2026-12-06T09:15:02.746Z",
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "label": "pick-bunny-2",
+      "x": 317.04376220703125,
+      "y": 403.03724670410156,
+      "startedAt": "2026-12-06T09:15:03.896Z",
+      "method": "CDP Input.dispatchTouchEvent"
+    }
+  ],
+  "exceptions": [],
+  "note": "Captured against the Pass 10 source-fit Level 2 seed and pile transform; the tap flow checks the immediate target decrement and flight-to-tray behavior."
+}
