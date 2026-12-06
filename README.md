@@ -8,7 +8,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 
 | # | Game | Directory | Status |
 |---|---|---|---|
-| 1 | Block Blast! | [block-blast/](block-blast/) | Pass 10 calibrates Combo 7's initial callout width to the official clip; the one transient label check does not verify full-game fidelity |
+| 1 | Block Blast! | [block-blast/](block-blast/) | Pass 11 widens and colors the Classic clear halo, raising green-chroma occupancy in a selected source lane from 0.3796 to 0.4423; the inferred fixture and partial effect comparison do not verify whole-game fidelity |
 | 2 | Block Blast Lite | [block-blast-lite/](block-blast-lite/) | Pass 05 reduces 390×640 tray-center RMS error from 19.04px to 3.07px against an estimated official promo layout and verifies touch placement at two phone sizes; Lite gameplay/audio fidelity remains open |
 | 3 | Block Journey! | [block-journey/](block-journey/) | Pass 08 aligns the 120-second mode selector and verifies Journey/Classic touch paths at two phone sizes; logo, background texture, and full campaign remain below target |
 | 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | Pass 10 reconstructs eight visible Level 2 foreground faces and verifies three pair clears; concealed map, 3D tile art, and source audio remain below target |
