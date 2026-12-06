@@ -1,0 +1,16 @@
+8dcfe3489c729818c2e63511beec97b06ffefe805854b02d8f7268ee6e4adf98  zoodoku/game.js
+52eb0edcc5c1f457159afbc2f3761f9e87e8820b0f0867d55a708474b4d26725  zoodoku/styles.css
+3dc344c0e198a40127f17021305f11634a0ee121bf530b443fdaef2d56a5b34c  zoodoku/sw.js
+f0337dca6b623ff155341d025b9d321402a9be914e2cca93b1edd272b987d5a0  zoodoku/README.md
+50b753b8fe247d4c9768f4d0b9657e6400ee7b5c6f6918812c1d197eef4d1971  zoodoku/research/REFERENCE_NOTES.md
+6fd2e9857e6cf3673bb3a025cd3d2350963a48f433ae6bf46a85da3c3a42f768  zoodoku/research/mobile-review-2026-12-06/pass-04/README.md
+65ab87b21627c54ae931e2eb575dcbc58b68bf7f7def9174f920cd9969e75fa0  zoodoku/research/mobile-review-2026-12-06/pass-04/replay.cjs
+f8b3396b79ab6c69a138d7244fff9ea9653cdf072765d9cb0f9c150ebe7c75bd  zoodoku/research/mobile-review-2026-12-06/pass-04/touch-replay.json
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  zoodoku/research/mobile-review-2026-12-06/pass-04/runtime-errors.json
+44a3153adf5a6594bc104fbbf4d8b8aac53dcdd3975fd507692df916b58c4432  zoodoku/research/mobile-review-2026-12-06/pass-04/handoff-celebration-open-392x854-dpr2.png
+5d5f7ad2d643535591ae7e7e25bf7731281ecf26763f14ce801033008eaf1c94  zoodoku/research/mobile-review-2026-12-06/pass-04/handoff-level-one-action-392x854-dpr2.png
+4bc4c461254d8f691c3259a2b6e6258fac823250026a3028915a50dc9e33ae21  zoodoku/research/mobile-review-2026-12-06/pass-04/handoff-success-copy-392x854-dpr2.png
+e29e78a3a5a494f6445d20ca239616e53e17edb81e80b5c6fbedfc1f62948fd0  zoodoku/research/mobile-review-2026-12-06/pass-04/level-one-given-dog-392x854-dpr2.png
+bbd4c41ad7cd94d3e2df98989ed3e28f8d18fb37e02ba22531242d1e3924c9ee  zoodoku/research/mobile-review-2026-12-06/pass-04/tutorial-empty-first-dog-392x854-dpr2.png
+cdf69367cc4a407dd3efa33e3d771834aa2978dbc74d1aeb3db192d38efa1152  zoodoku/research/mobile-review-2026-12-06/pass-04/tutorial-first-dog-392x854-dpr2.png
+8e430a10429997ca9c771103519891c5cab1534c51a9b612ec182154a5964554  zoodoku/research/mobile-review-2026-12-06/pass-04/tutorial-space-reminder-392x854-dpr2.png

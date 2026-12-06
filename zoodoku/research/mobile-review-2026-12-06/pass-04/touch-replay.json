@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-06",
+  "source": {
+    "officialRules": "https://play.google.com/store/apps/details?id=com.nebula.zoodoku",
+    "observedTutorial": "https://www.youtube.com/watch?v=7kaByCyzFGA&t=35s",
+    "attribution": "Third-party gameplay upload; not developer-published footage.",
+    "frames": "00:35–00:37.2 shows the dimmed solved board, jumping dog and orange Unbelievable ribbon; success copy and the yellow Level 1 button appear during approximately 00:37.2–00:39.5."
+  },
+  "viewport": {
+    "width": 392,
+    "height": 854,
+    "deviceScaleFactor": 2,
+    "mobile": true,
+    "touchPoints": 1
+  },
+  "input": "Chrome DevTools Protocol Input.dispatchTouchEvent start/move/end",
+  "screenshots": [
+    "tutorial-empty-first-dog-392x854-dpr2.png",
+    "tutorial-first-dog-392x854-dpr2.png",
+    "tutorial-space-reminder-392x854-dpr2.png",
+    "handoff-celebration-open-392x854-dpr2.png",
+    "handoff-success-copy-392x854-dpr2.png",
+    "handoff-level-one-action-392x854-dpr2.png",
+    "level-one-given-dog-392x854-dpr2.png"
+  ],
+  "checks": {
+    "freshTutorial": {
+      "level": "Level 1",
+      "animals": 0,
+      "given": 0,
+      "marked": 0,
+      "tip": "Double-tap the highlighted square to place your first dog",
+      "tipVisible": true,
+      "target": 1,
+      "storage": "{\"levelIndex\":0,\"unlocked\":0,\"firstWin\":false,\"tutorialDone\":false,\"introRoundDone\":false,\"dailyCompletedKey\":\"\"}"
+    },
+    "firstDog": {
+      "animals": 1,
+      "given": 0,
+      "tip": "Swipe empty squares to mark X · keep placing anytime",
+      "tipVisible": true,
+      "toastVisible": false
+    },
+    "spacingReminder": {
+      "marks": 2,
+      "tip": "Leave one square between dogs · diagonals count too",
+      "tipVisible": true,
+      "toastVisible": false,
+      "storage": {
+        "levelIndex": 0,
+        "unlocked": 0,
+        "firstWin": false,
+        "tutorialDone": false,
+        "introRoundDone": false,
+        "dailyCompletedKey": ""
+      }
+    },
+    "tutorialSettled": {
+      "tipVisible": false,
+      "animals": 1,
+      "marks": 2,
+      "storage": {
+        "levelIndex": 0,
+        "unlocked": 0,
+        "firstWin": false,
+        "tutorialDone": true,
+        "introRoundDone": false,
+        "dailyCompletedKey": ""
+      }
+    },
+    "handoffCelebration": {
+      "dialog": true,
+      "title": "Unbelievable!",
+      "ribbon": "Unbelievable!",
+      "copyHidden": true,
+      "levelOneButtonHidden": true,
+      "animals": 4
+    },
+    "successCopyStage": {
+      "copyVisible": true,
+      "buttonHidden": true,
+      "copy": "Well done! You learned how to find the perfect space for every animal.",
+      "elapsedMs": 2213,
+      "copyAt": "9575.5",
+      "actionAt": null
+    },
+    "levelOneActionStage": {
+      "buttonVisible": true,
+      "button": "Level 1",
+      "elapsedMs": 3180,
+      "copyToActionMs": 700
+    },
+    "levelOne": {
+      "level": "Level 1",
+      "animals": 1,
+      "given": 1,
+      "hearts": 3,
+      "tutorial": false,
+      "storage": {
+        "levelIndex": 0,
+        "unlocked": 0,
+        "firstWin": false,
+        "tutorialDone": true,
+        "introRoundDone": true,
+        "dailyCompletedKey": ""
+      }
+    }
+  },
+  "runtimeErrors": []
+}

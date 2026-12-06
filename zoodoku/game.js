@@ -18,6 +18,7 @@
   let toastTimer = 0;
   let hintTimer = 0;
   let tutorialTimer = 0;
+  let introWinStageTimers = [];
   let gesture = null;
   let dailyCompletedKey = '';
 
@@ -414,7 +415,14 @@
       state.tutorialDone = true;
       updateTutorialTip();
       persist();
-      openDialog(`<div class="dialog-hero">${animalSvg(state.puzzle.pet)}</div><h1 id="dialogTitle">Unbelievable!</h1><div class="win-ribbon">Level complete!</div><p>Well done! You learned how to find the perfect space for every animal.</p><button class="primary-button" id="startLevelOneButton">Level 1</button>`, 'win-dialog');
+      openDialog(`<div class="dialog-hero">${animalSvg(state.puzzle.pet)}</div><h1 id="dialogTitle" class="visually-hidden">Unbelievable!</h1><div class="win-ribbon">Unbelievable!</div><p id="introWinCopy" class="late-win-copy" hidden>Well done! You learned how to find the perfect space for every animal.</p><button class="primary-button late-win-action" id="startLevelOneButton" hidden>Level 1</button>`, 'win-dialog intro-win-dialog');
+      const introCopy = $('introWinCopy');
+      const levelOneAction = $('startLevelOneButton');
+      dialog.dataset.introWinOpenedAt = String(performance.now());
+      introWinStageTimers = [
+        setTimeout(() => { introCopy.hidden = false; introCopy.classList.add('stage-visible'); dialog.dataset.introWinCopyAt = String(performance.now()); }, 2200),
+        setTimeout(() => { levelOneAction.hidden = false; levelOneAction.classList.add('stage-visible'); dialog.dataset.introWinActionAt = String(performance.now()); }, 2900),
+      ];
       $('startLevelOneButton').addEventListener('click', () => {
         state.introRoundDone = true;
         state.tutorialDone = true;
@@ -460,6 +468,8 @@
     }
   }
   function openDialog(markup, kind = '') {
+    introWinStageTimers.forEach(clearTimeout);
+    introWinStageTimers = [];
     clearTimeout(toastTimer);
     const toast = $('toast');
     toast.classList.remove('show');
@@ -470,7 +480,12 @@
     overlay.hidden = false;
     $('dialogTitle')?.focus?.();
   }
-  function closeDialog() { overlay.hidden = true; document.body.classList.remove('win-dialog-open'); }
+  function closeDialog() {
+    introWinStageTimers.forEach(clearTimeout);
+    introWinStageTimers = [];
+    overlay.hidden = true;
+    document.body.classList.remove('win-dialog-open');
+  }
   function openLevelSelect() {
     const tiles = Array.from({ length: 12 }, (_, index) => {
       const available = index <= state.unlocked;
