@@ -1,0 +1,77 @@
+{
+  "status": "effect-only timing comparison; no source-matched board/action or score replay",
+  "source": {
+    "url": "https://www.youtube.com/watch?v=v1fSYaYFghE",
+    "clear_event": "cyan horizontal row clear, promo video",
+    "first_sample_with_visible_band": {
+      "seconds": 51.0,
+      "pts": 783360,
+      "score": "2446",
+      "frame": "source-frames/frame-1530-t51.000000-pts783360.png"
+    },
+    "last_sample_with_visible_band": {
+      "seconds": 51.5,
+      "pts": 791040,
+      "score": "2446",
+      "frame": "source-frames/frame-1545-t51.500000-pts791040.png"
+    },
+    "first_sample_without_visible_band": {
+      "seconds": 52.0,
+      "pts": 798720,
+      "score": "2446",
+      "frame": "source-frames/frame-1560-t52.000000-pts798720.png"
+    },
+    "score_after_effect": [
+      {
+        "seconds": 52.5,
+        "pts": 806400,
+        "score": "2446"
+      },
+      {
+        "seconds": 52.733333,
+        "pts": 809984,
+        "score": "2451"
+      },
+      {
+        "seconds": 53.0,
+        "pts": 814080,
+        "score": "2452"
+      }
+    ],
+    "roi_source_xyxy_px": [
+      36,
+      776,
+      684,
+      866
+    ],
+    "timing_observation": "Relative to first sampled visible band at 51.000 s, it remains visible at 51.500 s and is gone by 52.000 s. This bounds disappearance after 0.5 s and no later than 1.0 s from that sample; the effect may have started before 51.000 s.",
+    "full_deal_or_move_claim": false
+  },
+  "local": {
+    "fixture": "test-only row 6 with cyan cells at columns 0\u20136; a one-cell cyan piece was CDP-touch-dragged to row 6 column 7",
+    "viewport_css_px": [
+      390,
+      693
+    ],
+    "device_scale_factor": 1,
+    "mobile_touch_emulation": true,
+    "physical_android": false,
+    "configured_clear_duration_ms": 250,
+    "active_capture": {
+      "target_ms": 233,
+      "actual_capture_ms": 243,
+      "reported_clear_elapsed_ms": 253.4,
+      "file": "local-row-clear-0233ms-540x540.png"
+    },
+    "cleared_capture": {
+      "target_ms": 267,
+      "actual_capture_ms": 299.7,
+      "state": "clear completed",
+      "file": "local-row-clear-0267ms-540x540.png"
+    },
+    "source_alignment": "Effect-axis/color ROI only. The synthetic board and source move are different; no scoring comparison is valid.",
+    "score_trace": "local synthetic score 0\u21921 on placement, then 1\u219211 after current one-line bonus; this records the local implementation only."
+  },
+  "image": "row-clear-effect-ROI-timeline.png",
+  "metric_limit": "No MAE, SSIM, or pixel similarity score is reported. The strip shows isolated visible row effects at sampled times; it does not equate local elapsed time with the exact source input time."
+}

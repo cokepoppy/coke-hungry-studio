@@ -1,0 +1,254 @@
+{
+  "capturedAtLocal": "2026-12-06T08:51:42.881Z",
+  "runtime": {
+    "browser": "Chrome/158.0.8127.108",
+    "viewportCssPx": [
+      390,
+      693
+    ],
+    "deviceScaleFactor": 1,
+    "mobileTouchEmulation": true,
+    "physicalAndroidChrome": false
+  },
+  "fixture": {
+    "kind": "effect timing only; not source deal or score comparison",
+    "row": 6,
+    "initialFilledColumns": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "placedShape": "single",
+    "placedColor": "cyan",
+    "destinationRow": 6,
+    "destinationCol": 7
+  },
+  "touch": {
+    "start": {
+      "x": 73.328125,
+      "y": 633
+    },
+    "end": {
+      "x": 343.8583984375,
+      "y": 461.3251953125
+    }
+  },
+  "captures": [
+    {
+      "targetElapsedMs": 0,
+      "actualElapsedMs": 17.599999994039536,
+      "state": {
+        "score": "1",
+        "combo": "1",
+        "clearElapsedMs": 28.80000001192093,
+        "clearDurationMs": 250,
+        "rows": [
+          6
+        ],
+        "cols": []
+      },
+      "filename": "local-row-clear-0000ms-540x540.png",
+      "sha256": "9df8475a3e386b65909d28b02853efe531ad7fcc583b58213a40beeba1530b8d"
+    },
+    {
+      "targetElapsedMs": 67,
+      "actualElapsedMs": 76.59999999403954,
+      "state": {
+        "score": "1",
+        "combo": "1",
+        "clearElapsedMs": 84.90000000596046,
+        "clearDurationMs": 250,
+        "rows": [
+          6
+        ],
+        "cols": []
+      },
+      "filename": "local-row-clear-0067ms-540x540.png",
+      "sha256": "721b7fe5a1b64743c097329e147202f76784f156ee79ddab85f49fa99c79af18"
+    },
+    {
+      "targetElapsedMs": 167,
+      "actualElapsedMs": 176.7000000178814,
+      "state": {
+        "score": "1",
+        "combo": "1",
+        "clearElapsedMs": 187.2000000178814,
+        "clearDurationMs": 250,
+        "rows": [
+          6
+        ],
+        "cols": []
+      },
+      "filename": "local-row-clear-0167ms-540x540.png",
+      "sha256": "210cad33fb3baef4889665b2bcb4410cd801ab6240f0b240567135d345232316"
+    },
+    {
+      "targetElapsedMs": 233,
+      "actualElapsedMs": 243,
+      "state": {
+        "score": "1",
+        "combo": "1",
+        "clearElapsedMs": 253.40000000596046,
+        "clearDurationMs": 250,
+        "rows": [
+          6
+        ],
+        "cols": []
+      },
+      "filename": "local-row-clear-0233ms-540x540.png",
+      "sha256": "3b2b6cb1454233305eb98d50abfbfb4ee93248e1431545bfa3acb7441858e0aa"
+    },
+    {
+      "targetElapsedMs": 267,
+      "actualElapsedMs": 299.7000000178814,
+      "state": {
+        "score": "11",
+        "combo": "1",
+        "clearElapsedMs": null,
+        "clearDurationMs": null,
+        "rows": [],
+        "cols": []
+      },
+      "filename": "local-row-clear-0267ms-540x540.png",
+      "sha256": "daaee7e156030bc6183c0460e858b13669cc7c27ed7981986a8dd49a600bed7e"
+    },
+    {
+      "targetElapsedMs": 500,
+      "actualElapsedMs": 508.2000000178814,
+      "state": {
+        "score": "11",
+        "combo": "1",
+        "clearElapsedMs": null,
+        "clearDurationMs": null,
+        "rows": [],
+        "cols": []
+      },
+      "filename": "local-row-clear-0500ms-540x540.png",
+      "sha256": "8e6ffc033b81ca3283a353c1f1da7ea5e67a8d636e62e66fdc97af721aeb20b1"
+    },
+    {
+      "targetElapsedMs": 1000,
+      "actualElapsedMs": 1008.2000000178814,
+      "state": {
+        "score": "11",
+        "combo": "1",
+        "clearElapsedMs": null,
+        "clearDurationMs": null,
+        "rows": [],
+        "cols": []
+      },
+      "filename": "local-row-clear-1000ms-540x540.png",
+      "sha256": "b7f0a035424caee72f09db26b1182aa9fcf0c6cc7855a6d09c6d1e36c46f59e4"
+    },
+    {
+      "targetElapsedMs": 1500,
+      "actualElapsedMs": 1507.800000011921,
+      "state": {
+        "score": "11",
+        "combo": "1",
+        "clearElapsedMs": null,
+        "clearDurationMs": null,
+        "rows": [],
+        "cols": []
+      },
+      "filename": "local-row-clear-1500ms-540x540.png",
+      "sha256": "b7f0a035424caee72f09db26b1182aa9fcf0c6cc7855a6d09c6d1e36c46f59e4"
+    }
+  ],
+  "finalState": {
+    "score": "11",
+    "combo": "1",
+    "clearElapsedMs": null,
+    "clearDurationMs": null,
+    "rows": [],
+    "cols": [],
+    "board": [
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    ],
+    "pieceCount": 2
+  },
+  "runtimeErrors": []
+}

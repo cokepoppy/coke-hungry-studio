@@ -1,0 +1,11 @@
+frame_index,source_time_seconds,pts,timescale,filename,sha256,visible_score,observation
+207,6.900000,105984,15360,frame-0207-t6.900000-pts105984.png,37fbd7e24bb7fddbc6af204ffaca7f364fc939495328b845ea0912c1de6c4b42,65,no visible combo text before the clear effect; banner covers top board rows
+210,7.000000,107520,15360,frame-0210-t7.000000-pts107520.png,b1e6d1b63e430f3336035bb04d2300664f3a75e10c1cdb10c1ff44ce37fc9158,65,blue vertical clear beam; active column extends behind promo banner
+225,7.500000,115200,15360,frame-0225-t7.500000-pts115200.png,9141e006eb27a6122333ee8b432ebf8f33c38528e53a9270de3456c639ab648d,72,beam fading; Combo label visible but numeral not fully legible; cyan vertical piece animates in tray
+1530,51.000000,783360,15360,frame-1530-t51.000000-pts783360.png,49fa6c8a2b059b6824dae72a3f0f509bf37433ec48755c10ac8a069905f4a0bd,2446,"cyan horizontal clear band visible on a lower, unobscured row; promo banner covers upper rows"
+1538,51.266667,787456,15360,frame-1538-t51.266667-pts787456.png,1d94ff3d7756e469cc215dfd75d0f84df9256a9e25ebd66d8b69f856875c16c1,2446,horizontal band still visible
+1545,51.500000,791040,15360,frame-1545-t51.500000-pts791040.png,28a8b26dec6910e286ff5c141d38c156711f3175ba1fcf2ad6e41b7be3c51c22,2446,horizontal band still visible
+1560,52.000000,798720,15360,frame-1560-t52.000000-pts798720.png,53764a52aaffc8ac9e19a0260fa270299177acb52803dd6115933c1c3d45b3f3,2446,horizontal band gone; board cells have changed; score still 2446
+1575,52.500000,806400,15360,frame-1575-t52.500000-pts806400.png,658bd5e7043bcc9090dee44466b028538e97b2172ba6b27fad41dc91f58ba955,2446,no clear beam visible; score still 2446
+1582,52.733333,809984,15360,frame-1582-t52.733333-pts809984.png,eeb397c906c594a0236a6bc629bfaf1d8ec87451271ba156912f9240361b147a,2451,clear band gone; score begins rising; next action may already overlap
+1590,53.000000,814080,15360,frame-1590-t53.000000-pts814080.png,35b0eda96a352f442a54c8cdd349bef607ba312d51f236ef7a08b5046237ff1f,2452,score 2452; board state continues into another move

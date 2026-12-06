@@ -1,0 +1,52 @@
+{
+  "youtube_url": "https://www.youtube.com/watch?v=v1fSYaYFghE",
+  "title": "Challenging the highest score in 60s",
+  "channel": "Block Blast Official",
+  "channel_id": "UCGy2gVXepmfjotcDSsY1wog",
+  "downloaded_review_copy": {
+    "path": "/tmp/pass12-source-v1fSYaYFghE.mp4",
+    "sha256": "edb45b34addafabe8505ba27d3d09186f27362ada5ce48e77dc5369661f7efd8",
+    "resolution": [
+      720,
+      1280
+    ],
+    "frame_rate": 30,
+    "timescale": 15360
+  },
+  "selected_windows": [
+    {
+      "event": "blue column clear candidate",
+      "time_range_seconds": [
+        6.9,
+        7.5
+      ],
+      "pts_range": [
+        105984,
+        115200
+      ],
+      "score_observed": [
+        "65",
+        "72"
+      ],
+      "blocker": "target clear column continues behind promotional banner; placement checkpoint not a complete visible board"
+    },
+    {
+      "event": "cyan row clear candidate",
+      "time_range_seconds": [
+        51.0,
+        52.733333
+      ],
+      "pts_range": [
+        783360,
+        809984
+      ],
+      "score_observed": [
+        "2446",
+        "2451"
+      ],
+      "blocker": "clear row itself is visible but trigger placement is outside this window and preceding upper board is banner-obscured; score rise at 52.733 s may overlap next action"
+    }
+  ],
+  "audio_limit": "The challenge video is a mixed promotional/gameplay mix. No isolated source music or effect stems were found; do not claim music or SFX reconstruction from this clip.",
+  "source_layer_note": "This is an official promotional video, not a clean unedited gameplay capture. It supports visible event timing and HUD readings only; it is not authoritative for a complete deal or numerical scoring formula."
+}
