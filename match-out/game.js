@@ -171,7 +171,7 @@ function beginLevel() {
   state.lastMatchAt = 0;
   state.timeLeft = 300;
   state.highlighted = [];
-  const random = state.level === 2 ? seededRandom(0x4D4F5532) : Math.random;
+  const random = state.level === 2 ? seededRandom(0x0998EA88) : Math.random;
   state.goals = levelGoals(state.level);
   state.shape = boardShape(state.level);
   ui.game.classList.toggle('level-two-mode', state.level === 2);

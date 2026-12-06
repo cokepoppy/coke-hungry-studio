@@ -1,0 +1,264 @@
+{
+  "source": {
+    "file": "source-level-2-25.9853.png",
+    "timeSeconds": 25.9853039412,
+    "dimensions": [
+      294,
+      640
+    ],
+    "visibleCenterAnnotationUncertainty": "Manual centers, approximately \u00b14 px; this counts identifiable visible object centers, not total source board pieces."
+  },
+  "coordinateSpace": "DOM object centers mapped from 390\u00d7844 CSS px to the 294\u00d7640 source frame by independent axis scaling.",
+  "baseline": "pass10-baseline-layout-level-2-replay.json",
+  "candidate": "pass10-seed-scale92-level-2-replay.json",
+  "sourceVisibleCenterCountsByFamily": {
+    "Bunny": 8,
+    "Carrot": 9,
+    "Corn": 8,
+    "Broccoli": 8,
+    "Egg": 9
+  },
+  "families": {
+    "Bunny": {
+      "sourceVisibleCenterEstimate": 8,
+      "sourceCentroid294x640": [
+        158.0,
+        393.88
+      ],
+      "baseline": {
+        "viewportCssPx": [
+          390,
+          844
+        ],
+        "localDomObjectCount": 18,
+        "localCenterIsTopmostCount": 8,
+        "localCentroid294x640": [
+          134.05,
+          393.52
+        ],
+        "centroidOffsetLocalMinusSourcePx": [
+          -23.95,
+          -0.36
+        ],
+        "centroidDistancePx": 23.96,
+        "nearestCenterMeanPxWithReuse": 29.53,
+        "uniqueCenterPairMeanPx": 30.12,
+        "uniqueCenterPairMedianPx": 21.32
+      },
+      "candidate": {
+        "viewportCssPx": [
+          390,
+          844
+        ],
+        "localDomObjectCount": 18,
+        "localCenterIsTopmostCount": 6,
+        "localCentroid294x640": [
+          148.84,
+          367.77
+        ],
+        "centroidOffsetLocalMinusSourcePx": [
+          -9.16,
+          -26.11
+        ],
+        "centroidDistancePx": 27.67,
+        "nearestCenterMeanPxWithReuse": 20.22,
+        "uniqueCenterPairMeanPx": 20.22,
+        "uniqueCenterPairMedianPx": 19.82
+      },
+      "uniqueCenterPairMeanImprovementPx": 9.9
+    },
+    "Carrot": {
+      "sourceVisibleCenterEstimate": 9,
+      "sourceCentroid294x640": [
+        131.44,
+        356.0
+      ],
+      "baseline": {
+        "viewportCssPx": [
+          390,
+          844
+        ],
+        "localDomObjectCount": 12,
+        "localCenterIsTopmostCount": 5,
+        "localCentroid294x640": [
+          161.8,
+          334.5
+        ],
+        "centroidOffsetLocalMinusSourcePx": [
+          30.35,
+          -21.5
+        ],
+        "centroidDistancePx": 37.2,
+        "nearestCenterMeanPxWithReuse": 42.32,
+        "uniqueCenterPairMeanPx": 46.17,
+        "uniqueCenterPairMedianPx": 40.98
+      },
+      "candidate": {
+        "viewportCssPx": [
+          390,
+          844
+        ],
+        "localDomObjectCount": 12,
+        "localCenterIsTopmostCount": 2,
+        "localCentroid294x640": [
+          147.84,
+          385.03
+        ],
+        "centroidOffsetLocalMinusSourcePx": [
+          16.4,
+          29.03
+        ],
+        "centroidDistancePx": 33.34,
+        "nearestCenterMeanPxWithReuse": 35.7,
+        "uniqueCenterPairMeanPx": 40.92,
+        "uniqueCenterPairMedianPx": 36.33
+      },
+      "uniqueCenterPairMeanImprovementPx": 5.25
+    },
+    "Corn": {
+      "sourceVisibleCenterEstimate": 8,
+      "sourceCentroid294x640": [
+        135.5,
+        389.12
+      ],
+      "baseline": {
+        "viewportCssPx": [
+          390,
+          844
+        ],
+        "localDomObjectCount": 12,
+        "localCenterIsTopmostCount": 5,
+        "localCentroid294x640": [
+          145.36,
+          379.41
+        ],
+        "centroidOffsetLocalMinusSourcePx": [
+          9.86,
+          -9.72
+        ],
+        "centroidDistancePx": 13.84,
+        "nearestCenterMeanPxWithReuse": 36.54,
+        "uniqueCenterPairMeanPx": 41.24,
+        "uniqueCenterPairMedianPx": 45.49
+      },
+      "candidate": {
+        "viewportCssPx": [
+          390,
+          844
+        ],
+        "localDomObjectCount": 12,
+        "localCenterIsTopmostCount": 5,
+        "localCentroid294x640": [
+          138.93,
+          369.83
+        ],
+        "centroidOffsetLocalMinusSourcePx": [
+          3.43,
+          -19.29
+        ],
+        "centroidDistancePx": 19.6,
+        "nearestCenterMeanPxWithReuse": 23.59,
+        "uniqueCenterPairMeanPx": 26.17,
+        "uniqueCenterPairMedianPx": 18.31
+      },
+      "uniqueCenterPairMeanImprovementPx": 15.07
+    },
+    "Broccoli": {
+      "sourceVisibleCenterEstimate": 8,
+      "sourceCentroid294x640": [
+        140.0,
+        389.0
+      ],
+      "baseline": {
+        "viewportCssPx": [
+          390,
+          844
+        ],
+        "localDomObjectCount": 12,
+        "localCenterIsTopmostCount": 5,
+        "localCentroid294x640": [
+          123.78,
+          353.49
+        ],
+        "centroidOffsetLocalMinusSourcePx": [
+          -16.22,
+          -35.51
+        ],
+        "centroidDistancePx": 39.04,
+        "nearestCenterMeanPxWithReuse": 40.8,
+        "uniqueCenterPairMeanPx": 43.99,
+        "uniqueCenterPairMedianPx": 46.13
+      },
+      "candidate": {
+        "viewportCssPx": [
+          390,
+          844
+        ],
+        "localDomObjectCount": 12,
+        "localCenterIsTopmostCount": 4,
+        "localCentroid294x640": [
+          149.91,
+          346.57
+        ],
+        "centroidOffsetLocalMinusSourcePx": [
+          9.91,
+          -42.43
+        ],
+        "centroidDistancePx": 43.57,
+        "nearestCenterMeanPxWithReuse": 30.27,
+        "uniqueCenterPairMeanPx": 39.48,
+        "uniqueCenterPairMedianPx": 43.79
+      },
+      "uniqueCenterPairMeanImprovementPx": 4.51
+    },
+    "Egg": {
+      "sourceVisibleCenterEstimate": 9,
+      "sourceCentroid294x640": [
+        140.56,
+        422.0
+      ],
+      "baseline": {
+        "viewportCssPx": [
+          390,
+          844
+        ],
+        "localDomObjectCount": 9,
+        "localCenterIsTopmostCount": 0,
+        "localCentroid294x640": [
+          182.0,
+          318.34
+        ],
+        "centroidOffsetLocalMinusSourcePx": [
+          41.45,
+          -103.66
+        ],
+        "centroidDistancePx": 111.64,
+        "nearestCenterMeanPxWithReuse": 70.43,
+        "uniqueCenterPairMeanPx": 116.49,
+        "uniqueCenterPairMedianPx": 93.81
+      },
+      "candidate": {
+        "viewportCssPx": [
+          390,
+          844
+        ],
+        "localDomObjectCount": 9,
+        "localCenterIsTopmostCount": 3,
+        "localCentroid294x640": [
+          149.04,
+          406.09
+        ],
+        "centroidOffsetLocalMinusSourcePx": [
+          8.48,
+          -15.91
+        ],
+        "centroidDistancePx": 18.03,
+        "nearestCenterMeanPxWithReuse": 31.13,
+        "uniqueCenterPairMeanPx": 39.44,
+        "uniqueCenterPairMedianPx": 31.95
+      },
+      "uniqueCenterPairMeanImprovementPx": 77.05
+    }
+  },
+  "interpretation": "Anchor distances assign each manually annotated source center to a distinct local object center of the same family. Local nodes can be partly occluded. CenterIsTopmost is a DOM hit-test observation at the local node center, not a semantic segmentation count. This comparison measures one inferred sample layout; it does not assess source 3D materials or whole-game similarity."
+}

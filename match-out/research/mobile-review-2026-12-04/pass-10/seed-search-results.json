@@ -1,0 +1,127 @@
+{
+  "method": "Seed search for manual same-family visible anchors, with replacement for each source point. This is a deterministic level layout search, not a scoring/randomness claim about the source game.",
+  "candidateCount": 30001,
+  "sourceAnnotations": "source-visible-anchors.json; approximate centers \u00b14 px",
+  "baselineSeedHex": "0x4d4f5532",
+  "baselineMeanNearestDistancePx": 43.923,
+  "baselineByFamilyMeanNearestPx": {
+    "Bunny": 29.531,
+    "Carrot": 42.321,
+    "Corn": 36.536,
+    "Broccoli": 40.796,
+    "Egg": 70.429
+  },
+  "bestCandidates": [
+    {
+      "seedHex": "0x998ea88",
+      "meanNearestDistancePx": 30.524,
+      "byFamilyMeanNearestPx": {
+        "Bunny": 25.292,
+        "Carrot": 33.069,
+        "Corn": 29.116,
+        "Broccoli": 30.607,
+        "Egg": 34.537
+      }
+    },
+    {
+      "seedHex": "0x31ef7c9d",
+      "meanNearestDistancePx": 31.242,
+      "byFamilyMeanNearestPx": {
+        "Bunny": 34.794,
+        "Carrot": 33.99,
+        "Corn": 29.866,
+        "Broccoli": 30.404,
+        "Egg": 27.156
+      }
+    },
+    {
+      "seedHex": "0xb0f889a2",
+      "meanNearestDistancePx": 31.733,
+      "byFamilyMeanNearestPx": {
+        "Bunny": 40.632,
+        "Carrot": 32.229,
+        "Corn": 22.092,
+        "Broccoli": 25.92,
+        "Egg": 37.79
+      }
+    },
+    {
+      "seedHex": "0x3d8e6b8b",
+      "meanNearestDistancePx": 31.869,
+      "byFamilyMeanNearestPx": {
+        "Bunny": 21.85,
+        "Carrot": 21.476,
+        "Corn": 39.801,
+        "Broccoli": 35.345,
+        "Egg": 40.876
+      }
+    },
+    {
+      "seedHex": "0x3e07023c",
+      "meanNearestDistancePx": 31.95,
+      "byFamilyMeanNearestPx": {
+        "Bunny": 36.979,
+        "Carrot": 32.959,
+        "Corn": 23.549,
+        "Broccoli": 28.118,
+        "Egg": 38.144
+      }
+    },
+    {
+      "seedHex": "0x4678a7e7",
+      "meanNearestDistancePx": 32.396,
+      "byFamilyMeanNearestPx": {
+        "Bunny": 33.144,
+        "Carrot": 28.059,
+        "Corn": 45.78,
+        "Broccoli": 27.306,
+        "Egg": 27.693
+      }
+    },
+    {
+      "seedHex": "0xb821b63e",
+      "meanNearestDistancePx": 32.436,
+      "byFamilyMeanNearestPx": {
+        "Bunny": 36.634,
+        "Carrot": 26.126,
+        "Corn": 30.562,
+        "Broccoli": 36.874,
+        "Egg": 31.985
+      }
+    },
+    {
+      "seedHex": "0x58b2e372",
+      "meanNearestDistancePx": 32.468,
+      "byFamilyMeanNearestPx": {
+        "Bunny": 31.685,
+        "Carrot": 28.409,
+        "Corn": 28.907,
+        "Broccoli": 27.282,
+        "Egg": 46.055
+      }
+    },
+    {
+      "seedHex": "0xf59e23fd",
+      "meanNearestDistancePx": 32.47,
+      "byFamilyMeanNearestPx": {
+        "Bunny": 32.267,
+        "Carrot": 35.732,
+        "Corn": 42.39,
+        "Broccoli": 22.74,
+        "Egg": 29.219
+      }
+    },
+    {
+      "seedHex": "0x9cdbcf08",
+      "meanNearestDistancePx": 32.497,
+      "byFamilyMeanNearestPx": {
+        "Bunny": 35.85,
+        "Carrot": 30.871,
+        "Corn": 30.969,
+        "Broccoli": 32.979,
+        "Egg": 31.819
+      }
+    }
+  ],
+  "warning": "Single-frame anchor fitting can overfit one source sample. Compare the rendered frame and preserve a regular/replayable gameplay sequence before accepting a candidate."
+}

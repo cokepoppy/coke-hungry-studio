@@ -1,0 +1,139 @@
+{
+  "source": {
+    "file": "source-level-2-25.9853.png",
+    "sha256": "6c29c2e9bba430f4e3f96c2363fb2309ecd79e98ad6b114fc0f4b982f856f04c",
+    "requestedFrameSeconds": 26.0,
+    "actualDecodedTimeSeconds": 25.9853039412,
+    "presentationTimestamp": "Integer PTS/timescale unavailable: source partial stream was not preserved.",
+    "dimensions": [
+      294,
+      640
+    ],
+    "origin": "Third-party IOSTouchplayHD gameplay capture; Level 2 opening.",
+    "url": "https://www.youtube.com/watch?v=LTIpQTqAdgE&t=26s",
+    "pixelEnvelope": {
+      "mask": "HSV saturation > 160, value > 60, y in [200,550)",
+      "bboxXYXY": [
+        5,
+        232,
+        288,
+        529
+      ],
+      "colorPixelCount": 28477,
+      "sha256": "6c29c2e9bba430f4e3f96c2363fb2309ecd79e98ad6b114fc0f4b982f856f04c"
+    }
+  },
+  "baseline": {
+    "file": "pass10-before-level-2-opening-390x844.png",
+    "sha256": "0d146459efcf076ca37b3ed5c8264e3f72d79bab599bc778d91e93e118670750",
+    "nativeDimensions": [
+      390,
+      844
+    ],
+    "alignedDimensions": [
+      294,
+      640
+    ],
+    "resize": "Pillow Lanczos; full-frame resize, no crop, registration, or color correction.",
+    "pixelEnvelope": {
+      "mask": "HSV saturation > 160, value > 60, y in [200,550)",
+      "bboxXYXY": [
+        0,
+        233,
+        294,
+        527
+      ],
+      "colorPixelCount": 21815
+    },
+    "regions": {
+      "fullFrame": {
+        "rgbMae": 37.9368,
+        "pixelsWithin16MaxChannelPercent": 45.14
+      },
+      "headerAndGoal": {
+        "rgbMae": 9.4213,
+        "pixelsWithin16MaxChannelPercent": 89.56
+      },
+      "boardAndCollection": {
+        "rgbMae": 51.1032,
+        "pixelsWithin16MaxChannelPercent": 26.44
+      },
+      "boosters": {
+        "rgbMae": 29.6326,
+        "pixelsWithin16MaxChannelPercent": 46.5
+      },
+      "bottomInset": {
+        "rgbMae": 10.0323,
+        "pixelsWithin16MaxChannelPercent": 91.12
+      }
+    }
+  },
+  "candidate": {
+    "file": "pass10-seed-scale92-level-2-opening-390x844.png",
+    "sha256": "5bb638766b550295a0f07f0c84a86a0ccb8bed0ea52650446c0d6ebc3a76a6b0",
+    "nativeDimensions": [
+      390,
+      844
+    ],
+    "alignedDimensions": [
+      294,
+      640
+    ],
+    "resize": "Pillow Lanczos; full-frame resize, no crop, registration, or color correction.",
+    "pixelEnvelope": {
+      "mask": "HSV saturation > 160, value > 60, y in [200,550)",
+      "bboxXYXY": [
+        6,
+        232,
+        289,
+        529
+      ],
+      "colorPixelCount": 19951
+    },
+    "regions": {
+      "fullFrame": {
+        "rgbMae": 36.8701,
+        "pixelsWithin16MaxChannelPercent": 45.1
+      },
+      "headerAndGoal": {
+        "rgbMae": 9.4213,
+        "pixelsWithin16MaxChannelPercent": 89.56
+      },
+      "boardAndCollection": {
+        "rgbMae": 49.4088,
+        "pixelsWithin16MaxChannelPercent": 26.43
+      },
+      "boosters": {
+        "rgbMae": 29.6589,
+        "pixelsWithin16MaxChannelPercent": 46.22
+      },
+      "bottomInset": {
+        "rgbMae": 10.0323,
+        "pixelsWithin16MaxChannelPercent": 91.12
+      }
+    }
+  },
+  "deltaCandidateMinusBaseline": {
+    "fullFrame": {
+      "rgbMae": -1.0667,
+      "pixelsWithin16MaxChannelPercentagePoints": -0.04
+    },
+    "headerAndGoal": {
+      "rgbMae": 0.0,
+      "pixelsWithin16MaxChannelPercentagePoints": 0.0
+    },
+    "boardAndCollection": {
+      "rgbMae": -1.6944,
+      "pixelsWithin16MaxChannelPercentagePoints": -0.01
+    },
+    "boosters": {
+      "rgbMae": 0.0263,
+      "pixelsWithin16MaxChannelPercentagePoints": -0.28
+    },
+    "bottomInset": {
+      "rgbMae": 0.0,
+      "pixelsWithin16MaxChannelPercentagePoints": 0.0
+    }
+  },
+  "interpretation": "Raw frame-level error diagnostics, not similarity percentages. Pass 10 also improves manual same-family object-center placement, recorded in layout-comparison.json. The source 3D geometry, material, lighting, and occlusion still differ materially."
+}
