@@ -703,7 +703,6 @@ function renderAll() {
   ui.hint.disabled = state.ended;
   ui.joker.disabled = state.jokers <= 0 || state.ended;
   ui.draw.disabled = (!state.stock.length && !state.waste.length) || state.ended;
-  ui.draw.querySelector('span').textContent = state.stock.length ? '↓' : '↻';
   ui.instruction.textContent = state.selected ? 'Choose a glowing group or matching column' : 'Open a group card, then match its words';
   renderStock();
   renderFoundations();

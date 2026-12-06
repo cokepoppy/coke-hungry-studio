@@ -168,12 +168,25 @@ body { background:linear-gradient(180deg,#205194,#245891 34%,#255a93 65%,#1f4a86
 .waste-slot { background:#fff9e8; }
 .waste-slot .card { height:100%; min-height:0; margin:0; }
 .toolbar { grid-row:3; min-height:50px; height:50px; padding:0 20px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; align-items:center; border:0; background:transparent; }
-.tool-button { position:relative; justify-self:center; width:42px; min-width:42px; min-height:42px; height:42px; padding:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; border:2px solid #f7f8ff; border-radius:50%; color:#fff7e6; background:linear-gradient(155deg,#55adf0,#1763b0); box-shadow:0 2px 0 #104579,0 4px 6px #0e315666,inset 0 1px 1px #ffffff99; }
-.tool-button span { color:#ffe047; font-size:18px; line-height:19px; font-weight:950; text-shadow:0 2px 0 #a8681c; }
+.tool-button { position:relative; justify-self:center; width:42px; min-width:42px; min-height:42px; height:42px; padding:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; translate:1px 0; border:2px solid #f7f8ff; border-radius:50%; color:#fff7e6; background:linear-gradient(155deg,#55adf0,#1763b0); box-shadow:0 2px 0 #104579,0 4px 6px #0e315666,inset 0 1px 1px #ffffff99; }
+.tool-icon { width:30px; height:30px; flex:none; overflow:visible; filter:drop-shadow(0 1px 0 #92591b); }
+.gear-icon { width:26px; height:26px; }
+.tool-icon path { vector-effect:non-scaling-stroke; }
+.undo-icon path { fill:#ffdc45; stroke:#a96a1c; stroke-width:.9; stroke-linejoin:round; }
+.cycle-icon path { fill:none; stroke:#ffdc45; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+.bulb-icon path:first-child { fill:#ffdf4b; stroke:#b77820; stroke-width:1.2; stroke-linejoin:round; }
+.bulb-icon path:last-child { fill:none; stroke:#fff0a1; stroke-width:1.6; stroke-linecap:round; }
+.magnet-left,.magnet-right { fill:none; stroke-width:5.5; stroke-linecap:square; }
+.magnet-left { stroke:#38a6eb; }
+.magnet-right { stroke:#ec5a43; }
+.magnet-cap { fill:none; stroke-width:4.8; stroke-linecap:square; }
+.magnet-left-cap { stroke:#4ec1fc; }
+.magnet-right-cap { stroke:#f17944; }
+.gear-icon path { fill:#fff; stroke:#a8d5f8; stroke-width:.7; stroke-linejoin:round; }
+.gear-icon circle { fill:#2380c7; stroke:#fff; stroke-width:1; }
 .tool-button small { display:none; }
 .tool-cost,.tool-count { position:absolute; z-index:3; bottom:-5px; right:-3px; min-width:28px; height:14px; padding:0 4px; display:grid; place-items:center; border:1.5px solid #fff9e6; border-radius:99px; color:#f9fbff; background:linear-gradient(#35b9fa,#1683db); font-size:7px; font-style:normal; font-weight:1000; }
 .tool-count { min-width:17px; height:17px; bottom:-4px; background:linear-gradient(#ff716d,#e63f4d); font-size:10px; }
-.settings-tool span { color:#fff; font-size:20px; }
 .brand-tagline { grid-row:4; align-self:end; height:46px; display:flex; justify-content:center; align-items:flex-end; gap:7px; padding-bottom:6px; color:#123e71a8; font-size:10px; font-style:italic; font-weight:1000; letter-spacing:.4px; }
 .toast { border-color:#ffe28a; color:#fff5d6; background:#123e72f2; }
 .modal-layer { background:#071c36c9; }
