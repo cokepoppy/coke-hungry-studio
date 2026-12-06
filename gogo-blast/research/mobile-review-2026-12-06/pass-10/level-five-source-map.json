@@ -1,0 +1,168 @@
+{
+  "status": "source-level5-preview",
+  "source": {
+    "title": "GOGO! Blast Gameplay | Line Up & Clear Arrows Effectively",
+    "creator": "Empty Fellow (third party)",
+    "url": "https://www.youtube.com/watch?v=FstZjKyfxXM",
+    "videoSha256": "04c7bf4294adb7f062194dfeed8e3479598693db728c9fc513946217bee719c7",
+    "width": 290,
+    "height": 640,
+    "fps": 29.999998,
+    "ptsTimescale": 15360
+  },
+  "board": {
+    "sourceFrame": {
+      "seconds": 67,
+      "pts": 1029120,
+      "sha256": "81e8dc9c05c750ac31c25fbbdd779ff522319344cc240359a349c5533b022ce0"
+    },
+    "sourceRectPx": {
+      "x": 16,
+      "y": 206,
+      "width": 257,
+      "height": 257
+    },
+    "sourcePattern": "star/compass-shaped, blue outer maze with coral/orange/green/blue orthogonal arrow lanes",
+    "allInitialLanesVisible": true,
+    "tutorialOverlayVisible": false,
+    "nodeGridEstimate": {
+      "columns": 32,
+      "rows": 32,
+      "pitchXSourcePx": 8.2581,
+      "pitchYSourcePx": 8.1935
+    },
+    "localPreviewBoundsAt290x640": {
+      "x": 15.5,
+      "y": 205.5,
+      "width": 257,
+      "height": 257,
+      "sourceRectMappingErrorPx": {
+        "x": -0.5,
+        "y": -0.5
+      }
+    }
+  },
+  "directMoveEvidence": [
+    {
+      "id": "l5-blue-southeast-down",
+      "head": {
+        "color": "blue",
+        "direction": "down",
+        "sourcePixel": {
+          "x": 235,
+          "y": 455
+        },
+        "gridNodeEstimate": {
+          "row": 30,
+          "column": 26.5
+        }
+      },
+      "before": {
+        "seconds": 71,
+        "pts": 1090560,
+        "progress": "0%",
+        "frameSha256": "9231684a0dee85bea1aad00bdea0f493641b37e7b031e951a155a92ed5b93d80"
+      },
+      "after": {
+        "seconds": 71.3,
+        "pts": 1095168,
+        "progress": "2%",
+        "frameSha256": "e9b6d28c4292271f6cbca143b5704a42a3619d0ae80eb53457db0ba945bc0383"
+      }
+    },
+    {
+      "id": "l5-coral-east-up",
+      "head": {
+        "color": "coral",
+        "direction": "up",
+        "sourcePixel": {
+          "x": 247,
+          "y": 304
+        },
+        "gridNodeEstimate": {
+          "row": 12,
+          "column": 28
+        }
+      },
+      "before": {
+        "seconds": 77.7,
+        "pts": 1193472,
+        "progress": "2%",
+        "frameSha256": "10da5eff845466716e3cb869b54bc28039883098f8df1add92f67299e3ca69b4"
+      },
+      "after": {
+        "seconds": 78,
+        "pts": 1198080,
+        "progress": "4%",
+        "frameSha256": "22640565d55466f2d67f9ef79d08dab43b1047a1d0ad107449fc421df8822b2d"
+      }
+    }
+  ],
+  "manualEraseCenterlinesImageLocalPx": [
+    {
+      "id": "l5-blue-southeast-down",
+      "points": [
+        [
+          204,
+          184
+        ],
+        [
+          204,
+          201
+        ],
+        [
+          213,
+          201
+        ],
+        [
+          213,
+          232
+        ],
+        [
+          220,
+          232
+        ],
+        [
+          220,
+          249
+        ]
+      ],
+      "widthPx": 9,
+      "basis": "67 s board crop path plus 71.0/71.3 s before/after comparison",
+      "confidence": "manual source trace"
+    },
+    {
+      "id": "l5-coral-east-up",
+      "points": [
+        [
+          231,
+          112
+        ],
+        [
+          231,
+          98
+        ]
+      ],
+      "widthPx": 11,
+      "basis": "67 s board crop path plus 77.7/78.0 s before/after comparison",
+      "confidence": "manual source trace"
+    }
+  ],
+  "inferences": {
+    "totalArrowCount": {
+      "estimate": 50,
+      "basis": "Two source-observed progress increments of 2 percentage points",
+      "directlyVisible": false
+    },
+    "touchTimes": {
+      "recovered": false,
+      "reason": "Video frame sampling bounds transitions but does not capture input events"
+    }
+  },
+  "unrecovered": {
+    "remainingLaneRoutes": "Visible in the 67 s source frame but not yet separated into arrow centerlines.",
+    "blockerRules": "Only the first two source-visible clear states are confirmed.",
+    "physicalDevice": "No physical Android handset pass was run in Pass 10.",
+    "audio": "The video soundtrack is mixed; no isolated game audio was available."
+  }
+}

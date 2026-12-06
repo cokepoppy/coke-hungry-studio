@@ -1,5 +1,6 @@
 import { GameAudio } from './audio.js';
 import { SOURCE_LEVEL_FOUR, SOURCE_LEVEL_FOUR_CLEAR_SEQUENCE } from './level-four.mjs?v=28';
+import { SOURCE_LEVEL_FIVE, SOURCE_LEVEL_FIVE_BOARD, SOURCE_LEVEL_FIVE_CLEAR_SEQUENCE, SOURCE_LEVEL_FIVE_ERASE_ROUTES, SOURCE_LEVEL_FIVE_INFERRED_TOTAL } from './level-five.mjs?v=1';
 
 const GRID = 12;
 const CELL = 24;
@@ -153,7 +154,7 @@ function updateHome() {
 
 function activeArrows() { return state.arrows.filter((entry) => !entry.cleared); }
 
-function gridForLevel(level) { return level >= 4 ? 15 : GRID; }
+function gridForLevel(level) { return level === 5 ? 32 : level >= 4 ? 15 : GRID; }
 
 function occupancy(exceptId) {
   const filled = new Map();
@@ -165,6 +166,10 @@ function occupancy(exceptId) {
 }
 
 function canExit(entry) {
+  if (state.level === 5) {
+    const expected = SOURCE_LEVEL_FIVE_CLEAR_SEQUENCE[state.cleared];
+    return { clear: entry.id === expected, blocker: null };
+  }
   const direction = DIRECTIONS[entry.dir];
   const gridSize = gridForLevel(state.level);
   const filled = occupancy(entry.id);
@@ -203,6 +208,10 @@ function svgElement(name, attributes) {
 
 function renderBoard() {
   ui.board.replaceChildren();
+  if (state.level === 5) {
+    renderLevelFiveBoard();
+    return;
+  }
   const gridSize = gridForLevel(state.level);
   const boardSize = gridSize * CELL + ORIGIN * 2;
   ui.board.setAttribute('viewBox', '0 0 ' + boardSize + ' ' + boardSize);
@@ -250,6 +259,85 @@ function renderBoard() {
     const hitPath = svgElement('path', { d, fill: 'none', stroke: 'transparent', 'stroke-width': 13, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: 'arrow-hit' });
     const head = drawArrowHead(points[points.length - 1], entry.dir, sourceColor);
     group.appendChild(visiblePath);
+    group.appendChild(hitPath);
+    group.appendChild(head);
+    group.appendChild(svgElement('title', {})).textContent = colorName(entry.color) + ' arrow, points ' + entry.dir + '. Tap to move.';
+    group.addEventListener('click', () => tapArrow(entry.id));
+    group.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); tapArrow(entry.id); }
+    });
+    ui.board.appendChild(group);
+  });
+}
+
+function renderLevelFiveBoard() {
+  const { viewBox, imageSize, imageOffset, imageFile, directMoveEvidence } = SOURCE_LEVEL_FIVE_BOARD;
+  ui.board.setAttribute('viewBox', '0 0 ' + viewBox.width + ' ' + viewBox.height);
+  ui.board.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  ui.board.appendChild(svgElement('image', {
+    href: imageFile,
+    x: imageOffset.x,
+    y: imageOffset.y,
+    width: imageSize.width,
+    height: imageSize.height,
+    preserveAspectRatio: 'none',
+    'pointer-events': 'none',
+    'aria-hidden': 'true'
+  }));
+
+  const sourceArrowColors = ['#427eb9', '#c95b66', '#d99037', '#249f6e'];
+  const clearIndex = Math.min(state.cleared, directMoveEvidence.length);
+  for (let index = 0; index < clearIndex; index += 1) {
+    const eraseRoute = SOURCE_LEVEL_FIVE_ERASE_ROUTES.find((route) => route.id === SOURCE_LEVEL_FIVE_CLEAR_SEQUENCE[index]);
+    const points = eraseRoute.points.map(([x, y]) => (imageOffset.x + x) + ',' + (imageOffset.y + y)).join(' ');
+    ui.board.appendChild(svgElement('polyline', {
+      points,
+      fill: 'none',
+      stroke: '#ecf2fb',
+      'stroke-width': eraseRoute.width || 9,
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+      'pointer-events': 'none',
+      'aria-hidden': 'true'
+    }));
+  }
+
+  activeArrows().forEach((entry) => {
+    const group = svgElement('g', {
+      class: 'arrow-group level-five-arrow',
+      'data-arrow-id': entry.id,
+      role: 'button',
+      tabindex: '0',
+      'aria-label': colorName(entry.color) + ' arrow pointing ' + entry.dir
+    });
+    const headX = imageOffset.x + entry.headPixel[0];
+    const headY = imageOffset.y + entry.headPixel[1];
+    const direction = DIRECTIONS[entry.dir];
+    const centerX = headX - direction.col * 6;
+    const centerY = headY - direction.row * 6;
+    group.appendChild(svgElement('circle', {
+      class: 'level-five-halo', cx: headX, cy: headY, r: 9,
+      fill: 'transparent', stroke: 'transparent', 'stroke-width': 2
+    }));
+    const invisiblePath = svgElement('path', {
+      class: 'arrow-path',
+      d: 'M' + (centerX - direction.col * 5) + ' ' + (centerY - direction.row * 5) + ' L' + centerX + ' ' + centerY,
+      stroke: sourceArrowColors[entry.color],
+      opacity: '0',
+      'stroke-width': 1
+    });
+    const hitPath = svgElement('circle', {
+      class: 'arrow-hit',
+      cx: headX,
+      cy: headY,
+      r: 9,
+      fill: 'none',
+      stroke: 'transparent',
+      'stroke-width': 16
+    });
+    const head = drawArrowHead([centerX, centerY], entry.dir, sourceArrowColors[entry.color]);
+    head.setAttribute('opacity', '0');
+    group.appendChild(invisiblePath);
     group.appendChild(hitPath);
     group.appendChild(head);
     group.appendChild(svgElement('title', {})).textContent = colorName(entry.color) + ' arrow, points ' + entry.dir + '. Tap to move.';
@@ -320,7 +408,8 @@ function tapArrow(id) {
   const group = ui.board.querySelector('[data-arrow-id="' + id + '"]');
   const sourceLevelTwoLead = state.level === 2 && entry.id === 'c';
   const sourceLevelThreeLead = state.level === 3 && entry.id === 'a';
-  const sourceTrailExit = sourceLevelTwoLead || sourceLevelThreeLead;
+  const sourceLevelFiveLead = state.level === 5 && SOURCE_LEVEL_FIVE_CLEAR_SEQUENCE[state.cleared] === entry.id;
+  const sourceTrailExit = sourceLevelTwoLead || sourceLevelThreeLead || sourceLevelFiveLead;
   if (group) {
     ui.stage.classList.add('exiting');
     const vector = DIRECTIONS[entry.dir];
@@ -357,7 +446,7 @@ function tapArrow(id) {
       edge.y = vector.row < 0 ? stageBounds.top + (sourceLevelThreeLead ? 0 : -1) : vector.row > 0 ? stageBounds.bottom + 1 : screenTip.y;
       const localEdge = edge.matrixTransform(matrix.inverse());
       const trail = svgElement('line', {
-        class: sourceLevelThreeLead ? 'level-three-exit-trail' : 'level-two-exit-trail', x1: localTrailStart.x, y1: localTrailStart.y, x2: localEdge.x, y2: localEdge.y,
+        class: sourceLevelThreeLead ? 'level-three-exit-trail' : sourceLevelFiveLead ? 'level-five-exit-trail' : 'level-two-exit-trail', x1: localTrailStart.x, y1: localTrailStart.y, x2: localEdge.x, y2: localEdge.y,
         stroke: leavingColor, 'stroke-width': 4.0, 'stroke-linecap': 'round'
       });
       const length = Math.hypot(localEdge.x - localTrailStart.x, localEdge.y - localTrailStart.y);
@@ -422,7 +511,10 @@ function completeLevel() {
 function showHint() {
   if (state.hints <= 0) { showToast('No hints left'); return; }
   const active = activeArrows();
-  const sourceOrderHint = state.level === 4 && SOURCE_LEVEL_FOUR_CLEAR_SEQUENCE
+  const sourceOrderHint = state.level === 5 && SOURCE_LEVEL_FIVE_CLEAR_SEQUENCE
+    .map((id) => active.find((item) => item.id === id))
+    .find((item) => item && canExit(item).clear)
+    || state.level === 4 && SOURCE_LEVEL_FOUR_CLEAR_SEQUENCE
     .map((id) => active.find((item) => item.id === id))
     .find((item) => item && canExit(item).clear);
   const entry = sourceOrderHint || active.find((item) => canExit(item).clear);
@@ -439,6 +531,7 @@ function showHint() {
 }
 
 function makePuzzle(level) {
+  if (level === 5) return SOURCE_LEVEL_FIVE.map((entry) => ({ ...entry, cells: entry.cells.map(([row, col]) => [row, col]), cleared: false, leaving: false, trailExit: false }));
   if (level >= 4) {
     const rotation = (level - 4) % 4;
     return SOURCE_LEVEL_FOUR.map((entry) => rotation ? rotateArrow(entry, rotation, 15) : cloneArrow(entry));
@@ -457,8 +550,9 @@ function startLevel(level) {
   ui.game.classList.toggle('level-two', state.level === 2);
   ui.game.classList.toggle('level-three', state.level === 3);
   ui.game.classList.toggle('level-four', state.level >= 4);
+  ui.game.classList.toggle('level-five', state.level === 5);
   state.arrows = makePuzzle(state.level);
-  state.total = state.arrows.length;
+  state.total = state.level === 5 ? SOURCE_LEVEL_FIVE_INFERRED_TOTAL : state.arrows.length;
   state.cleared = 0;
   state.combo = 0;
   state.busy = false;
