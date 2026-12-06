@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-06",
+  "source": {
+    "listing": "https://play.google.com/store/apps/details?id=com.mathbrain.sudoku",
+    "screenshot": "https://play-lh.googleusercontent.com/MrNC--g9JYsBP2PnDaKhfUPfzCzE6bOkczzqlgiFEWJb-cuIqB6h1AR3ZgoCjBQxdYHGW7fLvp-IGQsNdEh9vQ=w1080-h1920-rw",
+    "screenshotSize": "1080×1920 WebP",
+    "retrievedSha256": "75a6ed5a57877f1803ac3ad9c47af200f0e3739b012dfda2fb483bd3bc6c836f",
+    "observations": [
+      "The selected cell is blue; its full row and column are faint blue; pencil candidates are gray and remain visible when the Notes control is Off."
+    ]
+  },
+  "browser": "Google Chrome headless, DevTools Protocol",
+  "input": "Input.dispatchTouchEvent touchStart/touchEnd",
+  "viewport": {
+    "width": 360,
+    "height": 640,
+    "dpr": 3
+  },
+  "puzzleSeed": 539365894,
+  "puzzle": {
+    "cell": 40,
+    "row": 4,
+    "col": 4,
+    "selectedValue": 0,
+    "seed": 539365894,
+    "filled": 27,
+    "mode": "classic",
+    "difficulty": 5,
+    "candidates": 54,
+    "visibleNotes": 182
+  },
+  "checks": {
+    "selectedCell": true,
+    "selectedCellNumber": "2458",
+    "pencilCandidatesShownInSelectedCell": [
+      "2",
+      "4",
+      "5",
+      "8"
+    ],
+    "pencilEntryModeOffAndCandidatesPersist": true,
+    "horizontalAxisTint": "rgb(240, 245, 252)",
+    "verticalAxisTint": "rgb(240, 245, 252)",
+    "candidateMarkColor": "rgb(119, 119, 119)",
+    "serviceWorkerCacheBumped": "sudoku-blast-mobile-v9"
+  },
+  "measured": {
+    "selected": true,
+    "selectedText": "2458",
+    "notes": [
+      "2",
+      "4",
+      "5",
+      "8"
+    ],
+    "noteSampleText": "8",
+    "noteMode": "false",
+    "noteModeLabel": "Off",
+    "totalVisibleNotes": 182,
+    "noteColor": "rgb(119, 119, 119)",
+    "noteBounds": {
+      "x": 31.15625,
+      "y": 142.25,
+      "width": 3.328125,
+      "height": 5.578125
+    },
+    "selectedCellColor": "rgb(200, 225, 255)",
+    "rowPeerClasses": "sudoku-cell box-right is-axis-peer is-peer has-candidates",
+    "rowPeerColor": "rgb(240, 245, 252)",
+    "colPeerClasses": "sudoku-cell box-bottom is-axis-peer is-peer has-candidates",
+    "colPeerColor": "rgb(240, 245, 252)",
+    "boardRect": {
+      "x": 15,
+      "y": 116,
+      "width": 330,
+      "height": 330
+    },
+    "serviceWorkerCache": "sudoku-blast-mobile-v9"
+  },
+  "screenshot": "pencil-notes-axis-highlight-360x640-dpr3.png",
+  "sourceFidelityDecision": "NOT PASSED: the store screenshot directly supports this local board state and these visual cues, but the selected clue arrangement, other screens/rules, mini-game rules, and isolated game audio are not source-comparable."
+}

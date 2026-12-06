@@ -1,0 +1,43 @@
+{
+  "full_frame": 20.7858,
+  "board": 31.0317,
+  "header_and_status": 13.8599,
+  "tools": 12.1838,
+  "number_pad": 11.8943,
+  "interpretation": "Raw RGB MAE per channel on a single official store still; not a game-wide similarity percentage.",
+  "source_sha256_expected": "75a6ed5a57877f1803ac3ad9c47af200f0e3739b012dfda2fb483bd3bc6c836f",
+  "source_size": [
+    1080,
+    1920
+  ],
+  "local_size": [
+    1080,
+    1920
+  ],
+  "board_geometry_css_px": {
+    "source_estimate": {
+      "x": 15,
+      "y": 116,
+      "width": 330,
+      "height": 330
+    },
+    "local_measured": {
+      "x": 15,
+      "y": 116,
+      "width": 330,
+      "height": 330
+    }
+  },
+  "selected_cell_pixels": {
+    "source_rgb": [
+      200,
+      224,
+      253
+    ],
+    "local_rgb": [
+      200,
+      225,
+      255
+    ]
+  }
+}

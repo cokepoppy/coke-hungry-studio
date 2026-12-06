@@ -1,4 +1,4 @@
-const CACHE = 'sudoku-blast-mobile-v5';
+const CACHE = 'sudoku-blast-mobile-v9';
 const FILES = ['./', './index.html', './styles.css', './game.js', './audio.js', './manifest.webmanifest', './assets/icon.svg'];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting()));

@@ -1,0 +1,9 @@
+716d43cad0cb210087f8792c4f21fcd7732e3b1031bcc9fc9e33f8988f6b6d9d  sudoku-blast/styles.css
+f7d4ab82bef8040cae3a0ee7fc65702c8171deb9d70bca8a4ffe0ecef02cc591  sudoku-blast/sw.js
+44d4b308c0556c1a0c6002e687b9460d0b4fdcf11a0570c535cdf0c050ded9bd  sudoku-blast/research/mobile-review-2026-12-06/pass-05/README.md
+f708d18152ddedbe7ab1a4a4a090e0616dfbedbd2fd0b3f71dfa11905d5d5082  sudoku-blast/research/mobile-review-2026-12-06/pass-05/replay.cjs
+01b37ad45e982de79acb6b37d13aad1368e05389220e7f3eb4ab8336d9b898e5  sudoku-blast/research/mobile-review-2026-12-06/pass-05/compare_store.py
+6e1b8cf2ed69fe980573a480ee3f05846f532438a5bc2c73e9896202093fbbfd  sudoku-blast/research/mobile-review-2026-12-06/pass-05/touch-replay.json
+b071a74498481f9766204d884add8229d44f0049e6323f6729d530887d490418  sudoku-blast/research/mobile-review-2026-12-06/pass-05/comparison.json
+ef5d138fe328546751e1160cd26984970410808af2c2c74cf83417613022cef8  sudoku-blast/research/mobile-review-2026-12-06/pass-05/pencil-notes-axis-highlight-360x640-dpr3.png
+d87a875766b43f2ab1a3c33cf3c7c35de1b50a29991e83c66848ce14e6705c08  sudoku-blast/research/mobile-review-2026-12-06/pass-05/source-local-comparison.png
