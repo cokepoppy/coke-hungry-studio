@@ -27,4 +27,4 @@ Each game lives in its own directory and is developed on its own branch. The tar
 See [RESEARCH_PLAYBOOK.md](RESEARCH_PLAYBOOK.md) for the reusable video, rules, animation, and audio study process.
 
 See [FIDELITY_AUDIT.md](FIDELITY_AUDIT.md) for the current evidence-based status of the 15 fidelity retrofits. No game is marked 80–90% without a same-size visual comparison and a verified gameplay/audio sequence.
-The Famicom-style launcher is being prepared on the separate `codex/hungry-studio-arcade` branch. Its release catalog remains empty while 0/15 games meet the current fidelity gate. The intended new VPS path is `/coke-hungry-studio-arcade/`; existing game paths are not reused.
+The Famicom-style launcher is on `codex/hungry-studio-arcade`, with an empty release catalog while 0/15 games meet the fidelity gate. A public request to `/coke-hungry-studio-arcade/` currently returns an existing Coke Router application shell, so that path is not confirmed as free. No game or launcher has been published to the VPS; inspect the VPS route configuration and choose a unique unused path before deployment.
