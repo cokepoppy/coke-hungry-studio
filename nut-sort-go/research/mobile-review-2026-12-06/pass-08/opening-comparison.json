@@ -1,0 +1,66 @@
+{
+  "source": {
+    "file": "nut-sort-go/research/mobile-review-2026-12-04/pass-05/source-frames/opening-46.3-pts-1384000.png",
+    "sha256": "e17c169e6cb0a0df6e19ba91c910a27f122ffee8e6f0f14e0d78afd2229cf513",
+    "frame": {
+      "seconds": 46.3,
+      "pts": 1384000,
+      "timescale": 29909,
+      "size": [
+        392,
+        854
+      ]
+    }
+  },
+  "pass07": {
+    "file": "nut-sort-go/research/mobile-review-2026-12-04/pass-07/pass07-level4-opening-local-392x854.png",
+    "sha256": "da2475dbd3e53466c3b6bd7d5d6c32f4a461f1cd3a0937686ddba113d569bdd3"
+  },
+  "pass08": {
+    "file": "nut-sort-go/research/mobile-review-2026-12-06/pass-08/pass08-level4-opening-local-392x854.png",
+    "sha256": "2fe11c3c00fc35df3e38fe6eedb1ea4ce8f2cc8e2dd1e599ca93d50470e36f15"
+  },
+  "method": "Raw RGB mean absolute error on unscaled 392x854 source/local PNGs. Values are region diagnostics, not visual similarity percentages.",
+  "regions": {
+    "full_frame": {
+      "crop_xyxy": [
+        0,
+        0,
+        392,
+        854
+      ],
+      "pass07_mae_0_255": 12.259,
+      "pass08_mae_0_255": 10.9688
+    },
+    "bolt_field": {
+      "crop_xyxy": [
+        96,
+        282,
+        332,
+        562
+      ],
+      "pass07_mae_0_255": 34.0914,
+      "pass08_mae_0_255": 27.5549
+    },
+    "empty_center_bolt": {
+      "crop_xyxy": [
+        180,
+        430,
+        246,
+        558
+      ],
+      "pass07_mae_0_255": 32.0665,
+      "pass08_mae_0_255": 21.7603
+    },
+    "empty_right_bolt": {
+      "crop_xyxy": [
+        258,
+        430,
+        324,
+        558
+      ],
+      "pass07_mae_0_255": 32.7803,
+      "pass08_mae_0_255": 21.8475
+    }
+  }
+}

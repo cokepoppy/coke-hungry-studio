@@ -1,5 +1,5 @@
-const CACHE = 'nut-sort-go-v18';
-const FILES = ['./', './index.html', './styles.css', './game.js', './audio.js', './manifest.webmanifest', './assets/icon.svg', './assets/room-sunlit-3d.png'];
+const CACHE = 'nut-sort-go-v19';
+const FILES = ['./', './index.html', './styles.css', './game.js', './audio.js', './manifest.webmanifest', './assets/icon.svg', './assets/room-sunlit-3d.png', './assets/nut-sort/bolt-hardware.png', './assets/nut-sort/bolt-tip.png'];
 self.addEventListener('install', (event) => event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (event) => event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith('nut-sort-go-') && key !== CACHE).map((key) => caches.delete(key)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (event) => {
