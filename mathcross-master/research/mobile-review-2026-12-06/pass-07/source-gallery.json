@@ -1,0 +1,64 @@
+{
+  "checkedAt": "2026-12-06",
+  "game": "MathCross Master!",
+  "officialListing": "https://play.google.com/store/apps/details?id=com.nebula.crossmath",
+  "listingUpdateDate": "2026-08-19",
+  "screenshots": [
+    {
+      "index": 1,
+      "playPageImageLinkId": 11,
+      "url": "https://play-lh.googleusercontent.com/TVWHEDezfBQP77GbDDlDjYO8Pg5ckXg_lNX6X5ktbPs3poao3PcHSKfe-H2dty2PyMeq_iM-r-_0LaWQdwjHJ90=w526-h296",
+      "fetch": "timed-out-after-20s-no-bytes"
+    },
+    {
+      "index": 2,
+      "playPageImageLinkId": 12,
+      "url": "https://play-lh.googleusercontent.com/hZYuUkngI5xwy3ETaDLQUfSAsWMBYbVG4Cx3bugV79HJaDiWstU7CLy1YkSiQpNV0w2Fz8JBkDn64XMiXNz8=w526-h296",
+      "fetch": "timed-out-after-20s-no-bytes"
+    },
+    {
+      "index": 3,
+      "playPageImageLinkId": 13,
+      "url": "https://play-lh.googleusercontent.com/WZ5fEGdq39IULJp-xPAps6zaT86YCkXh1foFvEpZuASWAHr3iCTU9slvSznRf4L1bMG_unM3z889P-3s5nJmjg=w526-h296",
+      "fetch": "not-retried-after-CDN-timeouts"
+    },
+    {
+      "index": 4,
+      "playPageImageLinkId": 14,
+      "url": "https://play-lh.googleusercontent.com/CocYpMLzNVWklP1p5rGcdyF-kCsqAfNVt7qCMwq9e3HW229kDIvVk5UBL5P--Nvgo_QIXMpG4m9pjtIvTuoW9rA=w526-h296",
+      "fetch": "not-retried-after-CDN-timeouts"
+    },
+    {
+      "index": 5,
+      "playPageImageLinkId": 15,
+      "url": "https://play-lh.googleusercontent.com/y_5r83vfAPxUGsnVuQYVtOySfsS9GC9qwOM_7nKMigDaE2xqjnRHWRFneBWLrKTLvexDE2FfPuN82WAobK6bFw=w526-h296",
+      "fetch": "not-retried-after-CDN-timeouts"
+    }
+  ],
+  "otherSources": [
+    {
+      "type": "official-ios",
+      "url": "https://apps.apple.com/us/app/mathcross-master/id6752387377",
+      "imageLinkResolution": "https://apps.apple.com/assets/artwork/1x1.gif"
+    },
+    {
+      "type": "official-studio",
+      "url": "https://www.hurelax.com/",
+      "note": "No MathCross-specific play page found."
+    },
+    {
+      "type": "third-party-gameplay",
+      "url": "https://www.youtube.com/watch?v=ytm2llCmpsk",
+      "published": "2025-12-21",
+      "sha256": "58959f17cc5bd91d5fe2797f7b7889eda4654759f20c0a6e5294176a123f976d",
+      "versionBoundary": "wood-grain legacy capture; not current store UI"
+    }
+  ],
+  "searchedQueries": [
+    "\"MathCross Master\" \"pale blue\" gameplay",
+    "\"MathCross Master\" 2026 gameplay Nebula Studio",
+    "site:youtube.com \"MathCross Master!\" Cross Math Puzzle of Numbers gameplay",
+    "site:youtube.com \"MathCross Master\" \"HURELAX\""
+  ],
+  "result": "No newer attributable gameplay capture surfaced; no current official screenshot pixels were retrievable. No code changed."
+}
