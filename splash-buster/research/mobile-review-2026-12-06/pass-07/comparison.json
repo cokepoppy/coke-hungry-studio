@@ -1,0 +1,56 @@
+{
+  "source": {
+    "url": "https://play.google.com/store/apps/details?id=com.nebula.splashbuster",
+    "saved_image": "../../mobile-review-2026-12-02/google-play-screen-2.jpg",
+    "size": [
+      166,
+      296
+    ],
+    "sha256": "49a053a23a9f8fbd8166d58819094b2fa2682e6d1ed3fe2032fca856d1336168",
+    "relation": "Official promotional image. Its tower/layout is a different state; only the shared projectile flame cue is compared."
+  },
+  "local": {
+    "baseline_code_commit": "6d0746f",
+    "baseline_capture": "store-layout-official-flame-baseline-after-touch-390x694.png",
+    "baseline_sha256": "8efca714936c9bdeab80bd0f6bb760921cd6f769c6bf20903a504bd07cf23c4d",
+    "updated_capture": "store-layout-official-flame-corrected-150ms-after-touch-390x694.png",
+    "updated_sha256": "492d5c0ac3c8342cf015dd1dcf0344977526a5feb87dc40e360fdc30ae6b9983",
+    "impact_capture": "store-layout-official-impact-final-420ms-after-touch-390x694.png",
+    "impact_sha256": "f4cb2b6a74a6c19cc99d3afbaedfd00229d69e2416bf2ebdd64332773f1c4e6c",
+    "capture_viewport_css_px": [
+      390,
+      694
+    ],
+    "resized_to_source_px": [
+      166,
+      296
+    ],
+    "updated_capture_delay_after_touch_ms": 150,
+    "service_worker_bypassed": true,
+    "touch_replay": "First-shot aim drag at timer 00:03; ammo 20\u219219."
+  },
+  "roi": {
+    "xyxy": [
+      68,
+      145,
+      100,
+      254
+    ],
+    "description": "Central warm projectile-flame corridor; source-local game state is not identical."
+  },
+  "baseline": {
+    "roi_rgb_mae_255": 78.0514,
+    "roi_pixels_max_channel_delta_le_16_percent": 0.4874,
+    "source_warm_mask_pixels": 2050,
+    "local_warm_mask_pixels": 493,
+    "warm_mask_iou": 0.1378
+  },
+  "updated": {
+    "roi_rgb_mae_255": 68.1487,
+    "roi_pixels_max_channel_delta_le_16_percent": 0.5161,
+    "source_warm_mask_pixels": 2050,
+    "local_warm_mask_pixels": 1195,
+    "warm_mask_iou": 0.2433
+  },
+  "interpretation": "One localized effect diagnostic, not a similarity percentage. Lower ROI MAE and higher warm-mask IoU indicate the added orange/yellow trail better occupies the still's central flame corridor; tower, cannon models, and screenshot state remain different."
+}

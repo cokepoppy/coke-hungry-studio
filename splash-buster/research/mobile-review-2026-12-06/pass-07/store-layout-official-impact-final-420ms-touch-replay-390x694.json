@@ -1,0 +1,78 @@
+{
+  "capturedAt": "2026-12-06T06:44:37.715Z",
+  "source": {
+    "video": "https://www.youtube.com/watch?v=PgVV58heLI4",
+    "firstShotAtSeconds": 3.433333,
+    "officialScreenshot": "../mobile-review-2026-12-02/google-play-screen-2.jpg",
+    "officialScreenshotUrl": "https://play.google.com/store/apps/details?id=com.nebula.splashbuster",
+    "officialScreenshotPixels": [
+      166,
+      296
+    ],
+    "screenshotRelation": "static official promotional image of a different tower state; the moving projectile plume is inspected as a shared effect cue, not a same-state gameplay comparison"
+  },
+  "local": {
+    "baseUrl": "http://127.0.0.1:4358/splash-buster/",
+    "viewportCssPixels": [
+      390,
+      694
+    ],
+    "deviceScaleFactor": 1,
+    "browser": "Chrome/158.0.8127.108",
+    "input": "CDP drag on the playfield canvas at the source-relative first-shot setup; service worker bypassed and cache disabled",
+    "capturedAfterShotMs": 420,
+    "sourceShotSetup": {
+      "timer": "00:03",
+      "ammo": "20",
+      "targets": "8"
+    },
+    "state": {
+      "level": "1",
+      "ammo": "20",
+      "targets": "8",
+      "viewport": [
+        390,
+        694
+      ],
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 694
+      },
+      "touchStart": {
+        "x": 195,
+        "y": 378
+      },
+      "touchEnd": {
+        "x": 195,
+        "y": 327
+      },
+      "overflow": false
+    },
+    "afterShot": {
+      "timer": "00:04",
+      "ammo": "19",
+      "targets": "8",
+      "toast": "",
+      "overflow": false
+    },
+    "captures": [
+      {
+        "file": "store-layout-official-impact-final-420ms-before-touch-390x694.png",
+        "width": 390,
+        "height": 694,
+        "sha256": "299226510062633fc8b727325f3a2d6bbbcf576fcec2d2fdbbffa48b4ae9d694",
+        "bytes": 445849
+      },
+      {
+        "file": "store-layout-official-impact-final-420ms-after-touch-390x694.png",
+        "width": 390,
+        "height": 694,
+        "sha256": "f4cb2b6a74a6c19cc99d3afbaedfd00229d69e2416bf2ebdd64332773f1c4e6c",
+        "bytes": 432799
+      }
+    ]
+  },
+  "runtimeErrors": []
+}

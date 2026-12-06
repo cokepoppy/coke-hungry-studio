@@ -192,7 +192,7 @@ const audio = new SplashBusterAudio();
 const state = {
   level: 1, coins: 120, musicOn: true, effectsOn: true, tutorialSeen: false, woodIntroSeen: false, woodIntroPending: false, woodIntroTimer: 0, paused: false,
   bodies: [], levelData: null, targetsTotal: 0, targetsLeft: 0, ammoLeft: 0, aim: { angle: 1.52, power: 1.22, direction: 1, target: { x: 200, y: 330 } },
-  pointer: null, projectile: null, particles: [], stars: 0, busyUntil: 0, toastTimer: 0, hintUntil: 0,
+  pointer: null, projectile: null, particles: [], bursts: [], stars: 0, busyUntil: 0, toastTimer: 0, hintUntil: 0,
   lastAimSound: 0, lastFrame: 0, raf: 0, coinsBefore: 120, won: false, failQueued: false, muzzleFlashUntil: 0,
   runId: 0, winTimer: 0, resultTimer: 0, transitionTimer: 0, failTimer: 0, stageStartedAt: 0, shownElapsedSecond: -1,
 };
@@ -233,6 +233,7 @@ function setupLevel() {
   state.projectile = null;
   state.pointer = null;
   state.particles = [];
+  state.bursts = [];
   state.won = false;
   state.busyUntil = 0;
   state.hintUntil = 0;
@@ -359,7 +360,8 @@ function launch() {
   const muzzle = getMuzzle();
   const speed = (state.level === 6 ? 1800 : 660) * state.aim.power;
   state.projectile = {
-    x: muzzle.x, y: muzzle.y, vx: state.aim.direction * Math.cos(state.aim.angle) * speed, vy: -Math.sin(state.aim.angle) * speed,
+    x: muzzle.x, y: muzzle.y, startX: muzzle.x, startY: muzzle.y,
+    vx: state.aim.direction * Math.cos(state.aim.angle) * speed, vy: -Math.sin(state.aim.angle) * speed,
     age: 0, trail: [], radius: 9, targetY: state.aim.target?.y ?? 330,
   };
   state.muzzleFlashUntil = performance.now() + 180;
@@ -379,7 +381,6 @@ function fireBurst(bodyHit, px, py, power) {
     addParticles(px, py, 'barrel', 18, power);
     audio.playImpact('wood', power);
     explodeAt(bodyHit.x, bodyHit.y, bodyHit.group, power);
-    toast('BARREL BLAST!');
   } else if (bodyHit.target) {
     startTargetFall(bodyHit, dir, power, now + 420);
     addParticles(px, py, bodyHit.material, bodyHit.material === 'glass' || bodyHit.material === 'ice' ? 25 : 17, power);
@@ -408,7 +409,6 @@ function fireBurst(bodyHit, px, py, power) {
   }
   const impactCooldown = bodyHit.material === 'barrel' ? 2200 : state.level === 6 ? 100 : 1800;
   state.busyUntil = Math.max(state.busyUntil, performance.now() + impactCooldown);
-  if (bodyHit.material !== 'barrel' && state.level !== 6) toast(bodyHit.target ? 'TARGET HIT!' : bodyHit.hp > 0 ? 'STONE / ICE CRACKED — HIT AGAIN' : 'SUPPORT BROKEN — CHAIN REACTION!');
   window.setTimeout(updateHud, bodyHit.material === 'barrel' ? 1650 : 1250);
 }
 
@@ -510,6 +510,8 @@ function floatScore(x, y, value) {
 
 function impact(projectile, item) {
   state.projectile = null;
+  state.bursts.push({ x: projectile.x, y: projectile.y, age: 0, life: .62, power: state.aim.power });
+  if (state.bursts.length > 5) state.bursts.shift();
   document.body.classList.remove('is-shaking');
   void document.body.offsetWidth;
   document.body.classList.add('is-shaking');
@@ -523,6 +525,8 @@ function bodyAt(x, y, aimY = H) {
 }
 
 function updatePhysics(dt, now) {
+  for (const burst of state.bursts) burst.age += dt;
+  state.bursts = state.bursts.filter((burst) => burst.age < burst.life);
   const projectile = state.projectile;
   if (projectile) {
     const previousX = projectile.x;
@@ -592,6 +596,7 @@ function finishLevel() {
   state.won = true;
   state.projectile = null;
   state.particles = [];
+  state.bursts = [];
   const platform = state.levelData.bodies.find((item) => item.id === 'plinth');
   state.bodies.forEach((item) => {
     if (item.id === 'plinth' && platform) {
@@ -1065,10 +1070,73 @@ function drawProjectile(ctx) {
     ctx.fillStyle = `rgba(255,249,213,${(index + 1) / (ball.trail.length + 2) * .45})`;
     ctx.beginPath(); ctx.arc(dot.x, dot.y, 2.2 + index * .5, 0, Math.PI * 2); ctx.fill();
   }
+  const flameDx = (ball.startX ?? ball.x) - ball.x;
+  const flameDy = (ball.startY ?? ball.y) - ball.y;
+  const flameLength = Math.min(300, Math.hypot(flameDx, flameDy) * 1.75);
+  if (flameLength > 10) {
+    const flameWidth = Math.min(36, Math.max(12, flameLength * .12));
+    ctx.save();
+    ctx.translate(ball.x, ball.y);
+    ctx.rotate(Math.atan2(-flameDy, -flameDx));
+    ctx.globalAlpha = .9;
+    ctx.shadowColor = '#ff761b'; ctx.shadowBlur = flameWidth * .9;
+    const flame = ctx.createLinearGradient(-flameLength, 0, 0, 0);
+    flame.addColorStop(0, 'rgba(255,96,17,.5)');
+    flame.addColorStop(.24, 'rgba(255,120,14,.92)');
+    flame.addColorStop(.58, 'rgba(255,185,27,.96)');
+    flame.addColorStop(.86, 'rgba(255,238,113,.98)');
+    flame.addColorStop(1, 'rgba(255,255,234,.3)');
+    ctx.fillStyle = flame;
+    ctx.beginPath();
+    ctx.moveTo(1, -2);
+    ctx.bezierCurveTo(-flameLength * .12, -flameWidth * .16, -flameLength * .38, -flameWidth * .44, -flameLength * .66, -flameWidth * .58);
+    ctx.quadraticCurveTo(-flameLength * .87, -flameWidth * .68, -flameLength, -flameWidth * .72);
+    ctx.quadraticCurveTo(-flameLength * .9, flameWidth * .68, -flameLength * .65, flameWidth * .55);
+    ctx.bezierCurveTo(-flameLength * .37, flameWidth * .43, -flameLength * .13, flameWidth * .16, 1, 2);
+    ctx.closePath(); ctx.fill();
+    ctx.shadowBlur = flameWidth * .3;
+    ctx.strokeStyle = 'rgba(255,244,151,.9)'; ctx.lineWidth = Math.max(2, flameWidth * .16);
+    ctx.beginPath(); ctx.moveTo(-flameLength * .04, 0); ctx.quadraticCurveTo(-flameLength * .42, 1, -flameLength * .91, 0); ctx.stroke();
+    ctx.restore();
+  }
   ctx.fillStyle = 'rgba(56,83,104,.24)'; ctx.beginPath(); ctx.ellipse(ball.x + 4, ball.y + 11, 11, 4, 0, 0, Math.PI * 2); ctx.fill();
   const ballGrad = ctx.createRadialGradient(ball.x - 4, ball.y - 5, 1, ball.x, ball.y, ball.radius + 2);
   ballGrad.addColorStop(0, '#ffffff'); ballGrad.addColorStop(.26, '#dceef3'); ballGrad.addColorStop(.65, '#8ba6be'); ballGrad.addColorStop(1, '#415c78');
   ctx.fillStyle = ballGrad; ctx.strokeStyle = '#fff8d8'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+}
+
+function drawImpactBursts(ctx) {
+  for (const burst of state.bursts) {
+    const progress = Math.max(0, Math.min(1, burst.age / burst.life));
+    const fade = (1 - progress) ** .58;
+    const radius = (12 + 142 * (1 - (1 - progress) ** 2)) * (.88 + burst.power * .12);
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = fade;
+    ctx.shadowColor = '#ff8a18'; ctx.shadowBlur = radius * .28;
+    const glow = ctx.createRadialGradient(burst.x, burst.y, 1, burst.x, burst.y, radius);
+    glow.addColorStop(0, 'rgba(255,255,223,.98)');
+    glow.addColorStop(.16, 'rgba(255,247,94,.96)');
+    glow.addColorStop(.42, 'rgba(255,164,23,.84)');
+    glow.addColorStop(.7, 'rgba(255,82,24,.45)');
+    glow.addColorStop(1, 'rgba(255,55,10,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(burst.x, burst.y, radius, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+    for (let ray = 0; ray < 20; ray += 1) {
+      const angle = ray * Math.PI * 2 / 20 + (ray % 2 ? .08 : 0);
+      const inner = radius * (.28 + (ray % 3) * .035);
+      const outer = radius * (.76 + (ray % 4) * .055) * (.9 + .1 * Math.sin(progress * 9 + ray));
+      const half = Math.max(1.5, radius * (.025 + (ray % 2) * .008));
+      ctx.fillStyle = ray % 3 === 0 ? 'rgba(255,251,142,.88)' : 'rgba(255,128,23,.72)';
+      ctx.beginPath();
+      ctx.moveTo(burst.x + Math.cos(angle - half / radius) * inner, burst.y + Math.sin(angle - half / radius) * inner);
+      ctx.lineTo(burst.x + Math.cos(angle) * outer, burst.y + Math.sin(angle) * outer);
+      ctx.lineTo(burst.x + Math.cos(angle + half / radius) * inner, burst.y + Math.sin(angle + half / radius) * inner);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+  }
 }
 
 function drawParticles(ctx) {
@@ -1090,6 +1158,7 @@ function render(now) {
   if (!state.projectile) drawAim(ctx, now);
   const drawables = state.bodies.filter((item) => !item.cleared).sort((a, b) => a.y - b.y);
   for (const item of drawables) drawBody(ctx, item, now);
+  drawImpactBursts(ctx);
   drawCannon(ctx);
   drawProjectile(ctx);
   drawParticles(ctx);
