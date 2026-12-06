@@ -1,0 +1,259 @@
+{
+  "source": {
+    "url": "https://www.youtube.com/watch?v=tJ0kVDFUmQU",
+    "timeSeconds": 240,
+    "pts": 3686400,
+    "timescale": 15360,
+    "pngSha256": "6cc5e30211c2519b27f280866fce5abafe7cf2270d12c73973a5e9b59ee268ec"
+  },
+  "local": {
+    "browser": "Chrome headless CDP mobile touch emulation",
+    "viewportCssPx": [
+      392,
+      853
+    ],
+    "dpr": 1.5,
+    "screenshotPx": [
+      588,
+      1280
+    ],
+    "opening": {
+      "viewportCssPx": [
+        392,
+        853
+      ],
+      "dpr": 1.5,
+      "level": "Level 12",
+      "score": 0,
+      "pieces": [
+        "amber-west",
+        "rose-east",
+        "violet-west",
+        "violet-south",
+        "blue-south",
+        "green-rail-north",
+        "blue-rail-north",
+        "green-rail-middle",
+        "green-rail-south",
+        "violet-north"
+      ],
+      "viewportRect": {
+        "x": 5,
+        "y": 225,
+        "width": 382,
+        "height": 628
+      },
+      "centers": {
+        "amber-west": {
+          "x": 70.62564102564102,
+          "y": 399.91282051282053,
+          "a": 0.9794871794871794,
+          "b": 0,
+          "c": 0,
+          "d": 0.9794871794871794
+        },
+        "rose-east": {
+          "x": 320.3948717948718,
+          "y": 480.2307692307692,
+          "a": 0.9794871794871794,
+          "b": 0,
+          "c": 0,
+          "d": 0.9794871794871794
+        },
+        "violet-west": {
+          "x": 112.74358974358974,
+          "y": 520.3897435897436,
+          "a": 0.9794871794871794,
+          "b": 0,
+          "c": 0,
+          "d": 0.9794871794871794
+        },
+        "violet-south": {
+          "x": 243.01538461538462,
+          "y": 552.7128205128205,
+          "a": 0.9794871794871794,
+          "b": 0,
+          "c": 0,
+          "d": 0.9794871794871794
+        },
+        "blue-south": {
+          "x": 271.4205128205128,
+          "y": 666.3333333333333,
+          "a": 0.9794871794871794,
+          "b": 0,
+          "c": 0,
+          "d": 0.9794871794871794
+        },
+        "green-rail-north": {
+          "x": 109.8051282051282,
+          "y": 363.6717948717949,
+          "a": 0.6554048503309842,
+          "b": -0.7279008290573451,
+          "c": 0.7279008290573451,
+          "d": 0.6554048503309842
+        },
+        "blue-rail-north": {
+          "x": 196,
+          "y": 349.9589743589744,
+          "a": 0.45984137688259047,
+          "b": 0.8648358473643849,
+          "c": -0.8648358473643849,
+          "d": 0.45984137688259047
+        },
+        "green-rail-middle": {
+          "x": 147.02564102564102,
+          "y": 492.9641025641026,
+          "a": 0.8482607801170656,
+          "b": -0.48974358974358967,
+          "c": 0.48974358974358967,
+          "d": 0.8482607801170656
+        },
+        "green-rail-south": {
+          "x": 198.93846153846152,
+          "y": 640.8666666666667,
+          "a": 0.9788905023622938,
+          "b": 0.03418360959065479,
+          "c": -0.03418360959065479,
+          "d": 0.9788905023622938
+        },
+        "violet-north": {
+          "x": 220.48717948717947,
+          "y": 401.87179487179486,
+          "a": 0.9794871794871794,
+          "b": 0,
+          "c": 0,
+          "d": 0.9794871794871794
+        }
+      },
+      "toast": "",
+      "modalHidden": true
+    },
+    "screenshots": {
+      "opening": {
+        "filename": "local-level-12-after-588x1280.png",
+        "sha256": "b7f2869895a9131bf4b76f0af511db6a5ceb90cfbf2fb5046c19f21e7f4a884e"
+      },
+      "after-first-release": {
+        "filename": "local-level-12-after-first-release-588x1280.png",
+        "sha256": "2490edce93f18cacc2774aba4bc5185ca45afcc37a564d5bb6d0e29d4b589c78"
+      },
+      "after-authored-clear-route": {
+        "filename": "local-level-12-after-authored-clear-route-588x1280.png",
+        "sha256": "18e19c8ebc038995b3cc7ab94f462b307101bea9d55b57c0c167557a52137dc2"
+      },
+      "resultReveal": {
+        "filename": "local-level-12-result-reveal-588x1280.png",
+        "sha256": "a3b80b5e9bfad469827f522eed77ddf5530dbc9ab817063948360b1ef58f0744"
+      },
+      "resultDetails": {
+        "filename": "local-level-12-result-details-588x1280.png",
+        "sha256": "9eb753a6f2a403cb2d12e5f750f195cd21822dd7e8f2ed21d327a92f81b8416b"
+      }
+    }
+  },
+  "route": {
+    "basis": "Authored topological release order for the local Level 12 blueprint; video does not show Level 12 actions after the opening frame.",
+    "actions": [
+      {
+        "pieceId": "green-rail-north",
+        "hitId": "green-rail-north",
+        "releaseAngle": 42,
+        "score": 100,
+        "remainingPieces": 9,
+        "toast": ""
+      },
+      {
+        "pieceId": "amber-west",
+        "hitId": "amber-west",
+        "releaseAngle": 90,
+        "score": 200,
+        "remainingPieces": 8,
+        "toast": ""
+      },
+      {
+        "pieceId": "blue-rail-north",
+        "hitId": "blue-rail-north",
+        "releaseAngle": 152,
+        "score": 300,
+        "remainingPieces": 7,
+        "toast": ""
+      },
+      {
+        "pieceId": "violet-north",
+        "hitId": "violet-north",
+        "releaseAngle": 0,
+        "score": 400,
+        "remainingPieces": 6,
+        "toast": ""
+      },
+      {
+        "pieceId": "rose-east",
+        "hitId": "rose-east",
+        "releaseAngle": 270,
+        "score": 500,
+        "remainingPieces": 5,
+        "toast": ""
+      },
+      {
+        "pieceId": "green-rail-middle",
+        "hitId": "green-rail-middle",
+        "releaseAngle": 60,
+        "score": 600,
+        "remainingPieces": 4,
+        "toast": ""
+      },
+      {
+        "pieceId": "violet-west",
+        "hitId": "violet-west",
+        "releaseAngle": 90,
+        "score": 700,
+        "remainingPieces": 3,
+        "toast": ""
+      },
+      {
+        "pieceId": "violet-south",
+        "hitId": "violet-south",
+        "releaseAngle": 320,
+        "score": 800,
+        "remainingPieces": 2,
+        "toast": ""
+      },
+      {
+        "pieceId": "green-rail-south",
+        "hitId": "green-rail-south",
+        "releaseAngle": 92,
+        "score": 900,
+        "remainingPieces": 1,
+        "toast": ""
+      },
+      {
+        "pieceId": "blue-south",
+        "hitId": "blue-south",
+        "releaseAngle": 235,
+        "score": 1000,
+        "remainingPieces": 0,
+        "toast": ""
+      }
+    ],
+    "finalState": {
+      "viewportCssPx": [
+        392,
+        853
+      ],
+      "dpr": 1.5,
+      "level": "Level 12",
+      "score": 1000,
+      "pieces": [],
+      "viewportRect": {
+        "x": 5,
+        "y": 225,
+        "width": 382,
+        "height": 628
+      },
+      "centers": {},
+      "toast": "",
+      "modalHidden": false
+    }
+  },
+  "runtimeErrors": []
+}

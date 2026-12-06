@@ -1,0 +1,69 @@
+{
+  "reference": {
+    "url": "https://www.youtube.com/watch?v=tJ0kVDFUmQU",
+    "attribution": "IOSTouchplayHD third-party 60 fps gameplay capture",
+    "time_seconds": 240.0,
+    "pts": 3686400,
+    "timescale": 15360,
+    "png": "frame-00030-req-240.000000-pts-3686400.png",
+    "sha256": "6cc5e30211c2519b27f280866fce5abafe7cf2270d12c73973a5e9b59ee268ec",
+    "dimensions_px": [
+      588,
+      1280
+    ]
+  },
+  "method": "Same-size raw RGB comparison with no crop, registration, or color correction. MAE and pixel thresholds are diagnostics, not similarity percentages.",
+  "board_crop_xyxy": [
+    20,
+    330,
+    568,
+    1050
+  ],
+  "captures": {
+    "before_pass09": {
+      "png": "local-level-12-before-588x1280.png",
+      "sha256": "66e1145f99bc0d6e09143872b735743f7b430e3946e24a8f41ab885866761899",
+      "full_frame": {
+        "rgb_mae_0_255": 15.9117,
+        "max_channel_delta_le_16_fraction": 0.834084
+      },
+      "hud_y0_330": {
+        "rgb_mae_0_255": 6.4388,
+        "max_channel_delta_le_16_fraction": 0.961596
+      },
+      "board": {
+        "rgb_mae_0_255": 25.8536,
+        "max_channel_delta_le_16_fraction": 0.706681
+      },
+      "lower_y1050_1280": {
+        "rgb_mae_0_255": 3.3652,
+        "max_channel_delta_le_16_fraction": 0.987496
+      }
+    },
+    "after_pass09": {
+      "png": "local-level-12-after-588x1280.png",
+      "sha256": "b7f2869895a9131bf4b76f0af511db6a5ceb90cfbf2fb5046c19f21e7f4a884e",
+      "full_frame": {
+        "rgb_mae_0_255": 13.0943,
+        "max_channel_delta_le_16_fraction": 0.88079
+      },
+      "hud_y0_330": {
+        "rgb_mae_0_255": 6.4388,
+        "max_channel_delta_le_16_fraction": 0.961596
+      },
+      "board": {
+        "rgb_mae_0_255": 20.5071,
+        "max_channel_delta_le_16_fraction": 0.79593
+      },
+      "lower_y1050_1280": {
+        "rgb_mae_0_255": 3.2836,
+        "max_channel_delta_le_16_fraction": 0.987045
+      }
+    }
+  },
+  "change": {
+    "full_frame_mae_delta": -2.8174,
+    "board_mae_delta": -5.3465,
+    "interpretation": "Negative deltas indicate lower raw RGB error for this single Level 12 opening frame; they do not imply whole-game fidelity."
+  }
+}

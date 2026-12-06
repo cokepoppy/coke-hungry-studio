@@ -45,6 +45,18 @@ body { color:var(--ink); } button { color:inherit;font:inherit;touch-action:mani
 .puzzle-piece.is-level11-board .piece-anchor-body { fill:var(--piece-tone)!important;stroke:none; }
 .puzzle-piece.is-level11-board .metal-coupler { fill:#b8bec4;stroke:#7d858c;filter:none; }
 .puzzle-piece.is-level11-board .metal-groove { stroke:rgba(70,77,83,.55); }
+/* Level 12's sampled source frame has compact, flat tubes and small metal sleeves. */
+.puzzle-piece.is-level12-board .piece-underside,.puzzle-piece.is-level12-board .piece-sheen,.puzzle-piece.is-level12-board .piece-gloss { display:none; }
+.puzzle-piece.is-level12-board .piece-shadow { stroke:rgba(75,53,39,.11);stroke-width:13; }
+.puzzle-piece.is-level12-board .piece-rim { stroke:var(--piece-outline);stroke-width:12;opacity:.82; }
+.puzzle-piece.is-level12-board .piece-body { stroke:var(--piece-tone)!important;stroke-width:10.5;filter:none; }
+.puzzle-piece.is-level12-board .piece-rod-shadow { display:none; }
+.puzzle-piece.is-level12-board .piece-rod-body { stroke:var(--piece-tone);stroke-width:9.5;filter:none; }
+.puzzle-piece.is-level12-board .piece-anchor-shadow,.puzzle-piece.is-level12-board .piece-anchor-gloss { display:none; }
+.puzzle-piece.is-level12-board .piece-anchor-edge { stroke:var(--piece-outline);stroke-width:1; }
+.puzzle-piece.is-level12-board .piece-anchor-body { fill:var(--piece-tone)!important;stroke:none; }
+.puzzle-piece.is-level12-board .metal-coupler { x:-9px;y:-14px;width:18px;height:28px;fill:#b8bec4;stroke:#7d858c;filter:none; }
+.puzzle-piece.is-level12-board .metal-groove { stroke:rgba(70,77,83,.55); }
 .piece-anchor { pointer-events:none; }
 .piece-anchor-shadow { fill:rgba(88,57,35,.25); }
 .piece-anchor-edge { stroke:rgba(95,58,31,.18);stroke-width:1; }

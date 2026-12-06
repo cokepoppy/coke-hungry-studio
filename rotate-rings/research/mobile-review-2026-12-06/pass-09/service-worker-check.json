@@ -1,0 +1,30 @@
+{
+  "browser": "Chrome headless CDP mobile emulation",
+  "online": {
+    "level": "Level 1",
+    "pieces": 2,
+    "controller": "http://127.0.0.1:8429/sw.js",
+    "active": "http://127.0.0.1:8429/sw.js",
+    "caches": [
+      "rotate-rings-v14"
+    ]
+  },
+  "offline": {
+    "href": "http://127.0.0.1:8429/",
+    "viewportCssPx": [
+      392,
+      853
+    ],
+    "dpr": 1.5,
+    "level": "Level 1",
+    "pieces": 2,
+    "cssLoaded": true,
+    "gameModuleLoaded": true,
+    "controller": "http://127.0.0.1:8429/sw.js",
+    "caches": [
+      "rotate-rings-v14"
+    ]
+  },
+  "offlineNavigationSucceeded": true,
+  "offlineScreenshotSha256": "4a6cc2bb7614d554af838478aba7e95d3dd8a7e860b2cbcbf51b3220f1d30cc5"
+}

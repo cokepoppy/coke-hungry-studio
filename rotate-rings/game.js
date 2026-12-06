@@ -131,16 +131,16 @@ const BLUEPRINTS = {
     rod('rose-u-lock', 98, 363, 160, 'red', 27, 117, [], ['rose-u-lock'], 'u-lock'),
   ],
   12: [
-    ring('amber-west', 82, 164, 51, 'orange', 0, 0, 90, ['green-rail-north'], ['amber-west'], 'c', [{ angle: 40, offset: 4 }, { angle: 305, offset: 3 }]),
-    ring('violet-north', 217, 160, 51, 'purple', 270, 0, 0, ['blue-rail-north'], ['violet-north'], 'c', [{ angle: 45, offset: 3 }, { angle: 224, offset: 4 }], 1),
-    ring('rose-east', 324, 220, 51, 'red', 180, 0, 270, ['violet-north'], ['rose-east'], 'c', [{ angle: 218, offset: 4 }]),
-    ring('violet-west', 116, 270, 50, 'purple', 0, 0, 90, ['green-rail-middle'], ['violet-west'], 'c', [{ angle: 320, offset: 4 }, { angle: 45, offset: 3 }]),
-    ring('violet-south', 221, 340, 51, 'purple', 230, 0, 320, ['rose-east'], ['violet-south'], 'c', [{ angle: 260, offset: 4 }, { angle: 70, offset: 3 }]),
-    ring('blue-south', 268, 426, 51, 'blue', 145, 0, 235, ['green-rail-south'], ['blue-south'], 'c', [{ angle: 248, offset: 4 }]),
-    rod('green-rail-north', 161, 117, 116, 'green', -48, 42, [], ['green-rail-north'], 'rod', [[0, 0]]),
-    rod('blue-rail-north', 306, 117, 124, 'blue', 62, 152, [], ['blue-rail-north'], 'rod', [[0, 0]]),
-    rod('green-rail-middle', 147, 196, 116, 'green', -30, 60, ['violet-north'], ['green-rail-middle'], 'rod', [[0, 0]]),
-    rod('green-rail-south', 201, 408, 146, 'green', 2, 92, ['violet-south'], ['green-rail-south'], 'rod', [[0, 0]]),
+    ring('amber-west', 67, 168, 51, 'orange', 0, 0, 90, ['green-rail-north'], ['amber-west'], 'c', [{ angle: 40, offset: 4 }, { angle: 305, offset: 3 }]),
+    ring('violet-north', 220, 170, 51, 'purple', 270, 0, 0, ['blue-rail-north'], ['violet-north'], 'c', [{ angle: 45, offset: 3 }, { angle: 224, offset: 4 }], 1),
+    ring('rose-east', 322, 250, 49, 'red', 180, 0, 270, ['violet-north'], ['rose-east'], 'c', [{ angle: 218, offset: 4 }]),
+    ring('violet-west', 110, 291, 50, 'purple', 0, 0, 90, ['green-rail-middle'], ['violet-west'], 'c', [{ angle: 320, offset: 4 }, { angle: 45, offset: 3 }]),
+    ring('violet-south', 243, 324, 51, 'purple', 230, 0, 320, ['rose-east'], ['violet-south'], 'c', [{ angle: 260, offset: 4 }, { angle: 70, offset: 3 }]),
+    ring('blue-south', 272, 440, 43, 'blue', 145, 0, 235, ['green-rail-south'], ['blue-south'], 'c', [{ angle: 248, offset: 4 }]),
+    rod('green-rail-north', 107, 131, 122, 'green', -48, 42, [], ['green-rail-north'], 'rod', [[0, 0]]),
+    rod('blue-rail-north', 195, 117, 126, 'blue', 62, 152, [], ['blue-rail-north'], 'rod', [[0, 0]]),
+    rod('green-rail-middle', 145, 263, 120, 'green', -30, 60, ['violet-north'], ['green-rail-middle'], 'rod', [[0, 0]]),
+    rod('green-rail-south', 198, 414, 146, 'green', 2, 92, ['violet-south'], ['green-rail-south'], 'rod', [[0, 0]]),
   ],
 };
 
@@ -317,7 +317,7 @@ function drawPiece(piece) {
   const tone = state.level >= 9 ? (laterTones[piece.color] || COLORS.orange.stroke) : COLORS[piece.color].stroke;
   const outline = state.level >= 9 ? tone : COLORS[piece.color].dark;
   const group = svgEl('g', {
-    class: `puzzle-piece${state.level >= 9 ? ' is-later-level' : ''}${state.level === 11 ? ' is-level11-board' : ''}${piece.id === state.selectedId ? ' is-selected' : ''}${piece.id === state.hintedId ? ' is-hinted' : ''}${piece.clearing ? ' is-clearing' : ''}`,
+    class: `puzzle-piece${state.level >= 9 ? ' is-later-level' : ''}${state.level === 11 ? ' is-level11-board' : ''}${state.level === 12 ? ' is-level12-board' : ''}${piece.id === state.selectedId ? ' is-selected' : ''}${piece.id === state.hintedId ? ' is-hinted' : ''}${piece.clearing ? ' is-clearing' : ''}`,
     'data-piece-id': piece.id, role: 'button', tabindex: 0,
     style: `--piece-tone:${tone};--piece-outline:${outline}`,
     'aria-label': `${pieceLabel(piece)}. Drag to rotate.`,
