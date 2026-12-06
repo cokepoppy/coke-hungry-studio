@@ -14,9 +14,9 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | Pass 10 reconstructs eight visible Level 2 foreground faces and verifies three pair clears; concealed map, 3D tile art, and source audio remain below target |
 | 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | Pass 08 matches the Level 3 first-exit blue trail and verifies the nine-arrow route through Level 4; full-game and audio fidelity remain below target |
 | 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | Pass 09 verifies offline Level 2 play; Pass 10 records a rejected tile-geometry experiment; source deal/art and whole-game fidelity remain open |
-| 7 | Match Out! — Triple 3D Puzzle | [match-out/](match-out/) | Pass 09 improves Level 2 pile framing and verifies triple-clear touch plus offline launch; 3D art and full campaign remain below fidelity target |
+| 7 | Match Out! — Triple 3D Puzzle | [match-out/](match-out/) | Pass 10 fits one Level 2 pile envelope and replays Bunny triple-clear at two phone sizes; 3D art and full campaign remain below fidelity target |
 | 8 | MathCross Master! | [mathcross-master/](mathcross-master/) | Pass 05 aligns the Level 5 tile bank to the native source layout and verifies touch drag plus offline launch; whole-game art/audio remain below target |
-| 9 | Nut Sort GO! | [nut-sort-go/](nut-sort-go/) | Pass 06 improves two source-timed Level 4 result frames and replays 13 mobile-emulated touches; only one deterministic sequence is covered, so full-game fidelity remains below target |
+| 9 | Nut Sort GO! | [nut-sort-go/](nut-sort-go/) | Pass 07 adjusts the Level 4 result wordmark; one 13-touch sequence is source-backed, so full-game fidelity remains below target |
 | 10 | Rotate Rings | [rotate-rings/](rotate-rings/) | Pass 08 calibrates Level 11 to a source video and replays seven mobile touch drags through the 800-point result; full-game visual, campaign, and audio fidelity remain unverified |
 | 11 | Splash Buster — Cannon Smash 3D | [splash-buster/](splash-buster/) | Pass 06 calibrates the shared cannon silhouette to an official store still and checks first-shot touch at two phone sizes; full 3D fidelity and audio remain open |
 | 12 | Sudoku Blast! — Classic 9×9 Puzzle | [sudoku-blast/](sudoku-blast/) | First playable 9×9 slice with six difficulties, daily puzzles, notes, hints, Killer, and Super variant |
@@ -27,3 +27,4 @@ Each game lives in its own directory and is developed on its own branch. The tar
 See [RESEARCH_PLAYBOOK.md](RESEARCH_PLAYBOOK.md) for the reusable video, rules, animation, and audio study process.
 
 See [FIDELITY_AUDIT.md](FIDELITY_AUDIT.md) for the current evidence-based status of the 15 fidelity retrofits. No game is marked 80–90% without a same-size visual comparison and a verified gameplay/audio sequence.
+The Famicom-style launcher is being prepared on the separate `codex/hungry-studio-arcade` branch. Its release catalog remains empty while 0/15 games meet the current fidelity gate. The intended new VPS path is `/coke-hungry-studio-arcade/`; existing game paths are not reused.
