@@ -1,0 +1,15 @@
+92f1f59ea9a7a6ceec7e16a5f7aac386bb114ad262b07d7f13ce4bcb8cf1b94d  tap-tile/README.md
+ae0c6001f1be520d6857187246c24d7b3613d0eee46ff2a5d979377ef5d5f1a8  tap-tile/game.js
+1914df41aaf5e5fecded4e7101aaf5d211e63ea26b3976b238df4f7efa94616a  tap-tile/styles.css
+ecfde2d6e3b686316d2548ddfd5ea33ac4e76537d16bf8c929cbd6663fcc3a05  tap-tile/sw.js
+7386c9dceb820a5ba558fbee86cd1b4df252d113c07be3a4a7c42a20ab8757c6  tap-tile/research/mobile-review-2026-12-06/pass-08/README.md
+53de5fc061bf89efdb7f1d535b6dfc3c88cb60b51b8aaaf3dce5e2ce42122b69  tap-tile/research/mobile-review-2026-12-06/pass-08/compare-frames.py
+e550701f764cd77061a8fb0be0761dd546e9f07264f904da92c297d5ec6fb7e5  tap-tile/research/mobile-review-2026-12-06/pass-08/comparison.json
+7b1c1bf0d13c8562cb60c91f712bb5ae5895826a489973a73f23f77d5452c7ed  tap-tile/research/mobile-review-2026-12-06/pass-08/touch-replay.json
+3bd8051901868387c34a0d0485496012426426afba785cc161f4ef4cb1473482  tap-tile/research/mobile-review-2026-12-06/pass-08/replay.mjs
+660bc32e92d02d3db06377021b269e817f0fb52be9ab877fb687f91ff3fcf69a  tap-tile/research/mobile-review-2026-12-06/pass-08/source-local-comparison.png
+ab647557ef5df6cdfdda8b042a6b0c081597cee1f063c4c2ea6931255c14de2a  tap-tile/research/mobile-review-2026-12-06/pass-08/local-406x720-source-sample.png
+a7171687c9f6b52474c3117056d8fde71f8cf73f799daa85955e9887f6569a4f  tap-tile/research/mobile-review-2026-12-06/pass-08/local-406x720-board-opening.png
+15c11fa420a9cca2c47609b58251d070e049fae4ce0a93e58c8c466d8a24f940  tap-tile/research/mobile-review-2026-12-06/pass-08/local-406x720-after-potted-plant-triple.png
+97ed357d87e005a267be2fec00cc94912f5334d69026399b0447cc98ae27eae4  tap-tile/research/mobile-review-2026-12-06/pass-08/local-390x844-after-triple.png
+e5572faa2aae0fe7dd35083e76b2dd208874bfd0d56394ec8b7573f98b7164eb  tap-tile/research/mobile-review-2026-12-04/pass-07/source-sample-visible-faces.json

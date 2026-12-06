@@ -59,6 +59,31 @@ const state = {
 
 const random = (items) => [...items].sort(() => Math.random() - 0.5);
 
+// Source-visible faces measured from the Level 3 mid-play checkpoint in Pass 07.
+// They anchor the visible layer; the 20 covered faces below are authored local
+// fillers because the recording does not expose the complete deal or cover graph.
+const LEVEL_3_SOURCE_FACES = [
+  { typeId: 'pot', x: 43, y: 186 }, { typeId: 'pepper', x: 98, y: 186 }, { typeId: 'lettuce', x: 309, y: 186 },
+  { typeId: 'water', x: 71, y: 208 }, { typeId: 'banana', x: 230, y: 209 },
+  { typeId: 'water', x: 43, y: 239 }, { typeId: 'A', x: 154, y: 239 }, { typeId: 'A', x: 209, y: 239 },
+  { typeId: 'B', x: 265, y: 239 }, { typeId: 'pepper', x: 321, y: 239 }, { typeId: 'pot', x: 376, y: 239 },
+  { typeId: 'pot', x: 126, y: 264 }, { typeId: 'pepper', x: 321, y: 294 },
+  { typeId: 'banana', x: 126, y: 347 }, { typeId: 'water', x: 230, y: 347 }, { typeId: 'pepper', x: 285, y: 347 },
+  { typeId: 'lettuce', x: 70, y: 374 }, { typeId: 'A', x: 181, y: 374 }, { typeId: 'grapes', x: 236, y: 374 },
+  { typeId: 'pepper', x: 338, y: 374 }, { typeId: 'heart', x: 126, y: 424 }, { typeId: 'heart', x: 286, y: 424 },
+  { typeId: 'water', x: 286, y: 477 }, { typeId: 'banana', x: 126, y: 531 }, { typeId: 'A', x: 181, y: 531 },
+  { typeId: 'lettuce', x: 236, y: 531 }, { typeId: 'grapes', x: 290, y: 531 }, { typeId: 'A', x: 210, y: 584 }
+];
+
+// Complete the observed triples and add four inferred hidden triples so the
+// source-guided Level 3 board remains playable. These fillers are not sourced.
+const LEVEL_3_INFERRED_FACES = [
+  'pepper', 'water', 'water', 'A', 'B', 'B', 'grapes', 'heart',
+  'sprout', 'sprout', 'sprout', 'tree', 'tree', 'tree',
+  'apple', 'apple', 'apple', 'carrot', 'carrot', 'carrot'
+];
+const LEVEL_3_STACK_OFFSETS = [[16, 13], [-16, 14], [13, -16], [-14, -15], [18, -10]];
+
 function restore() {
   try {
     const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}');
@@ -88,8 +113,7 @@ function geometry(level) {
   if (level === 3) return {
     cols: 7,
     rows: 8,
-    baseRows: [[0,1,5,6],[0,1,2,3,5,6],[1,2,3,4,5,6],[1,2,3,4,5,6],[0,1,2,3,4,5],[1,2,3,4,5],[1,2,3,4,5],[1,2,3,4]],
-    upper: [{row:1,col:2},{row:2,col:4},{row:3,col:3},{row:4,col:2},{row:5,col:4},{row:6,col:3}]
+    sourceMeasured: true
   };
   return { cols: 6, rows: 6, upperCols: 4, upperRows: 3, topCol: 1, topRow: 1 };
 }
@@ -126,6 +150,26 @@ function createTiles() {
   const shape = geometry(state.level);
   state.cols = shape.cols;
   state.rows = shape.rows;
+  if (shape.sourceMeasured) {
+    const visible = LEVEL_3_SOURCE_FACES.map((face, index) => ({
+      ...face, id: index, row: index, col: 0, layer: 1, gone: false, taken: false,
+      sourceCenter: true
+    }));
+    const inferred = LEVEL_3_INFERRED_FACES.map((typeId, index) => {
+      const parentIndex = index;
+      const anchor = LEVEL_3_SOURCE_FACES[parentIndex];
+      const [dx, dy] = LEVEL_3_STACK_OFFSETS[index % LEVEL_3_STACK_OFFSETS.length];
+      const x = Math.max(43, Math.min(376, anchor.x + dx));
+      const y = Math.max(186, Math.min(584, anchor.y + dy));
+      return {
+        id: visible.length + index, row: parentIndex, col: 0, layer: 0,
+        typeId, gone: false, taken: false,
+        sourceX: x, sourceY: y, inferredFace: true
+      };
+    });
+    state.tiles = [...visible, ...inferred];
+    return;
+  }
   const upper = shape.upper ? shape.upper.map((cell) => ({ ...cell, layer: 1 })) : [];
   if (!shape.upper) for (let row = 0; row < shape.upperRows; row += 1) {
     for (let col = 0; col < shape.upperCols; col += 1) upper.push({ row: row + shape.topRow, col: col + shape.topCol, layer: 1 });
@@ -198,7 +242,8 @@ function renderBoard() {
   state.tileSize = size;
   state.step = step;
   ui.board.style.width = `${maxCols * size + (maxCols - 1) * gap}px`;
-  ui.board.style.height = `${maxRows * size + (maxRows - 1) * gap}px`;
+  ui.board.style.height = `${maxRows * size + (maxRows - 1) * gap + (state.level === 3 ? 10 : 0)}px`;
+  const boardBounds = ui.board.getBoundingClientRect();
   ui.board.replaceChildren();
   for (const tile of state.tiles) {
     if (tile.gone || tile.taken) continue;
@@ -212,8 +257,16 @@ function renderBoard() {
     button.disabled = !available || state.busy || state.ended;
     button.style.width = `${size}px`;
     button.style.height = `${size}px`;
-    button.style.left = `${tile.col * step + tile.layer * 3}px`;
-    button.style.top = `${tile.row * step - tile.layer * 5}px`;
+    if (tile.sourceCenter) {
+      button.style.left = `${(tile.x - 15) * (boardBounds.width / 388) - size / 2}px`;
+      button.style.top = `${(tile.y - 158) * (boardBounds.height / 453) - size / 2}px`;
+    } else if (Number.isFinite(tile.sourceX) && Number.isFinite(tile.sourceY)) {
+      button.style.left = `${(tile.sourceX - 15) * (boardBounds.width / 388) - size / 2}px`;
+      button.style.top = `${(tile.sourceY - 158) * (boardBounds.height / 453) - size / 2}px`;
+    } else {
+      button.style.left = `${tile.col * step + tile.layer * 3}px`;
+      button.style.top = `${tile.row * step - tile.layer * 5}px`;
+    }
     button.style.zIndex = String(tile.layer * 1000 + tile.row * 20 + tile.col);
     button.style.setProperty('--tile-size', `${size}px`);
     button.append(tileArtwork(item, 'emoji'));

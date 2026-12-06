@@ -1,0 +1,51 @@
+{
+  "source": {
+    "url": "https://www.youtube.com/watch?v=oS9VwToQfDk",
+    "sourceSeconds": 1.5,
+    "sourcePts": 23040,
+    "timeScale": 15360,
+    "sourceVideoSha256": "0f6ce7d692302c3348d965f624455c6482efd4e255b041cb374f75c84da808fa",
+    "sourceCropSha256": "0da455ef37a623627c356c2452bf526644b19a2ede844d745b5145fbce66bf96",
+    "faceObservations": "../pass-07/source-sample-visible-faces.json"
+  },
+  "sourceSize": [
+    406,
+    720
+  ],
+  "localSize": [
+    406,
+    720
+  ],
+  "measurements": {
+    "beforePass07": {
+      "fullFrame": {
+        "rgbMaePerChannel255": 50.9832,
+        "maxChannelDelta16SharePercent": 23.6289
+      },
+      "boardRoi": {
+        "rgbMaePerChannel255": 58.6693,
+        "maxChannelDelta16SharePercent": 20.0837
+      }
+    },
+    "afterPass08": {
+      "fullFrame": {
+        "rgbMaePerChannel255": 44.9478,
+        "maxChannelDelta16SharePercent": 24.8919
+      },
+      "boardRoi": {
+        "rgbMaePerChannel255": 48.5595,
+        "maxChannelDelta16SharePercent": 22.1217
+      }
+    },
+    "annotatedVisibleFaceCount": 28,
+    "meanAnnotatedCenterDistancePx": 0.709,
+    "maxAnnotatedCenterDistancePx": 0.863,
+    "sourceBoardBoundsPx": [
+      15,
+      158,
+      403,
+      611
+    ],
+    "caveat": "The 28 manually measured source faces are placed at their observed centers. This is a single mid-play frame; the added hidden layer is local inferred filler and does not recover the source deal or cover graph. Pixel errors are diagnostics, not a similarity percentage."
+  }
+}
