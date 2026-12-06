@@ -633,6 +633,7 @@ function showWinDialog() {
   $('#winWalletValue').textContent = String(levelFour ? Math.max(0, state.screws - state.runScrews) : state.screws);
   $('#rewardValue').textContent = 'x' + (levelFour ? state.runScrews : state.screws);
   ui.win.classList.remove('reward-settled');
+  ui.win.classList.toggle('level-four-result', levelFour);
   renderWinBoard();
   openDialog(ui.win);
   window.clearTimeout(state.resultTimer);
