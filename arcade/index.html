@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#7f1724" />
+    <meta name="description" content="Coke Hungry Studio Arcade — a mobile-first shelf of faithful game recreations." />
+    <title>Coke Hungry Studio Arcade</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./portal.js"></script>
+  </head>
+  <body>
+    <main class="arcade-shell" aria-labelledby="brand">
+      <div class="shell-screw screw-one" aria-hidden="true"></div>
+      <div class="shell-screw screw-two" aria-hidden="true"></div>
+      <header class="top-panel">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">CH</span>
+          <div>
+            <p class="brand-kicker">MOBILE GAME COLLECTION</p>
+            <h1 id="brand">COKE <span>HUNGRY</span> STUDIO</h1>
+          </div>
+        </div>
+        <span class="version-chip">ARCADE · 01</span>
+      </header>
+
+      <section class="screen-bezel" aria-label="游戏卡带目录屏幕">
+        <div class="screen-glass">
+          <div class="screen-scanlines" aria-hidden="true"></div>
+          <div class="screen-content">
+            <div class="screen-heading">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>CARTRIDGE SELECT</span>
+              <span class="screen-count" id="screen-count">READY 00</span>
+            </div>
+            <div class="game-grid" id="game-grid" aria-live="polite"></div>
+            <div class="empty-state" id="empty-state" hidden>
+              <div class="empty-cartridge" aria-hidden="true"><span>CH</span></div>
+              <p class="empty-title">NO RELEASE CARTRIDGES</p>
+              <p class="empty-copy">新卡带正在调校。达到发布标准后，会出现在这里。</p>
+              <span class="empty-led">INSERT COIN TO CONTINUE · SOON</span>
+            </div>
+            <footer class="screen-footer">
+              <span>TOUCH A CARTRIDGE TO PLAY</span>
+              <span>© COKE HUNGRY STUDIO</span>
+            </footer>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="游戏机装饰控制区">
+        <div class="dpad" aria-hidden="true">
+          <span class="dpad-up"></span><span class="dpad-right"></span>
+          <span class="dpad-down"></span><span class="dpad-left"></span>
+          <span class="dpad-center"></span>
+        </div>
+        <div class="control-caption"><span>SELECT</span><span>START</span></div>
+        <div class="round-buttons" aria-hidden="true"><i></i><i></i></div>
+      </section>
+
+      <footer class="bottom-panel">
+        <span>HUNGRY STUDIO · POCKET ARCADE</span>
+        <span class="speaker-slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </footer>
+    </main>
+    <p class="outside-note">Made for phone screens · Best played in Chrome</p>
+  </body>
+</html>
