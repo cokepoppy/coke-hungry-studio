@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { SOURCE_LEVEL_FOUR, SOURCE_LEVEL_FOUR_OPENING_EXITS } from '../level-four.mjs';
+import { SOURCE_LEVEL_FOUR, SOURCE_LEVEL_FOUR_CLEAR_SEQUENCE, SOURCE_LEVEL_FOUR_OPENING_EXITS } from '../level-four.mjs';
 
 const GRID_SIZE = 15;
 const DIRECTION = {
@@ -31,23 +31,30 @@ for (const arrow of SOURCE_LEVEL_FOUR) {
 assert.equal(SOURCE_LEVEL_FOUR.length, 23, 'source frame has 23 Level 4 arrows');
 assert.deepEqual([...colorCounts.entries()].sort((a, b) => a[0] - b[0]), [[0, 8], [1, 7], [2, 7], [3, 1]]);
 
-const sourceOpening = new Set(ids);
-for (const id of SOURCE_LEVEL_FOUR_OPENING_EXITS) {
+assert.deepEqual(SOURCE_LEVEL_FOUR_CLEAR_SEQUENCE.slice(0, 5), SOURCE_LEVEL_FOUR_OPENING_EXITS, 'the full source route keeps the previously frame-confirmed opening');
+assert.equal(SOURCE_LEVEL_FOUR_CLEAR_SEQUENCE.length, SOURCE_LEVEL_FOUR.length, 'source route covers every Level 4 arrow');
+assert.equal(new Set(SOURCE_LEVEL_FOUR_CLEAR_SEQUENCE).size, SOURCE_LEVEL_FOUR.length, 'source route has no duplicate exits');
+
+const sourceActive = new Set(ids);
+const sourceProgressCheckpoints = [4, 9, 13, 17, 22, 26, 30, 35, 39, 43, 48, 52, 57, 61, 65, 70, 74, 78, 83, 87, 91, 96, 100];
+for (const [index, id] of SOURCE_LEVEL_FOUR_CLEAR_SEQUENCE.entries()) {
   const arrow = SOURCE_LEVEL_FOUR.find((entry) => entry.id === id);
-  assert(arrow && sourceOpening.has(id), `unknown source opening exit: ${id}`);
+  assert(arrow && sourceActive.has(id), `unknown or repeated source exit: ${id}`);
   const [dr, dc] = DIRECTION[arrow.dir];
   const [row, col] = arrow.cells.at(-1);
   const occupied = new Set(SOURCE_LEVEL_FOUR
-    .filter((other) => sourceOpening.has(other.id) && other.id !== id)
+    .filter((other) => sourceActive.has(other.id) && other.id !== id)
     .flatMap((other) => other.cells.map(([r, c]) => `${r},${c}`)));
   for (let step = 1; step <= GRID_SIZE + 2; step += 1) {
     const nextRow = row + dr * step;
     const nextCol = col + dc * step;
     if (nextRow < 0 || nextRow >= GRID_SIZE || nextCol < 0 || nextCol >= GRID_SIZE) continue;
-    assert(!occupied.has(`${nextRow},${nextCol}`), `source opening arrow ${id} is blocked`);
+    assert(!occupied.has(`${nextRow},${nextCol}`), `source sequence arrow ${id} is blocked at step ${index + 1}`);
   }
-  sourceOpening.delete(id);
+  sourceActive.delete(id);
+  assert.equal(Math.round(((index + 1) / SOURCE_LEVEL_FOUR.length) * 100), sourceProgressCheckpoints[index], `source HUD checkpoint after ${id}`);
 }
+assert.equal(sourceActive.size, 0, 'full source sequence clears the board');
 
 const active = new Set(ids);
 const clearSequence = [];
@@ -73,4 +80,4 @@ while (active.size) {
 }
 
 assert.equal(Math.round((5 / SOURCE_LEVEL_FOUR.length) * 100), 22, 'five exits render as 22%');
-console.log(`Level 4 data OK: ${SOURCE_LEVEL_FOUR.length} paths, colors 8/7/7/1, no overlaps, source's five opening exits are playable, ${clearSequence.length}-arrow clear sequence, 22% after five exits.`);
+console.log(`Level 4 data OK: ${SOURCE_LEVEL_FOUR.length} paths, colors 8/7/7/1, no overlaps, source clear sequence is playable (${SOURCE_LEVEL_FOUR_CLEAR_SEQUENCE.join(' → ')}), ${clearSequence.length}-arrow legal clear route, 22% after five exits.`);

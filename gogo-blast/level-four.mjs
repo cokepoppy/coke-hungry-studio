@@ -50,3 +50,14 @@ export const SOURCE_LEVEL_FOUR = [
 
 // A 30 fps audit of source frames 31–38 confirms these five exits in order.
 export const SOURCE_LEVEL_FOUR_OPENING_EXITS = ['l4-r7', 'l4-o7', 'l4-b7', 'l4-r3', 'l4-o4'];
+
+// The same third-party source video shows the rest of this board clearing from
+// 38–62 s. IDs were read from one-second source frames; paired exits below were
+// separated with 30 fps samples where both happen between adjacent seconds.
+export const SOURCE_LEVEL_FOUR_CLEAR_SEQUENCE = [
+  'l4-r7', 'l4-o7', 'l4-b7', 'l4-r3', 'l4-o4',
+  'l4-o6', 'l4-r6', 'l4-r4', 'l4-r5', 'l4-b8',
+  'l4-r1', 'l4-o1', 'l4-b3', 'l4-b2', 'l4-b4',
+  'l4-r2', 'l4-o2', 'l4-g1', 'l4-b1', 'l4-b5',
+  'l4-o5', 'l4-b6', 'l4-o3'
+];

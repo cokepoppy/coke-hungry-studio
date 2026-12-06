@@ -1,0 +1,62 @@
+{
+  "status": "focused Level 4 progression frames; whole-game fidelity not passed",
+  "method": "Same-size RGB screenshots at 290\u00d7640 CSS px, no scale or registration.",
+  "comparisons": [
+    {
+      "label": "empty_100pct_at_source_62s",
+      "sourceVideo": "https://www.youtube.com/watch?v=FstZjKyfxXM",
+      "sourceVideoSha256": "04c7bf4294adb7f062194dfeed8e3479598693db728c9fc513946217bee719c7",
+      "sourceFrame": {
+        "seconds": 62.0,
+        "pts": 952320,
+        "width": 290,
+        "height": 640,
+        "sha256": "33c5b93cc44062361053b5026715d1249c96b04901c4c0c7a19fc3515d0f8a17"
+      },
+      "localFrame": {
+        "file": "level4-100pct-before-result-290x640.png",
+        "sha256": "833d5b9364e27ae775dbcf541c45eced0eaeae41d3f751956860f549fe661c36"
+      },
+      "comparison": {
+        "sizeCssPx": [
+          290,
+          640
+        ],
+        "registration": "none",
+        "wholeRgbMae": 5.2071,
+        "pixelsWithinMaxChannel16Pct": 96.368,
+        "pixelsWithinMaxChannel32Pct": 98.12,
+        "boardRegionRgbMaeY160To499": 3.8893
+      },
+      "scopeNote": "One same-state still comparison; these pixel metrics are diagnostics, not a whole-game fidelity percentage."
+    },
+    {
+      "label": "level5_result_at_source_64s",
+      "sourceVideo": "https://www.youtube.com/watch?v=FstZjKyfxXM",
+      "sourceVideoSha256": "04c7bf4294adb7f062194dfeed8e3479598693db728c9fc513946217bee719c7",
+      "sourceFrame": {
+        "seconds": 64.0,
+        "pts": 983040,
+        "width": 290,
+        "height": 640,
+        "sha256": "5b27b11df4a1b1632d0a4ee0eef003b484667f2b590ca4f54a5e767106a6d0ac"
+      },
+      "localFrame": {
+        "file": "level4-result-level5-290x640.png",
+        "sha256": "61afd9d7806d3af35e4bae284543cb9d3113cc7fa37a50c1c323d3fcf3c84121"
+      },
+      "comparison": {
+        "sizeCssPx": [
+          290,
+          640
+        ],
+        "registration": "none",
+        "wholeRgbMae": 6.4825,
+        "pixelsWithinMaxChannel16Pct": 94.37,
+        "pixelsWithinMaxChannel32Pct": 97.247,
+        "boardRegionRgbMaeY160To499": 5.5685
+      },
+      "scopeNote": "One same-state still comparison; these pixel metrics are diagnostics, not a whole-game fidelity percentage."
+    }
+  ]
+}

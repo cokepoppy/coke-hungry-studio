@@ -1,5 +1,5 @@
 import { GameAudio } from './audio.js';
-import { SOURCE_LEVEL_FOUR } from './level-four.mjs?v=27';
+import { SOURCE_LEVEL_FOUR, SOURCE_LEVEL_FOUR_CLEAR_SEQUENCE } from './level-four.mjs?v=28';
 
 const GRID = 12;
 const CELL = 24;
@@ -394,7 +394,10 @@ function tapArrow(id) {
     state.busy = false;
     ui.stage.classList.remove('exiting');
     renderBoard();
-    if (state.cleared >= state.total) window.setTimeout(completeLevel, 620);
+    if (state.cleared >= state.total) {
+      const resultDelay = state.level === 4 ? 1600 : 620;
+      window.setTimeout(completeLevel, resultDelay);
+    }
   }, exitDuration);
 }
 
@@ -418,7 +421,11 @@ function completeLevel() {
 
 function showHint() {
   if (state.hints <= 0) { showToast('No hints left'); return; }
-  const entry = activeArrows().find((item) => canExit(item).clear);
+  const active = activeArrows();
+  const sourceOrderHint = state.level === 4 && SOURCE_LEVEL_FOUR_CLEAR_SEQUENCE
+    .map((id) => active.find((item) => item.id === id))
+    .find((item) => item && canExit(item).clear);
+  const entry = sourceOrderHint || active.find((item) => canExit(item).clear);
   if (!entry) { showToast('No clear path yet'); return; }
   state.hints -= 1;
   const group = ui.board.querySelector('[data-arrow-id="' + entry.id + '"]');

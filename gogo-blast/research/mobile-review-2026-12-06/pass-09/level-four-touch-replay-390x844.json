@@ -1,0 +1,1763 @@
+{
+  "runtime": {
+    "browser": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.108 Mobile Safari/537.36",
+    "viewportCssPx": [
+      390,
+      844
+    ],
+    "deviceScaleFactor": 1,
+    "mobileTouchEmulation": true,
+    "physicalAndroidChrome": false,
+    "serviceWorkerBypassed": true,
+    "cacheDisabled": true
+  },
+  "source": {
+    "title": "GOGO! Blast Gameplay | Line Up & Clear Arrows Effectively",
+    "creator": "Empty Fellow (third party)",
+    "url": "https://www.youtube.com/watch?v=FstZjKyfxXM",
+    "videoSha256": "04c7bf4294adb7f062194dfeed8e3479598693db728c9fc513946217bee719c7",
+    "width": 290,
+    "height": 640,
+    "fps": 29.999998,
+    "ptsTimescale": 15360
+  },
+  "level4": {
+    "opening": {
+      "now": 513.0999999940395,
+      "level": 4,
+      "progress": "0%",
+      "combo": "",
+      "cleared": 0,
+      "total": 23,
+      "busy": false,
+      "arrows": [
+        {
+          "id": "l4-b1",
+          "dir": "left",
+          "color": 0,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 287.6400146484375,
+            "y": 264.5400085449219,
+            "width": 46.079986572265625,
+            "height": 31.199981689453125,
+            "top": 264.5400085449219,
+            "right": 333.7200012207031,
+            "bottom": 295.739990234375,
+            "left": 287.6400146484375
+          },
+          "headBounds": {
+            "x": 298.67999267578125,
+            "y": 264.5400085449219,
+            "width": 19.800018310546875,
+            "height": 16.319976806640625,
+            "top": 264.5400085449219,
+            "right": 318.4800109863281,
+            "bottom": 280.8599853515625,
+            "left": 298.67999267578125
+          }
+        },
+        {
+          "id": "l4-b2",
+          "dir": "right",
+          "color": 0,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 264.6000061035156,
+            "y": 272.70001220703125,
+            "width": 104.16000366210938,
+            "height": 54.239990234375,
+            "top": 272.70001220703125,
+            "right": 368.760009765625,
+            "bottom": 326.94000244140625,
+            "left": 264.6000061035156
+          },
+          "headBounds": {
+            "x": 348.9599914550781,
+            "y": 310.6199951171875,
+            "width": 19.800018310546875,
+            "height": 16.32000732421875,
+            "top": 310.6199951171875,
+            "right": 368.760009765625,
+            "bottom": 326.94000244140625,
+            "left": 348.9599914550781
+          }
+        },
+        {
+          "id": "l4-b3",
+          "dir": "left",
+          "color": 0,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 57.2400016784668,
+            "y": 295.739990234375,
+            "width": 138.239990234375,
+            "height": 100.32000732421875,
+            "top": 295.739990234375,
+            "right": 195.4799919128418,
+            "bottom": 396.05999755859375,
+            "left": 57.2400016784668
+          },
+          "headBounds": {
+            "x": 91.31999969482422,
+            "y": 379.739990234375,
+            "width": 19.800003051757812,
+            "height": 16.32000732421875,
+            "top": 379.739990234375,
+            "right": 111.12000274658203,
+            "bottom": 396.05999755859375,
+            "left": 91.31999969482422
+          }
+        },
+        {
+          "id": "l4-b4",
+          "dir": "right",
+          "color": 0,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 333.7200012207031,
+            "y": 341.82000732421875,
+            "width": 35.040008544921875,
+            "height": 31.20001220703125,
+            "top": 341.82000732421875,
+            "right": 368.760009765625,
+            "bottom": 373.02001953125,
+            "left": 333.7200012207031
+          },
+          "headBounds": {
+            "x": 348.9599914550781,
+            "y": 356.70001220703125,
+            "width": 19.800018310546875,
+            "height": 16.32000732421875,
+            "top": 356.70001220703125,
+            "right": 368.760009765625,
+            "bottom": 373.02001953125,
+            "left": 348.9599914550781
+          }
+        },
+        {
+          "id": "l4-b5",
+          "dir": "up",
+          "color": 0,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 348.6000061035156,
+            "y": 375.8999938964844,
+            "width": 16.32000732421875,
+            "height": 58.079986572265625,
+            "top": 375.8999938964844,
+            "right": 364.9200134277344,
+            "bottom": 433.97998046875,
+            "left": 348.6000061035156
+          },
+          "headBounds": {
+            "x": 348.6000061035156,
+            "y": 375.8999938964844,
+            "width": 16.32000732421875,
+            "height": 19.800018310546875,
+            "top": 375.8999938964844,
+            "right": 364.9200134277344,
+            "bottom": 395.70001220703125,
+            "left": 348.6000061035156
+          }
+        },
+        {
+          "id": "l4-b6",
+          "dir": "right",
+          "color": 0,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 149.39999389648438,
+            "y": 433.97998046875,
+            "width": 35.040008544921875,
+            "height": 31.20001220703125,
+            "top": 433.97998046875,
+            "right": 184.44000244140625,
+            "bottom": 465.17999267578125,
+            "left": 149.39999389648438
+          },
+          "headBounds": {
+            "x": 164.63999938964844,
+            "y": 448.8599853515625,
+            "width": 19.800003051757812,
+            "height": 16.32000732421875,
+            "top": 448.8599853515625,
+            "right": 184.44000244140625,
+            "bottom": 465.17999267578125,
+            "left": 164.63999938964844
+          }
+        },
+        {
+          "id": "l4-b7",
+          "dir": "left",
+          "color": 0,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 22.200000762939453,
+            "y": 480.05999755859375,
+            "width": 35.040000915527344,
+            "height": 77.27996826171875,
+            "top": 480.05999755859375,
+            "right": 57.2400016784668,
+            "bottom": 557.3399658203125,
+            "left": 22.200000762939453
+          },
+          "headBounds": {
+            "x": 22.200000762939453,
+            "y": 541.02001953125,
+            "width": 19.799999237060547,
+            "height": 16.3199462890625,
+            "top": 541.02001953125,
+            "right": 42,
+            "bottom": 557.3399658203125,
+            "left": 22.200000762939453
+          }
+        },
+        {
+          "id": "l4-b8",
+          "dir": "right",
+          "color": 0,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 126.36000061035156,
+            "y": 517.97998046875,
+            "width": 58.08000183105469,
+            "height": 54.239990234375,
+            "top": 517.97998046875,
+            "right": 184.44000244140625,
+            "bottom": 572.219970703125,
+            "left": 126.36000061035156
+          },
+          "headBounds": {
+            "x": 164.63999938964844,
+            "y": 517.97998046875,
+            "width": 19.800003051757812,
+            "height": 16.32000732421875,
+            "top": 517.97998046875,
+            "right": 184.44000244140625,
+            "bottom": 534.2999877929688,
+            "left": 164.63999938964844
+          }
+        },
+        {
+          "id": "l4-r1",
+          "dir": "down",
+          "color": 1,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 57.2400016784668,
+            "y": 272.70001220703125,
+            "width": 192.47999572753906,
+            "height": 104.15997314453125,
+            "top": 272.70001220703125,
+            "right": 249.71999740600586,
+            "bottom": 376.8599853515625,
+            "left": 57.2400016784668
+          },
+          "headBounds": {
+            "x": 233.39999389648438,
+            "y": 357.05999755859375,
+            "width": 16.32000732421875,
+            "height": 19.79998779296875,
+            "top": 357.05999755859375,
+            "right": 249.72000122070312,
+            "bottom": 376.8599853515625,
+            "left": 233.39999389648438
+          }
+        },
+        {
+          "id": "l4-r2",
+          "dir": "up",
+          "color": 1,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 256.44000244140625,
+            "y": 329.82000732421875,
+            "width": 54.239990234375,
+            "height": 127.20001220703125,
+            "top": 329.82000732421875,
+            "right": 310.67999267578125,
+            "bottom": 457.02001953125,
+            "left": 256.44000244140625
+          },
+          "headBounds": {
+            "x": 256.44000244140625,
+            "y": 329.82000732421875,
+            "width": 16.32000732421875,
+            "height": 19.79998779296875,
+            "top": 329.82000732421875,
+            "right": 272.760009765625,
+            "bottom": 349.6199951171875,
+            "left": 256.44000244140625
+          }
+        },
+        {
+          "id": "l4-r3",
+          "dir": "down",
+          "color": 1,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 72.12000274658203,
+            "y": 364.8599853515625,
+            "width": 100.31999969482422,
+            "height": 219.3599853515625,
+            "top": 364.8599853515625,
+            "right": 172.44000244140625,
+            "bottom": 584.219970703125,
+            "left": 72.12000274658203
+          },
+          "headBounds": {
+            "x": 72.12000274658203,
+            "y": 564.4200439453125,
+            "width": 16.31999969482422,
+            "height": 19.7999267578125,
+            "top": 564.4200439453125,
+            "right": 88.44000244140625,
+            "bottom": 584.219970703125,
+            "left": 72.12000274658203
+          }
+        },
+        {
+          "id": "l4-r4",
+          "dir": "down",
+          "color": 1,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 218.52000427246094,
+            "y": 364.8599853515625,
+            "width": 46.08000183105469,
+            "height": 127.20001220703125,
+            "top": 364.8599853515625,
+            "right": 264.6000061035156,
+            "bottom": 492.05999755859375,
+            "left": 218.52000427246094
+          },
+          "headBounds": {
+            "x": 233.39999389648438,
+            "y": 472.260009765625,
+            "width": 16.32000732421875,
+            "height": 19.79998779296875,
+            "top": 472.260009765625,
+            "right": 249.72000122070312,
+            "bottom": 492.05999755859375,
+            "left": 233.39999389648438
+          }
+        },
+        {
+          "id": "l4-r5",
+          "dir": "left",
+          "color": 1,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 137.39999389648438,
+            "y": 433.97998046875,
+            "width": 58.08000183105469,
+            "height": 54.240020751953125,
+            "top": 433.97998046875,
+            "right": 195.47999572753906,
+            "bottom": 488.2200012207031,
+            "left": 137.39999389648438
+          },
+          "headBounds": {
+            "x": 137.39999389648438,
+            "y": 471.8999938964844,
+            "width": 19.800003051757812,
+            "height": 16.32000732421875,
+            "top": 471.8999938964844,
+            "right": 157.1999969482422,
+            "bottom": 488.2200012207031,
+            "left": 137.39999389648438
+          }
+        },
+        {
+          "id": "l4-r6",
+          "dir": "down",
+          "color": 1,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 241.55999755859375,
+            "y": 503.1000061035156,
+            "width": 100.32000732421875,
+            "height": 104.16000366210938,
+            "top": 503.1000061035156,
+            "right": 341.8800048828125,
+            "bottom": 607.260009765625,
+            "left": 241.55999755859375
+          },
+          "headBounds": {
+            "x": 325.55999755859375,
+            "y": 587.4599609375,
+            "width": 16.32000732421875,
+            "height": 19.800048828125,
+            "top": 587.4599609375,
+            "right": 341.8800048828125,
+            "bottom": 607.260009765625,
+            "left": 325.55999755859375
+          }
+        },
+        {
+          "id": "l4-r7",
+          "dir": "down",
+          "color": 1,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 348.6000061035156,
+            "y": 526.1400146484375,
+            "width": 16.32000732421875,
+            "height": 58.0799560546875,
+            "top": 526.1400146484375,
+            "right": 364.9200134277344,
+            "bottom": 584.219970703125,
+            "left": 348.6000061035156
+          },
+          "headBounds": {
+            "x": 348.6000061035156,
+            "y": 564.4200439453125,
+            "width": 16.32000732421875,
+            "height": 19.7999267578125,
+            "top": 564.4200439453125,
+            "right": 364.9200134277344,
+            "bottom": 584.219970703125,
+            "left": 348.6000061035156
+          }
+        },
+        {
+          "id": "l4-o1",
+          "dir": "down",
+          "color": 2,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 210.36000061035156,
+            "y": 295.739990234375,
+            "width": 16.319992065429688,
+            "height": 58.08001708984375,
+            "top": 295.739990234375,
+            "right": 226.67999267578125,
+            "bottom": 353.82000732421875,
+            "left": 210.36000061035156
+          },
+          "headBounds": {
+            "x": 210.36000061035156,
+            "y": 334.0199890136719,
+            "width": 16.319992065429688,
+            "height": 19.800018310546875,
+            "top": 334.0199890136719,
+            "right": 226.67999267578125,
+            "bottom": 353.82000732421875,
+            "left": 210.36000061035156
+          }
+        },
+        {
+          "id": "l4-o2",
+          "dir": "up",
+          "color": 2,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 256.44000244140625,
+            "y": 341.82000732421875,
+            "width": 77.27999877929688,
+            "height": 138.239990234375,
+            "top": 341.82000732421875,
+            "right": 333.7200012207031,
+            "bottom": 480.05999755859375,
+            "left": 256.44000244140625
+          },
+          "headBounds": {
+            "x": 256.44000244140625,
+            "y": 445.02001953125,
+            "width": 16.32000732421875,
+            "height": 19.79998779296875,
+            "top": 445.02001953125,
+            "right": 272.760009765625,
+            "bottom": 464.82000732421875,
+            "left": 256.44000244140625
+          }
+        },
+        {
+          "id": "l4-o3",
+          "dir": "right",
+          "color": 2,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 34.20000076293945,
+            "y": 410.94000244140625,
+            "width": 35.03999710083008,
+            "height": 54.239990234375,
+            "top": 410.94000244140625,
+            "right": 69.23999786376953,
+            "bottom": 465.17999267578125,
+            "left": 34.20000076293945
+          },
+          "headBounds": {
+            "x": 49.439998626708984,
+            "y": 448.8599853515625,
+            "width": 19.799999237060547,
+            "height": 16.32000732421875,
+            "top": 448.8599853515625,
+            "right": 69.23999786376953,
+            "bottom": 465.17999267578125,
+            "left": 49.439998626708984
+          }
+        },
+        {
+          "id": "l4-o4",
+          "dir": "down",
+          "color": 2,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 95.16000366210938,
+            "y": 410.94000244140625,
+            "width": 123.36000061035156,
+            "height": 196.32000732421875,
+            "top": 410.94000244140625,
+            "right": 218.52000427246094,
+            "bottom": 607.260009765625,
+            "left": 95.16000366210938
+          },
+          "headBounds": {
+            "x": 95.16000366210938,
+            "y": 587.4599609375,
+            "width": 16.31999969482422,
+            "height": 19.800048828125,
+            "top": 587.4599609375,
+            "right": 111.4800033569336,
+            "bottom": 607.260009765625,
+            "left": 95.16000366210938
+          }
+        },
+        {
+          "id": "l4-o5",
+          "dir": "up",
+          "color": 2,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 348.6000061035156,
+            "y": 445.02001953125,
+            "width": 16.32000732421875,
+            "height": 58.079986572265625,
+            "top": 445.02001953125,
+            "right": 364.9200134277344,
+            "bottom": 503.1000061035156,
+            "left": 348.6000061035156
+          },
+          "headBounds": {
+            "x": 348.6000061035156,
+            "y": 445.02001953125,
+            "width": 16.32000732421875,
+            "height": 19.79998779296875,
+            "top": 445.02001953125,
+            "right": 364.9200134277344,
+            "bottom": 464.82000732421875,
+            "left": 348.6000061035156
+          }
+        },
+        {
+          "id": "l4-o6",
+          "dir": "left",
+          "color": 2,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 114.36000061035156,
+            "y": 526.1400146484375,
+            "width": 104.16000366210938,
+            "height": 77.280029296875,
+            "top": 526.1400146484375,
+            "right": 218.52000427246094,
+            "bottom": 603.4200439453125,
+            "left": 114.36000061035156
+          },
+          "headBounds": {
+            "x": 114.36000061035156,
+            "y": 587.0999755859375,
+            "width": 19.800003051757812,
+            "height": 16.320068359375,
+            "top": 587.0999755859375,
+            "right": 134.16000366210938,
+            "bottom": 603.4200439453125,
+            "left": 114.36000061035156
+          }
+        },
+        {
+          "id": "l4-o7",
+          "dir": "down",
+          "color": 2,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 26.040000915527344,
+            "y": 572.219970703125,
+            "width": 31.200000762939453,
+            "height": 35.0400390625,
+            "top": 572.219970703125,
+            "right": 57.2400016784668,
+            "bottom": 607.260009765625,
+            "left": 26.040000915527344
+          },
+          "headBounds": {
+            "x": 26.040000915527344,
+            "y": 587.4599609375,
+            "width": 16.31999969482422,
+            "height": 19.800048828125,
+            "top": 587.4599609375,
+            "right": 42.36000061035156,
+            "bottom": 607.260009765625,
+            "left": 26.040000915527344
+          }
+        },
+        {
+          "id": "l4-g1",
+          "dir": "right",
+          "color": 3,
+          "cleared": false,
+          "leaving": false,
+          "bounds": {
+            "x": 34.20000076293945,
+            "y": 272.70001220703125,
+            "width": 35.03999710083008,
+            "height": 100.32000732421875,
+            "top": 272.70001220703125,
+            "right": 69.23999786376953,
+            "bottom": 373.02001953125,
+            "left": 34.20000076293945
+          },
+          "headBounds": {
+            "x": 49.439998626708984,
+            "y": 356.70001220703125,
+            "width": 19.799999237060547,
+            "height": 16.32000732421875,
+            "top": 356.70001220703125,
+            "right": 69.23999786376953,
+            "bottom": 373.02001953125,
+            "left": 49.439998626708984
+          }
+        }
+      ],
+      "resultVisible": false,
+      "resultTitle": "Well done!",
+      "resultNext": "Level 2",
+      "resultSub": "Normal",
+      "resultHome": "Back",
+      "modalClasses": "modal-layer",
+      "homeHidden": true,
+      "gameHidden": false,
+      "boardBounds": {
+        "x": 3,
+        "y": 112,
+        "width": 384,
+        "height": 647,
+        "top": 112,
+        "right": 387,
+        "bottom": 759,
+        "left": 3
+      }
+    },
+    "openingImage": {
+      "file": "level4-opening-390x844.png",
+      "sha256": "6252b6634c570eab999eb6c3144a322122b98b556d57379362ecd721ca283fdb"
+    },
+    "clearSequence": [
+      "l4-r7",
+      "l4-o7",
+      "l4-b7",
+      "l4-r3",
+      "l4-o4",
+      "l4-o6",
+      "l4-r6",
+      "l4-r4",
+      "l4-r5",
+      "l4-b8",
+      "l4-r1",
+      "l4-o1",
+      "l4-b3",
+      "l4-b2",
+      "l4-b4",
+      "l4-r2",
+      "l4-o2",
+      "l4-g1",
+      "l4-b1",
+      "l4-b5",
+      "l4-o5",
+      "l4-b6",
+      "l4-o3"
+    ],
+    "checkpoints": [
+      {
+        "id": "l4-r7",
+        "point": {
+          "x": 356.760009765625,
+          "y": 574.3200073242188
+        },
+        "progress": "4%",
+        "cleared": 1,
+        "total": 23,
+        "hint": "l4-r7",
+        "image": null
+      },
+      {
+        "id": "l4-o7",
+        "point": {
+          "x": 34.20000076293945,
+          "y": 597.3599853515625
+        },
+        "progress": "9%",
+        "cleared": 2,
+        "total": 23,
+        "hint": "l4-o7",
+        "image": null
+      },
+      {
+        "id": "l4-b7",
+        "point": {
+          "x": 32.10000038146973,
+          "y": 549.1799926757812
+        },
+        "progress": "13%",
+        "cleared": 3,
+        "total": 23,
+        "hint": "l4-b7",
+        "image": null
+      },
+      {
+        "id": "l4-r3",
+        "point": {
+          "x": 80.28000259399414,
+          "y": 574.3200073242188
+        },
+        "progress": "17%",
+        "cleared": 4,
+        "total": 23,
+        "hint": "l4-r3",
+        "image": null
+      },
+      {
+        "id": "l4-o4",
+        "point": {
+          "x": 103.32000350952148,
+          "y": 597.3599853515625
+        },
+        "progress": "22%",
+        "cleared": 5,
+        "total": 23,
+        "hint": "l4-o4",
+        "image": {
+          "file": "level4-22pct-390x844.png",
+          "sha256": "b76a706849bfcd5edd04a55f104955712d6d02302f781463ac1096db430b87c0"
+        }
+      },
+      {
+        "id": "l4-o6",
+        "point": {
+          "x": 124.26000213623047,
+          "y": 595.260009765625
+        },
+        "progress": "26%",
+        "cleared": 6,
+        "total": 23,
+        "hint": "l4-o6",
+        "image": null
+      },
+      {
+        "id": "l4-r6",
+        "point": {
+          "x": 333.7200012207031,
+          "y": 597.3599853515625
+        },
+        "progress": "30%",
+        "cleared": 7,
+        "total": 23,
+        "hint": "l4-r6",
+        "image": null
+      },
+      {
+        "id": "l4-r4",
+        "point": {
+          "x": 241.55999755859375,
+          "y": 482.1600036621094
+        },
+        "progress": "35%",
+        "cleared": 8,
+        "total": 23,
+        "hint": "l4-r4",
+        "image": null
+      },
+      {
+        "id": "l4-r5",
+        "point": {
+          "x": 147.29999542236328,
+          "y": 480.05999755859375
+        },
+        "progress": "39%",
+        "cleared": 9,
+        "total": 23,
+        "hint": "l4-r5",
+        "image": null
+      },
+      {
+        "id": "l4-b8",
+        "point": {
+          "x": 174.54000091552734,
+          "y": 526.1399841308594
+        },
+        "progress": "43%",
+        "cleared": 10,
+        "total": 23,
+        "hint": "l4-b8",
+        "image": {
+          "file": "level4-43pct-390x844.png",
+          "sha256": "cdad6d3280a3048ed315bbe8150e023a8347529a90f03cd13607503209f7ec5f"
+        }
+      },
+      {
+        "id": "l4-r1",
+        "point": {
+          "x": 241.55999755859375,
+          "y": 366.9599914550781
+        },
+        "progress": "48%",
+        "cleared": 11,
+        "total": 23,
+        "hint": "l4-r1",
+        "image": null
+      },
+      {
+        "id": "l4-o1",
+        "point": {
+          "x": 218.5199966430664,
+          "y": 343.9199981689453
+        },
+        "progress": "52%",
+        "cleared": 12,
+        "total": 23,
+        "hint": "l4-o1",
+        "image": {
+          "file": "level4-52pct-390x844.png",
+          "sha256": "e397f67e433b87941c66b1b9053c39af0d65d5000dc2bcc81907e9e0598d0f89"
+        }
+      },
+      {
+        "id": "l4-b3",
+        "point": {
+          "x": 101.22000122070312,
+          "y": 387.8999938964844
+        },
+        "progress": "57%",
+        "cleared": 13,
+        "total": 23,
+        "hint": "l4-b3",
+        "image": {
+          "file": "level4-57pct-390x844.png",
+          "sha256": "56743f947d3dd00d2878f42a31c01b9c3ddf25b458033e547e16dba9094ef4b5"
+        }
+      },
+      {
+        "id": "l4-b2",
+        "point": {
+          "x": 358.86000061035156,
+          "y": 318.7799987792969
+        },
+        "progress": "61%",
+        "cleared": 14,
+        "total": 23,
+        "hint": "l4-b2",
+        "image": null
+      },
+      {
+        "id": "l4-b4",
+        "point": {
+          "x": 358.86000061035156,
+          "y": 364.8600158691406
+        },
+        "progress": "65%",
+        "cleared": 15,
+        "total": 23,
+        "hint": "l4-b4",
+        "image": {
+          "file": "level4-65pct-390x844.png",
+          "sha256": "202306d0b8d6c72fd94e7772c738e5abf751e1b5b28068ce5e9e44cdab37863a"
+        }
+      },
+      {
+        "id": "l4-r2",
+        "point": {
+          "x": 264.6000061035156,
+          "y": 339.7200012207031
+        },
+        "progress": "70%",
+        "cleared": 16,
+        "total": 23,
+        "hint": "l4-r2",
+        "image": null
+      },
+      {
+        "id": "l4-o2",
+        "point": {
+          "x": 264.6000061035156,
+          "y": 454.9200134277344
+        },
+        "progress": "74%",
+        "cleared": 17,
+        "total": 23,
+        "hint": "l4-o2",
+        "image": null
+      },
+      {
+        "id": "l4-g1",
+        "point": {
+          "x": 59.33999824523926,
+          "y": 364.8600158691406
+        },
+        "progress": "78%",
+        "cleared": 18,
+        "total": 23,
+        "hint": "l4-g1",
+        "image": {
+          "file": "level4-78pct-390x844.png",
+          "sha256": "de1849d726da2ad18bdc78606e87acab65d486918d112f798c952e57305f8add"
+        }
+      },
+      {
+        "id": "l4-b1",
+        "point": {
+          "x": 308.5800018310547,
+          "y": 272.6999969482422
+        },
+        "progress": "83%",
+        "cleared": 19,
+        "total": 23,
+        "hint": "l4-b1",
+        "image": null
+      },
+      {
+        "id": "l4-b5",
+        "point": {
+          "x": 356.760009765625,
+          "y": 385.8000030517578
+        },
+        "progress": "87%",
+        "cleared": 20,
+        "total": 23,
+        "hint": "l4-b5",
+        "image": {
+          "file": "level4-87pct-390x844.png",
+          "sha256": "8afbf888ece961ef149235d5eae4ce39efd0cf56bc31adc8f9d619db5337f86c"
+        }
+      },
+      {
+        "id": "l4-o5",
+        "point": {
+          "x": 356.760009765625,
+          "y": 454.9200134277344
+        },
+        "progress": "91%",
+        "cleared": 21,
+        "total": 23,
+        "hint": "l4-o5",
+        "image": null
+      },
+      {
+        "id": "l4-b6",
+        "point": {
+          "x": 174.54000091552734,
+          "y": 457.0199890136719
+        },
+        "progress": "96%",
+        "cleared": 22,
+        "total": 23,
+        "hint": "l4-b6",
+        "image": {
+          "file": "level4-96pct-390x844.png",
+          "sha256": "a5d89893c464cf0ee33b0612a904f0737ffc1b973fced80ccc5c5564833c9135"
+        }
+      },
+      {
+        "id": "l4-o3",
+        "point": {
+          "x": 59.33999824523926,
+          "y": 457.0199890136719
+        },
+        "progress": "100%",
+        "cleared": 23,
+        "total": 23,
+        "hint": "l4-o3",
+        "image": {
+          "file": "level4-100pct-390x844.png",
+          "sha256": "e6c26a4284eeaa62e03e38cf2371158f42142e447014b94e874f685cad15f731"
+        }
+      }
+    ],
+    "hintOrder": [
+      "l4-r7",
+      "l4-o7",
+      "l4-b7",
+      "l4-r3",
+      "l4-o4",
+      "l4-o6",
+      "l4-r6",
+      "l4-r4",
+      "l4-r5",
+      "l4-b8",
+      "l4-r1",
+      "l4-o1",
+      "l4-b3",
+      "l4-b2",
+      "l4-b4",
+      "l4-r2",
+      "l4-o2",
+      "l4-g1",
+      "l4-b1",
+      "l4-b5",
+      "l4-o5",
+      "l4-b6",
+      "l4-o3"
+    ],
+    "blankBoardBeforeResult": {
+      "now": 14545.5,
+      "level": 4,
+      "progress": "100%",
+      "combo": "Combo 23",
+      "cleared": 23,
+      "total": 23,
+      "busy": false,
+      "arrows": [
+        {
+          "id": "l4-b1",
+          "dir": "left",
+          "color": 0,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-b2",
+          "dir": "right",
+          "color": 0,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-b3",
+          "dir": "left",
+          "color": 0,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-b4",
+          "dir": "right",
+          "color": 0,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-b5",
+          "dir": "up",
+          "color": 0,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-b6",
+          "dir": "right",
+          "color": 0,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-b7",
+          "dir": "left",
+          "color": 0,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-b8",
+          "dir": "right",
+          "color": 0,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-r1",
+          "dir": "down",
+          "color": 1,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-r2",
+          "dir": "up",
+          "color": 1,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-r3",
+          "dir": "down",
+          "color": 1,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-r4",
+          "dir": "down",
+          "color": 1,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-r5",
+          "dir": "left",
+          "color": 1,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-r6",
+          "dir": "down",
+          "color": 1,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-r7",
+          "dir": "down",
+          "color": 1,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-o1",
+          "dir": "down",
+          "color": 2,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-o2",
+          "dir": "up",
+          "color": 2,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-o3",
+          "dir": "right",
+          "color": 2,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-o4",
+          "dir": "down",
+          "color": 2,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-o5",
+          "dir": "up",
+          "color": 2,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-o6",
+          "dir": "left",
+          "color": 2,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-o7",
+          "dir": "down",
+          "color": 2,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-g1",
+          "dir": "right",
+          "color": 3,
+          "cleared": true,
+          "leaving": false
+        }
+      ],
+      "resultVisible": false,
+      "resultTitle": "Well done!",
+      "resultNext": "Level 2",
+      "resultSub": "Normal",
+      "resultHome": "Back",
+      "modalClasses": "modal-layer",
+      "homeHidden": true,
+      "gameHidden": false,
+      "boardBounds": {
+        "x": 3,
+        "y": 112,
+        "width": 384,
+        "height": 647,
+        "top": 112,
+        "right": 387,
+        "bottom": 759,
+        "left": 3
+      }
+    },
+    "blankBoardImage": {
+      "file": "level4-100pct-before-result-390x844.png",
+      "sha256": "6b0ea517acd2135931e2a3a6fba4ab78e33da8bca7894baa87d48cf9b97d1645"
+    },
+    "result": {
+      "now": 15081.699999988079,
+      "level": 5,
+      "progress": "100%",
+      "combo": "Combo 23",
+      "cleared": 23,
+      "total": 23,
+      "busy": false,
+      "arrows": [
+        {
+          "id": "l4-b1",
+          "dir": "left",
+          "color": 0,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-b2",
+          "dir": "right",
+          "color": 0,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-b3",
+          "dir": "left",
+          "color": 0,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-b4",
+          "dir": "right",
+          "color": 0,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-b5",
+          "dir": "up",
+          "color": 0,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-b6",
+          "dir": "right",
+          "color": 0,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-b7",
+          "dir": "left",
+          "color": 0,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-b8",
+          "dir": "right",
+          "color": 0,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-r1",
+          "dir": "down",
+          "color": 1,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-r2",
+          "dir": "up",
+          "color": 1,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-r3",
+          "dir": "down",
+          "color": 1,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-r4",
+          "dir": "down",
+          "color": 1,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-r5",
+          "dir": "left",
+          "color": 1,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-r6",
+          "dir": "down",
+          "color": 1,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-r7",
+          "dir": "down",
+          "color": 1,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-o1",
+          "dir": "down",
+          "color": 2,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-o2",
+          "dir": "up",
+          "color": 2,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-o3",
+          "dir": "right",
+          "color": 2,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-o4",
+          "dir": "down",
+          "color": 2,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-o5",
+          "dir": "up",
+          "color": 2,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-o6",
+          "dir": "left",
+          "color": 2,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-o7",
+          "dir": "down",
+          "color": 2,
+          "cleared": true,
+          "leaving": false
+        },
+        {
+          "id": "l4-g1",
+          "dir": "right",
+          "color": 3,
+          "cleared": true,
+          "leaving": false
+        }
+      ],
+      "resultVisible": true,
+      "resultTitle": "Well done!",
+      "resultNext": "Level 5",
+      "resultSub": "Normal",
+      "resultHome": "Back",
+      "modalClasses": "modal-layer open result-open",
+      "homeHidden": true,
+      "gameHidden": false,
+      "boardBounds": {
+        "x": 3,
+        "y": 112,
+        "width": 384,
+        "height": 647,
+        "top": 112,
+        "right": 387,
+        "bottom": 759,
+        "left": 3
+      }
+    },
+    "resultImage": {
+      "file": "level4-result-level5-390x844.png",
+      "sha256": "7d29f62ea1c7d4e3b27f9497fe953474f2aa0c3e7174e5dee5c09d27b59fd1df"
+    }
+  },
+  "pointerTrace": [
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 359.8,
+      "x": 195,
+      "y": 768.5
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 420.4,
+      "x": 195,
+      "y": 768.5
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 588.6,
+      "x": 356.76,
+      "y": 574.32
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 653.1,
+      "x": 356.76,
+      "y": 574.32
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 1152.4,
+      "x": 34.2,
+      "y": 597.36
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 1222.3,
+      "x": 34.2,
+      "y": 597.36
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 1709.1,
+      "x": 32.1,
+      "y": 549.18
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 1768.2,
+      "x": 32.1,
+      "y": 549.18
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 2262.1,
+      "x": 80.28,
+      "y": 574.32
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 2320.3,
+      "x": 80.28,
+      "y": 574.32
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 2789.3,
+      "x": 103.32,
+      "y": 597.36
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 2851,
+      "x": 103.32,
+      "y": 597.36
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 3405.3,
+      "x": 124.26,
+      "y": 595.26
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 3466.8,
+      "x": 124.26,
+      "y": 595.26
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 3926.7,
+      "x": 333.72,
+      "y": 597.36
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 3985.9,
+      "x": 333.72,
+      "y": 597.36
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 4479.4,
+      "x": 241.56,
+      "y": 482.16
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 4534.4,
+      "x": 241.56,
+      "y": 482.16
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 5007.4,
+      "x": 147.3,
+      "y": 480.06
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 5066.7,
+      "x": 147.3,
+      "y": 480.06
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 5524.1,
+      "x": 174.54,
+      "y": 526.14
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 5584.6,
+      "x": 174.54,
+      "y": 526.14
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 6130.8,
+      "x": 241.56,
+      "y": 366.96
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 6186.2,
+      "x": 241.56,
+      "y": 366.96
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 6676.9,
+      "x": 218.52,
+      "y": 343.92
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 6734.5,
+      "x": 218.52,
+      "y": 343.92
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 7267.5,
+      "x": 101.22,
+      "y": 387.9
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 7317.8,
+      "x": 101.22,
+      "y": 387.9
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 7861.9,
+      "x": 358.86,
+      "y": 318.78
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 7918.4,
+      "x": 358.86,
+      "y": 318.78
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 8409.7,
+      "x": 358.86,
+      "y": 364.86
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 8467.7,
+      "x": 358.86,
+      "y": 364.86
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 9013.9,
+      "x": 264.6,
+      "y": 339.72
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 9067.2,
+      "x": 264.6,
+      "y": 339.72
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 9562.1,
+      "x": 264.6,
+      "y": 454.92
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 9619.7,
+      "x": 264.6,
+      "y": 454.92
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 10107.2,
+      "x": 59.34,
+      "y": 364.86
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 10169.2,
+      "x": 59.34,
+      "y": 364.86
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 10713.2,
+      "x": 308.58,
+      "y": 272.7
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 10769.3,
+      "x": 308.58,
+      "y": 272.7
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 11237,
+      "x": 356.76,
+      "y": 385.8
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 11299.9,
+      "x": 356.76,
+      "y": 385.8
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 11801.5,
+      "x": 356.76,
+      "y": 454.92
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 11867.3,
+      "x": 356.76,
+      "y": 454.92
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 12341.1,
+      "x": 174.54,
+      "y": 457.02
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 12398.4,
+      "x": 174.54,
+      "y": 457.02
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "timeStampMs": 12928.1,
+      "x": 59.34,
+      "y": 457.02
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "timeStampMs": 12983,
+      "x": 59.34,
+      "y": 457.02
+    }
+  ],
+  "runtimeErrors": []
+}
