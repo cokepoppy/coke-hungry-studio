@@ -1339,3 +1339,74 @@ button {
 @media (max-width: 344px) {
   .journey-win-complete-stage .journey-result-card { right: 20px; left: 20px; width: auto; }
 }
+
+/* Source-aligned 120.0s mode selector (third-party recording, 720×1280). */
+.home-screen {
+  display: block;
+  padding: 0;
+  container-type: inline-size;
+  background:
+    radial-gradient(ellipse at 47% 60%, rgba(88, 132, 186, .12), transparent 68%),
+    linear-gradient(180deg, #103b78 0%, #144585 48%, #285c9b 100%);
+}
+
+.home-sky { display: none; }
+.journey-mark {
+  position: absolute;
+  top: 48.6cqw;
+  left: 50%;
+  gap: 4px;
+  margin: 0;
+  transform: translateX(-50%);
+}
+.mark-block {
+  position: relative;
+  width: clamp(40px, 11.4cqw, 50px);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  font-size: 30px;
+  background-image: linear-gradient(135deg, transparent 55%, rgba(0, 0, 0, .12) 55%);
+}
+.home-title {
+  position: absolute;
+  top: 62.8cqw;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  color: #ffb21a;
+  text-shadow: none;
+}
+.home-stats, .home-caption { display: none; }
+.home-actions {
+  position: absolute;
+  top: 127.1cqw;
+  left: 50%;
+  width: min(61cqw, 280px);
+  gap: 9.4cqw;
+  margin: 0;
+  transform: translateX(-50%);
+}
+.home-play {
+  min-height: 13.9cqw;
+  height: 13.9cqw;
+  gap: 28px;
+  padding: 4px 12px 4px 22px;
+  border-radius: 0;
+  box-shadow: none;
+  justify-content: flex-start;
+}
+.journey-play { background: #ffb10b; }
+.classic-play { background: #5fba20; }
+.home-play-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 0;
+  background: transparent;
+  font-size: 20px;
+}
+.home-play-icon svg { display: block; width: 100%; height: 100%; }
+.home-play b { font-size: 22px; font-weight: 500; }
+.home-play small, .home-play-arrow { display: none; }
