@@ -140,3 +140,10 @@ The current [Google Play listing](https://play.google.com/store/apps/details?id=
 - No audio code changed. The third-party video mixes its music/effects/recording and has no clean game-audio stems; exact source cues remain unverifiable.
 
 **Fidelity remains NOT PASSED for 80–90%.** Pass 10 reconstructs eight front-stack tiles from one opening frame but not the irregular backfield, complete board map, later progression, general rules, or original audio.
+
+## Source-cropped Level 2 cap-card pass — 2026-12-07 (pass 13)
+
+- Reused the exact 346×640 KHG Level 2 opening at 12.681656s / PTS `1141349/90000`, PNG SHA-256 `039f6511fb21273666e17989a6e439a8642943c8936da183c9d7fe7bf3a49b85`. Four direct 48×54 pixel crops replace local art on cap-card fixture IDs 52–55; ID numbering remains local and the ornament crop includes a small overlapped edge from the source screenshot.
+- At the same source/native frame, board RGB MAE improves `72.9353→68.1969`, tile footprint `77.2855→72.1776`, annotated front stack `71.7212→51.0163`; full-frame MAE `45.8080→43.1184`. A broader cool-white recolor experiment worsened the board/tile errors and was reverted; retained change is the four screenshot-state crops only. Metrics remain error diagnostics, not a similarity percentage.
+- Chrome 158 Headless mobile touch emulation at 390×844 selects the source-sprite snowman tile 52 and clears it with exposed matching tile 30: remaining tiles `56→54`, score `0→240`, Matches `3→4`, zero runtime errors. The v38 service-worker cache contains all four PNG files; this pass did not run a network-off reload and did not use a physical handset.
+- The source video is a mixed third-party recording; original music and effects remain unavailable as isolated stems. See [Pass 13](mobile-review-2026-12-06/pass-13/README.md) for crops, comparison images, replay script, measurements and hashes. Whole-game status remains NOT PASSED for 80–90%.

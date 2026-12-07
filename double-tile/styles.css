@@ -93,6 +93,13 @@ button { color: inherit; font: inherit; }
 .board { position: relative; flex: none; }
 .tile { position: absolute; display: grid; place-items: center; padding: 3px; border: 2px solid #744b2c; border-radius: 9px; background: linear-gradient(145deg, #fffef4, #f5e9cd 74%, #e7d4ae); box-shadow: inset 0 1px 0 #fff, 0 3px 0 #a87b4d, 0 5px 7px rgba(65, 37, 19, .32); color: #593b23; cursor: pointer; touch-action: manipulation; transition: transform .12s ease, filter .12s ease, opacity .18s ease, box-shadow .12s ease; }
 .tile::before { position: absolute; inset: 3px; border: 1px solid rgba(166, 133, 84, .17); border-radius: 5px; content: ""; pointer-events: none; }
+.game-screen.is-level-two #board .tile.has-source-sprite { padding: 0; border: 0; border-radius: 0; background-color: transparent; background-position: center; background-repeat: no-repeat; background-size: 100% 100%; box-shadow: none; filter: none; }
+.game-screen.is-level-two #board .tile.has-source-sprite::before { display: none; }
+.game-screen.is-level-two #board .tile.has-source-sprite .tile-glyph { visibility: hidden; }
+.game-screen.is-level-two #board .tile[data-tile-id="52"] { background-image: url("./assets/source-level2/tile-52.png"); }
+.game-screen.is-level-two #board .tile[data-tile-id="53"] { background-image: url("./assets/source-level2/tile-53.png"); }
+.game-screen.is-level-two #board .tile[data-tile-id="54"] { background-image: url("./assets/source-level2/tile-54.png"); }
+.game-screen.is-level-two #board .tile[data-tile-id="55"] { background-image: url("./assets/source-level2/tile-55.png"); }
 .tile:active { transform: translateY(2px) scale(.98); }
 .tile.is-selected { z-index: 9999 !important; border-color: #f1bd39; box-shadow: inset 0 1px 0 #fff, 0 0 0 3px rgba(255, 211, 82, .5), 0 4px 14px rgba(255, 204, 57, .62); transform: translateY(-4px) scale(1.05); }
 .tile.is-hinted { animation: hint-pulse .55s ease-in-out 3; border-color: #e7a925; }

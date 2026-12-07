@@ -68,6 +68,7 @@ const LEVEL_TWO_SOURCE_RECTS = new Map([
   [31, [74, 490, 122, 543]], [32, [149, 477, 197, 530]],
   [33, [213, 433, 261, 486]], [34, [194, 433, 242, 486]]
 ]);
+const LEVEL_TWO_SOURCE_ART = new Set([52, 53, 54, 55]);
 
 const LEVEL_TWO_SOURCE_ORIGIN = { x: 50.5, y: 94.1, width: 48, height: 53 };
 
@@ -404,7 +405,8 @@ function renderBoard() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'tile' + (tile.id === state.selected ? ' is-selected' : '') + (open.has(tile.id) ? '' : ' is-covered') +
-      (shape.tutorial && tile.layer ? ' tutorial-upper' : '') + (tile.tutorialFocus ? ' tutorial-focus' : '');
+      (shape.tutorial && tile.layer ? ' tutorial-upper' : '') + (tile.tutorialFocus ? ' tutorial-focus' : '') +
+      (state.level === 2 && LEVEL_TWO_SOURCE_ART.has(tile.id) ? ' has-source-sprite' : '');
     button.setAttribute('role', 'gridcell');
     button.setAttribute('aria-label', tile.type.id + ' tile' + (open.has(tile.id) ? ', available' : ', covered by an upper tile'));
     button.dataset.tileId = String(tile.id);

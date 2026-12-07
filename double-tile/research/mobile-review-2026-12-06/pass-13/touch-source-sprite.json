@@ -1,0 +1,55 @@
+{
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+  },
+  "touchEmulation": true,
+  "physicalAndroid": false,
+  "cache": {
+    "keys": [
+      "double-tile-shell-v38"
+    ],
+    "found": {
+      "tile-52.png": true,
+      "tile-53.png": true,
+      "tile-54.png": true,
+      "tile-55.png": true
+    }
+  },
+  "opening": {
+    "level": "2",
+    "tiles": 56,
+    "targetId": "52",
+    "label": "snowman tile, available",
+    "className": "tile has-source-sprite",
+    "rect": {
+      "x": 118,
+      "y": 228.9117431640625,
+      "width": 48,
+      "height": 54
+    },
+    "hitId": "52"
+  },
+  "selected": {
+    "file": "local-390x844-source-sprite-selected.png",
+    "sha256": "82155aed82513b3108518259f7b5badf89ddcdbd4a054bf571988874891d4b58"
+  },
+  "matchingTile": {
+    "id": "30",
+    "x": 98,
+    "y": 575.4117431640625,
+    "label": "snowman tile, available"
+  },
+  "cleared": {
+    "remaining": 54,
+    "score": "240",
+    "matches": "4"
+  },
+  "after": {
+    "file": "local-390x844-source-sprite-pair-cleared.png",
+    "sha256": "2048dca8ababb0babb791e5e7dfe22edd21406f9a39e4cc238ec9bdc364d57be"
+  },
+  "runtimeErrors": []
+}
