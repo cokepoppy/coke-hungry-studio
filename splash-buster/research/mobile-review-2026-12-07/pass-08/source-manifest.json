@@ -1,0 +1,88 @@
+{
+  "retrievedAtUtc": "2026-12-07",
+  "lookupUrl": "https://itunes.apple.com/lookup?id=6793949299&country=us",
+  "lookupResponseFile": "itunes-lookup-6793949299-us.json",
+  "lookupResponseSha256": "e066267e3dee4a0072c00e985424ae97b7a4b35829d1c9f00cdd3a176bbbb9d3",
+  "app": {
+    "trackId": 6793949299,
+    "trackName": "Splash Buster",
+    "artistName": "Nebula Studio",
+    "sellerName": "HURELAX PTE. LTD.",
+    "version": "1.2.0",
+    "currentVersionReleaseDate": "2026-12-04T02:28:47Z",
+    "trackViewUrl": "https://apps.apple.com/us/app/splash-buster/id6793949299?uo=4"
+  },
+  "listingUrl": "https://apps.apple.com/us/app/splash-buster/id6793949299",
+  "screenshots": [
+    {
+      "index": 1,
+      "file": "store-screenshot-01-552x1200.jpg",
+      "sha256": "1fd329b3bca201a1b0d6e9a13b43d625c66774a58ecb45b5cf40316959cc2f21",
+      "sizePx": [
+        552,
+        1200
+      ],
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/90/ab/1a/90ab1a4b-9c4d-39c4-b2ab-97adba032345/004_iOS.png/1200x1200bb.jpg"
+    },
+    {
+      "index": 2,
+      "file": "store-screenshot-02-552x1200.jpg",
+      "sha256": "3474cdf86c6a7f9858a4d5ce7cafdce8fb7e3605e287334d00dcfaa980c4b532",
+      "sizePx": [
+        552,
+        1200
+      ],
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8d/3d/c8/8d3dc89e-3387-31c6-2858-9d730a1b5727/iPhone__U5c4f_U5e55_U622a_U56fe_1320x2868_2.png/1200x1200bb.jpg"
+    },
+    {
+      "index": 3,
+      "file": "store-screenshot-03-552x1200.jpg",
+      "sha256": "f6412ea3c6301d69891748163f5f970b0d5349d97d0aebe0ccc2578923370376",
+      "sizePx": [
+        552,
+        1200
+      ],
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7f/32/b4/7f32b45e-fb8e-3486-1b2c-3a31f40d13ab/iPhone__U5c4f_U5e55_U622a_U56fe_1320x2868_3.png/1200x1200bb.jpg"
+    },
+    {
+      "index": 4,
+      "file": "store-screenshot-04-552x1200.jpg",
+      "sha256": "3fd12000ac5e3a68679022ccd69f29310bbdd40c6c6b6eaacb0fdf1fca5e06a3",
+      "sizePx": [
+        552,
+        1200
+      ],
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/49/05/ab/4905ab40-8e5e-a830-236e-aa603ca92f0f/iPhone__U5c4f_U5e55_U622a_U56fe_1320x2868_4.png/1200x1200bb.jpg"
+    },
+    {
+      "index": 5,
+      "file": "store-screenshot-05-552x1200.jpg",
+      "sha256": "3cdef2d2212ed4c675e6fca2cfccfc449d9274b274315a570531f460a6d83a0c",
+      "sizePx": [
+        552,
+        1200
+      ],
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/27/4e/a9/274ea960-8f0e-41f4-489c-6bd3a2462296/iPhone__U5c4f_U5e55_U622a_U56fe_1320x2868_5.png/1200x1200bb.jpg"
+    },
+    {
+      "index": 6,
+      "file": "store-screenshot-06-552x1200.jpg",
+      "sha256": "a0422b5bfa2215ee07f2d39a6161c713f4042a62e47661bc98374cb95a17816d",
+      "sizePx": [
+        552,
+        1200
+      ],
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f3/6e/b8/f36eb86a-9850-f5dd-67b5-407e8f327fcb/iPhone__U5c4f_U5e55_U622a_U56fe_1320x2868_6.png/1200x1200bb.jpg"
+    }
+  ],
+  "selectedFullResolution": {
+    "index": 2,
+    "file": "store-screenshot-02-original.png",
+    "sha256": "8d0edffcc7fd2d71bf3ddb4ba4be4bda0566c1ade1204670389a9d30448b2e3e",
+    "sizePx": [
+      1320,
+      2868
+    ],
+    "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8d/3d/c8/8d3dc89e-3387-31c6-2858-9d730a1b5727/iPhone__U5c4f_U5e55_U622a_U56fe_1320x2868_2.png/1320x2868bb.png"
+  }
+}

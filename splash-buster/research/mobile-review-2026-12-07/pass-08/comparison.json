@@ -1,0 +1,54 @@
+{
+  "reference": {
+    "file": "source/store-screenshot-02-552x1200.jpg",
+    "sha256": "3474cdf86c6a7f9858a4d5ce7cafdce8fb7e3605e287334d00dcfaa980c4b532",
+    "sizePx": [
+      552,
+      1200
+    ],
+    "stateRelation": "official promo still and local Level 1 touch replay are different board states; these ROI values are diagnostics only"
+  },
+  "localCaptures": {
+    "plume": {
+      "file": "store-layout-apple-v12-plume-after-touch-440x956.png",
+      "sha256": "a927f04419c654c8ec071b4cf25d14d06e1281da552a81d15fe69e4f008d0f93",
+      "captureDelayAfterTouchMs": 150
+    },
+    "impact": {
+      "file": "store-layout-apple-impact-baseline-after-touch-440x956.png",
+      "sha256": "11f526027b74e531829e4960046a9d7c70107c479002aad4f1fbfec646514fa4",
+      "captureDelayAfterTouchMs": 420
+    },
+    "normalizedToPx": [
+      552,
+      1200
+    ],
+    "resampling": "Pillow Lanczos; no crop or registration"
+  },
+  "roi": {
+    "xyxy": [
+      230,
+      450,
+      322,
+      900
+    ],
+    "description": "central warm projectile corridor on the current official promo screenshot; not a matched gameplay state"
+  },
+  "diagnostics": {
+    "plume": {
+      "rgbMae255": 86.4256,
+      "maxChannelDelta16OrLessPercent": 1.2222,
+      "sourceWarmPixels": 11128,
+      "localWarmPixels": 8863,
+      "warmMaskIoU": 0.0868
+    },
+    "impact": {
+      "rgbMae255": 87.4368,
+      "maxChannelDelta16OrLessPercent": 1.5024,
+      "sourceWarmPixels": 11128,
+      "localWarmPixels": 4445,
+      "warmMaskIoU": 0.1133
+    }
+  },
+  "interpretation": "Not a similarity score. The source promo depicts a different tower and level; the crop only records the visible warm shot-effect corridor for review."
+}

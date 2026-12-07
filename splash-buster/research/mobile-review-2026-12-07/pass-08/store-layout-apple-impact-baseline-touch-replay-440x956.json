@@ -1,0 +1,80 @@
+{
+  "capturedAt": "2026-12-07T01:37:57.379Z",
+  "source": {
+    "officialListing": "https://apps.apple.com/us/app/splash-buster/id6793949299",
+    "lookupApi": "https://itunes.apple.com/lookup?id=6793949299&country=us",
+    "listingVersion": "1.2.0",
+    "officialScreenshot": "source/store-screenshot-02-552x1200.jpg",
+    "officialScreenshotPixels": [
+      552,
+      1200
+    ],
+    "screenshotRelation": "official promotional screenshot of a different tower/level state; only the shared projectile plume corridor is inspected, not a same-state board comparison",
+    "video": "https://www.youtube.com/watch?v=PgVV58heLI4",
+    "firstShotAtSeconds": 3.433333
+  },
+  "local": {
+    "baseUrl": "http://127.0.0.1:4358/splash-buster/",
+    "viewportCssPixels": [
+      440,
+      956
+    ],
+    "deviceScaleFactor": 1,
+    "browser": "Chrome/158.0.8127.108",
+    "input": "CDP touch drag on the playfield canvas; service worker bypassed and browser cache disabled",
+    "capturedAfterShotMs": 420,
+    "sourceShotSetup": {
+      "timer": "00:03",
+      "ammo": "20",
+      "targets": "8"
+    },
+    "state": {
+      "level": "1",
+      "ammo": "20",
+      "targets": "8",
+      "viewport": [
+        440,
+        956
+      ],
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "w": 440,
+        "h": 956
+      },
+      "touchStart": {
+        "x": 220,
+        "y": 521
+      },
+      "touchEnd": {
+        "x": 220,
+        "y": 451
+      },
+      "overflow": false
+    },
+    "afterShot": {
+      "timer": "00:04",
+      "ammo": "19",
+      "targets": "8",
+      "toast": "",
+      "overflow": false
+    },
+    "captures": [
+      {
+        "file": "store-layout-apple-impact-baseline-before-touch-440x956.png",
+        "width": 440,
+        "height": 956,
+        "sha256": "6a0a8937ba288a0cc6d488305d2339ccb65ebf395d9e5c6457fb2edf8e4cced6",
+        "bytes": 653575
+      },
+      {
+        "file": "store-layout-apple-impact-baseline-after-touch-440x956.png",
+        "width": 440,
+        "height": 956,
+        "sha256": "11f526027b74e531829e4960046a9d7c70107c479002aad4f1fbfec646514fa4",
+        "bytes": 664731
+      }
+    ]
+  },
+  "runtimeErrors": []
+}

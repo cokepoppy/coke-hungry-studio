@@ -32,4 +32,6 @@ The first stage starts with 20 balls, following the tutorial walkthrough. It is 
 
 ## Fidelity limits
 
+The [Pass 08 current Apple gallery audit](research/mobile-review-2026-12-07/pass-08/README.md) records the v1.2.0 screenshots and a 440×956 mobile touch replay. The selected promotional state differs from local Level 1, so it is logged as a source gap rather than merged into an inferred board.
+
 The audited first-stage shot loop, sparse HUD, cannon/tower composition, and celebratory result have been brought closer to the available reference. The source uses a full 3D rigid-body simulation and richer authored level geometry; this build uses a grouped 2D cascade model. The recording's audio track decoded to silence, so original music and effects could not be compared. This branch is **not marked as meeting the 80–90% target**.
