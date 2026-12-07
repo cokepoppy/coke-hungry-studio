@@ -68,7 +68,7 @@ const LEVEL_TWO_SOURCE_RECTS = new Map([
   [31, [74, 490, 122, 543]], [32, [149, 477, 197, 530]],
   [33, [213, 433, 261, 486]], [34, [194, 433, 242, 486]]
 ]);
-const LEVEL_TWO_SOURCE_ART = new Set([52, 53, 54, 55]);
+const LEVEL_TWO_SOURCE_ART = new Set([40, 41, 42, 43, 52, 53, 54, 55]);
 
 const LEVEL_TWO_SOURCE_ORIGIN = { x: 50.5, y: 94.1, width: 48, height: 53 };
 

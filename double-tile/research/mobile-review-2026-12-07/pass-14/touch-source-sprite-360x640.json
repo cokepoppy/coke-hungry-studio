@@ -1,0 +1,59 @@
+{
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "viewport": {
+    "width": 360,
+    "height": 640,
+    "dpr": 1
+  },
+  "touchEmulation": true,
+  "physicalAndroid": false,
+  "cache": {
+    "keys": [
+      "double-tile-shell-v39"
+    ],
+    "found": {
+      "tile-40.png": true,
+      "tile-41.png": true,
+      "tile-42.png": true,
+      "tile-43.png": true,
+      "tile-52.png": true,
+      "tile-53.png": true,
+      "tile-54.png": true,
+      "tile-55.png": true
+    }
+  },
+  "opening": {
+    "level": "2",
+    "tiles": 56,
+    "targetId": "43",
+    "label": "ornament tile, available",
+    "className": "tile has-source-sprite",
+    "rect": {
+      "x": 250,
+      "y": 178.99024963378906,
+      "width": 48,
+      "height": 54
+    },
+    "hitId": "43"
+  },
+  "selected": {
+    "file": "local-360x640-source-sprite-selected.png",
+    "sha256": "af1ea4eab95c5517968a433f84a2479fcb6718b9e32662943a4d6cade75a72ac"
+  },
+  "matchingTile": {
+    "id": "55",
+    "x": 268,
+    "y": 149.99024963378906,
+    "label": "ornament tile, available"
+  },
+  "cleared": {
+    "remaining": 54,
+    "score": "240",
+    "matches": "4"
+  },
+  "after": {
+    "file": "local-360x640-source-sprite-pair-cleared.png",
+    "sha256": "e3d005aa8c8e9e4059559592411419d41b449c68b9c3ae1017d48bcac55f31c7"
+  },
+  "runtimeErrors": []
+}

@@ -96,6 +96,10 @@ button { color: inherit; font: inherit; }
 .game-screen.is-level-two #board .tile.has-source-sprite { padding: 0; border: 0; border-radius: 0; background-color: transparent; background-position: center; background-repeat: no-repeat; background-size: 100% 100%; box-shadow: none; filter: none; }
 .game-screen.is-level-two #board .tile.has-source-sprite::before { display: none; }
 .game-screen.is-level-two #board .tile.has-source-sprite .tile-glyph { visibility: hidden; }
+.game-screen.is-level-two #board .tile[data-tile-id="40"] { background-image: url("./assets/source-level2/tile-40.png"); }
+.game-screen.is-level-two #board .tile[data-tile-id="41"] { background-image: url("./assets/source-level2/tile-41.png"); }
+.game-screen.is-level-two #board .tile[data-tile-id="42"] { background-image: url("./assets/source-level2/tile-42.png"); }
+.game-screen.is-level-two #board .tile[data-tile-id="43"] { background-image: url("./assets/source-level2/tile-43.png"); }
 .game-screen.is-level-two #board .tile[data-tile-id="52"] { background-image: url("./assets/source-level2/tile-52.png"); }
 .game-screen.is-level-two #board .tile[data-tile-id="53"] { background-image: url("./assets/source-level2/tile-53.png"); }
 .game-screen.is-level-two #board .tile[data-tile-id="54"] { background-image: url("./assets/source-level2/tile-54.png"); }

@@ -1,0 +1,86 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+  },
+  "touchEmulation": true,
+  "physicalAndroid": false,
+  "online": {
+    "keys": [
+      "double-tile-shell-v39"
+    ],
+    "controller": true,
+    "assets": {
+      "tile-40.png": true,
+      "tile-41.png": true,
+      "tile-42.png": true,
+      "tile-43.png": true,
+      "tile-52.png": true,
+      "tile-53.png": true,
+      "tile-54.png": true,
+      "tile-55.png": true
+    }
+  },
+  "offlineState": {
+    "level": "2",
+    "tiles": 56,
+    "sourceSprites": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "52",
+      "53",
+      "54",
+      "55"
+    ],
+    "loadedAssets": [
+      {
+        "name": "tile-40.png",
+        "ok": true
+      },
+      {
+        "name": "tile-41.png",
+        "ok": true
+      },
+      {
+        "name": "tile-42.png",
+        "ok": true
+      },
+      {
+        "name": "tile-43.png",
+        "ok": true
+      },
+      {
+        "name": "tile-52.png",
+        "ok": true
+      },
+      {
+        "name": "tile-53.png",
+        "ok": true
+      },
+      {
+        "name": "tile-54.png",
+        "ok": true
+      },
+      {
+        "name": "tile-55.png",
+        "ok": true
+      }
+    ],
+    "cacheKeys": [
+      "double-tile-shell-v39"
+    ]
+  },
+  "offlinePair": {
+    "tiles": 54,
+    "score": "240",
+    "matches": "4"
+  },
+  "screenshot": {
+    "file": "offline-level2-390x844.png",
+    "sha256": "9b52598a03733c804c9971c47bcb2296b1568e9fdb99694e8129bbf8e01ff0a3"
+  },
+  "runtimeErrors": []
+}
