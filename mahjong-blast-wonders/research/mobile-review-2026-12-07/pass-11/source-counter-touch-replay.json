@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-07T05:00:04.664Z",
+  "url": "http://127.0.0.1:4244/mahjong-blast-wonders/",
+  "browser": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "cdpPort": 19254,
+    "viewport": {
+      "width": 294,
+      "height": 640,
+      "dpr": 1,
+      "maxTouchPoints": 1
+    },
+    "touchInput": true,
+    "physicalHandset": false
+  },
+  "opening": {
+    "level": "2",
+    "score": "0",
+    "matches": "2",
+    "tileCount": 96,
+    "freeCount": 22,
+    "board": {
+      "x": 45.953125,
+      "y": 125.3125,
+      "width": 202.09375,
+      "height": 370.359375
+    },
+    "tools": [
+      {
+        "x": 49.953125,
+        "y": 512,
+        "width": 54,
+        "height": 56,
+        "centerX": 76.953125,
+        "centerY": 540
+      },
+      {
+        "x": 198.03125,
+        "y": 512,
+        "width": 54,
+        "height": 56,
+        "centerX": 225.03125,
+        "centerY": 540
+      }
+    ],
+    "screenshot": {
+      "file": "level-2-source-counter-opening-294x640.png",
+      "sha256": "bc2ba4ab0343d70567d1bb47344d5574728d15bcd788182aa5341d69ba1b4555"
+    }
+  },
+  "sourceCounterCheckpoints": [
+    {
+      "time": 39,
+      "matches": 2
+    },
+    {
+      "time": 40.281907,
+      "matches": 3
+    },
+    {
+      "time": 41.484352,
+      "matches": 3
+    },
+    {
+      "time": 42.486389,
+      "matches": 2
+    },
+    {
+      "time": 43.989445,
+      "matches": 2
+    }
+  ],
+  "serviceWorker": {
+    "controlled": false,
+    "state": "activated",
+    "scriptURL": "http://127.0.0.1:4244/mahjong-blast-wonders/sw.js",
+    "cacheNames": [
+      "mahjong-blast-wonders-v20"
+    ]
+  },
+  "offline": {
+    "controlled": false,
+    "verified": false,
+    "reason": "headless Chrome page was not controlled after reload"
+  },
+  "pairs": [
+    {
+      "tileIds": [
+        "52",
+        "41"
+      ],
+      "face": "4 Dots",
+      "score": 30,
+      "matches": 3,
+      "remainingTiles": 94,
+      "combo": "",
+      "comboVisible": false,
+      "openTiles": 23,
+      "availablePairs": 3,
+      "screenshot": {
+        "file": "level-2-source-counter-after-first-294x640.png",
+        "sha256": "3e6a32a54627ded0b0c8b1fabbe4b1cccc5cc31c7a08d745672601e341a2bcb5"
+      }
+    },
+    {
+      "tileIds": [
+        "54",
+        "21"
+      ],
+      "face": "1 Dots",
+      "score": 70,
+      "matches": 3,
+      "remainingTiles": 92,
+      "combo": "",
+      "comboVisible": false,
+      "openTiles": 23,
+      "availablePairs": 3,
+      "screenshot": {
+        "file": "level-2-source-counter-after-second-294x640.png",
+        "sha256": "cca098dc47fafdfcca48d01a211330073c3767f40beb141fe8b34c45d050ee7c"
+      }
+    },
+    {
+      "tileIds": [
+        "61",
+        "26"
+      ],
+      "face": "2 Characters",
+      "score": 120,
+      "matches": 2,
+      "remainingTiles": 90,
+      "combo": "Combo 3",
+      "comboVisible": false,
+      "openTiles": 22,
+      "availablePairs": 2,
+      "tweenScreenshot": {
+        "file": "level-2-source-counter-third-tween-294x640.png",
+        "sha256": "93019d1cea64d7c7d301d532d0009a949d74908096ee95f8eb3b4afa4994579f"
+      },
+      "tweenCaptureWaitMs": 555,
+      "screenshot": {
+        "file": "level-2-source-counter-after-third-294x640.png",
+        "sha256": "9b277f6e7b08723d8131eadc555b2c8e26beecfe9ca79d0c0fe249d9152c340b"
+      }
+    }
+  ],
+  "runtimeErrors": [],
+  "status": "source-counter-and-score-check-passed-offline-unverified"
+}

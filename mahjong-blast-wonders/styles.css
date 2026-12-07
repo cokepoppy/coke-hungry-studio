@@ -126,11 +126,14 @@ button:focus-visible { outline: 3px solid #fff3a8; outline-offset: 3px; }
 .tile.is-reference-stack .face-suit { font-size: clamp(10px,3.1vw,12px); }
 .tile.is-reference-stack .bamboo-mark { width: 5px; height: 11px; }
 .face-dot-grid { display: grid; width: 70%; height: 72%; grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(3,1fr); align-items: center; justify-items: center; }
-.pip { width: clamp(4px, 11%, 7px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; background: currentColor; box-shadow: 0 1px 1px rgba(27,50,70,.4); }
-.face-dot-grid .pip:nth-child(1),.face-dot-grid .pip:nth-child(3),.face-dot-grid .pip:nth-child(5),.face-dot-grid .pip:nth-child(7),.face-dot-grid .pip:nth-child(9) { color: #d94f4f; }
+.pip { width: clamp(5px, 15%, 8px); aspect-ratio: 1; border: 1px solid currentColor; border-radius: 50%; background: radial-gradient(circle, #fffdf2 0 15%, currentColor 20% 32%, #eff0e5 37% 49%, currentColor 54% 63%, #dbe2e4 68% 75%, currentColor 81% 100%); box-shadow: 0 1px 1px rgba(27,50,70,.42), inset 0 0 .5px rgba(255,255,255,.9); }
+.face-dot-grid .pip:nth-child(3n+1) { color: #377ea7; }
+.face-dot-grid .pip:nth-child(3n+2) { color: #419279; }
+.face-dot-grid .pip:nth-child(3n) { color: #c8544f; }
 .face-bamboo { display: grid; width: 76%; height: 76%; grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(3,1fr); align-items: center; justify-items: center; }
-.bamboo-mark { width: 4px; height: 10px; border-radius: 3px; background: #3a9c67; box-shadow: inset 0 1px rgba(255,255,255,.8), 0 1px 1px rgba(25,69,52,.4); }
-.bamboo-mark:nth-child(3n+1) { background: #df5b59; }
+.bamboo-mark { width: 4px; height: 10px; border: 1px solid #3b7184; border-radius: 3px; background: linear-gradient(90deg,#4e8d78 0 28%,#c0d8b6 34% 56%,#4b8e79 64%); box-shadow: inset 0 1px rgba(255,255,255,.85), 0 1px 1px rgba(25,69,52,.4); }
+.bamboo-mark:nth-child(3n+1) { background: linear-gradient(90deg,#ba554e 0 28%,#eed2ad 34% 56%,#bd5c54 64%); }
+.face-bird { width: 78%; height: 84%; filter: drop-shadow(0 1px 0 rgba(255,255,255,.75)); }
 .face-character { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: .9; }
 .face-value { color: #cf3947; font-family: "PingFang SC", "Noto Sans CJK SC", serif; font-size: clamp(18px, 6.2vw, 28px); font-weight: 1000; }
 .face-suit { margin-top: 2px; color: #368b62; font-family: "PingFang SC", "Noto Sans CJK SC", serif; font-size: clamp(7px,2.4vw,10px); font-weight: 900; }

@@ -1,0 +1,34 @@
+{
+  "method": "Unregistered raw RGB board-ROI diagnostic at the source frame dimensions. Pixel metrics are not perceptual similarity percentages; the Level 2 deal itself still differs from the source.",
+  "source": {
+    "file": "research/mobile-review-2026-12-04/pass-10/source-39.000s.png",
+    "sha256": "b0a63cf3aa5acf3b229a24ed5537e936d11edcd6eeb63033b7f6ffc06f08ba63",
+    "size_px": [
+      294,
+      640
+    ]
+  },
+  "baseline": {
+    "file": "research/mobile-review-2026-12-04/pass-10/level-2-source-counter-opening-294x640.png",
+    "sha256": "725b9f046dc2f9a9e639b6729a1dc68e773e4b99ba77858c655845a383baaea6",
+    "board_roi": {
+      "rgb_mae_0_255": 49.1879,
+      "pixels_max_channel_delta_le_16": 0.210391
+    }
+  },
+  "trial": {
+    "file": "level-2-source-counter-opening-294x640.png",
+    "sha256": "bc2ba4ab0343d70567d1bb47344d5574728d15bcd788182aa5341d69ba1b4555",
+    "board_roi": {
+      "rgb_mae_0_255": 47.9752,
+      "pixels_max_channel_delta_le_16": 0.211338
+    }
+  },
+  "roi_xyxy": [
+    25,
+    105,
+    270,
+    510
+  ],
+  "board_roi_mae_reduction_vs_baseline_percent": 2.47
+}

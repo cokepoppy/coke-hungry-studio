@@ -281,17 +281,24 @@ function renderFace(face) {
     }
     holder.appendChild(grid);
   } else if (face.category === 'bamboo') {
-    const bamboo = document.createElement('span');
-    bamboo.className = 'face-bamboo';
-    const positions = [0, 8, 2, 6, 1, 7, 3, 5, 4];
-    for (const position of positions.slice(0, face.rank)) {
-      const mark = document.createElement('i');
-      mark.className = 'bamboo-mark';
-      mark.style.gridRow = String(Math.floor(position / 3) + 1);
-      mark.style.gridColumn = String((position % 3) + 1);
-      bamboo.appendChild(mark);
+    if (face.rank === 1) {
+      // The source's one-bamboo face uses the familiar bird emblem rather
+      // than a single plain stick. Keep the illustration vector so it stays
+      // crisp at the narrow mobile tile size.
+      holder.innerHTML = '<svg class="face-bird" viewBox="0 0 40 48" aria-hidden="true"><path d="M8 37c4-3 6-8 6-14 0-7 4-12 10-12 7 0 10 6 8 12-1 4-4 6-8 7 2 3 5 4 9 3-3 5-9 7-16 4l-7 2z" fill="#58a77a" stroke="#316f70" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 26c4-6 10-8 16-6-2 5-6 8-13 9z" fill="#e5f0d6" stroke="#397f77" stroke-width="1.2"/><path d="m29 14 7 2-5 3z" fill="#df7752" stroke="#9d554c" stroke-width=".8"/><circle cx="27" cy="16" r="1.3" fill="#244b61"/><path d="M13 35c-3 3-4 6-4 9m6-9c0 4 1 7 2 9" fill="none" stroke="#438d72" stroke-width="1.5" stroke-linecap="round"/><circle cx="22" cy="26" r="1.3" fill="#e2c979"/><circle cx="26" cy="24" r="1.2" fill="#e2c979"/></svg>';
+    } else {
+      const bamboo = document.createElement('span');
+      bamboo.className = 'face-bamboo';
+      const positions = [0, 8, 2, 6, 1, 7, 3, 5, 4];
+      for (const position of positions.slice(0, face.rank)) {
+        const mark = document.createElement('i');
+        mark.className = 'bamboo-mark';
+        mark.style.gridRow = String(Math.floor(position / 3) + 1);
+        mark.style.gridColumn = String((position % 3) + 1);
+        bamboo.appendChild(mark);
+      }
+      holder.appendChild(bamboo);
     }
-    holder.appendChild(bamboo);
   } else if (face.category === 'character') {
     const label = document.createElement('span');
     label.className = 'face-character';
