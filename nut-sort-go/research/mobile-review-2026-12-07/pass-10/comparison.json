@@ -1,0 +1,66 @@
+{
+  "source": {
+    "file": "nut-sort-go/research/mobile-review-2026-12-04/pass-05/source-frames/opening-46.3-pts-1384000.png",
+    "sha256": "e17c169e6cb0a0df6e19ba91c910a27f122ffee8e6f0f14e0d78afd2229cf513",
+    "video": "https://www.youtube.com/watch?v=IMDGCcRem4s",
+    "video_sha256": "31b8e31b5959a0096927fd99e47e4c1c61464f28909e470625652c67ef826fb0",
+    "time_seconds": 46.3,
+    "pts": 1384000,
+    "timescale": 29909,
+    "size": [
+      392,
+      854
+    ]
+  },
+  "pass09": {
+    "file": "nut-sort-go/research/mobile-review-2026-12-07/pass-09/pass09-level4-opening-local-392x854.png",
+    "sha256": "73f22d2773dce38d3b2121df8f0a33083f1528e3c73369a19857e64dfc872a97"
+  },
+  "pass10": {
+    "file": "nut-sort-go/research/mobile-review-2026-12-07/pass-10/pass10-level4-opening-local-392x854.png",
+    "sha256": "1084265bd5e15ca8f7931af413aa0e157049d92f1fa786c678d954962b61f00a"
+  },
+  "method": "Raw RGB mean absolute error at native 392x854; no scaling, registration, or color correction. ROI errors are diagnostics, not similarity percentages.",
+  "regions": {
+    "filled_nut_stacks": {
+      "crop_xyxy": [
+        98,
+        285,
+        327,
+        414
+      ],
+      "pass09_mae_0_255": 31.9267,
+      "pass10_mae_0_255": 20.9126
+    },
+    "full_board": {
+      "crop_xyxy": [
+        95,
+        284,
+        330,
+        552
+      ],
+      "pass09_mae_0_255": 28.696,
+      "pass10_mae_0_255": 21.8581
+    },
+    "top_hud": {
+      "crop_xyxy": [
+        10,
+        38,
+        382,
+        160
+      ],
+      "pass09_mae_0_255": 11.5642,
+      "pass10_mae_0_255": 11.5642
+    },
+    "full_frame": {
+      "crop_xyxy": [
+        0,
+        0,
+        392,
+        854
+      ],
+      "pass09_mae_0_255": 10.9655,
+      "pass10_mae_0_255": 9.679
+    }
+  }
+}

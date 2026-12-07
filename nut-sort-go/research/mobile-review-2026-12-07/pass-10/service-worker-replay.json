@@ -1,0 +1,34 @@
+{
+  "browser": "Chrome headless mobile emulation",
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "online": {
+    "controller": "http://127.0.0.1:8771/sw.js",
+    "active": "http://127.0.0.1:8771/sw.js",
+    "caches": [
+      "nut-sort-go-v22"
+    ]
+  },
+  "offlineNavigationSucceeded": true,
+  "offline": {
+    "href": "http://127.0.0.1:8771/",
+    "title": "",
+    "cssLoaded": true,
+    "scriptLoaded": true,
+    "controller": "http://127.0.0.1:8771/sw.js",
+    "hardwareCached": true,
+    "tipCached": true,
+    "nutSpritesCached": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "screenshot": {
+    "file": "pass10-offline-reload-390x844.png",
+    "sha256": "b537bc62eacfef48b565740df44401e6624093384da1d602dc113b7bff9a95ca"
+  }
+}
