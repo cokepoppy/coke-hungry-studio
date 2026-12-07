@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-06T10:09:27.595Z",
+  "source": "git HEAD baseline (Pass 07 commit, before Pass 08 changes)",
+  "browser": "Chrome mobile emulation, 294x640 CSS px, DPR 1",
+  "screenshot": "local-level10-before-294x640.png",
+  "sha256": "7d79acc8c435f3d049b4f10f3f2e211c6b4fc7a4f7c415d9d193480f3f1eca01",
+  "title": "LEVEL 10",
+  "board": {
+    "x": 12.28125,
+    "y": 131.234375,
+    "width": 269.4375,
+    "height": 269.4375
+  },
+  "tray": {
+    "x": 14,
+    "y": 442,
+    "width": 266,
+    "height": 85
+  },
+  "header": {
+    "x": 0,
+    "y": 51.828125,
+    "width": 294,
+    "height": 32
+  },
+  "tiles": [
+    {
+      "value": "2",
+      "box": {
+        "x": 2.5,
+        "y": 443,
+        "width": 37,
+        "height": 37
+      }
+    },
+    {
+      "value": "7",
+      "box": {
+        "x": 44.5,
+        "y": 443,
+        "width": 37,
+        "height": 37
+      }
+    },
+    {
+      "value": "7",
+      "box": {
+        "x": 86.5,
+        "y": 443,
+        "width": 37,
+        "height": 37
+      }
+    },
+    {
+      "value": "11",
+      "box": {
+        "x": 128.5,
+        "y": 443,
+        "width": 37,
+        "height": 37
+      }
+    },
+    {
+      "value": "13",
+      "box": {
+        "x": 170.5,
+        "y": 443,
+        "width": 37,
+        "height": 37
+      }
+    },
+    {
+      "value": "15",
+      "box": {
+        "x": 212.5,
+        "y": 443,
+        "width": 37,
+        "height": 37
+      }
+    },
+    {
+      "value": "19",
+      "box": {
+        "x": 254.5,
+        "y": 443,
+        "width": 37,
+        "height": 37
+      }
+    }
+  ]
+}

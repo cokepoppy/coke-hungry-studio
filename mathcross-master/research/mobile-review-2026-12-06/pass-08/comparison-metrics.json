@@ -1,0 +1,99 @@
+{
+  "reference": {
+    "name": "Apple App Store store-screenshot-01",
+    "url": "https://apps.apple.com/us/app/mathcross-master/id6752387377",
+    "assetUrl": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3a/52/cc/3a52cc20-801b-73df-dac2-9aa5bbc7a8f1/IOS-iphone-1320X2868-01.png/320x480bb.jpg",
+    "file": "source/store-screenshot-01.jpg",
+    "sha256": "5d0a23ee809ce20298dbfe15d5cb54e6b159b66abc1ce1287343823d18105493",
+    "sizePx": [
+      221,
+      480
+    ],
+    "state": "Level10; 1900 coins; two red hearts and one grey heart; tile 2 in drag state."
+  },
+  "localCapture": {
+    "file": "level-10-opening-294x640.png",
+    "sha256": "cafdc3ec77c8121b23023936f5b4a13ba3e3a4ac487b2a56a577e3d189de8601",
+    "viewportCssPx": [
+      294,
+      640
+    ],
+    "deviceScaleFactor": 1,
+    "normalizedToPx": [
+      221,
+      480
+    ],
+    "resampling": "Pillow Lanczos; no crop or registration."
+  },
+  "baselineCapture": {
+    "file": "local-level10-before-294x640.png",
+    "sha256": "7d79acc8c435f3d049b4f10f3f2e211c6b4fc7a4f7c415d9d193480f3f1eca01",
+    "revision": "git HEAD Pass07, before Pass08 implementation",
+    "viewportCssPx": [
+      294,
+      640
+    ],
+    "normalizedToPx": [
+      221,
+      480
+    ],
+    "resampling": "Pillow Lanczos; no crop or registration."
+  },
+  "metric": "Mean absolute per-channel RGB difference on 8-bit values (0..255), not a similarity percentage.",
+  "rois": {
+    "header_hud": {
+      "box221x480": [
+        0,
+        0,
+        221,
+        55
+      ],
+      "scope": "Back button, Level10 title, two red and one grey heart, 1900 coin pill.",
+      "maeBefore": 76.257,
+      "maePass08": 22.11,
+      "absoluteMaeDecrease": 54.147
+    },
+    "blue_background_strip": {
+      "box221x480": [
+        0,
+        55,
+        9,
+        290
+      ],
+      "scope": "Left-edge background pixels; the reference board begins to the right of this strip.",
+      "maeBefore": 74.029,
+      "maePass08": 11.36,
+      "absoluteMaeDecrease": 62.669
+    }
+  },
+  "exclusions": [
+    "Only the HUD and the narrow empty background strip are scored: their state/location can be aligned directly.",
+    "The Level10 board layout and values differ, so board-cell pixels are excluded.",
+    "The official source tray values are 2, 2, 6, 6, 8, 10, 11; the local generated values differ, so tray values and tile positions are excluded.",
+    "The lower source area contains App Store promotional clouds/tagline; it is not treated as an in-game screen surface.",
+    "These local ROI diagnostics do not establish a whole-game fidelity percentage or release readiness."
+  ],
+  "boardGeometry": {
+    "sourceApproxPxAt221x480": {
+      "x": 22,
+      "y": 82,
+      "width": 175,
+      "height": 178,
+      "gridDescription": "sparse 7x7 screen grid"
+    },
+    "localDomPxAt294x640": {
+      "x": 14.73,
+      "y": 89,
+      "width": 264.52,
+      "height": 288
+    },
+    "localNormalizedPxAt221x480": {
+      "x": 11.08,
+      "y": 66.75,
+      "width": 198.84,
+      "height": 216.0,
+      "gridDescription": "local generated 9x9 Level10 board"
+    },
+    "comparison": "Not scored: different puzzle grid and content. The local state does not claim the official board was reconstructed."
+  }
+}

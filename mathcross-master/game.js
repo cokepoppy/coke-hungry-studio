@@ -18,7 +18,7 @@ const audio = new MathCrossAudio();
 const state = {
   level: 1, coins: 10, flowers: 0, difficulty: 'Easy', mode: 'level', tutorialSeen: false,
   musicEnabled: true, effectsEnabled: true, vibrationEnabled: true, puzzle: null, placed: {}, tileList: [], selectedTile: null,
-  selectedSlot: null, notes: {}, notesOn: false, noteValue: null, undoStack: [], elapsed: 0,
+  selectedSlot: null, hoveredSlot: null, notes: {}, notesOn: false, noteValue: null, undoStack: [], elapsed: 0,
   timerId: null, toastId: null, won: false, paused: false, suppressClick: false, dailyDoneKey: '',
 };
 
@@ -347,6 +347,7 @@ function beginGame(fresh) {
   state.placed = {};
   state.selectedTile = null;
   state.selectedSlot = null;
+  state.hoveredSlot = null;
   state.notes = {};
   state.notesOn = false;
   state.noteValue = null;
@@ -367,7 +368,7 @@ function beginGame(fresh) {
   }
   ui.home.hidden = true;
   ui.game.hidden = false;
-  ui.gameTitle.textContent = state.mode === 'daily' ? 'DAILY PUZZLE' : 'LEVEL ' + targetLevel;
+  ui.gameTitle.textContent = state.mode === 'daily' ? 'Daily Puzzle' : 'Level' + targetLevel;
   ui.gameDifficulty.textContent = state.difficulty;
   ui.timer.textContent = formatTime(state.elapsed);
   audio.unlock();
@@ -502,6 +503,7 @@ function renderBoard() {
           else if (hasRight) element.classList.add('is-solved');
         }
         if (state.selectedSlot === cell.variable && !placed) element.classList.add('is-selected');
+        if (state.hoveredSlot === cell.variable && !placed) element.classList.add('is-drag-target');
         const marks = state.notes[cell.variable];
         if (!placed && marks && marks.length) {
           element.classList.add('note-mark');
@@ -758,6 +760,7 @@ function onTrayPointerDown(event) {
   const tile = state.tileList.find((entry) => entry.id === Number(tileButton.dataset.tileId));
   if (!tile) return;
   state.draggingTile = tile.id;
+  state.hoveredSlot = null;
   ui.floating.textContent = String(tile.value);
   ui.floating.classList.add('is-visible');
   moveFloating(event.clientX, event.clientY);
@@ -772,6 +775,16 @@ function moveFloating(x, y) {
 function onPointerMove(event) {
   if (state.draggingTile === undefined) return;
   moveFloating(event.clientX, event.clientY);
+  const destination = document.elementFromPoint(event.clientX, event.clientY);
+  const blank = destination && destination.closest('.math-cell.is-blank:not(.is-filled)');
+  const nextSlot = blank ? blank.dataset.variable : null;
+  if (nextSlot === state.hoveredSlot) return;
+  if (state.hoveredSlot) {
+    const previous = document.querySelector('.math-cell[data-variable="' + state.hoveredSlot + '"]');
+    if (previous) previous.classList.remove('is-drag-target');
+  }
+  state.hoveredSlot = nextSlot;
+  if (blank) blank.classList.add('is-drag-target');
 }
 
 function onPointerUp(event) {
@@ -779,6 +792,11 @@ function onPointerUp(event) {
   const tileId = state.draggingTile;
   state.draggingTile = undefined;
   ui.floating.classList.remove('is-visible');
+  if (state.hoveredSlot) {
+    const previous = document.querySelector('.math-cell[data-variable="' + state.hoveredSlot + '"]');
+    if (previous) previous.classList.remove('is-drag-target');
+  }
+  state.hoveredSlot = null;
   const destination = document.elementFromPoint(event.clientX, event.clientY);
   const blank = destination && destination.closest('.math-cell.is-blank');
   if (blank && !state.notesOn) {

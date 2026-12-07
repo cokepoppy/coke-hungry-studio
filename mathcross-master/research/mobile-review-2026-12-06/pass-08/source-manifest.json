@@ -1,0 +1,133 @@
+{
+  "retrievedAtUtc": "2026-12-06T10:09:19.151689+00:00",
+  "apiUrl": "https://itunes.apple.com/lookup?id=6752387377&country=us",
+  "apiResponseFile": "source/itunes-lookup-6752387377-us.json",
+  "app": {
+    "trackId": 6752387377,
+    "trackName": "MathCross Master!",
+    "artistName": "Nebula Studio",
+    "sellerName": "HURELAX PTE. LTD.",
+    "version": "1.0.7",
+    "currentVersionReleaseDate": "2026-02-09T03:51:47Z",
+    "trackViewUrl": "https://apps.apple.com/us/app/mathcross-master/id6752387377?uo=4"
+  },
+  "officialRelatedSources": {
+    "studio": "https://www.hurelax.com/",
+    "googlePlay": "https://play.google.com/store/apps/details?id=com.nebula.crossmath",
+    "appStore": "https://apps.apple.com/us/app/mathcross-master/id6752387377"
+  },
+  "screenshotCount": 5,
+  "screenshots": [
+    {
+      "index": 1,
+      "thumbnailUrl": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3a/52/cc/3a52cc20-801b-73df-dac2-9aa5bbc7a8f1/IOS-iphone-1320X2868-01.png/320x480bb.jpg",
+      "originalUrl": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3a/52/cc/3a52cc20-801b-73df-dac2-9aa5bbc7a8f1/IOS-iphone-1320X2868-01.png/1320x2868bb.png",
+      "thumbnailFile": "source/store-screenshot-01.jpg",
+      "thumbnailDimensionsPx": [
+        221,
+        480
+      ],
+      "thumbnailSha256": "5d0a23ee809ce20298dbfe15d5cb54e6b159b66abc1ce1287343823d18105493",
+      "originalFile": "source/store-screenshot-01-original.png",
+      "originalDimensionsPx": [
+        1320,
+        2868
+      ],
+      "originalSha256": "7f162fe15300c4110a66f2f76d4a56bc852ed1ae1b354daba0c8c3f581b34200",
+      "contentType": {
+        "thumbnail": "image/jpeg",
+        "original": "image/png"
+      }
+    },
+    {
+      "index": 2,
+      "thumbnailUrl": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b9/b9/d8/b9b9d8ff-1353-6a11-3c52-7b76cafa7fb4/IOS-iphone-1320X2868-02.png/320x480bb.jpg",
+      "originalUrl": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b9/b9/d8/b9b9d8ff-1353-6a11-3c52-7b76cafa7fb4/IOS-iphone-1320X2868-02.png/1320x2868bb.png",
+      "thumbnailFile": "source/store-screenshot-02.jpg",
+      "thumbnailDimensionsPx": [
+        221,
+        480
+      ],
+      "thumbnailSha256": "db67c7d52b07f0c61b9944d2e1e5f0a930c70b3a2395d616b9c9786a6d5ece52",
+      "originalFile": "source/store-screenshot-02-original.png",
+      "originalDimensionsPx": [
+        1320,
+        2868
+      ],
+      "originalSha256": "5a2540024cdb24dd5a6d1626753f463e17db848a4b2db4a95176e233a595a749",
+      "contentType": {
+        "thumbnail": "image/jpeg",
+        "original": "image/png"
+      }
+    },
+    {
+      "index": 3,
+      "thumbnailUrl": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/20/9e/69/209e692f-d6fe-8e05-cbed-498b97f0d30d/IOS-iphone-1320X2868-03.png/320x480bb.jpg",
+      "originalUrl": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/20/9e/69/209e692f-d6fe-8e05-cbed-498b97f0d30d/IOS-iphone-1320X2868-03.png/1320x2868bb.png",
+      "thumbnailFile": "source/store-screenshot-03.jpg",
+      "thumbnailDimensionsPx": [
+        221,
+        480
+      ],
+      "thumbnailSha256": "3e3a47bdf73961ac2ee12137309fb97ed4e49565301fe03b35455cc34ab1c0cf",
+      "originalFile": "source/store-screenshot-03-original.png",
+      "originalDimensionsPx": [
+        1320,
+        2868
+      ],
+      "originalSha256": "7b1275762155147ccc3070ecb74498b6056de6a36243f5fa12e8a4d20df1c0f3",
+      "contentType": {
+        "thumbnail": "image/jpeg",
+        "original": "image/png"
+      }
+    },
+    {
+      "index": 4,
+      "thumbnailUrl": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/fa/a8/7e/faa87e9d-cdc3-3dbe-167b-008b6a8b1cfa/IOS-iphone-1320X2868-04.png/320x480bb.jpg",
+      "originalUrl": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/fa/a8/7e/faa87e9d-cdc3-3dbe-167b-008b6a8b1cfa/IOS-iphone-1320X2868-04.png/1320x2868bb.png",
+      "thumbnailFile": "source/store-screenshot-04.jpg",
+      "thumbnailDimensionsPx": [
+        221,
+        480
+      ],
+      "thumbnailSha256": "44360e9e01dee9c4462ee9410079541b90b6ab4edee2e56319cd84f7227953a1",
+      "originalFile": "source/store-screenshot-04-original.png",
+      "originalDimensionsPx": [
+        1320,
+        2868
+      ],
+      "originalSha256": "61ad6ebaf2433b28a49101893128d9148141c9ac934864e1f46bfd61b7a77c7b",
+      "contentType": {
+        "thumbnail": "image/jpeg",
+        "original": "image/png"
+      }
+    },
+    {
+      "index": 5,
+      "thumbnailUrl": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ff/92/bf/ff92bf17-db41-2fe3-deec-ac37f670b16c/IOS-iphone-1320X2868-05.png/320x480bb.jpg",
+      "originalUrl": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ff/92/bf/ff92bf17-db41-2fe3-deec-ac37f670b16c/IOS-iphone-1320X2868-05.png/1320x2868bb.png",
+      "thumbnailFile": "source/store-screenshot-05.jpg",
+      "thumbnailDimensionsPx": [
+        221,
+        480
+      ],
+      "thumbnailSha256": "acdd42195603592d32916c2375721a27542e43b1c4b485c549006a4333aba42b",
+      "originalFile": "source/store-screenshot-05-original.png",
+      "originalDimensionsPx": [
+        1320,
+        2868
+      ],
+      "originalSha256": "3daccca7c6fa79e646c9b80741797646d4582a5f05942fc2d069bdad0d316044",
+      "contentType": {
+        "thumbnail": "image/jpeg",
+        "original": "image/png"
+      }
+    }
+  ],
+  "notes": [
+    "Apple API returned JPEG thumbnails are archived alongside the original 1320x2868 PNG CDN images.",
+    "store-screenshot-01 is the chosen in-game screenshot state: Level10, 1900 coins, 2 red hearts and 1 grey heart, and number 2 being dragged to a highlighted blank.",
+    "store-screenshot-02 is a different Level10 state (12180 coins, 3 red hearts, different board and tray values). It is not merged with screenshot 01.",
+    "Only matching HUD pixels are compared. Local Level10 puzzle values/shape do not match the captured official boards; those cell contents and tray numbers are excluded from fidelity claims."
+  ]
+}
