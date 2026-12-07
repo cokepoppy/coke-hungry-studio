@@ -337,6 +337,20 @@ function renderLevelFiveBoard() {
     });
     const head = drawArrowHead([centerX, centerY], entry.dir, sourceArrowColors[entry.color]);
     head.setAttribute('opacity', '0');
+    const route = SOURCE_LEVEL_FIVE_ERASE_ROUTES.find((candidate) => candidate.id === entry.id);
+    if (route) {
+      const routePath = route.points.map(([x, y], index) => (index ? 'L' : 'M') + (imageOffset.x + x) + ' ' + (imageOffset.y + y)).join(' ');
+      const laneHit = svgElement('path', {
+        class: 'level-five-lane-hit',
+        d: routePath,
+        fill: 'none',
+        stroke: 'transparent',
+        'stroke-width': 19,
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round'
+      });
+      group.appendChild(laneHit);
+    }
     group.appendChild(invisiblePath);
     group.appendChild(hitPath);
     group.appendChild(head);
@@ -424,7 +438,8 @@ function tapArrow(id) {
     const dy = vector.row > 0
       ? (window.innerHeight - bounds.top + margin) / scaleY
       : vector.row < 0 ? -(bounds.bottom + margin) / scaleY : 0;
-    const leavingColor = sourceLevelTwoLead ? '#f18f0c' : sourceLevelThreeLead ? COLOR_SETS[state.palette][entry.color] : state.level <= 3 ? '#171a45' : COLOR_SETS[state.palette][entry.color];
+    const sourceLevelFiveColors = ['#427eb9', '#c95b66', '#d99037', '#249f6e'];
+    const leavingColor = sourceLevelTwoLead ? '#f18f0c' : sourceLevelThreeLead ? COLOR_SETS[state.palette][entry.color] : sourceLevelFiveLead ? sourceLevelFiveColors[entry.color] : state.level <= 3 ? '#171a45' : COLOR_SETS[state.palette][entry.color];
     const path = group.querySelector('.arrow-path');
     const head = group.querySelector('.arrow-head');
     path?.setAttribute('stroke', sourceLevelThreeLead ? '#171a45' : leavingColor);
@@ -459,7 +474,7 @@ function tapArrow(id) {
         group.insertBefore(trail, path);
         head.setAttribute('opacity', '0');
       }
-      group.classList.add(sourceLevelThreeLead ? 'level-three-exit' : 'level-two-exit');
+      group.classList.add(sourceLevelThreeLead ? 'level-three-exit' : sourceLevelFiveLead ? 'level-five-exit' : 'level-two-exit');
       entry.trailExit = true;
       requestAnimationFrame(() => { trail.style.transition = 'stroke-dashoffset 180ms ease-out'; trail.style.strokeDashoffset = '0'; });
     } else {

@@ -36,6 +36,8 @@ Pass 09 adds the full 23-arrow Level 4 clear order from source frames 38–62, m
 
 Pass 10 replaces the reused Level 4 image at Level 5 with a native-resolution crop of the 67-second source board and connects two source-observed exit directions (blue down, then coral up) to the hint/touch path. The 50-arrow total is an inference from 2% progress increments, not an explicit source count. Remaining lanes are still static artwork without verified blockers, so Level 5 is a visual preview and two-move slice, not a complete level. Audio remains mixed in the source video and unverified. The game remains **NOT PASSED**. See the [Pass 10 report](research/mobile-review-2026-12-06/pass-10/README.md).
 
+Pass 11 makes those two source-observed Level 5 lanes selectable along their full visible route centerlines. Chrome mobile touch replays at 290×640 and 390×844 tap the lanes away from the arrowheads and reproduce 0%→2%→4%, with no runtime errors. This changes hit geometry only; the other 48 arrows and blocker data remain static or inferred. The service worker was bumped to v35, but this pass bypassed the worker and did not verify an offline v35 reload. Original music/effect stems remain unavailable and mixed in the third-party video. The game remains **NOT PASSED**. See the [Pass 11 report](research/mobile-review-2026-12-07/pass-11/README.md).
+
 ## Research
 
 See [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for the listing, video review, frame hashes, and audio limits; see the [fidelity scorecard](research/FIDELITY_SCORECARD.md) for the evidence-gated pass status.

@@ -1,0 +1,154 @@
+{
+  "runtime": {
+    "browser": "Chrome/158.0.8127.108",
+    "viewportCssPx": [
+      390,
+      844
+    ],
+    "deviceScaleFactor": 1,
+    "mobileTouchEmulation": true,
+    "physicalAndroidChrome": false,
+    "serviceWorkerBypassed": true
+  },
+  "source": {
+    "videoSha256": "04c7bf4294adb7f062194dfeed8e3479598693db728c9fc513946217bee719c7",
+    "boardFrame": {
+      "seconds": 67,
+      "pts": 1029120
+    },
+    "supportedMoves": [
+      "l5-blue-southeast-down",
+      "l5-coral-east-up"
+    ]
+  },
+  "level5": {
+    "initial": {
+      "level": 5,
+      "progress": "0%",
+      "interactiveSourceMoves": 2,
+      "inferredTotal": 50,
+      "tapTarget": "entire transcribed centerline plus arrowhead"
+    },
+    "moves": [
+      {
+        "id": "l5-blue-southeast-down",
+        "hinted": "l5-blue-southeast-down",
+        "point": {
+          "x": 307.9,
+          "y": 557.26,
+          "target": "lane-path",
+          "distanceFromHead": 41
+        },
+        "touchTarget": "source centerline",
+        "progress": "2%",
+        "remainingInteractiveArrows": 1
+      },
+      {
+        "id": "l5-coral-east-up",
+        "hinted": "l5-coral-east-up",
+        "point": {
+          "x": 332.24,
+          "y": 401.43,
+          "target": "lane-path",
+          "distanceFromHead": 9
+        },
+        "touchTarget": "source centerline",
+        "progress": "4%",
+        "remainingInteractiveArrows": 0
+      }
+    ],
+    "final": {
+      "level": 5,
+      "progress": "4%",
+      "cleared": 2,
+      "total": 50,
+      "busy": false,
+      "resultVisible": false,
+      "hints": 28,
+      "boardBounds": {
+        "x": 3,
+        "y": 112,
+        "width": 384,
+        "height": 647,
+        "top": 112,
+        "right": 387,
+        "bottom": 759,
+        "left": 3
+      },
+      "boardImageBounds": {
+        "x": 19.901409149169922,
+        "y": 260.40142822265625,
+        "width": 347.49298095703125,
+        "height": 347.49298095703125,
+        "top": 260.40142822265625,
+        "right": 367.3943901062012,
+        "bottom": 607.8944091796875,
+        "left": 19.901409149169922
+      },
+      "arrows": [
+        {
+          "id": "l5-blue-southeast-down",
+          "dir": "down",
+          "color": 0,
+          "cleared": true
+        },
+        {
+          "id": "l5-coral-east-up",
+          "dir": "up",
+          "color": 1,
+          "cleared": true
+        }
+      ]
+    }
+  },
+  "frames": [
+    {
+      "state": "initial-0pct",
+      "screenshot": {
+        "file": "level5-initial-390x844.png",
+        "sha256": "3f21e1c1bf081b7635c6af3325aa1deed69c13f27e8cddbfe29186a76afadcc9"
+      }
+    },
+    {
+      "state": "after-2%",
+      "screenshot": {
+        "file": "level5-after-1-390x844.png",
+        "sha256": "a5c5f4984bda87e7b99be936baeee5be119732aafbfd54a50ac6e2a77f5da982"
+      }
+    },
+    {
+      "state": "after-4%",
+      "screenshot": {
+        "file": "level5-after-2-390x844.png",
+        "sha256": "11b2e0399308d5f9dd6dbfc719e02b8200b82145fec5dd6da9365b0c1df4391c"
+      }
+    }
+  ],
+  "pointerEvents": [
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "x": 307.9,
+      "y": 557.26
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "x": 307.9,
+      "y": 557.26
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "x": 332.24,
+      "y": 401.43
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "x": 332.24,
+      "y": 401.43
+    }
+  ],
+  "runtimeErrors": []
+}

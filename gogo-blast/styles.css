@@ -43,6 +43,7 @@ button { color:inherit;font:inherit; }
 .puzzle-board { display:block;width:min(100%,390px);height:100%;overflow:visible;transform:translate(var(--board-pan-x,0px),var(--board-pan-y,0px)) scale(var(--board-zoom,1));transform-origin:center;transition:none; }
 .game-screen.level-four .puzzle-board { width:min(calc(100% + 20px),390px); }
 .puzzle-board .arrow-path { fill:none;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;cursor:pointer;pointer-events:stroke;transition:opacity .16s ease,filter .12s ease; }
+.puzzle-board .level-five-lane-hit { cursor:pointer;pointer-events:stroke;stroke-opacity:.001; }
 .game-screen.level-one .puzzle-board .arrow-path { stroke-width:5.5; }
 .game-screen.level-two .puzzle-board .arrow-path { stroke-width:4.6; }
 .game-screen.level-four .puzzle-board .arrow-path { stroke-width:6.8; }

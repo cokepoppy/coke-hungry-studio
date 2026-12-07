@@ -1,5 +1,5 @@
-const CACHE = 'gogo-blast-shell-v34';
-const SHELL = ['./', './index.html', './styles.css?v=33', './game.js?v=33', './audio.js', './level-four.mjs?v=28', './level-five.mjs?v=1', './assets/level-five-source-board.png', './manifest.webmanifest', './assets/icon.svg'];
+const CACHE = 'gogo-blast-shell-v35';
+const SHELL = ['./', './index.html', './styles.css?v=34', './game.js?v=34', './audio.js', './level-four.mjs?v=28', './level-five.mjs?v=1', './assets/level-five-source-board.png', './manifest.webmanifest', './assets/icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
