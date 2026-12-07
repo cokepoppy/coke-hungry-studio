@@ -66,9 +66,17 @@ const LEVEL_TWO_SOURCE_RECTS = new Map([
   [16, [120, 273, 168, 326]], [24, [247, 326, 295, 379]],
   [28, [190, 376, 238, 429]], [30, [52, 443, 100, 496]],
   [31, [74, 490, 122, 543]], [32, [149, 477, 197, 530]],
-  [33, [213, 433, 261, 486]], [34, [194, 433, 242, 486]]
+  [33, [213, 433, 261, 486]], [34, [194, 433, 242, 486]],
+  [19, [249, 275, 297, 328]], [35, [52, 515, 100, 568]],
+  [36, [101, 515, 149, 568]], [37, [150, 515, 198, 568]],
+  [38, [199, 515, 247, 568]], [39, [249, 515, 297, 568]]
 ]);
-const LEVEL_TWO_SOURCE_ART = new Set([40, 41, 42, 43, 52, 53, 54, 55]);
+// Twenty visible fixture cards use crops from the exact source frame instead
+// of generated glyphs. They remain local fixture IDs, not recovered game IDs.
+// Some crops include overlapping source pixels because the reference is a full
+// screenshot, not a set of isolated card assets.
+const LEVEL_TWO_SOURCE_ART = new Set([19, 24, 28, 30, 31, 32, 33, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55]);
+const LEVEL_TWO_SOURCE_FRAME = new Set([19, 24, 28, 30, 31, 32, 33, 35, 36, 37, 38, 39, 44, 45, 46, 47, 48, 49, 50, 51]);
 
 const LEVEL_TWO_SOURCE_ORIGIN = { x: 50.5, y: 94.1, width: 48, height: 53 };
 
@@ -406,7 +414,8 @@ function renderBoard() {
     button.type = 'button';
     button.className = 'tile' + (tile.id === state.selected ? ' is-selected' : '') + (open.has(tile.id) ? '' : ' is-covered') +
       (shape.tutorial && tile.layer ? ' tutorial-upper' : '') + (tile.tutorialFocus ? ' tutorial-focus' : '') +
-      (state.level === 2 && LEVEL_TWO_SOURCE_ART.has(tile.id) ? ' has-source-sprite' : '');
+      (state.level === 2 && LEVEL_TWO_SOURCE_ART.has(tile.id) ? ' has-source-sprite' : '') +
+      (state.level === 2 && LEVEL_TWO_SOURCE_FRAME.has(tile.id) ? ' has-source-frame' : '');
     button.setAttribute('role', 'gridcell');
     button.setAttribute('aria-label', tile.type.id + ' tile' + (open.has(tile.id) ? ', available' : ', covered by an upper tile'));
     button.dataset.tileId = String(tile.id);
@@ -427,6 +436,12 @@ function renderBoard() {
       tileTop = (sourceRect[1] - LEVEL_TWO_SOURCE_ORIGIN.y) * scale;
       tileWidth = (sourceRect[2] - sourceRect[0]) * scale;
       tileHeight = (sourceRect[3] - sourceRect[1]) * scale;
+      if (LEVEL_TWO_SOURCE_FRAME.has(tile.id)) {
+        button.style.setProperty('--source-frame-width', (346 * scale) + 'px');
+        button.style.setProperty('--source-frame-height', (640 * scale) + 'px');
+        button.style.setProperty('--source-frame-x', (-sourceRect[0] * scale) + 'px');
+        button.style.setProperty('--source-frame-y', (-sourceRect[1] * scale) + 'px');
+      }
     }
     if (tutorialClearedTop && !tutorialFinalPair) {
       const tutorialLayoutScaleX = Math.min(1, boardWidth / 322);

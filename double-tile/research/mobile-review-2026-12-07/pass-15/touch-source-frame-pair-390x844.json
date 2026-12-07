@@ -1,0 +1,65 @@
+{
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+  },
+  "touchEmulation": true,
+  "physicalAndroid": false,
+  "cache": {
+    "keys": [
+      "double-tile-shell-v42"
+    ],
+    "found": {
+      "tile-40.png": true,
+      "tile-41.png": true,
+      "tile-42.png": true,
+      "tile-43.png": true,
+      "tile-52.png": true,
+      "tile-53.png": true,
+      "tile-54.png": true,
+      "tile-55.png": true,
+      "frame-12.6817s.png": true
+    }
+  },
+  "opening": {
+    "level": "2",
+    "tiles": 56,
+    "targetId": "31",
+    "label": "H-blue tile, available",
+    "className": "tile has-source-sprite has-source-frame",
+    "rect": {
+      "x": 96,
+      "y": 595.9117431640625,
+      "width": 48,
+      "height": 53
+    },
+    "centerHitId": "35",
+    "touchPoint": {
+      "x": 120,
+      "y": 605.9117431640625
+    },
+    "hitId": "31"
+  },
+  "selected": {
+    "file": "local-390x844-source-frame-selected.png",
+    "sha256": "9e4099582a60d1d9cc3a814d2ac032cc5f7aff44ef308a42370600be30efdfbc"
+  },
+  "matchingTile": {
+    "id": "47",
+    "x": 265,
+    "y": 401.4117431640625,
+    "label": "H-blue tile, available"
+  },
+  "cleared": {
+    "remaining": 54,
+    "score": "240",
+    "matches": "4"
+  },
+  "after": {
+    "file": "local-390x844-source-frame-pair-cleared.png",
+    "sha256": "dcd92f13f999fac4653a0be2fa5c617cba87d633e26c798c27a001756ca560aa"
+  },
+  "runtimeErrors": []
+}
