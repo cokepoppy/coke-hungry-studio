@@ -8,7 +8,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 
 | # | Game | Directory | Status |
 |---|---|---|---|
-| 1 | Block Blast! | [block-blast/](block-blast/) | Pass 12 audits official clear windows but cannot tie the complete board, triggering placement, clear, and score together; no whole-game pass |
+| 1 | Block Blast! | [block-blast/](block-blast/) | Pass 13 aligns one official green right-edge clear frame at PTS 460288; focus-lane bright-green mask error drops 0.6140→0.0197, though baseline/revised captures differ by 16.1 ms, the board crop differs, and score/combo labels are seeded. Still not passed |
 | 2 | Block Blast Lite | [block-blast-lite/](block-blast-lite/) | Pass 06 calibrates beveled block faces and five source colors to the official promo board; cropped board MAE 26.2881→25.1300 and touch placement works at two phone sizes. Natural game states and audio remain open |
 | 3 | Block Journey! | [block-journey/](block-journey/) | Pass 09 adjusts the mode selector palette, logo and Classic icon; normalized screen MAE 14.4185→9.8366 and mode touch paths work at two phone sizes. Historical build, full campaign and audio remain open |
 | 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | Pass 14 adds four source-cropped second-row Level 2 faces; board MAE improves 68.1969→63.4898 and a source-sprite pair clears at two phone sizes; v39 offline replay clears the pair at 390×844. Only 8/56 tiles use source crops; full-game fidelity remains below target |
