@@ -298,46 +298,55 @@ function isClearingCell(row, col) {
 
 function drawClassicClearBeam(ctx, rect, cell, axis, line, progress) {
   if (!state.clearing?.sourceTimedTwoColumnClear || axis !== 'column') {
-    const pulse = Math.sin(Math.PI * clamp(progress, 0, 1));
+    const beam = state.clearing?.beam || { main: '#ffffff', light: '#ffffff' };
+    const vertical = axis === 'column';
+    const sourceGreenColumn = vertical && beam.name === 'green'
+      && state.clearing?.rows.length === 0 && state.clearing?.cols.length === 1;
+    const pulse = Math.sin(Math.PI * clamp(progress * (sourceGreenColumn ? 2 : 1), 0, 1));
     if (pulse < .015) return;
     const center = (line + .5) * cell;
-    const vertical = axis === 'column';
-    const beam = state.clearing?.beam || { main: '#ffffff', light: '#ffffff' };
-    const outerHalf = cell * .92;
-    const coreHalf = cell * .035;
+    const beamMain = sourceGreenColumn ? '#008c1b' : beam.main;
+    const beamLight = sourceGreenColumn ? '#00b51f' : beam.light;
+    const outerHalf = cell * (sourceGreenColumn ? .38 : .92);
+    const coreHalf = cell * (sourceGreenColumn ? .078 : .035);
+    const beamTop = sourceGreenColumn ? rect.height * .215 : 0;
+    const beamHeight = sourceGreenColumn ? rect.height * .61 : rect.height;
+    const beamCenter = center - (sourceGreenColumn ? cell * .08 : 0);
+    const beamCore = sourceGreenColumn ? '#147b0a' : beamLight;
     const outer = vertical
-      ? ctx.createLinearGradient(center - outerHalf, 0, center + outerHalf, 0)
+      ? ctx.createLinearGradient(beamCenter - outerHalf, 0, beamCenter + outerHalf, 0)
       : ctx.createLinearGradient(0, center - outerHalf, 0, center + outerHalf);
     outer.addColorStop(0, 'rgba(255,255,255,0)');
-    outer.addColorStop(.14, colorWithAlpha(beam.main, .08));
-    outer.addColorStop(.3, colorWithAlpha(beam.main, .3));
-    outer.addColorStop(.42, colorWithAlpha(beam.light, .42));
-    outer.addColorStop(.5, colorWithAlpha(beam.light, .52));
-    outer.addColorStop(.58, colorWithAlpha(beam.light, .42));
-    outer.addColorStop(.7, colorWithAlpha(beam.main, .3));
-    outer.addColorStop(.86, colorWithAlpha(beam.main, .08));
+    outer.addColorStop(.14, colorWithAlpha(beamMain, .08));
+    outer.addColorStop(.3, colorWithAlpha(beamMain, sourceGreenColumn ? .28 : .3));
+    outer.addColorStop(.42, colorWithAlpha(beamLight, sourceGreenColumn ? .4 : .42));
+    outer.addColorStop(.5, colorWithAlpha(beamLight, sourceGreenColumn ? .48 : .52));
+    outer.addColorStop(.58, colorWithAlpha(beamLight, sourceGreenColumn ? .4 : .42));
+    outer.addColorStop(.7, colorWithAlpha(beamMain, sourceGreenColumn ? .28 : .3));
+    outer.addColorStop(.86, colorWithAlpha(beamMain, .08));
     outer.addColorStop(1, 'rgba(255,255,255,0)');
     const core = vertical
-      ? ctx.createLinearGradient(center - coreHalf, 0, center + coreHalf, 0)
+      ? ctx.createLinearGradient(beamCenter - coreHalf, 0, beamCenter + coreHalf, 0)
       : ctx.createLinearGradient(0, center - coreHalf, 0, center + coreHalf);
     core.addColorStop(0, 'rgba(255,255,255,0)');
-    core.addColorStop(.35, colorWithAlpha(beam.light, .8));
-    core.addColorStop(.5, '#fff');
-    core.addColorStop(.65, colorWithAlpha(beam.light, .8));
+    core.addColorStop(.35, colorWithAlpha(beamCore, sourceGreenColumn ? .94 : .8));
+    core.addColorStop(.5, sourceGreenColumn ? beamCore : '#fff');
+    core.addColorStop(.65, colorWithAlpha(beamCore, sourceGreenColumn ? .94 : .8));
     core.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
     ctx.fillStyle = outer;
     ctx.globalAlpha = .9 * pulse;
-    ctx.shadowColor = colorWithAlpha(beam.main, .86);
-    ctx.shadowBlur = cell * .48;
-    ctx.fillRect(0, 0, rect.width, rect.height);
+    ctx.shadowColor = colorWithAlpha(beamMain, sourceGreenColumn ? .98 : .86);
+    ctx.shadowBlur = cell * (sourceGreenColumn ? .18 : .48);
+    ctx.fillRect(0, beamTop, rect.width, beamHeight);
     ctx.shadowBlur = 0;
+    ctx.globalCompositeOperation = sourceGreenColumn ? 'source-over' : 'screen';
     ctx.fillStyle = core;
-    ctx.globalAlpha = .42 * pulse;
-    ctx.shadowColor = beam.light || '#fff';
-    ctx.shadowBlur = cell * .18;
-    ctx.fillRect(0, 0, rect.width, rect.height);
+    ctx.globalAlpha = (sourceGreenColumn ? 1 : .42) * pulse;
+    ctx.shadowColor = sourceGreenColumn ? beamMain : beam.light || '#fff';
+    ctx.shadowBlur = cell * (sourceGreenColumn ? .1 : .18);
+    ctx.fillRect(0, beamTop, rect.width, beamHeight);
     ctx.restore();
     return;
   }
@@ -476,8 +485,12 @@ function drawBoard(now) {
   const adventureBlockFade = state.clearing && state.mode === 'adventure'
     ? clamp((now - state.clearing.start) / 34, 0, 1)
     : 0;
+  const sourceGreenColumnClear = state.clearing?.beam?.name === 'green'
+    && state.clearing.rows.length === 0 && state.clearing.cols.length === 1;
   const classicBlockFade = state.clearing && state.mode === 'classic'
-    ? (state.clearing.sourceTimedTwoColumnClear ? 1 : clearingProgress * .88)
+    ? (state.clearing.sourceTimedTwoColumnClear ? 1 : sourceGreenColumnClear
+      ? clamp((now - state.clearing.start) / 34, 0, 1)
+      : clearingProgress * .88)
     : 0;
 
   boardContext.fillStyle = state.mode === 'adventure' ? '#20264b' : '#1d223e';
@@ -1169,6 +1182,8 @@ function floatScore(points) {
 }
 
 function spawnClearParticles(cells) {
+  const sourceGreenColumnClear = state.clearing?.beam?.name === 'green'
+    && state.clearing.rows.length === 0 && state.clearing.cols.length === 1;
   if (!state.boardRect) return;
   const rect = state.boardRect;
   const cell = state.cellSize;
@@ -1180,7 +1195,7 @@ function spawnClearParticles(cells) {
     const color = value ? PALETTE[value.color].light : '#fff';
     const originX = rect.left + (col + .5) * cell;
     const originY = rect.top + (row + .5) * cell;
-    const particleCount = state.mode === 'adventure' ? 1 : 2;
+    const particleCount = state.mode === 'adventure' || sourceGreenColumnClear ? 1 : 2;
     for (let i = 0; i < particleCount; i += 1) {
       const angle = Math.random() * Math.PI * 2;
       const speed = 38 + Math.random() * 130;
@@ -1190,7 +1205,7 @@ function spawnClearParticles(cells) {
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed - 24,
         gravity: 220,
-        size: 2.2 + Math.random() * 3.3,
+        size: sourceGreenColumnClear ? 7 + Math.random() * 5 : 2.2 + Math.random() * 3.3,
         color: color,
         life: state.clearing?.sourceTimedTwoColumnClear ? .2 + Math.random() * .07 : .42 + Math.random() * .2,
         delay: state.clearing?.sourceTimedTwoColumnClear ? .08 : 0,

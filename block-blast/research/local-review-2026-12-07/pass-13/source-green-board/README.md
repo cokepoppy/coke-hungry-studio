@@ -1,0 +1,1 @@
+This directory keeps the two individually inspectable frames around the event. The 31-frame sequence is visible in `../source-green-board-contact.png`; `manifest.json` and `frames.csv` retain the full requested-time/PTS/hash ledger. Individual PNGs outside the event pair were pruned to keep the repository small.

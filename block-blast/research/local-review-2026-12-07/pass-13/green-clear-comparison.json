@@ -1,0 +1,87 @@
+{
+  "status": "focused effect comparison only; whole-game fidelity not passed",
+  "source": {
+    "url": "https://www.youtube.com/watch?v=v1fSYaYFghE",
+    "source_video_sha256": "57d438a879d984f98e038bec6dcda1e32dfa03f3e8d98b12e944336e22b3b045",
+    "pre_event_frame": {
+      "file": "source-green-board/frame-00029-req-029.966657-pts-459776.png",
+      "actual_seconds_from_pts": 29.933333,
+      "pts": 459776,
+      "sha256": "6adeee96c3fba16d732f495c470e9edc6d5416b63b5b41d6d0e8d57fed1fdbfc",
+      "visual_note": "Score 695; green column flash not yet visible."
+    },
+    "effect_frame": {
+      "file": "source-green-board/frame-00030-req-029.999990-pts-460288.png",
+      "actual_seconds_from_pts": 29.966667,
+      "pts": 460288,
+      "timescale": 15360,
+      "sha256": "28f967f2a5d9305e58b902df90f0a6afb7525b8e243e0317a66ffc4a09e91aee",
+      "visual_note": "Score 696, Combo 8, a narrow green right-edge shaft and square fragments. The promo banner and Combo overlay obscure part of the board."
+    },
+    "board_crop_approximate_source_px": [
+      38,
+      334,
+      683,
+      979
+    ]
+  },
+  "local": {
+    "browser": "Chrome 158, Android Pixel 8 user-agent emulation with CDP touch; desktop browser, not a physical handset",
+    "viewport_css_px": [
+      390,
+      693
+    ],
+    "dpr": 1,
+    "capture_target_ms_after_touch": 16,
+    "capture_actual_ms_after_touch": 44.7,
+    "before_capture_actual_ms_after_touch": 60.8,
+    "before_after_capture_delta_ms": -16.1,
+    "fixture": "The rightmost column uses three inferred green cells under the promo banner and a green vertical five-piece placed at row 3, column 7. Score 691 and combo 7 are seeded so the placement frame displays 696 and Combo 8; these display values are fixture alignment only and do not validate score rules. The source deal is not reconstructed.",
+    "before": "pass13-before-board-016ms-540x540.png",
+    "after": "pass13-green-board-016ms-540x540.png",
+    "touch_trace": "pass13-green-touch-replay.json"
+  },
+  "method": "Resize the approximate 645x645 source board crop to 540x540 and calculate green-chroma/bright-green occupancy in the rightmost lane ROI. The source transition is bracketed by two 30 fps frames 33.3 ms apart; the local capture targeted 16 ms but recorded 44.7 ms after touch, so no precise source-to-local elapsed-time match is claimed. The baseline and revised local captures also differ by 16.1 ms due to animation-frame scheduling. The promo banner, Combo 8 overlay, hidden cells, and local inferred fixture differ. These directional effect-color diagnostics are not time-synchronized pixel error or whole-screen similarity.",
+  "thresholds": {
+    "green_chroma": "G>55, G>1.18R, G>1.08B, G-R>18",
+    "bright_green": "G>110, G>1.2R, G>1.15B, G-R>35"
+  },
+  "green_effect_roi": {
+    "source": {
+      "roi_xyxy_px": [
+        470,
+        100,
+        540,
+        500
+      ],
+      "green_chroma_fraction": 0.446,
+      "bright_green_fraction": 0.1765
+    },
+    "local_before": {
+      "roi_xyxy_px": [
+        470,
+        100,
+        540,
+        500
+      ],
+      "green_chroma_fraction": 0.8568,
+      "bright_green_fraction": 0.7905
+    },
+    "local_after": {
+      "roi_xyxy_px": [
+        470,
+        100,
+        540,
+        500
+      ],
+      "green_chroma_fraction": 0.3353,
+      "bright_green_fraction": 0.1962
+    },
+    "absolute_green_chroma_error_before": 0.4108,
+    "absolute_green_chroma_error_after": 0.1107,
+    "green_chroma_absolute_error_reduction_percent": 73.1,
+    "absolute_bright_green_error_before": 0.614,
+    "absolute_bright_green_error_after": 0.0197,
+    "bright_green_absolute_error_reduction_percent": 96.8
+  }
+}
