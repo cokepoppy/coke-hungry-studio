@@ -104,10 +104,9 @@ button {
   box-shadow: inset 0 3px 0 rgba(255, 255, 255, .45), inset 0 -4px 0 rgba(57, 46, 34, .14), 0 6px 12px rgba(102, 75, 35, .18);
 }
 
-.mark-blue { background: #348ae6; }
-.mark-cyan { background: #22b6ca; }
-.mark-gold { background: #f5b929; }
-.mark-red { background: #f35c5f; }
+.mark-blue { background: #0c9aff; }
+.mark-cyan, .mark-red { background: #ff6452; }
+.mark-gold { background: #ffb111; }
 
 .home-title {
   z-index: 1;
@@ -1345,9 +1344,7 @@ button {
   display: block;
   padding: 0;
   container-type: inline-size;
-  background:
-    radial-gradient(ellipse at 47% 60%, rgba(88, 132, 186, .12), transparent 68%),
-    linear-gradient(180deg, #103b78 0%, #144585 48%, #285c9b 100%);
+  background: linear-gradient(180deg, #18386f 0%, #193d74 15%, #1c457d 37%, #254985 48%, #254b86 54%, #2e5692 82.1%, #2e5692 100%);
 }
 
 .home-sky { display: none; }
@@ -1397,8 +1394,8 @@ button {
   box-shadow: none;
   justify-content: flex-start;
 }
-.journey-play { background: #ffb10b; }
-.classic-play { background: #5fba20; }
+.journey-play { background: #ffac00; }
+.classic-play { background: #55aa1e; }
 .home-play-icon {
   width: 36px;
   height: 36px;

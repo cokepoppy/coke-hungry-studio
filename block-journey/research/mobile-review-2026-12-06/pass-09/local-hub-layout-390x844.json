@@ -1,0 +1,197 @@
+{
+  "url": "http://127.0.0.1:4187/block-journey/",
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "dpr": 1,
+  "useServiceWorker": true,
+  "cacheVerification": {
+    "url": "http://127.0.0.1:4187/block-journey/",
+    "title": "Block Journey — Block Puzzle",
+    "serviceWorkerType": "object",
+    "controller": true,
+    "controllerScriptURL": "http://127.0.0.1:4187/block-journey/sw.js",
+    "cacheType": "object",
+    "cacheNames": [
+      "block-journey-shell-v26"
+    ],
+    "stylesheet": "./styles.css?v=25",
+    "homeVisible": true
+  },
+  "homeDetails": {
+    "homeScreen": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "font": "16px Roboto, -apple-system, \"system-ui\", \"SF Pro Rounded\", Nunito, \"Avenir Next\", \"PingFang SC\", sans-serif",
+      "color": "rgb(93, 86, 72)",
+      "background": "rgba(0, 0, 0, 0)",
+      "hidden": false
+    },
+    "home-title": {
+      "rect": {
+        "x": 103.25,
+        "y": 244.90625,
+        "width": 183.5,
+        "height": 42
+      },
+      "font": "italic 1000 35.1px Roboto, -apple-system, \"system-ui\", \"SF Pro Rounded\", Nunito, \"Avenir Next\", \"PingFang SC\", sans-serif",
+      "color": "rgb(255, 178, 26)",
+      "background": "rgba(0, 0, 0, 0)",
+      "hidden": false
+    },
+    "journey-mark": {
+      "rect": {
+        "x": 75.8671875,
+        "y": 189.53125,
+        "width": 238.265625,
+        "height": 44.453125
+      },
+      "font": "16px Roboto, -apple-system, \"system-ui\", \"SF Pro Rounded\", Nunito, \"Avenir Next\", \"PingFang SC\", sans-serif",
+      "color": "rgb(93, 86, 72)",
+      "background": "rgba(0, 0, 0, 0)",
+      "hidden": false
+    },
+    "home-actions": {
+      "rect": {
+        "x": 76.0546875,
+        "y": 495.6875,
+        "width": 237.890625,
+        "height": 145.0625
+      },
+      "font": "16px Roboto, -apple-system, \"system-ui\", \"SF Pro Rounded\", Nunito, \"Avenir Next\", \"PingFang SC\", sans-serif",
+      "color": "rgb(93, 86, 72)",
+      "background": "rgba(0, 0, 0, 0)",
+      "hidden": false
+    },
+    "startJourneyButton": {
+      "rect": {
+        "x": 76.0546875,
+        "y": 495.6875,
+        "width": 237.890625,
+        "height": 54.203125
+      },
+      "font": "16px Roboto, -apple-system, \"system-ui\", \"SF Pro Rounded\", Nunito, \"Avenir Next\", \"PingFang SC\", sans-serif",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(255, 172, 0)",
+      "hidden": false
+    },
+    "startClassicButton": {
+      "rect": {
+        "x": 76.0546875,
+        "y": 586.546875,
+        "width": 237.890625,
+        "height": 54.203125
+      },
+      "font": "16px Roboto, -apple-system, \"system-ui\", \"SF Pro Rounded\", Nunito, \"Avenir Next\", \"PingFang SC\", sans-serif",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(85, 170, 30)",
+      "hidden": false
+    }
+  },
+  "hubDetails": {
+    "journeyHub": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "font": "16px Roboto, -apple-system, \"system-ui\", \"SF Pro Rounded\", Nunito, \"Avenir Next\", \"PingFang SC\", sans-serif",
+      "color": "rgb(248, 251, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "hidden": false
+    },
+    "journeyHubBack": {
+      "rect": {
+        "x": 13,
+        "y": 43,
+        "width": 42,
+        "height": 42
+      },
+      "font": "300 31px / 31px Roboto, -apple-system, \"system-ui\", \"SF Pro Rounded\", Nunito, \"Avenir Next\", \"PingFang SC\", sans-serif",
+      "color": "rgba(255, 255, 255, 0.92)",
+      "background": "rgba(0, 0, 0, 0)",
+      "hidden": false
+    },
+    "journey-hub-title": {
+      "rect": {
+        "x": 58,
+        "y": 47,
+        "width": 274,
+        "height": 16
+      },
+      "font": "650 14px Roboto, -apple-system, \"system-ui\", \"SF Pro Rounded\", Nunito, \"Avenir Next\", \"PingFang SC\", sans-serif",
+      "color": "rgba(255, 249, 237, 0.94)",
+      "background": "rgba(0, 0, 0, 0)",
+      "hidden": false
+    },
+    "journey-hub-scene": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "font": "16px Roboto, -apple-system, \"system-ui\", \"SF Pro Rounded\", Nunito, \"Avenir Next\", \"PingFang SC\", sans-serif",
+      "color": "rgb(248, 251, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "hidden": false
+    },
+    "journeyLevelButton": {
+      "rect": {
+        "x": 166,
+        "y": 739,
+        "width": 58,
+        "height": 58
+      },
+      "font": "16px Roboto, -apple-system, \"system-ui\", \"SF Pro Rounded\", Nunito, \"Avenir Next\", \"PingFang SC\", sans-serif",
+      "color": "rgb(248, 251, 255)",
+      "background": "rgba(255, 246, 230, 0.15)",
+      "hidden": false
+    }
+  },
+  "touchNavigation": {
+    "journeyButton": {
+      "x": 195,
+      "y": 522.7890625
+    },
+    "hubBackButton": {
+      "x": 34,
+      "y": 64
+    },
+    "result": {
+      "homeVisible": true,
+      "hubHidden": true,
+      "scrollWidth": 390,
+      "scrollHeight": 844
+    }
+  },
+  "classicEntry": {
+    "button": {
+      "x": 195,
+      "y": 605.6484375
+    },
+    "result": {
+      "homeHidden": true,
+      "hubHidden": true,
+      "boardRect": {
+        "x": 22,
+        "y": 190,
+        "width": 346,
+        "height": 346,
+        "top": 190,
+        "right": 368,
+        "bottom": 536,
+        "left": 22
+      },
+      "score": "0",
+      "scrollWidth": 390,
+      "scrollHeight": 844
+    }
+  }
+}

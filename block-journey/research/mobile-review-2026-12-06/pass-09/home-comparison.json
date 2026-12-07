@@ -1,0 +1,152 @@
+{
+  "source": {
+    "url": "https://www.youtube.com/watch?v=H10hwYY9xy0",
+    "requestedSeconds": 120,
+    "decodedSeconds": 119.9893298,
+    "pts": 4565594,
+    "timescale": 38050,
+    "file": "/Users/shangguanchenhuan/Documents/home2025/coke-block-journey-review/block-journey/research/mobile-review-2026-12-04/pass-07/source-frames/source-req-120.000-pts-4565594.png",
+    "sha256": "3d8aa9e36bee5479ff8865a6eb9919a8d7bef313f7d538ff271dffd3bca618b6",
+    "size": [
+      720,
+      1280
+    ]
+  },
+  "local": {
+    "file": "local-home-390x844.png",
+    "sha256": "f88c4c570d6e634b2df52d6a318737a2f4b1885f05a5dee7592370f90d5dc6ba",
+    "size": [
+      390,
+      844
+    ],
+    "viewportCssPx": [
+      390,
+      844
+    ],
+    "deviceScaleFactor": 1,
+    "captureMethod": "fresh Chrome 158 headless CDP mobile emulation; home captured before tapping Journey",
+    "serviceWorkerCache": "block-journey-shell-v26"
+  },
+  "normalization": {
+    "scale": 0.5416666666666666,
+    "scaledSourceHeight": 693,
+    "bottomPadPx": 151,
+    "method": "scale source frame to local viewport width, align top edges, pad only bottom using source last-row center color; no crop or color correction"
+  },
+  "metrics": {
+    "whole_phone": {
+      "rect": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "rgb_mae_255": 9.8366,
+      "max_channel_delta_le_16_percent": 88.1599
+    },
+    "logo_and_title": {
+      "rect": [
+        60,
+        175,
+        330,
+        290
+      ],
+      "rgb_mae_255": 23.9284,
+      "max_channel_delta_le_16_percent": 67.7424
+    },
+    "mode_buttons": {
+      "rect": [
+        55,
+        475,
+        335,
+        655
+      ],
+      "rgb_mae_255": 8.5622,
+      "max_channel_delta_le_16_percent": 89.5933
+    },
+    "blue_background": {
+      "rect": [
+        0,
+        0,
+        390,
+        180
+      ],
+      "rgb_mae_255": 7.5309,
+      "max_channel_delta_le_16_percent": 91.2806
+    }
+  },
+  "contactSheet": {
+    "file": "home-source-local-comparison.png",
+    "sha256": "368d6da1a73307bd756fe8f0ab5b22b798aaae4aa3fabb492f0f7688a533b61f"
+  },
+  "chapterReference": {
+    "source": {
+      "file": "/Users/shangguanchenhuan/Documents/home2025/coke-block-journey-review/block-journey/research/mobile-review-2026-12-04/pass-07/source-frames/source-req-113.200-pts-4307193.png",
+      "requestedSeconds": 113.2,
+      "decodedSeconds": 113.1982392,
+      "pts": 4307193,
+      "timescale": 38050,
+      "sha256": "15066fd5aa2e76bd3448f7dd1f4d8267bd7efdf00acca7c902ebd5bd3f547481"
+    },
+    "local": {
+      "file": "local-hub-390x844.png",
+      "sha256": "6a1f25f8296de167a04ca8a65e04f804dec3332ddfb92a0ff5c63c61ac350cbc",
+      "captureMethod": "fresh Chrome 158 headless CDP mobile emulation after tapping Journey",
+      "serviceWorkerCache": "block-journey-shell-v26"
+    },
+    "normalization": {
+      "scale": 0.5416666666666666,
+      "scaledSourceHeight": 693,
+      "bottomPadPx": 151,
+      "method": "width-scale to 390px, align top edges, pad only the lower viewport with source bottom-center color"
+    },
+    "metrics": {
+      "whole_phone": {
+        "rect": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "rgb_mae_255": 66.3959,
+        "max_channel_delta_le_16_percent": 0.0526
+      },
+      "header": {
+        "rect": [
+          0,
+          0,
+          390,
+          95
+        ],
+        "rgb_mae_255": 86.1504,
+        "max_channel_delta_le_16_percent": 0.4669
+      },
+      "sunset_scene": {
+        "rect": [
+          0,
+          95,
+          390,
+          530
+        ],
+        "rgb_mae_255": 74.9609,
+        "max_channel_delta_le_16_percent": 0.0
+      },
+      "kayaker_and_lower_controls": {
+        "rect": [
+          70,
+          560,
+          320,
+          810
+        ],
+        "rgb_mae_255": 44.9417,
+        "max_channel_delta_le_16_percent": 0.0
+      }
+    },
+    "contactSheet": {
+      "file": "chapter-source-local-comparison.png",
+      "sha256": "b56c7048bb3b20db82453d36480c621ee883bfab9e2e6d73fb282656060bfe1a"
+    },
+    "note": "The local chapter hub is a static menu and the source checkpoint is mid-transition; color/pixel diagnostics do not establish the same animation state or a similarity percentage."
+  },
+  "note": "RGB MAE and threshold share describe one static mode-selector frame, not whole-game fidelity. The main menu received a source-timed layout/color adjustment. Source 3D art and background texture remain different."
+}
