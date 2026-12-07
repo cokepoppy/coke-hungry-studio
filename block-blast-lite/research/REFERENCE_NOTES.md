@@ -113,6 +113,15 @@ The web version schedules original short Web Audio cues and a quiet ambient loop
 
 **Fidelity remains not passed.** The official gameplay rules and one complete controlled local touch round are now documented, but direct visual parity, natural scoring/spawn behavior, physical Android behavior, and original audio remain unverified.
 
+## Sixth pass: official promo board block rendering — 2026-12-07
+
+- Pass 06 uses official Google Play screenshot 2 as a board-art reference; it is a promotional phone composite, not a raw Lite session. The 8×8 board crop comes from the Pass 05 measured rectangle `(140,504,808,808)` and maps to a 366×366 CSS board at 390×640.
+- A source-center fixture reproduces the 38 visible occupied cells and score/best labels for a controlled comparison only. It omits the four promo-highlight cells and sparkles, and is not used as a natural Level 360 seed.
+- Canvas cube bevel changed from 10.5% to 15%; board/preview gaps changed from 2.6% to 2.0%. Source-sampled light/main/face-bottom/right-edge colors were added for visible yellow, green, cyan, blue and purple blocks, and the visible red tray block. The tray/drag CSS cube also uses the sampled face-bottom tone. Orange was not changed because the still has no orange gameplay cell.
+- On the normalized 732×732 board crop, RGB MAE improves `26.2881→25.1300/255`. Five 24×24 center-face patch MAE averages `3.9773→3.1982/255`. These error diagnostics do not establish a visual similarity percentage; the crop includes unmatched promo effects.
+- Chrome 158 CDP touch emulation at 390×640 and 390×844 / DPR 2 places one controlled cyan block at cell `[0,0]`, score `0→1`, with no runtime errors. The review server injects the fixture and deterministic test piece; the production random seed is unchanged. Shell cache advances from v14 to v15.
+- Report, source-color sample coordinates, source/local board crops, and SHA-256 manifest: [Pass 06](./mobile-review-2026-12-07/pass-06/README.md). Still not passed: Lite-specific video/audio, natural distribution/scoring, clear/lose/result flow, physical Android, and full progression are not evidenced by this static promo.
+
 ## Fifth pass: Combo timing against official source frames — 2026-12-04
 
 - Rechecked the [official Block Blast Lite Google Play listing](https://play.google.com/store/apps/details?hl=en-US&id=com.blockblast.lite): it describes the 8×8 drag-and-drop row/column-clear combo loop, high scores, offline play, and no time limit, and displays a Dec 1, 2026 update. The listing gallery now loaded in Chrome; it contains static promotional cards, including phone gameplay comps, rather than an interactive Lite capture. The [Hungry Studio games page](https://www.hungrystudio.com/en/games) describes the shared Block Blast drag-match-clear gameplay but no Lite-specific UI.

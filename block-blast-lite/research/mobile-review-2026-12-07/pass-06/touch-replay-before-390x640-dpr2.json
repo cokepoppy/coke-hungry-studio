@@ -1,0 +1,53 @@
+{
+  "capturedAt": "2026-12-07T01:42:24.351Z",
+  "browser": "Chrome headless via CDP",
+  "source": "Official Google Play promotional screenshot 2; board fixture is a manual center-color transcription, not a recovered natural seed.",
+  "codeSource": "GAME_JS_PATH supplied from git HEAD (pre-Pass 06 baseline)",
+  "stage": "before",
+  "fixtureState": {
+    "width": 390,
+    "height": 640,
+    "dpr": 2,
+    "board": {
+      "x": 12,
+      "y": 147,
+      "width": 366,
+      "height": 366
+    },
+    "occupied": 38,
+    "errors": []
+  },
+  "boardCapture": {
+    "file": "board-before-390x640-dpr2.png",
+    "sha256": "813daa22bc44be6ccd5a0f3266cd5ed1777a50dc5e011f836e02c417e689b804"
+  },
+  "touch": {
+    "viewportCssPx": [
+      390,
+      640
+    ],
+    "dpr": 2,
+    "protocol": "CDP touchStart/touchMove/touchEnd",
+    "start": {
+      "x": 88.6640625,
+      "y": 559
+    },
+    "targetCell": [
+      0,
+      0
+    ],
+    "target": {
+      "x": 34.875,
+      "y": 169.875
+    },
+    "state": {
+      "score": 1,
+      "placed": true,
+      "errors": []
+    },
+    "file": "touch-before-390x640-dpr2.png",
+    "sha256": "ac2a14cbb1609f4946d0defab57e318cf478ed53a170a0f000695e7f6fe86b5b"
+  },
+  "runtimeErrors": [],
+  "status": "touch-placement-passed"
+}

@@ -1,0 +1,53 @@
+{
+  "capturedAt": "2026-12-07T01:46:07.554Z",
+  "browser": "Chrome headless via CDP",
+  "source": "Official Google Play promotional screenshot 2; board fixture is a manual center-color transcription, not a recovered natural seed.",
+  "codeSource": "current working tree",
+  "stage": "after",
+  "fixtureState": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "board": {
+      "x": 20,
+      "y": 233.5,
+      "width": 350,
+      "height": 350
+    },
+    "occupied": 38,
+    "errors": []
+  },
+  "boardCapture": {
+    "file": "board-after-390x844-dpr2.png",
+    "sha256": "175033b920af71525ed47081de04057b84e55888c2bf805b65f6c93fcef5e632"
+  },
+  "touch": {
+    "viewportCssPx": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "protocol": "CDP touchStart/touchMove/touchEnd",
+    "start": {
+      "x": 73.328125,
+      "y": 735
+    },
+    "targetCell": [
+      0,
+      0
+    ],
+    "target": {
+      "x": 41.875,
+      "y": 255.375
+    },
+    "state": {
+      "score": 1,
+      "placed": true,
+      "errors": []
+    },
+    "file": "touch-after-390x844-dpr2.png",
+    "sha256": "bb550ac7b460b3e9fca817c81991938913d1e927af67da399fb15b0acf159427"
+  },
+  "runtimeErrors": [],
+  "status": "touch-placement-passed"
+}

@@ -1,0 +1,24 @@
+{
+  "source": {
+    "listing": "https://play.google.com/store/apps/details?id=com.blockblast.lite",
+    "image": "https://play-lh.googleusercontent.com/X-Wq5Ium2WcYhPYKYQ6Q82ze4lybbSUYnArFXBNiNZ6j_8YvHqIyM6pP48wWPQvqNnD0XUnER6_FoKeYHYBHYw=w1080-h1920",
+    "file": "block-blast-lite/research/mobile-review-2026-12-04/pass-05/google-play-screenshot-02-2026-12-06.png",
+    "sha256": "11ba320d507f0400ac57071af46ddfb6449f7652f4bec45677b04df3b9ec24c4",
+    "sampleMethod": "RGB median of 6x6 source-pixel patches for board blocks and a 4x4 patch for the red tray block. Coordinates are on the 1080x1920 promotional composite; the board geometry is the approximate Pass 05 crop."
+  },
+  "boardBlocks": {
+    "yellow": { "light": { "xy": [190, 621], "rgb": [252, 240, 125] }, "main": { "xy": [190, 655], "rgb": [246, 195, 10] }, "faceBottom": { "xy": [190, 685], "rgb": [243, 179, 0] }, "right": { "xy": [237, 655], "rgb": [220, 159, 0] }, "darkBottom": { "xy": [190, 702], "rgb": [188, 116, 0] } },
+    "green": { "light": { "xy": [190, 722], "rgb": [127, 247, 159] }, "main": { "xy": [190, 756], "rgb": [39, 204, 46] }, "faceBottom": { "xy": [190, 786], "rgb": [0, 180, 50] }, "right": { "xy": [237, 756], "rgb": [20, 157, 41] }, "darkBottom": { "xy": [190, 803], "rgb": [0, 122, 37] } },
+    "cyan": { "light": { "xy": [190, 823], "rgb": [150, 244, 255] }, "main": { "xy": [190, 857], "rgb": [30, 198, 241] }, "faceBottom": { "xy": [190, 887], "rgb": [0, 184, 231] }, "right": { "xy": [237, 857], "rgb": [0, 160, 223] }, "darkBottom": { "xy": [190, 904], "rgb": [0, 122, 183] } },
+    "blue": { "light": { "xy": [190, 924], "rgb": [153, 197, 255] }, "main": { "xy": [190, 958], "rgb": [55, 97, 240] }, "faceBottom": { "xy": [190, 988], "rgb": [43, 83, 237] }, "right": { "xy": [237, 958], "rgb": [36, 81, 215] }, "darkBottom": { "xy": [190, 1005], "rgb": [33, 59, 166] } },
+    "purple": { "light": { "xy": [190, 1025], "rgb": [203, 136, 245] }, "main": { "xy": [190, 1059], "rgb": [159, 87, 238] }, "faceBottom": { "xy": [190, 1089], "rgb": [145, 75, 235] }, "right": { "xy": [237, 1059], "rgb": [131, 58, 192] }, "darkBottom": { "xy": [190, 1106], "rgb": [96, 39, 141] } }
+  },
+  "trayBlock": {
+    "red": { "light": { "xy": [295, 1395], "rgb": [237, 116, 110] }, "main": { "xy": [295, 1413], "rgb": [212, 62, 56] }, "faceBottom": { "xy": [295, 1427], "rgb": [203, 51, 49] }, "right": { "xy": [318, 1413], "rgb": [178, 50, 44] }, "darkBottom": { "xy": [295, 1436], "rgb": [139, 35, 35] } }
+  },
+  "limitations": [
+    "The source is a store promo composite and can contain compression, bloom, and overlays.",
+    "No orange gameplay cell is visible in this reference; the orange palette was not changed.",
+    "These sampled points guide the local Canvas renderer; they are not original asset files or proof of general state parity."
+  ]
+}

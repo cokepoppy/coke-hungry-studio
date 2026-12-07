@@ -3,13 +3,13 @@ import { GameAudio } from './audio.js';
 const SIZE = 8;
 const STORAGE_KEY = 'hungry-studio-block-blast-lite-v1';
 const PALETTE = [
-  { name: 'cyan', light: '#9bf2ff', main: '#17c3f0', dark: '#0876ad' },
-  { name: 'blue', light: '#9ab4ff', main: '#3560ee', dark: '#1b3b9c' },
-  { name: 'green', light: '#9ff78e', main: '#20c72e', dark: '#0a7020' },
+  { name: 'cyan', light: '#96f4ff', main: '#1ec6f1', dark: '#007ab7', right: '#00a0df', faceBottom: '#00b8e7' },
+  { name: 'blue', light: '#99c5ff', main: '#3761f0', dark: '#213ba6', right: '#2451d7', faceBottom: '#2b53ed' },
+  { name: 'green', light: '#7ff79f', main: '#27cc2e', dark: '#007a25', right: '#149d29', faceBottom: '#00b432' },
   { name: 'orange', light: '#ffd07a', main: '#ff8b1a', dark: '#bd4d00' },
-  { name: 'yellow', light: '#ffea70', main: '#f5c004', dark: '#a86c00' },
-  { name: 'red', light: '#ff7762', main: '#e22210', dark: '#a00e0a' },
-  { name: 'purple', light: '#d699ff', main: '#9e55ed', dark: '#6531a8' }
+  { name: 'yellow', light: '#fcf07d', main: '#f6c30a', dark: '#bc7400', right: '#dc9f00', faceBottom: '#f3b300' },
+  { name: 'red', light: '#ed746e', main: '#d43e38', dark: '#8b2323', right: '#b2322c', faceBottom: '#cb3331' },
+  { name: 'purple', light: '#cb88f5', main: '#9f57ee', dark: '#60278d', right: '#833ac0', faceBottom: '#914beb' }
 ];
 
 function shape(name, cells) {
@@ -122,7 +122,7 @@ function clamp(value, min, max) {
 }
 
 function cssColor(palette) {
-  return '--light:' + palette.light + ';--main:' + palette.main + ';--dark:' + palette.dark;
+  return '--light:' + palette.light + ';--main:' + palette.main + ';--dark:' + palette.dark + ';--face-bottom:' + (palette.faceBottom || palette.dark);
 }
 
 function showPhotoPreview() {
@@ -287,7 +287,7 @@ function drawCube(ctx, x, y, size, palette, alpha, scale) {
   const py = y + inset;
   const side = size - inset * 2;
   if (side < 1) return;
-  const bevel = Math.max(2, side * .105);
+  const bevel = Math.max(2, side * .15);
   const left = px + 1;
   const top = py + 1;
   const right = px + side - 1;
@@ -320,7 +320,7 @@ function drawCube(ctx, x, y, size, palette, alpha, scale) {
     const face = ctx.createLinearGradient(front[0][0], front[0][1], front[0][0], front[2][1]);
     face.addColorStop(0, palette.main);
     face.addColorStop(.72, palette.main);
-    face.addColorStop(1, palette.dark);
+    face.addColorStop(1, palette.faceBottom || palette.dark);
     ctx.fillStyle = face;
     ctx.fill();
   }
@@ -333,27 +333,19 @@ function drawCube(ctx, x, y, size, palette, alpha, scale) {
 
   pathPolygon(ctx, [[left, top + bevel], [left + bevel, top], [left + bevel, top + bevel], [left + bevel, bottom - bevel], [left, bottom - bevel]]);
   ctx.fillStyle = palette.light;
-  ctx.globalAlpha = opacity * .72;
+  ctx.globalAlpha = opacity;
   ctx.fill();
   pathPolygon(ctx, [[left + bevel, top], [right - bevel, top], [right - bevel, top + bevel], [left + bevel, top + bevel]]);
   ctx.fillStyle = palette.light;
   ctx.fill();
   pathPolygon(ctx, [[right - bevel, top], [right, top + bevel], [right, bottom - bevel], [right - bevel, bottom], [right - bevel, bottom - bevel], [right - bevel, top + bevel]]);
-  ctx.fillStyle = palette.dark;
+  ctx.fillStyle = palette.right || palette.dark;
   ctx.globalAlpha = opacity * .9;
   ctx.fill();
   pathPolygon(ctx, [[left + bevel, bottom - bevel], [right - bevel, bottom - bevel], [right - bevel, bottom], [left + bevel, bottom]]);
   ctx.fillStyle = palette.dark;
   ctx.fill();
 
-  ctx.globalAlpha = opacity * .72;
-  ctx.beginPath();
-  ctx.moveTo(left + bevel * 1.2, top + bevel * .43);
-  ctx.lineTo(right - bevel * 1.2, top + bevel * .43);
-  ctx.strokeStyle = 'rgba(255,255,255,.38)';
-  ctx.lineWidth = Math.max(1, side * .025);
-  ctx.lineCap = 'round';
-  ctx.stroke();
   ctx.restore();
 }
 
@@ -376,7 +368,7 @@ function drawBoard(now) {
   boardContext.clearRect(0, 0, rect.width, rect.height);
 
   const cell = state.cellSize;
-  const gap = Math.max(1, cell * .026);
+  const gap = Math.max(1, cell * .02);
   const clearingProgress = state.clearing ? clamp((now - state.clearing.start) / state.clearing.duration, 0, 1) : 0;
 
   boardContext.fillStyle = '#18234a';
@@ -447,7 +439,7 @@ function drawPlacementPreview() {
   const valid = canPlace(piece.shape, drag.hoverRow, drag.hoverCol);
   const lines = valid ? findLines(piece.shape, drag.hoverRow, drag.hoverCol) : { rows: [], cols: [] };
   const cell = state.cellSize;
-  const gap = Math.max(1, cell * .026);
+  const gap = Math.max(1, cell * .02);
   boardContext.save();
   if (valid) {
     boardContext.fillStyle = 'rgba(140, 232, 255, .14)';

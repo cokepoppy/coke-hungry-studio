@@ -1,0 +1,311 @@
+{
+  "source": {
+    "url": "https://play-lh.googleusercontent.com/X-Wq5Ium2WcYhPYKYQ6Q82ze4lybbSUYnArFXBNiNZ6j_8YvHqIyM6pP48wWPQvqNnD0XUnER6_FoKeYHYBHYw=w1080-h1920",
+    "file": "research/mobile-review-2026-12-04/pass-05/google-play-screenshot-02-2026-12-06.png",
+    "sha256": "11ba320d507f0400ac57071af46ddfb6449f7652f4bec45677b04df3b9ec24c4",
+    "screenCropApproxPx": [
+      119,
+      180,
+      861,
+      1415
+    ],
+    "boardCropApproxPx": [
+      140,
+      504,
+      948,
+      1312
+    ],
+    "normalizedCropPx": [
+      732,
+      732
+    ],
+    "limitations": "Promotional composite; crop bounds are the Pass 05 estimates. This local fixture copies the visible 8x8 center-color pattern and 38 occupied cells; promo transition/glow highlights are not reproduced."
+  },
+  "local": {
+    "files": {
+      "before": "board-before-390x640-dpr2.png",
+      "after": "board-after-390x640-dpr2.png"
+    },
+    "viewportCssPx": [
+      390,
+      640
+    ],
+    "dpr": 2,
+    "canvasCropPx": [
+      24,
+      294,
+      756,
+      1026
+    ],
+    "boardCssRect": [
+      12,
+      147,
+      366,
+      366
+    ],
+    "board": [
+      "........",
+      "Y..YY..Y",
+      "GY.YY.YG",
+      "CGY..YGC",
+      "BCG..GCB",
+      "PBC..CBP",
+      ".PBCCBP.",
+      "..PBBP.."
+    ],
+    "colorIndex": {
+      "C": 0,
+      "B": 1,
+      "G": 2,
+      "Y": 4,
+      "P": 6
+    },
+    "fixtureSource": "manual classification of the official promo screenshot board cell centers; intended only for same-state visual diagnostics, not as the natural Level 360 game seed."
+  },
+  "pixelComparison": {
+    "metric": "mean absolute per-channel RGB difference on 8-bit values, 0..255",
+    "beforeAfter": {
+      "before": {
+        "boardCropMae": 26.2881,
+        "colorCorePatches": {
+          "yellow": {
+            "cell": [
+              1,
+              0
+            ],
+            "patchBoxBoardPx": [
+              33,
+              125,
+              57,
+              149
+            ],
+            "sourceRgbMedian": [
+              246,
+              195,
+              10
+            ],
+            "localRgbMedian": [
+              245,
+              192,
+              4
+            ],
+            "sourceLocalMeanAbsoluteRgbDifference": 3.7095
+          },
+          "green": {
+            "cell": [
+              2,
+              0
+            ],
+            "patchBoxBoardPx": [
+              33,
+              216,
+              57,
+              240
+            ],
+            "sourceRgbMedian": [
+              40,
+              204,
+              46
+            ],
+            "localRgbMedian": [
+              32,
+              199,
+              46
+            ],
+            "sourceLocalMeanAbsoluteRgbDifference": 5.5197
+          },
+          "cyan": {
+            "cell": [
+              3,
+              0
+            ],
+            "patchBoxBoardPx": [
+              33,
+              308,
+              57,
+              332
+            ],
+            "sourceRgbMedian": [
+              30,
+              198,
+              241
+            ],
+            "localRgbMedian": [
+              23,
+              195,
+              240
+            ],
+            "sourceLocalMeanAbsoluteRgbDifference": 5.0637
+          },
+          "blue": {
+            "cell": [
+              4,
+              0
+            ],
+            "patchBoxBoardPx": [
+              33,
+              399,
+              57,
+              423
+            ],
+            "sourceRgbMedian": [
+              55,
+              97,
+              240
+            ],
+            "localRgbMedian": [
+              53,
+              96,
+              238
+            ],
+            "sourceLocalMeanAbsoluteRgbDifference": 2.8536
+          },
+          "purple": {
+            "cell": [
+              5,
+              0
+            ],
+            "patchBoxBoardPx": [
+              33,
+              491,
+              57,
+              515
+            ],
+            "sourceRgbMedian": [
+              159,
+              87,
+              238
+            ],
+            "localRgbMedian": [
+              158,
+              85,
+              237
+            ],
+            "sourceLocalMeanAbsoluteRgbDifference": 2.7402
+          }
+        }
+      },
+      "after": {
+        "boardCropMae": 25.13,
+        "colorCorePatches": {
+          "yellow": {
+            "cell": [
+              1,
+              0
+            ],
+            "patchBoxBoardPx": [
+              33,
+              125,
+              57,
+              149
+            ],
+            "sourceRgbMedian": [
+              246,
+              195,
+              10
+            ],
+            "localRgbMedian": [
+              246,
+              195,
+              10
+            ],
+            "sourceLocalMeanAbsoluteRgbDifference": 2.4271
+          },
+          "green": {
+            "cell": [
+              2,
+              0
+            ],
+            "patchBoxBoardPx": [
+              33,
+              216,
+              57,
+              240
+            ],
+            "sourceRgbMedian": [
+              40,
+              204,
+              46
+            ],
+            "localRgbMedian": [
+              39,
+              204,
+              46
+            ],
+            "sourceLocalMeanAbsoluteRgbDifference": 4.3762
+          },
+          "cyan": {
+            "cell": [
+              3,
+              0
+            ],
+            "patchBoxBoardPx": [
+              33,
+              308,
+              57,
+              332
+            ],
+            "sourceRgbMedian": [
+              30,
+              198,
+              241
+            ],
+            "localRgbMedian": [
+              30,
+              198,
+              241
+            ],
+            "sourceLocalMeanAbsoluteRgbDifference": 4.3218
+          },
+          "blue": {
+            "cell": [
+              4,
+              0
+            ],
+            "patchBoxBoardPx": [
+              33,
+              399,
+              57,
+              423
+            ],
+            "sourceRgbMedian": [
+              55,
+              97,
+              240
+            ],
+            "localRgbMedian": [
+              55,
+              97,
+              240
+            ],
+            "sourceLocalMeanAbsoluteRgbDifference": 2.2795
+          },
+          "purple": {
+            "cell": [
+              5,
+              0
+            ],
+            "patchBoxBoardPx": [
+              33,
+              491,
+              57,
+              515
+            ],
+            "sourceRgbMedian": [
+              159,
+              87,
+              238
+            ],
+            "localRgbMedian": [
+              159,
+              87,
+              238
+            ],
+            "sourceLocalMeanAbsoluteRgbDifference": 2.5862
+          }
+        }
+      }
+    },
+    "notSimilarityPercent": true
+  }
+}
