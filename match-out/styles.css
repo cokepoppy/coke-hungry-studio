@@ -34,7 +34,7 @@ body { color:var(--white); } button { color:inherit;font:inherit; } button:focus
 .game-screen.level-two-mode .game-top { background:linear-gradient(180deg,#444773,#4c5182); }
 .game-screen.level-two-mode .goal-row { background:linear-gradient(180deg,#232644,#282c50); }
 .game-screen.level-two-mode .board-stage { background:linear-gradient(180deg,#60659a 0%,#686da4 18%,#656a9f 58%,#565b8d 100%); }
-.game-screen.level-two-mode .board-stage::before { background:radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.07),transparent 68%); }
+.game-screen.level-two-mode .board-stage::before { background:radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.17),transparent 68%); }
 .game-screen.level-two-mode .boosters { min-height:clamp(90px,14.2vh,120px);padding-bottom:max(38px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#4b4e7d,#444773); }
 .tutorial-coach { position:absolute;z-index:6;top:10.5%;left:50%;width:100%;padding:20px 18px;border:4px solid #7567dc;border-right:0;border-left:0;border-radius:0;background:linear-gradient(180deg,#fff,#eeedff);box-shadow:0 3px 0 #4a438d,0 7px 12px rgba(20,22,61,.2);color:#41427e;font-size:clamp(14px,4.6vw,18px);font-weight:950;line-height:1.2;text-align:center;text-shadow:0 1px rgba(255,255,255,.8);white-space:pre-line;pointer-events:none;transform:translate(-50%,-8px); }
 .tutorial-coach.is-visible { animation:coach-in .24s cubic-bezier(.18,.8,.24,1) both; }

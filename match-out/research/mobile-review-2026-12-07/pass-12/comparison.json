@@ -1,0 +1,134 @@
+{
+  "method": "Compare 294x640 source with mobile Chrome screenshots at 390x844 resized to 294x640 using Pillow Lanczos. No crop, registration, or color correction.",
+  "reference": {
+    "video": "https://www.youtube.com/watch?v=LTIpQTqAdgE&t=26s",
+    "kind": "Third-party gameplay video; not an official Hungry Studio capture",
+    "decodedTimeSeconds": 25.9853039412,
+    "integerPts": "Unavailable: the partial video copy was not retained, so its integer PTS/time base cannot be independently reported.",
+    "file": "source-level-2-25.9853.png",
+    "sha256": "6c29c2e9bba430f4e3f96c2363fb2309ecd79e98ad6b114fc0f4b982f856f04c",
+    "size": [
+      294,
+      640
+    ]
+  },
+  "browser": "Chrome 158.0.8127.108, headless mobile emulation, DPR 1",
+  "baseline": {
+    "file": "pass12-baseline-level-2-opening-390x844.png",
+    "sha256": "5e25be3f34dd8407ccee81c6d67ded2692efe181361c9ae7cf22e65db99bda2e",
+    "nativeSize": [
+      390,
+      844
+    ],
+    "regions": {
+      "fullFrame": {
+        "rgbMae255": 33.789,
+        "pixelsWithinMaxChannelDelta16Percent": 45.29
+      },
+      "headerGoal": {
+        "rgbMae255": 9.4213,
+        "pixelsWithinMaxChannelDelta16Percent": 89.56
+      },
+      "boardCollection": {
+        "rgbMae255": 44.5317,
+        "pixelsWithinMaxChannelDelta16Percent": 26.71
+      },
+      "boardTopBlank": {
+        "rgbMae255": 4.4034,
+        "pixelsWithinMaxChannelDelta16Percent": 100.0
+      },
+      "boosters": {
+        "rgbMae255": 29.6367,
+        "pixelsWithinMaxChannelDelta16Percent": 46.33
+      },
+      "bottomInset": {
+        "rgbMae255": 10.0323,
+        "pixelsWithinMaxChannelDelta16Percent": 91.12
+      }
+    }
+  },
+  "candidate": {
+    "file": "pass12-candidate-level-2-opening-390x844.png",
+    "sha256": "be8e0e07548ed1b05a4c72a9e1985bf20f9e654f950d255a6028231660ad9fd3",
+    "nativeSize": [
+      390,
+      844
+    ],
+    "regions": {
+      "fullFrame": {
+        "rgbMae255": 33.2865,
+        "pixelsWithinMaxChannelDelta16Percent": 47.34
+      },
+      "headerGoal": {
+        "rgbMae255": 9.486,
+        "pixelsWithinMaxChannelDelta16Percent": 89.46
+      },
+      "boardCollection": {
+        "rgbMae255": 43.713,
+        "pixelsWithinMaxChannelDelta16Percent": 29.99
+      },
+      "boardTopBlank": {
+        "rgbMae255": 3.0693,
+        "pixelsWithinMaxChannelDelta16Percent": 100.0
+      },
+      "boosters": {
+        "rgbMae255": 29.6367,
+        "pixelsWithinMaxChannelDelta16Percent": 46.33
+      },
+      "bottomInset": {
+        "rgbMae255": 10.0323,
+        "pixelsWithinMaxChannelDelta16Percent": 91.12
+      }
+    }
+  },
+  "regions": {
+    "fullFrame": {
+      "baselineRgbMae255": 33.789,
+      "candidateRgbMae255": 33.2865,
+      "deltaCandidateMinusBaseline": -0.5025,
+      "baselineWithin16Percent": 45.29,
+      "candidateWithin16Percent": 47.34
+    },
+    "headerGoal": {
+      "baselineRgbMae255": 9.4213,
+      "candidateRgbMae255": 9.486,
+      "deltaCandidateMinusBaseline": 0.0647,
+      "baselineWithin16Percent": 89.56,
+      "candidateWithin16Percent": 89.46
+    },
+    "boardCollection": {
+      "baselineRgbMae255": 44.5317,
+      "candidateRgbMae255": 43.713,
+      "deltaCandidateMinusBaseline": -0.8187,
+      "baselineWithin16Percent": 26.71,
+      "candidateWithin16Percent": 29.99
+    },
+    "boardTopBlank": {
+      "baselineRgbMae255": 4.4034,
+      "candidateRgbMae255": 3.0693,
+      "deltaCandidateMinusBaseline": -1.3341,
+      "baselineWithin16Percent": 100.0,
+      "candidateWithin16Percent": 100.0
+    },
+    "boosters": {
+      "baselineRgbMae255": 29.6367,
+      "candidateRgbMae255": 29.6367,
+      "deltaCandidateMinusBaseline": 0.0,
+      "baselineWithin16Percent": 46.33,
+      "candidateWithin16Percent": 46.33
+    },
+    "bottomInset": {
+      "baselineRgbMae255": 10.0323,
+      "candidateRgbMae255": 10.0323,
+      "deltaCandidateMinusBaseline": 0.0,
+      "baselineWithin16Percent": 91.12,
+      "candidateWithin16Percent": 91.12
+    }
+  },
+  "limits": [
+    "This is one Level 2 opening still comparison, not a whole-game fidelity percentage.",
+    "A background-only CSS adjustment improves the board background; object art and source pile layering remain substantially different.",
+    "The source recording is mixed audio and no isolated original music/effect stems were available.",
+    "Chrome emulation is not a physical Android handset test."
+  ]
+}
