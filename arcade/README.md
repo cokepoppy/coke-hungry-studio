@@ -2,7 +2,7 @@
 
 Mobile-first Famicom-inspired entry page for the game's release collection. The page reads `release-games.json`; only entries in that catalog become playable cartridges.
 
-The catalog is intentionally empty while the fidelity audit has 0/15 games verified at the requested 80–90% target. Keep it empty until a game has a reviewable source comparison, a tested touch gameplay loop, and a release build. The public candidate path `/coke-hungry-studio-arcade/` and a random probe path both return the same 396-byte Coke Router shell, so HTTP fallback cannot identify a free route. Read-only SSH inspection of `/var/www` and Nginx routes was rejected because public-key authentication is unavailable in this environment. No game or launcher is published. Before deployment, inspect the VPS route configuration with valid access and select a unique unused path; do not overwrite an existing application.
+The catalog is intentionally empty while the fidelity audit has 0/15 games verified at the requested 80–90% target. Keep it empty until a game has a reviewable source comparison, a tested touch gameplay loop, and a release build. The previous public probes for `/coke-hungry-studio-arcade/` and a random path both returned the same 396-byte Coke Router shell, which cannot identify a free route. On 2026-12-07, the configured VPS host `111.230.16.32` refused direct connections on SSH/HTTP/HTTPS ports 22/80/443 before route inspection. This check does not verify a domain-backed route. No game or launcher is published. Before deployment, regain VPS reachability, inspect its route configuration, and select a unique unused path; do not overwrite an existing application.
 
 ## Add a released cartridge
 
