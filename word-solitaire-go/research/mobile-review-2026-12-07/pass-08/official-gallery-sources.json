@@ -1,0 +1,53 @@
+{
+  "retrieved_at": "2026-12-07",
+  "store": "https://apps.apple.com/us/app/word-solitaire-go/id6758197491",
+  "developer_website": "https://www.hurelax.com/",
+  "store_version": "1.3.1",
+  "screenshots": [
+    {
+      "index": 1,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/73/17/67/7317671a-3409-398f-eee7-1abf5ae293cb/WSG_game_1_1.jpg/320x480bb.jpg",
+      "size_px": [221, 480],
+      "sha256": "852cc3570187f87a8a0570ff941c4f32cb9c679b62bd433d6714a5b1cb8656e6",
+      "used_for_comparison": true,
+      "visible_state": "15 moves; stock 3; Sea life 4/5, Numbers 1/3, Flowers 0/5; three waste faces"
+    },
+    {
+      "index": 2,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1e/09/b3/1e09b363-e6bf-c3c3-e39f-4a1faf260726/WSG_game_2.png/320x480bb.jpg",
+      "size_px": [221, 480],
+      "sha256": "94fda33d3ce6eda2ffd8375745e7973aa86a43ab1e31728301cb580fbb7982cf",
+      "used_for_comparison": false,
+      "visible_state": "additional groups, progress and a three-face waste fan"
+    },
+    {
+      "index": 3,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/75/55/07/755507d9-7691-b577-67c7-8ffbebd601b5/WSG_game_3.png/320x480bb.jpg",
+      "size_px": [221, 480],
+      "sha256": "ceace717ce517df9a27261fd95dccd43532c8aaa0912ce35475ed47059847fea",
+      "used_for_comparison": false,
+      "visible_state": "first-win reward screen and Level 10 button"
+    },
+    {
+      "index": 4,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6f/81/41/6f814128-bf69-7d39-d4ce-8024d4a4f764/WSG_game_4.png/320x480bb.jpg",
+      "size_px": [221, 480],
+      "sha256": "5999322c3181519829295fdf5b9944b28444f5f8e93c15d0a86e8134fee634c6",
+      "used_for_comparison": false,
+      "visible_state": "beach home screen"
+    },
+    {
+      "index": 5,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/61/bb/37/61bb37b9-b377-9b19-5c86-a009de6ae202/WSG_game_5.png/320x480bb.jpg",
+      "size_px": [221, 480],
+      "sha256": "3cdd60841faa4ede06d0e75fccf4343d1c931a684cf1741329e13a9d2a64dbbb",
+      "used_for_comparison": false,
+      "visible_state": "Level 3 home screen"
+    }
+  ],
+  "video_search": {
+    "platform": "YouTube",
+    "query": "\"Word Solitaire Go\" \"Nebula Studio\" gameplay",
+    "result": "No official or same-package gameplay capture was identified in this pass; unrelated Word Solitaire / Solitaire Associations results were excluded."
+  }
+}

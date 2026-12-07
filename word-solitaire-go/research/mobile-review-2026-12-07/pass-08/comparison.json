@@ -1,0 +1,151 @@
+{
+  "result": "The rounded stock tray, three-card waste fan and word-only stock now align with the current Apple gameplay still and listing instructions. This is a local UI/rule match only; whole-game fidelity remains NOT PASSED.",
+  "source": {
+    "listing": "https://apps.apple.com/us/app/word-solitaire-go/id6758197491",
+    "screenshot_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/73/17/67/7317671a-3409-398f-eee7-1abf5ae293cb/WSG_game_1_1.jpg/320x480bb.jpg",
+    "sha256": "852cc3570187f87a8a0570ff941c4f32cb9c679b62bd433d6714a5b1cb8656e6",
+    "size_px": [
+      221,
+      480
+    ],
+    "current_store_version": "1.3.1",
+    "official_rule_description": "The listing says group cards establish foundations first, then new word cards are drawn and placed into their matching sets.",
+    "visible_state": {
+      "moves": 15,
+      "stock_count": 3,
+      "foundations": [
+        "Sea life 4/5",
+        "Numbers 1/3",
+        "Flowers 0/5"
+      ],
+      "waste_faces": 3
+    },
+    "tray_bounds_px_estimated_from_rounded_rim_xyxy": [
+      36,
+      313,
+      185,
+      385
+    ],
+    "limitations": "Store still has no exact matching Level 1 deal, hidden-card map, action timing or sound. The local board state differs; card order remains unverified."
+  },
+  "local": {
+    "viewport_css": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "comparison_px": [
+      221,
+      480
+    ],
+    "before": {
+      "file": "research/mobile-review-2026-12-07/pass-08/before/opening-390x844-dpr3.png",
+      "sha256": "bfb3792fcb82dab9adeae2ed8f058c860983129b1def880633b72c145ad4173a",
+      "state": "fresh local Level 1, empty waste"
+    },
+    "after": {
+      "file": "research/mobile-review-2026-12-07/pass-08/after/three-card-waste-390x844-dpr3.png",
+      "sha256": "f419cb5dbed623855491750e2d41a9687d70609bb1e68beef2522bdebd57bf48",
+      "state": "three stock taps; stock 6\u21923; three latest waste cards rendered with only the latest selectable"
+    },
+    "rule_change": "All group cards are kept in the tableau; the stock contains word cards only, matching the store description sequence. Exact deal order remains unknown.",
+    "tray_bounds_css": {
+      "x": 63,
+      "y": 553,
+      "width": 264,
+      "height": 123
+    },
+    "tray_bounds_px_scaled_xyxy": [
+      35.7,
+      314.5,
+      185.3,
+      384.45
+    ],
+    "stock_bounds_css": {
+      "x": 88,
+      "y": 558.5,
+      "width": 76,
+      "height": 112
+    },
+    "waste_bounds_css": {
+      "x": 171,
+      "y": 558.5,
+      "width": 153,
+      "height": 112
+    },
+    "waste_fan": [
+      {
+        "label": "Word Hibiscus",
+        "depth": 0,
+        "ariaHidden": null,
+        "box": {
+          "x": 171.10116577148438,
+          "y": 558.2515869140625,
+          "width": 93.79766845703125,
+          "height": 111.7589111328125
+        }
+      },
+      {
+        "label": "Word Million",
+        "depth": 1,
+        "ariaHidden": "true",
+        "box": {
+          "x": 251,
+          "y": 558.5,
+          "width": 94,
+          "height": 112
+        }
+      },
+      {
+        "label": "Word Shark",
+        "depth": 2,
+        "ariaHidden": "true",
+        "box": {
+          "x": 291,
+          "y": 558.5,
+          "width": 94,
+          "height": 112
+        }
+      }
+    ],
+    "tray_to_toolbar_clearance_css": 12,
+    "service_worker_shell": "word-solitaire-go-shell-v10"
+  },
+  "measurements": {
+    "tray_outer_edge_mean_abs_error_px": {
+      "before": 21.213,
+      "after": 0.662,
+      "interpretation": "Approximate source rim bounds; geometry diagnostic, not image similarity."
+    },
+    "source_backdrop_side_roi": {
+      "mask": "x<10 or x>=211; y<450; omit y=28..67 HUD and y=312..386 tray band",
+      "before": {
+        "masked_source_pixels": 6700,
+        "rgb_mae_0_255": 5.7372,
+        "pixel_rgb_channel_max_delta_le_16": 0.61
+      },
+      "after": {
+        "masked_source_pixels": 6700,
+        "rgb_mae_0_255": 2.6463,
+        "pixel_rgb_channel_max_delta_le_16": 1.0
+      }
+    }
+  },
+  "touch_and_runtime": {
+    "390x844": {
+      "wrong_category_drop": "moves 26\u219226; no foundation opened",
+      "correct_group_then_word": "moves 26\u219225\u219224; progress Sea life 1/5",
+      "stock_after_three_taps": 3,
+      "waste_cards_after_three_taps": 3,
+      "word_only_stock_draws_checked": 6,
+      "runtime_errors": []
+    },
+    "360x640": {
+      "same_touch_path": true,
+      "word_only_stock_draws_checked": 6,
+      "tray_to_toolbar_clearance_css": 45,
+      "runtime_errors": []
+    },
+    "audio": "No attributable clean source soundtrack or isolated effects were available; no audio comparison is claimed."
+  }
+}

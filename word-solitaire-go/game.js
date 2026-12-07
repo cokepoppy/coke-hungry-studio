@@ -203,6 +203,29 @@ function startLevel(level = state.level) {
     cursor += count;
     return column;
   });
+  const stock = deck.slice(cursor);
+  // Store instructions distinguish tableau group cards from the word-card draw pile.
+  // Keep every category card in the tableau and replace any displaced word in the stock.
+  for (const groupId of rules.groups) {
+    if (state.tableau.some((column) => column.some((card) => card.isGroup && card.groupId === groupId))) continue;
+    const stockIndex = stock.findIndex((card) => card.isGroup && card.groupId === groupId);
+    if (stockIndex < 0) continue;
+    let target = null;
+    for (let col = 0; col < state.tableau.length && !target; col += 1) {
+      const index = state.tableau[col].slice(0, -1).findIndex((card) => !card.isGroup);
+      if (index >= 0) target = { col, index };
+    }
+    if (!target) {
+      for (let col = 0; col < state.tableau.length && !target; col += 1) {
+        const index = state.tableau[col].findIndex((card) => !card.isGroup);
+        if (index >= 0) target = { col, index };
+      }
+    }
+    if (!target) continue;
+    const displacedWord = state.tableau[target.col][target.index];
+    state.tableau[target.col][target.index] = stock[stockIndex];
+    stock[stockIndex] = displacedWord;
+  }
   for (const column of state.tableau) column.forEach((card) => { card.faceUp = false; });
   for (const column of state.tableau) if (column.length) column[column.length - 1].faceUp = true;
 
@@ -224,7 +247,7 @@ function startLevel(level = state.level) {
       exposedCard.faceUp = false;
     }
   }
-  state.stock = deck.slice(cursor).map((card) => ({ ...card, faceUp: false }));
+  state.stock = stock.map((card) => ({ ...card, faceUp: false }));
   state.waste = [];
   closeModal();
   renderAll();
@@ -632,7 +655,16 @@ function renderStock() {
   ui.stock.disabled = !state.stock.length && !state.waste.length || state.ended;
   ui.stock.setAttribute('aria-label', state.stock.length ? `Draw a word card, ${state.stock.length} left` : state.waste.length ? 'Recycle the waste pile' : 'No cards left');
   ui.waste.replaceChildren();
-  if (state.waste.length) ui.waste.append(renderCard(state.waste[state.waste.length - 1], { loc: 'waste' }));
+  state.waste.slice(-3).reverse().forEach((card, depth) => {
+    const face = renderCard(card, { loc: 'waste' });
+    face.classList.add(depth === 0 ? 'waste-top' : 'waste-behind');
+    face.dataset.wasteDepth = String(depth);
+    if (depth > 0) {
+      face.setAttribute('aria-hidden', 'true');
+      face.tabIndex = -1;
+    }
+    ui.waste.append(face);
+  });
 }
 
 function renderFoundations() {

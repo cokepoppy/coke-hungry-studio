@@ -230,3 +230,27 @@ body { background:linear-gradient(180deg,#205194,#245891 34%,#255a93 65%,#1f4a86
   .toolbar { transform:translateY(-2px); }
 }
 @media (max-width:350px) { .foundation-grid { gap:3vw; } .toolbar { padding:0 14px; gap:6px; } .tool-button span { font-size:16px; } .stock-tray { padding-left:8px; padding-right:8px; } }
+
+/* Pass 08 — match the narrow stock tray and three-card waste fan in the current Apple gallery. */
+.app-shell { background:linear-gradient(180deg,#205194 0%,#22518f 16%,#265a9d 28%,#265fa1 63%,#265fa1 75%,#23558f 84%,#214a89 100%); }
+.felt-pattern { opacity:0; background-image:none; }
+.stock-tray { width:min(68vw,264px); justify-self:center; height:123px; min-height:123px; border-radius:21px; }
+.stock-zone { width:236px; height:112px; margin:0; gap:7px; transform:translateX(11px); }
+.stock-zone .stock-slot { width:76px; min-width:76px; height:112px; background:repeating-linear-gradient(45deg,transparent 0 12px,#ffffff0b 12px 13px,transparent 13px 26px),repeating-linear-gradient(-45deg,transparent 0 12px,#7c164010 12px 13px,transparent 13px 26px),linear-gradient(135deg,#ff759a,#dc4570 60%,#ed5a81); }
+.stock-slot b { right:auto; left:3px; bottom:3px; min-width:18px; padding:1px 4px; border-radius:3px; color:#fff; background:#173456; font-size:9px; }
+.stock-zone .waste-slot { position:relative; flex:none; width:153px; min-width:153px; height:112px; overflow:hidden; border:0; border-radius:0; background:transparent; box-shadow:none; }
+.waste-slot .card { position:absolute; top:0; width:94px; height:112px; min-height:0; margin:0; }
+.waste-slot .card[data-waste-depth="0"] { left:0; z-index:3; }
+.waste-slot .card[data-waste-depth="1"] { left:80px; z-index:1; }
+.waste-slot .card[data-waste-depth="2"] { left:120px; z-index:2; }
+.waste-slot .waste-behind { pointer-events:none; }
+.card.face-down { background:repeating-linear-gradient(45deg,transparent 0 12px,#ffffff0b 12px 13px,transparent 13px 26px),repeating-linear-gradient(-45deg,transparent 0 12px,#7c164010 12px 13px,transparent 13px 26px),linear-gradient(135deg,#ff759a,#dc4570 60%,#ed5a81); }
+@media (max-height:700px) {
+  .stock-tray { width:min(68vw,245px); height:60px; min-height:60px; margin-top:0; }
+  .stock-zone { width:180px; height:50px; gap:5px; transform:translateX(6px); }
+  .stock-zone .stock-slot { width:56px; min-width:56px; height:50px; }
+  .stock-zone .waste-slot { width:119px; min-width:119px; height:50px; }
+  .waste-slot .card { width:68px; height:50px; }
+  .waste-slot .card[data-waste-depth="1"] { left:52px; }
+  .waste-slot .card[data-waste-depth="2"] { left:80px; }
+}
