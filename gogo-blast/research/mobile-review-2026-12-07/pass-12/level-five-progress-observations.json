@@ -1,0 +1,30 @@
+{
+  "reference": {
+    "url": "https://www.youtube.com/watch?v=FstZjKyfxXM",
+    "creator": "Empty Fellow (third-party gameplay recording)",
+    "videoSha256": "04c7bf4294adb7f062194dfeed8e3479598693db728c9fc513946217bee719c7",
+    "frameSize": [290, 640],
+    "nominalFps": 30,
+    "ptsTimescale": 15360
+  },
+  "observations": [
+    { "seconds": 67, "pts": 1029120, "progress": "0%", "frameSha256": "81e8dc9c05c750ac31c25fbbdd779ff522319344cc240359a349c5533b022ce0" },
+    { "seconds": 71, "pts": 1090560, "progress": "0%", "frameSha256": "9231684a0dee85bea1aad00bdea0f493641b37e7b031e951a155a92ed5b93d80" },
+    { "seconds": 71.5, "pts": 1098240, "progress": "2%", "frameSha256": "e5da8b400fd0e40a6e706a91f88bbc3685b8a7021e000dc628fce7291ed9cf86" },
+    { "seconds": 77.5, "pts": 1190400, "progress": "2%", "frameSha256": "b3b12441b94b8e4bf4c2c531db65dbaafed37b0fea6c2412d5789dd4ba808df9" },
+    { "seconds": 78, "pts": 1198080, "progress": "4%", "frameSha256": "22640565d55466f2d67f9ef79d08dab43b1047a1d0ad107449fc421df8822b2d" },
+    { "seconds": 78.5, "pts": 1205760, "progress": "6%", "frameSha256": "480e3a24344ac8dc0515082b8a968d93d1a3ec6f2d14f9e2c0e5730835fc75e5" },
+    { "seconds": 79.5, "pts": 1221120, "progress": "8%", "frameSha256": "8c26e7b82d45134763551d6a63d5dd453e9b114f264c1af5132e8cc1f5a738ee" },
+    { "seconds": 90, "pts": 1382400, "progress": "19%", "frameSha256": "dea9b21d9903c7ca40bbfbcf46bdb9e35e3cb7488dc37a906befa7702d01c9a3" },
+    { "seconds": 100, "pts": 1536000, "progress": "35%", "frameSha256": "72113a90512fc518cbe2f763e49582895002af29b0a6aa635b283fab9a15d2a8" },
+    { "seconds": 120, "pts": 1843200, "progress": "58%", "frameSha256": "561e0dc2cc79f93b2ede9e866a34dc5561201b0c523f0ba9a4758e0cb5313390" },
+    { "seconds": 140, "pts": 2150400, "progress": "100%", "frameSha256": "0093a357b02414ed5a1e46ac74f1e511345185ecd4f0ce134819d77ba57f760d" }
+  ],
+  "interpretation": {
+    "progressUnit": "two percentage points per successful clear is directly observed across the 0%-to-8% window",
+    "totalArrows": "50 is a supported inference from the 2%-per-clear increment and the source reaching 100%; no explicit total counter was visible",
+    "completeMoveOrder": "not recovered; camera zoom/pan and edited timing prevent mapping every 2% transition to an exact initial-board arrow id in this pass",
+    "collisionGraph": "not recovered; initial board raster alone does not prove blockers or the legal-move rule for every remaining arrow",
+    "audio": "the third-party recording has mixed audio; original music and effects are not isolated"
+  }
+}
