@@ -1,0 +1,1477 @@
+{
+  "capturedAt": "2026-12-06T10:19:16.807Z",
+  "browser": "Chrome/158.0.8127.108",
+  "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.91 Mobile Safari/537.36",
+  "dpr": 1,
+  "mobileTouchEmulation": true,
+  "physicalAndroidChrome": false,
+  "source": {
+    "url": "https://www.youtube.com/watch?v=oS9VwToQfDk",
+    "videoSha256": "0f6ce7d692302c3348d965f624455c6482efd4e255b041cb374f75c84da808fa",
+    "width": 1280,
+    "height": 720,
+    "fps": 60,
+    "portraitCrop": {
+      "x": 437,
+      "y": 0,
+      "width": 406,
+      "height": 720
+    },
+    "timeScale": 15360,
+    "frames": [
+      {
+        "pts": 0,
+        "meaning": "clip begins with Grapes,B in tray"
+      },
+      {
+        "pts": 6144,
+        "meaning": "Letter B leaves board"
+      },
+      {
+        "pts": 7680,
+        "meaning": "tray shows G,B,B"
+      },
+      {
+        "pts": 15360,
+        "meaning": "second Grapes pickup / G,G,B,B sequence"
+      },
+      {
+        "pts": 23040,
+        "meaning": "pre-match tray G,G,B,B,B"
+      },
+      {
+        "pts": 26880,
+        "meaning": "B match burst visible"
+      },
+      {
+        "pts": 30720,
+        "meaning": "burst settled, tray G,G"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "viewport": {
+        "width": 406,
+        "height": 720
+      },
+      "staged": {
+        "targets": [
+          {
+            "id": 48,
+            "typeId": "B",
+            "sourceCenter": [
+              176,
+              213
+            ]
+          },
+          {
+            "id": 49,
+            "typeId": "grapes",
+            "sourceCenter": [
+              336,
+              214
+            ]
+          },
+          {
+            "id": 50,
+            "typeId": "B",
+            "sourceCenter": [
+              361,
+              184
+            ]
+          }
+        ],
+        "initial": {
+          "level": 3,
+          "busy": false,
+          "ended": false,
+          "undoCount": 1,
+          "remaining": 51,
+          "tiles": 51,
+          "tray": [
+            "grapes",
+            "B"
+          ],
+          "matching": false,
+          "particles": 0
+        }
+      },
+      "actions": [
+        {
+          "id": 48,
+          "point": {
+            "x": 176.53125,
+            "y": 213.5
+          },
+          "started": 519.8999999761581,
+          "sourceCenter": [
+            176,
+            213
+          ],
+          "state": {
+            "level": 3,
+            "busy": false,
+            "ended": false,
+            "undoCount": 1,
+            "remaining": 50,
+            "tiles": 51,
+            "tray": [
+              "grapes",
+              "B",
+              "B"
+            ],
+            "matching": false,
+            "particles": 0
+          }
+        },
+        {
+          "label": "Undo latest grouped B",
+          "id": "undoButton",
+          "point": {
+            "x": 71.567626953125,
+            "y": 641
+          },
+          "state": {
+            "level": 3,
+            "busy": false,
+            "ended": false,
+            "undoCount": 0,
+            "remaining": 51,
+            "tiles": 51,
+            "tray": [
+              "grapes",
+              "B"
+            ],
+            "matching": false,
+            "particles": 0
+          },
+          "restoredTile": {
+            "id": 48,
+            "taken": false,
+            "gone": false,
+            "available": true
+          }
+        },
+        {
+          "label": "Retap restored B",
+          "id": 48,
+          "point": {
+            "x": 176.53125,
+            "y": 213.5
+          },
+          "started": 1830.8999999761581,
+          "sourceCenter": [
+            176,
+            213
+          ],
+          "state": {
+            "level": 3,
+            "busy": false,
+            "ended": false,
+            "undoCount": 0,
+            "remaining": 50,
+            "tiles": 51,
+            "tray": [
+              "grapes",
+              "B",
+              "B"
+            ],
+            "matching": false,
+            "particles": 0
+          }
+        },
+        {
+          "id": 49,
+          "point": {
+            "x": 336.328125,
+            "y": 214.5
+          },
+          "started": 2365.0999999940395,
+          "sourceCenter": [
+            336,
+            214
+          ],
+          "state": {
+            "level": 3,
+            "busy": false,
+            "ended": false,
+            "undoCount": 0,
+            "remaining": 49,
+            "tiles": 51,
+            "tray": [
+              "grapes",
+              "grapes",
+              "B",
+              "B"
+            ],
+            "matching": false,
+            "particles": 0
+          }
+        },
+        {
+          "id": 50,
+          "point": {
+            "x": 361.296875,
+            "y": 184.5
+          },
+          "started": 3314.2999999821186,
+          "sourceCenter": [
+            361,
+            184
+          ],
+          "state": {
+            "level": 3,
+            "busy": true,
+            "ended": false,
+            "undoCount": 0,
+            "remaining": 48,
+            "tiles": 51,
+            "tray": [
+              "grapes",
+              "grapes",
+              "B",
+              "B",
+              "B"
+            ],
+            "matching": true,
+            "particles": 240
+          }
+        }
+      ],
+      "captures": {
+        "start": {
+          "file": "local-406x720-start.png",
+          "sha256": "89791c84196678afa8fc1dbe6998546283ed9b19766974dbd1c37bc1641d299f"
+        },
+        "afterPick1": {
+          "file": "local-406x720-after-pick-1.png",
+          "sha256": "0d937f39eb87ab92405e858a03be12452c920cae26d07f817f9864a62d11dc46"
+        },
+        "afterUndo": {
+          "file": "local-406x720-after-grouped-undo.png",
+          "sha256": "5df57103f6fbff57db311827e399a5b612f8d8d66ea6513ec6af03ee403119bf"
+        },
+        "afterPick2": {
+          "file": "local-406x720-after-pick-2.png",
+          "sha256": "91bd63f40679f3be709ece860eba060f8cc59cffd2ee15dfca301a311fa45dbd"
+        },
+        "matchBurst": {
+          "file": "local-406x720-match-burst-175ms.png",
+          "sha256": "ae1f4bb7cbf348c71cb0e3bd44dc8e10665b6991de6f1e31223faeae43f4dcca"
+        },
+        "settled": {
+          "file": "local-406x720-after-clear.png",
+          "sha256": "06e920c0ac3b60bbdd2031f35ab44e6d090f3e6902eb5f0a0658edcd297a00e1"
+        }
+      },
+      "settled": {
+        "level": 3,
+        "busy": false,
+        "ended": false,
+        "undoCount": 0,
+        "remaining": 48,
+        "tiles": 51,
+        "tray": [
+          "grapes",
+          "grapes"
+        ],
+        "matching": false,
+        "particles": 0
+      },
+      "layout": {
+        "viewport": [
+          406,
+          720
+        ],
+        "scrollWidth": 406,
+        "stage": {
+          "x": 13,
+          "y": 131,
+          "right": 393,
+          "bottom": 634,
+          "width": 380,
+          "height": 503
+        },
+        "board": {
+          "x": 15.75,
+          "y": 158.5,
+          "right": 403.25,
+          "bottom": 611.5,
+          "width": 387.5,
+          "height": 453
+        },
+        "tiles": [
+          {
+            "x": 16.45,
+            "y": 159.25,
+            "right": 70.95,
+            "bottom": 213.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 71.39,
+            "y": 159.25,
+            "right": 125.89,
+            "bottom": 213.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 282.11,
+            "y": 159.25,
+            "right": 336.61,
+            "bottom": 213.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 44.42,
+            "y": 181.25,
+            "right": 98.92,
+            "bottom": 235.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 203.22,
+            "y": 182.25,
+            "right": 257.72,
+            "bottom": 236.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 16.45,
+            "y": 212.25,
+            "right": 70.95,
+            "bottom": 266.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 127.31,
+            "y": 212.25,
+            "right": 181.81,
+            "bottom": 266.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 182.25,
+            "y": 212.25,
+            "right": 236.75,
+            "bottom": 266.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 238.17,
+            "y": 212.25,
+            "right": 292.67,
+            "bottom": 266.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 294.09,
+            "y": 212.25,
+            "right": 348.59,
+            "bottom": 266.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 349.03,
+            "y": 212.25,
+            "right": 403.53,
+            "bottom": 266.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 99.34,
+            "y": 237.25,
+            "right": 153.84,
+            "bottom": 291.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 294.09,
+            "y": 267.25,
+            "right": 348.59,
+            "bottom": 321.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 99.34,
+            "y": 320.25,
+            "right": 153.84,
+            "bottom": 374.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 203.22,
+            "y": 320.25,
+            "right": 257.72,
+            "bottom": 374.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 258.14,
+            "y": 320.25,
+            "right": 312.64,
+            "bottom": 374.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 43.42,
+            "y": 347.25,
+            "right": 97.92,
+            "bottom": 401.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 154.28,
+            "y": 347.25,
+            "right": 208.78,
+            "bottom": 401.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 209.2,
+            "y": 347.25,
+            "right": 263.7,
+            "bottom": 401.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 311.08,
+            "y": 347.25,
+            "right": 365.58,
+            "bottom": 401.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 99.34,
+            "y": 397.25,
+            "right": 153.84,
+            "bottom": 451.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 259.14,
+            "y": 397.25,
+            "right": 313.64,
+            "bottom": 451.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 259.14,
+            "y": 450.25,
+            "right": 313.64,
+            "bottom": 504.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 99.34,
+            "y": 504.25,
+            "right": 153.84,
+            "bottom": 558.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 154.28,
+            "y": 504.25,
+            "right": 208.78,
+            "bottom": 558.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 209.2,
+            "y": 504.25,
+            "right": 263.7,
+            "bottom": 558.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 263.14,
+            "y": 504.25,
+            "right": 317.64,
+            "bottom": 558.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 183.23,
+            "y": 557.25,
+            "right": 237.73,
+            "bottom": 611.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 32.44,
+            "y": 172.25,
+            "right": 86.94,
+            "bottom": 226.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 55.41,
+            "y": 173.25,
+            "right": 109.91,
+            "bottom": 227.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 295.09,
+            "y": 159.25,
+            "right": 349.59,
+            "bottom": 213.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 30.44,
+            "y": 166.25,
+            "right": 84.94,
+            "bottom": 220.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 221.19,
+            "y": 172.25,
+            "right": 275.69,
+            "bottom": 226.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 32.44,
+            "y": 225.25,
+            "right": 86.94,
+            "bottom": 279.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 111.33,
+            "y": 226.25,
+            "right": 165.83,
+            "bottom": 280.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 195.22,
+            "y": 196.25,
+            "right": 249.72,
+            "bottom": 250.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 224.19,
+            "y": 197.25,
+            "right": 278.69,
+            "bottom": 251.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 312.08,
+            "y": 202.25,
+            "right": 366.58,
+            "bottom": 256.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 349.03,
+            "y": 225.25,
+            "right": 403.53,
+            "bottom": 279.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 83.38,
+            "y": 251.25,
+            "right": 137.88,
+            "bottom": 305.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 307.08,
+            "y": 251.25,
+            "right": 361.58,
+            "bottom": 305.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 85.38,
+            "y": 305.25,
+            "right": 139.88,
+            "bottom": 359.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 221.19,
+            "y": 310.25,
+            "right": 275.69,
+            "bottom": 364.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 274.13,
+            "y": 333.25,
+            "right": 328.63,
+            "bottom": 387.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 27.44,
+            "y": 361.25,
+            "right": 81.94,
+            "bottom": 415.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 167.27,
+            "y": 331.25,
+            "right": 221.77,
+            "bottom": 385.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 195.22,
+            "y": 332.25,
+            "right": 249.72,
+            "bottom": 386.75,
+            "width": 54.5,
+            "height": 54.5
+          },
+          {
+            "x": 329.05,
+            "y": 337.25,
+            "right": 383.55,
+            "bottom": 391.75,
+            "width": 54.5,
+            "height": 54.5
+          }
+        ]
+      },
+      "pointerTrace": [
+        {
+          "type": "pointerdown",
+          "pointerType": "touch",
+          "x": 176.53,
+          "y": 213.5,
+          "timeMs": 521.3
+        },
+        {
+          "type": "pointerup",
+          "pointerType": "touch",
+          "x": 176.53,
+          "y": 213.5,
+          "timeMs": 590.5
+        },
+        {
+          "type": "pointerdown",
+          "pointerType": "touch",
+          "x": 71.57,
+          "y": 641,
+          "timeMs": 1430.5
+        },
+        {
+          "type": "pointerup",
+          "pointerType": "touch",
+          "x": 71.57,
+          "y": 641,
+          "timeMs": 1478.8
+        },
+        {
+          "type": "pointerdown",
+          "pointerType": "touch",
+          "x": 176.53,
+          "y": 213.5,
+          "timeMs": 1831.6
+        },
+        {
+          "type": "pointerup",
+          "pointerType": "touch",
+          "x": 176.53,
+          "y": 213.5,
+          "timeMs": 1880
+        },
+        {
+          "type": "pointerdown",
+          "pointerType": "touch",
+          "x": 336.33,
+          "y": 214.5,
+          "timeMs": 2365.8
+        },
+        {
+          "type": "pointerup",
+          "pointerType": "touch",
+          "x": 336.33,
+          "y": 214.5,
+          "timeMs": 2431.7
+        },
+        {
+          "type": "pointerdown",
+          "pointerType": "touch",
+          "x": 361.3,
+          "y": 184.5,
+          "timeMs": 3315.6
+        },
+        {
+          "type": "pointerup",
+          "pointerType": "touch",
+          "x": 361.3,
+          "y": 184.5,
+          "timeMs": 3366.5
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "staged": {
+        "targets": [
+          {
+            "id": 48,
+            "typeId": "B",
+            "sourceCenter": [
+              176,
+              213
+            ]
+          },
+          {
+            "id": 49,
+            "typeId": "grapes",
+            "sourceCenter": [
+              336,
+              214
+            ]
+          },
+          {
+            "id": 50,
+            "typeId": "B",
+            "sourceCenter": [
+              361,
+              184
+            ]
+          }
+        ],
+        "initial": {
+          "level": 3,
+          "busy": false,
+          "ended": false,
+          "undoCount": 1,
+          "remaining": 51,
+          "tiles": 51,
+          "tray": [
+            "grapes",
+            "B"
+          ],
+          "matching": false,
+          "particles": 0
+        }
+      },
+      "actions": [
+        {
+          "id": 48,
+          "point": {
+            "x": 169.8828125,
+            "y": 283.8203125
+          },
+          "started": 1561.9000000059605,
+          "sourceCenter": [
+            176,
+            213
+          ],
+          "state": {
+            "level": 3,
+            "busy": false,
+            "ended": false,
+            "undoCount": 1,
+            "remaining": 50,
+            "tiles": 51,
+            "tray": [
+              "grapes",
+              "B",
+              "B"
+            ],
+            "matching": false,
+            "particles": 0
+          }
+        },
+        {
+          "label": "Undo latest grouped B",
+          "id": "undoButton",
+          "point": {
+            "x": 68.75499725341797,
+            "y": 766.421875
+          },
+          "state": {
+            "level": 3,
+            "busy": false,
+            "ended": false,
+            "undoCount": 0,
+            "remaining": 51,
+            "tiles": 51,
+            "tray": [
+              "grapes",
+              "B"
+            ],
+            "matching": false,
+            "particles": 0
+          },
+          "restoredTile": {
+            "id": 48,
+            "taken": false,
+            "gone": false,
+            "available": true
+          }
+        },
+        {
+          "label": "Retap restored B",
+          "id": 48,
+          "point": {
+            "x": 169.8828125,
+            "y": 283.8203125
+          },
+          "started": 4059.199999988079,
+          "sourceCenter": [
+            176,
+            213
+          ],
+          "state": {
+            "level": 3,
+            "busy": false,
+            "ended": false,
+            "undoCount": 0,
+            "remaining": 50,
+            "tiles": 51,
+            "tray": [
+              "grapes",
+              "B",
+              "B"
+            ],
+            "matching": false,
+            "particles": 0
+          }
+        },
+        {
+          "id": 49,
+          "point": {
+            "x": 323.0859375,
+            "y": 284.7890625
+          },
+          "started": 5427.4000000059605,
+          "sourceCenter": [
+            336,
+            214
+          ],
+          "state": {
+            "level": 3,
+            "busy": false,
+            "ended": false,
+            "undoCount": 0,
+            "remaining": 49,
+            "tiles": 51,
+            "tray": [
+              "grapes",
+              "grapes",
+              "B",
+              "B"
+            ],
+            "matching": false,
+            "particles": 0
+          }
+        },
+        {
+          "id": 50,
+          "point": {
+            "x": 347.0234375,
+            "y": 256.0078125
+          },
+          "started": 6918.699999988079,
+          "sourceCenter": [
+            361,
+            184
+          ],
+          "state": {
+            "level": 3,
+            "busy": true,
+            "ended": false,
+            "undoCount": 0,
+            "remaining": 48,
+            "tiles": 51,
+            "tray": [
+              "grapes",
+              "grapes",
+              "B",
+              "B",
+              "B"
+            ],
+            "matching": true,
+            "particles": 240
+          }
+        }
+      ],
+      "captures": {
+        "start": {
+          "file": "local-390x844-start.png",
+          "sha256": "58719b2ff806c81d516fb6c860be02e7d0f43dd1dcea2479c1c4a3e8e2f1b139"
+        },
+        "afterPick1": {
+          "file": "local-390x844-after-pick-1.png",
+          "sha256": "863b2aa03c00bd51f664bcc445d257e347c0ea18dcec58ee4b603d697880df69"
+        },
+        "afterUndo": {
+          "file": "local-390x844-after-grouped-undo.png",
+          "sha256": "559d3ea04728216bc1fe02058efa9491c8eede6e1cec9810b901ddbc7a151b7b"
+        },
+        "afterPick2": {
+          "file": "local-390x844-after-pick-2.png",
+          "sha256": "8fc2c9f2f4e8619e7ebadf28263be3a2651b4b674886ae4255079cd51176b82b"
+        },
+        "matchBurst": {
+          "file": "local-390x844-match-burst-175ms.png",
+          "sha256": "e23b9c5ab6f139cd45233d6869d4356819a7e268f5580898dea804d5979da441"
+        },
+        "settled": {
+          "file": "local-390x844-after-clear.png",
+          "sha256": "da388c90616054e086d532192101d4c9023cf9863bdad51b30cd77bad44e3a38"
+        }
+      },
+      "settled": {
+        "level": 3,
+        "busy": false,
+        "ended": false,
+        "undoCount": 0,
+        "remaining": 48,
+        "tiles": 51,
+        "tray": [
+          "grapes",
+          "grapes"
+        ],
+        "matching": false,
+        "particles": 0
+      },
+      "layout": {
+        "viewport": [
+          390,
+          844
+        ],
+        "scrollWidth": 390,
+        "stage": {
+          "x": 13,
+          "y": 131,
+          "right": 377,
+          "bottom": 760.84,
+          "width": 364,
+          "height": 629.84
+        },
+        "board": {
+          "x": 15.75,
+          "y": 231.06,
+          "right": 387.25,
+          "bottom": 665.77,
+          "width": 371.5,
+          "height": 434.7
+        },
+        "tiles": [
+          {
+            "x": 16.44,
+            "y": 231.81,
+            "right": 68.64,
+            "bottom": 284.02,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 69.11,
+            "y": 231.81,
+            "right": 121.31,
+            "bottom": 284.02,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 271.13,
+            "y": 231.81,
+            "right": 323.33,
+            "bottom": 284.02,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 43.25,
+            "y": 252.92,
+            "right": 95.45,
+            "bottom": 305.13,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 195.48,
+            "y": 253.89,
+            "right": 247.69,
+            "bottom": 306.09,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 16.44,
+            "y": 282.67,
+            "right": 68.64,
+            "bottom": 334.88,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 122.72,
+            "y": 282.67,
+            "right": 174.92,
+            "bottom": 334.88,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 175.39,
+            "y": 282.67,
+            "right": 227.59,
+            "bottom": 334.88,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 229,
+            "y": 282.67,
+            "right": 281.2,
+            "bottom": 334.88,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 282.63,
+            "y": 282.67,
+            "right": 334.83,
+            "bottom": 334.88,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 335.28,
+            "y": 282.67,
+            "right": 387.48,
+            "bottom": 334.88,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 95.92,
+            "y": 306.67,
+            "right": 148.13,
+            "bottom": 358.88,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 282.63,
+            "y": 335.45,
+            "right": 334.83,
+            "bottom": 387.66,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 95.92,
+            "y": 386.31,
+            "right": 148.13,
+            "bottom": 438.52,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 195.48,
+            "y": 386.31,
+            "right": 247.69,
+            "bottom": 438.52,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 248.16,
+            "y": 386.31,
+            "right": 300.36,
+            "bottom": 438.52,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 42.3,
+            "y": 412.22,
+            "right": 94.5,
+            "bottom": 464.42,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 148.58,
+            "y": 412.22,
+            "right": 200.78,
+            "bottom": 464.42,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 201.23,
+            "y": 412.22,
+            "right": 253.44,
+            "bottom": 464.42,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 298.91,
+            "y": 412.22,
+            "right": 351.11,
+            "bottom": 464.42,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 95.92,
+            "y": 460.2,
+            "right": 148.13,
+            "bottom": 512.41,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 249.11,
+            "y": 460.2,
+            "right": 301.31,
+            "bottom": 512.41,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 249.11,
+            "y": 511.06,
+            "right": 301.31,
+            "bottom": 563.27,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 95.92,
+            "y": 562.88,
+            "right": 148.13,
+            "bottom": 615.08,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 148.58,
+            "y": 562.88,
+            "right": 200.78,
+            "bottom": 615.08,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 201.23,
+            "y": 562.88,
+            "right": 253.44,
+            "bottom": 615.08,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 252.94,
+            "y": 562.88,
+            "right": 305.14,
+            "bottom": 615.08,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 176.34,
+            "y": 613.73,
+            "right": 228.55,
+            "bottom": 665.94,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 31.77,
+            "y": 244.3,
+            "right": 83.97,
+            "bottom": 296.5,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 53.78,
+            "y": 245.25,
+            "right": 105.98,
+            "bottom": 297.45,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 283.58,
+            "y": 231.81,
+            "right": 335.78,
+            "bottom": 284.02,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 29.84,
+            "y": 238.53,
+            "right": 82.05,
+            "bottom": 290.73,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 212.72,
+            "y": 244.3,
+            "right": 264.92,
+            "bottom": 296.5,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 31.77,
+            "y": 295.16,
+            "right": 83.97,
+            "bottom": 347.36,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 107.41,
+            "y": 296.11,
+            "right": 159.61,
+            "bottom": 348.31,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 187.83,
+            "y": 267.33,
+            "right": 240.03,
+            "bottom": 319.53,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 215.59,
+            "y": 268.28,
+            "right": 267.8,
+            "bottom": 320.48,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 299.86,
+            "y": 273.08,
+            "right": 352.06,
+            "bottom": 325.28,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 335.28,
+            "y": 295.16,
+            "right": 387.48,
+            "bottom": 347.36,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 80.59,
+            "y": 320.09,
+            "right": 132.8,
+            "bottom": 372.3,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 295.06,
+            "y": 320.09,
+            "right": 347.27,
+            "bottom": 372.3,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 82.52,
+            "y": 371.92,
+            "right": 134.72,
+            "bottom": 424.13,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 212.72,
+            "y": 376.72,
+            "right": 264.92,
+            "bottom": 428.92,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 263.47,
+            "y": 398.78,
+            "right": 315.67,
+            "bottom": 450.98,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 26.97,
+            "y": 425.66,
+            "right": 79.17,
+            "bottom": 477.86,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 161.02,
+            "y": 396.88,
+            "right": 213.22,
+            "bottom": 449.08,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 187.83,
+            "y": 397.83,
+            "right": 240.03,
+            "bottom": 450.03,
+            "width": 52.2,
+            "height": 52.2
+          },
+          {
+            "x": 316.14,
+            "y": 402.63,
+            "right": 368.34,
+            "bottom": 454.83,
+            "width": 52.2,
+            "height": 52.2
+          }
+        ]
+      },
+      "pointerTrace": [
+        {
+          "type": "pointerdown",
+          "pointerType": "touch",
+          "x": 169.88,
+          "y": 283.82,
+          "timeMs": 1562.5
+        },
+        {
+          "type": "pointerup",
+          "pointerType": "touch",
+          "x": 169.88,
+          "y": 283.82,
+          "timeMs": 1612.5
+        },
+        {
+          "type": "pointerdown",
+          "pointerType": "touch",
+          "x": 68.75,
+          "y": 766.42,
+          "timeMs": 2940.3
+        },
+        {
+          "type": "pointerup",
+          "pointerType": "touch",
+          "x": 68.75,
+          "y": 766.42,
+          "timeMs": 2999.3
+        },
+        {
+          "type": "pointerdown",
+          "pointerType": "touch",
+          "x": 169.88,
+          "y": 283.82,
+          "timeMs": 4061.3
+        },
+        {
+          "type": "pointerup",
+          "pointerType": "touch",
+          "x": 169.88,
+          "y": 283.82,
+          "timeMs": 4112.6
+        },
+        {
+          "type": "pointerdown",
+          "pointerType": "touch",
+          "x": 323.09,
+          "y": 284.79,
+          "timeMs": 5428.9
+        },
+        {
+          "type": "pointerup",
+          "pointerType": "touch",
+          "x": 323.09,
+          "y": 284.79,
+          "timeMs": 5484.3
+        },
+        {
+          "type": "pointerdown",
+          "pointerType": "touch",
+          "x": 347.02,
+          "y": 256.01,
+          "timeMs": 6919.8
+        },
+        {
+          "type": "pointerup",
+          "pointerType": "touch",
+          "x": 347.02,
+          "y": 256.01,
+          "timeMs": 6972.5
+        }
+      ]
+    }
+  ],
+  "runtimeErrors": []
+}

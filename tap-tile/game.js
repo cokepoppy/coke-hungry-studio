@@ -52,7 +52,7 @@ const ui = {
 
 const audio = new TapTileAudio();
 const state = {
-  level: 1, tiles: [], tray: [], busy: false, ended: false, highlighted: [],
+  level: 1, tiles: [], tray: [], pickSequence: 0, busy: false, ended: false, highlighted: [],
   undoCount: 1, hintCount: 1, shuffleCount: 1, music: true, sound: true, toastTimer: 0, warningTimer: 0, hintTimer: 0,
   tileSize: 48, step: 53, cols: 6, rows: 6, flyingId: null
 };
@@ -204,6 +204,7 @@ function beginLevel({ keepMusic = true } = {}) {
   state.busy = false;
   state.ended = false;
   state.tray = [];
+  state.pickSequence = 0;
   state.highlighted = [];
   state.undoCount = state.hintCount = state.shuffleCount = 1;
   state.level = Math.max(1, state.level);
@@ -409,10 +410,13 @@ function selectTile(tileId, button) {
   audio.play('tap');
   const rect = button.getBoundingClientRect();
   const typeId = tile.typeId;
-  const index = state.tray.length;
+  // The source clip groups equal faces together as they enter the tray
+  // (G,B → G,B,B → G,G,B,B), instead of preserving tap order.
+  const lastSameType = state.tray.map((entry) => entry.typeId).lastIndexOf(typeId);
+  const index = lastSameType >= 0 ? lastSameType + 1 : state.tray.length;
   tile.taken = true;
   state.flyingId = tileId;
-  state.tray.push({ tileId, typeId });
+  state.tray.splice(index, 0, { tileId, typeId, pickOrder: state.pickSequence++ });
   state.busy = true;
   renderAll();
   animateFlight(rect, typeId, index);
@@ -453,7 +457,9 @@ function useUndo() {
   if (state.undoCount <= 0 || state.busy || state.ended || !state.tray.length) return showToast('Nothing to undo');
   audio.unlock();
   audio.play('tool');
-  const moved = state.tray.pop();
+  const movedIndex = state.tray.reduce((latestIndex, entry, index, tray) =>
+    (entry.pickOrder ?? index) > (tray[latestIndex]?.pickOrder ?? latestIndex) ? index : latestIndex, 0);
+  const [moved] = state.tray.splice(movedIndex, 1);
   const tile = state.tiles.find((entry) => entry.id === moved.tileId);
   if (tile) tile.taken = false;
   state.undoCount -= 1;
