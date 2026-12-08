@@ -33,6 +33,8 @@ body { color:var(--white); } button { color:inherit;font:inherit; } button:focus
 .board-stage::before { position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.15),transparent 66%);content:"";pointer-events:none; }
 .game-screen.level-two-mode .game-top { background:linear-gradient(180deg,#444773,#4c5182); }
 .game-screen.level-two-mode .goal-row { background:linear-gradient(180deg,#232644,#282c50); }
+.game-screen.level-two-mode .goal-chip { flex-direction:column;gap:0; }
+.game-screen.level-two-mode .goal-chip .goal-emoji.item-art { width:40px;height:40px; }
 .game-screen.level-two-mode .board-stage { background:linear-gradient(180deg,#60659a 0%,#686da4 18%,#656a9f 58%,#565b8d 100%); }
 .game-screen.level-two-mode .board-stage::before { background:radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.17),transparent 68%); }
 .game-screen.level-two-mode .boosters { min-height:clamp(90px,14.2vh,120px);padding-bottom:max(38px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#4b4e7d,#444773); }

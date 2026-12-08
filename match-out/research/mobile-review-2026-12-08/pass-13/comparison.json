@@ -1,0 +1,133 @@
+{
+  "method": "294x640 third-party video frame compared with Chrome 390x844 DPR1 screenshots resized using Pillow Lanczos; no crop, registration, or color correction. Pass 12 candidate is the direct baseline.",
+  "reference": {
+    "url": "https://www.youtube.com/watch?v=LTIpQTqAdgE&t=26s",
+    "kind": "Third-party gameplay capture, not an official Hungry Studio recording",
+    "decodedTimeSeconds": 25.9853039412,
+    "sha256": "6c29c2e9bba430f4e3f96c2363fb2309ecd79e98ad6b114fc0f4b982f856f04c",
+    "size": [
+      294,
+      640
+    ]
+  },
+  "browser": "Chrome 158.0.8127.108 headless mobile emulation",
+  "baseline": {
+    "file": "match-out/research/mobile-review-2026-12-07/pass-12/pass12-candidate-level-2-opening-390x844.png",
+    "sha256": "be8e0e07548ed1b05a4c72a9e1985bf20f9e654f950d255a6028231660ad9fd3",
+    "nativeSize": [
+      390,
+      844
+    ],
+    "regions": {
+      "fullFrame": {
+        "rgbMae255": 33.2865,
+        "pixelsWithinMaxChannelDelta16Percent": 47.34
+      },
+      "headerGoal": {
+        "rgbMae255": 9.486,
+        "pixelsWithinMaxChannelDelta16Percent": 89.46
+      },
+      "goalIconAndCount": {
+        "rgbMae255": 28.6726,
+        "pixelsWithinMaxChannelDelta16Percent": 70.51
+      },
+      "boardCollection": {
+        "rgbMae255": 43.713,
+        "pixelsWithinMaxChannelDelta16Percent": 29.99
+      },
+      "boardTopBlank": {
+        "rgbMae255": 3.0693,
+        "pixelsWithinMaxChannelDelta16Percent": 100.0
+      },
+      "boosters": {
+        "rgbMae255": 29.6367,
+        "pixelsWithinMaxChannelDelta16Percent": 46.33
+      }
+    }
+  },
+  "candidate": {
+    "file": "pass13-candidate-level-2-opening-390x844.png",
+    "sha256": "e93209e1f67e1f1d41ec27d970a163fb2c784becee9f9d9190952d25b7b91746",
+    "nativeSize": [
+      390,
+      844
+    ],
+    "regions": {
+      "fullFrame": {
+        "rgbMae255": 33.0675,
+        "pixelsWithinMaxChannelDelta16Percent": 47.42
+      },
+      "headerGoal": {
+        "rgbMae255": 8.4918,
+        "pixelsWithinMaxChannelDelta16Percent": 89.83
+      },
+      "goalIconAndCount": {
+        "rgbMae255": 18.266,
+        "pixelsWithinMaxChannelDelta16Percent": 74.37
+      },
+      "boardCollection": {
+        "rgbMae255": 43.7131,
+        "pixelsWithinMaxChannelDelta16Percent": 29.99
+      },
+      "boardTopBlank": {
+        "rgbMae255": 3.0693,
+        "pixelsWithinMaxChannelDelta16Percent": 100.0
+      },
+      "boosters": {
+        "rgbMae255": 29.6367,
+        "pixelsWithinMaxChannelDelta16Percent": 46.33
+      }
+    }
+  },
+  "regions": {
+    "fullFrame": {
+      "pass12RgbMae255": 33.2865,
+      "pass13RgbMae255": 33.0675,
+      "deltaPass13MinusPass12": -0.219,
+      "pass12Within16Percent": 47.34,
+      "pass13Within16Percent": 47.42
+    },
+    "headerGoal": {
+      "pass12RgbMae255": 9.486,
+      "pass13RgbMae255": 8.4918,
+      "deltaPass13MinusPass12": -0.9942,
+      "pass12Within16Percent": 89.46,
+      "pass13Within16Percent": 89.83
+    },
+    "goalIconAndCount": {
+      "pass12RgbMae255": 28.6726,
+      "pass13RgbMae255": 18.266,
+      "deltaPass13MinusPass12": -10.4066,
+      "pass12Within16Percent": 70.51,
+      "pass13Within16Percent": 74.37
+    },
+    "boardCollection": {
+      "pass12RgbMae255": 43.713,
+      "pass13RgbMae255": 43.7131,
+      "deltaPass13MinusPass12": 0.0001,
+      "pass12Within16Percent": 29.99,
+      "pass13Within16Percent": 29.99
+    },
+    "boardTopBlank": {
+      "pass12RgbMae255": 3.0693,
+      "pass13RgbMae255": 3.0693,
+      "deltaPass13MinusPass12": 0.0,
+      "pass12Within16Percent": 100.0,
+      "pass13Within16Percent": 100.0
+    },
+    "boosters": {
+      "pass12RgbMae255": 29.6367,
+      "pass13RgbMae255": 29.6367,
+      "deltaPass13MinusPass12": 0.0,
+      "pass12Within16Percent": 46.33,
+      "pass13Within16Percent": 46.33
+    }
+  },
+  "limits": [
+    "One Level 2 opening still only; this does not estimate whole-game fidelity.",
+    "The change addresses only source-visible goal icon/count arrangement and size.",
+    "Local bunny drawing remains an approximation of the source toy model.",
+    "Source audio is mixed and no original music/effect stems are isolated.",
+    "Chrome emulation is not a physical Android test."
+  ]
+}
