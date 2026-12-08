@@ -121,4 +121,33 @@ h1 span { color: var(--wine); }
   .control-caption span { padding: 4px 8px; font-size: 6px; }
 }
 
+@media (max-height: 640px) {
+  body { padding: 8px 8px 6px; }
+  .arcade-shell { padding: 11px 10px 12px; }
+  .top-panel { min-height: 40px; padding-bottom: 8px; }
+  .screen-bezel { padding: 6px; }
+  .screen-glass, .screen-content { min-height: 0; }
+  .screen-content { padding: 9px 8px 7px; }
+  .screen-heading { padding-bottom: 7px; font-size: 8px; }
+  .empty-state { min-height: 205px; padding: 12px 6px; }
+  .empty-cartridge { width: 54px; height: 66px; margin-bottom: 9px; }
+  .empty-title { margin-bottom: 8px; font-size: 9px; }
+  .empty-copy { font-size: 11px; line-height: 1.55; }
+  .empty-led { margin-top: 12px; font-size: 7px; }
+  .screen-footer { padding-top: 7px; font-size: 6px; }
+  .controls { min-height: 74px; padding: 7px 10px 4px; }
+  .dpad { width: 56px; height: 56px; flex-basis: 56px; }
+  .dpad-up, .dpad-down { left: 19px; width: 18px; height: 21px; }
+  .dpad-left, .dpad-right { top: 19px; width: 21px; height: 18px; }
+  .dpad-left { left: 1px; }
+  .dpad-right { right: 1px; }
+  .dpad-center { left: 19px; top: 19px; width: 18px; height: 18px; }
+  .control-caption { gap: 5px; }
+  .control-caption span { padding: 3px 7px; font-size: 5px; }
+  .round-buttons { gap: 7px; }
+  .round-buttons i { width: 26px; height: 26px; }
+  .bottom-panel { padding-top: 6px; font-size: 6px; }
+  .outside-note { margin-top: 8px; font-size: 9px; }
+}
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
