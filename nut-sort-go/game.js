@@ -442,7 +442,7 @@ function moveNut(from, to) {
           if (generation !== state.progressDisplayGeneration || state.level !== 4) return;
           state.displayedRunScrews = Math.max(state.displayedRunScrews ?? 0, displayedScore);
           renderBoard();
-        }, 450);
+        }, 800);
       }
     }
   }
@@ -654,7 +654,7 @@ function completeLevel() {
   renderBoard();
   updateHome();
   saveState();
-  window.setTimeout(showWinDialog, 1050);
+  window.setTimeout(showWinDialog, 1000);
 }
 
 function showWinDialog() {

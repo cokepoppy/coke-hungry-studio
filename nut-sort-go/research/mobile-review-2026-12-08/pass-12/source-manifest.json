@@ -1,0 +1,47 @@
+{
+  "youtube_url": "https://www.youtube.com/watch?v=IMDGCcRem4s",
+  "source_proxy_sha256": "31b8e31b5959a0096927fd99e47e4c1c61464f28909e470625652c67ef826fb0",
+  "proxy_dimensions_px": [
+    392,
+    854
+  ],
+  "pts_timescale": 29909,
+  "frames": [
+    {
+      "seconds": 46.3,
+      "pts": 1384000,
+      "file": "opening-46.3-pts-1384000.png",
+      "sha256": "e17c169e6cb0a0df6e19ba91c910a27f122ffee8e6f0f14e0d78afd2229cf513"
+    },
+    {
+      "seconds": 52.0,
+      "pts": 1555000,
+      "file": "first-stack-52.0-pts-1555000.png",
+      "sha256": "96fee9df0c08aa96b01743154906db1dfe91689797fbc5d72f3c814ab725b491"
+    },
+    {
+      "seconds": 54.1,
+      "pts": 1618000,
+      "file": "second-stack-54.1-pts-1618000.png",
+      "sha256": "631cbd765bd7394e97a773d5f836637e4cafcb3e13e8ab46133fffb74814193f"
+    },
+    {
+      "seconds": 57.1,
+      "pts": 1707000,
+      "file": "clear-57.1-pts-1707000.png",
+      "sha256": "7859814dd8f3d859611f034533470b7f9ff99a85d831da32d471d65f8a40b765"
+    },
+    {
+      "seconds": 58.1,
+      "pts": 1737000,
+      "file": "result-wallet12-58.1-pts-1737000.png",
+      "sha256": "92df3cc3fa8562d9bdfcaa53bfd622549abd8482adce7b717b0599a435376826"
+    },
+    {
+      "seconds": 60.0,
+      "pts": 1794000,
+      "file": "settled-wallet28-60.0-pts-1794000.png",
+      "sha256": "36a6f4f2cddbae6f32761f7c18225c02e7ca82311168dbe6f08fe9d1f222d8d3"
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "date": "2026-12-08T06:32:38.951Z",
+  "browser": "Chrome 158 headless touch emulation; not a physical handset",
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "offlineMode": true,
+  "serviceWorkerController": "http://127.0.0.1:8772/sw.js",
+  "cacheState": {
+    "keys": [
+      "nut-sort-go-v38"
+    ],
+    "css": true,
+    "game": true,
+    "assets": [
+      {
+        "name": "bolt-hardware.png",
+        "ok": true
+      },
+      {
+        "name": "bolt-tip.png",
+        "ok": true
+      },
+      {
+        "name": "progress-token.png",
+        "ok": true
+      },
+      {
+        "name": "nut-red.png",
+        "ok": true
+      },
+      {
+        "name": "nut-yellow.png",
+        "ok": true
+      },
+      {
+        "name": "nut-green.png",
+        "ok": true
+      },
+      {
+        "name": "nut-cyan.png",
+        "ok": true
+      }
+    ]
+  },
+  "offlineReload": {
+    "href": "http://127.0.0.1:8772/",
+    "css": true,
+    "gameScript": true,
+    "controller": "http://127.0.0.1:8772/sw.js"
+  },
+  "opening": {
+    "title": "LEVEL 4",
+    "viewport": [
+      390,
+      844,
+      1
+    ],
+    "bolts": [
+      {
+        "i": 0,
+        "x": 118.19,
+        "y": 349,
+        "count": 4
+      },
+      {
+        "i": 1,
+        "x": 196.19,
+        "y": 349,
+        "count": 4
+      },
+      {
+        "i": 2,
+        "x": 274.19,
+        "y": 349,
+        "count": 4
+      },
+      {
+        "i": 3,
+        "x": 118.19,
+        "y": 484,
+        "count": 4
+      },
+      {
+        "i": 4,
+        "x": 196.19,
+        "y": 484,
+        "count": 0
+      },
+      {
+        "i": 5,
+        "x": 274.19,
+        "y": 484,
+        "count": 0
+      }
+    ],
+    "overflow": {
+      "document": 390,
+      "body": 390
+    }
+  },
+  "checkpoints": [
+    {
+      "move": 1,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        1,
+        0
+      ]
+    },
+    {
+      "move": 2,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        4,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "move": 3,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "move": 4,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        4,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "move": 5,
+      "progress": "0",
+      "counts": [
+        1,
+        4,
+        4,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "move": 6,
+      "progress": "0",
+      "counts": [
+        0,
+        4,
+        4,
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "move": 7,
+      "progress": "0",
+      "counts": [
+        1,
+        3,
+        4,
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "move": 8,
+      "progress": "0",
+      "counts": [
+        2,
+        2,
+        4,
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "move": 9,
+      "progress": "0",
+      "counts": [
+        2,
+        1,
+        4,
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "move": 10,
+      "progress": "0",
+      "counts": [
+        3,
+        0,
+        4,
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "move": 11,
+      "progress": "0",
+      "counts": [
+        3,
+        1,
+        3,
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "move": 12,
+      "progress": "0",
+      "counts": [
+        3,
+        2,
+        2,
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "move": 13,
+      "progress": "4",
+      "counts": [
+        3,
+        3,
+        2,
+        1,
+        4,
+        3
+      ]
+    },
+    {
+      "move": 14,
+      "progress": "4",
+      "counts": [
+        4,
+        3,
+        2,
+        0,
+        4,
+        3
+      ]
+    },
+    {
+      "move": 15,
+      "progress": "4",
+      "counts": [
+        4,
+        4,
+        1,
+        0,
+        4,
+        3
+      ]
+    },
+    {
+      "move": 16,
+      "progress": "4",
+      "counts": [
+        4,
+        4,
+        0,
+        0,
+        4,
+        4
+      ]
+    }
+  ],
+  "finalBoard": {
+    "move": 16,
+    "progress": "4",
+    "counts": [
+      4,
+      4,
+      0,
+      0,
+      4,
+      4
+    ]
+  },
+  "resultWallet12": {
+    "wallet": "12",
+    "reward": "x16",
+    "progress": "16",
+    "settled": false
+  },
+  "resultWallet28": {
+    "wallet": "28",
+    "reward": "x16",
+    "settled": true
+  },
+  "noOverflow": true,
+  "routeComplete": true,
+  "runtimeErrors": [],
+  "browserContextExceptions": [
+    {
+      "text": "Uncaught",
+      "exception": "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.",
+      "line": 0,
+      "url": "chrome-error://chromewebdata/"
+    }
+  ],
+  "screenshot": {
+    "file": "pass12-level4-390x844-offline.png",
+    "sha256": "0457a41d751be2ae6727a1406f7a33111d666cd11f2c1a7a36f74f768f74b410"
+  }
+}

@@ -91,7 +91,7 @@ body { color:var(--ink); } button { color:inherit;font:inherit;touch-action:mani
 .bolt.is-staggered-top { transform:translateX(50%); }
 .bolt:focus-visible { outline:0; }.bolt.is-selected { filter:none; }.bolt.is-selected::after { display:none; }.bolt.is-selected .nut:last-child { z-index:6;transform:translate(-50%,-34px);filter:drop-shadow(0 2px 3px rgba(185,248,255,.2)); }
 .bolt.is-hinted { animation:hint-nudge .45s ease-in-out 3;filter:drop-shadow(0 0 9px #fff292); }
-.bolt.is-complete .bolt-shaft { filter:drop-shadow(0 0 7px rgba(255,207,65,.72)); }
+.bolt.is-complete::before { position:absolute;z-index:1;inset:18px -4px -5px;border-radius:50%;background:radial-gradient(ellipse at 50% 54%,rgba(203,252,255,.3),rgba(92,216,255,.25) 45%,rgba(52,172,255,.08) 66%,transparent 80%);content:"";pointer-events:none; }.bolt.is-complete .bolt-shaft { filter:drop-shadow(0 0 7px rgba(70,208,255,.9)); }
 .bolt-shaft { position:absolute;z-index:0;top:auto;bottom:-9px;left:50%;width:66px;height:105px;transform:translateX(-50%);overflow:visible;border:0;border-radius:0;background:url("./assets/nut-sort/bolt-hardware.png") center/100% 100% no-repeat;box-shadow:none;pointer-events:none; }
 .bolt-shaft::after { display:none; }
 .bolt-tip { position:absolute;z-index:4;top:-5px;left:50%;width:40px;height:21px;transform:translateX(-50%);border:0;border-radius:0;background:url("./assets/nut-sort/bolt-tip.png") center/100% 100% no-repeat;box-shadow:none;pointer-events:none; }
