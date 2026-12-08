@@ -25,7 +25,7 @@ const state = {
   vibrationEnabled: true, tubes: [], colors: [], capacity: CAPACITY, selectedBolt: null, solutionPath: [],
   undoStack: [], lastMovedTo: -1, hintMove: null, won: false, pendingWin: false, pendingReward: 0,
   suppressClick: false, suppressPlayClick: false, suppressPlayClickTimer: null, toastId: null, tutorialStep: 0, tutorialTimer: null, buildTimer: null, buildStartedAt: 0, draggingBolt: undefined,
-  currentLevelKey: '', savedRun: null, resultTimer: null,
+  currentLevelKey: '', savedRun: null, resultTimer: null, displayedRunScrews: null, progressDisplayGeneration: 0,
 };
 
 function randomFor(seedText) {
@@ -94,10 +94,13 @@ function buildPuzzle(level) {
         [], [],
       ],
       solutionPath: [
-        { from: 2, to: 4 }, { from: 2, to: 4 }, { from: 2, to: 4 },
-        { from: 0, to: 2 }, { from: 0, to: 2 }, { from: 0, to: 2 },
-        { from: 3, to: 0 }, { from: 3, to: 0 }, { from: 3, to: 4 },
-        { from: 1, to: 3 }, { from: 1, to: 3 }, { from: 1, to: 0 }, { from: 1, to: 3 },
+        { from: 3, to: 4 }, { from: 3, to: 4 },
+        { from: 0, to: 5 }, { from: 0, to: 5 }, { from: 0, to: 5 },
+        { from: 0, to: 4 },
+        { from: 1, to: 0 }, { from: 1, to: 0 }, { from: 1, to: 4 },
+        { from: 1, to: 0 },
+        { from: 2, to: 1 }, { from: 2, to: 1 }, { from: 3, to: 1 },
+        { from: 3, to: 0 }, { from: 2, to: 1 }, { from: 2, to: 5 },
       ],
     };
   }
@@ -260,16 +263,27 @@ function beginLevel(resume) {
   state.colors = puzzle.colors.slice();
   state.tubes = cloneTubes(puzzle.tubes);
   state.solutionPath = clonePath(puzzle.solutionPath) || [];
+  state.progressDisplayGeneration += 1;
+  state.displayedRunScrews = state.runScrews;
   state.selectedBolt = null;
   state.undoStack = [];
   state.lastMovedTo = -1;
   state.hintMove = null;
   state.won = Boolean(savedRun && savedRun.won && state.pendingWin);
+  const boardIntro = state.level === 4 && !savedRun;
   ui.home.hidden = true;
   ui.game.hidden = false;
   audio.unlock();
   audio.startMusic();
   renderBoard();
+  if (boardIntro) {
+    ui.boltField.style.transition = 'none';
+    ui.boltField.style.transform = 'translateX(min(4.34vw,17px))';
+    window.requestAnimationFrame(() => {
+      ui.boltField.style.transition = '';
+      window.setTimeout(() => { ui.boltField.style.transform = ''; }, 330);
+    });
+  }
   if (!state.tutorialSeen && state.level === 1 && !state.won) startTutorial();
   else if (state.won) showWinDialog();
   saveState();
@@ -335,7 +349,8 @@ function renderBoard() {
   $('#levelTitle').textContent = levelLabel(state.level);
   $('#levelTitle').hidden = !levelLabel(state.level);
   $('#levelTitle').parentElement.classList.toggle('is-title-hidden', !levelLabel(state.level));
-  $('#progressCount').textContent = String(state.level === 4 ? state.runScrews : state.screws);
+  $('#progressCount').textContent = String(state.level === 4 ? (state.displayedRunScrews ?? state.runScrews) : state.screws);
+  $('#progressCount').parentElement.classList.toggle('has-progress', state.level === 4 && state.runScrews > 0);
   for (let index = 0; index < state.tubes.length; index += 1) {
     const tube = state.tubes[index];
     const position = layout.positions[index];
@@ -417,6 +432,18 @@ function moveNut(from, to) {
       state.runScrews += newlySolved * screwsPerSolvedStack;
       updateHome();
       renderBoard();
+      if (state.level === 4) {
+        // The source video shows a short gap between a completed stack's glow
+        // and the matching progress counter update. Keep the earn value live,
+        // while matching that observed visual beat in the HUD.
+        const displayedScore = state.runScrews;
+        const generation = state.progressDisplayGeneration;
+        window.setTimeout(() => {
+          if (generation !== state.progressDisplayGeneration || state.level !== 4) return;
+          state.displayedRunScrews = Math.max(state.displayedRunScrews ?? 0, displayedScore);
+          renderBoard();
+        }, 450);
+      }
     }
   }
   saveState();
@@ -426,7 +453,7 @@ function moveNut(from, to) {
   }
   if (state.tubes[to].length === CAPACITY && sameColor(state.tubes[to])) {
     audio.playSort(solvedTubeCount());
-    if (state.tutorialStep !== 2 && !isWon()) callout('Color sorted!');
+    if (state.level !== 4 && state.tutorialStep !== 2 && !isWon()) callout('Color sorted!');
     vibrate([8, 16, 8]);
   }
   if (isWon()) window.setTimeout(completeLevel, 260);
@@ -612,6 +639,10 @@ function completeLevel() {
     saveState();
     return;
   }
+  if (state.level === 4) {
+    state.progressDisplayGeneration += 1;
+    state.displayedRunScrews = state.runScrews;
+  }
   state.won = true;
   state.pendingWin = true;
   ui.clearEffect.hidden = false;
@@ -673,6 +704,8 @@ function continueToRoom() {
 
 function resetCurrentLevel() {
   if (state.won) return;
+  state.progressDisplayGeneration += 1;
+  state.displayedRunScrews = state.runScrews;
   const puzzle = buildPuzzle(state.level);
   state.tubes = cloneTubes(puzzle.tubes);
   state.colors = puzzle.colors.slice();

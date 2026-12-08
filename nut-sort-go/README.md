@@ -31,3 +31,5 @@ The 2026-12-03 Level 4 pass encodes its observed six-bolt/four-color board and s
 
 
 The 2026-12-06 Level 4 hardware pass replaces the empty-bolt metal silhouette with source-capture-derived sprites and reduces the source opening’s bolt-field RGB MAE from 34.0914 to 27.5549 at 392×854. It preserves the 13-move touch solve and verifies the sprites are cached for offline reload. These are localized diagnostics only; the whole game remains below the 80%–90% gate. See [Pass 08](research/mobile-review-2026-12-06/pass-08/README.md).
+
+The 2026-12-08 Level 4 review reconstructs the source's 16-move route from frames, adjusts the transient progress counter, and replays all moves with mobile touch emulation. The board and final wallet/reward state are reproduced, and cache v36 reloads offline at 390×844. Source-aligned frame differences remain visible in stack completion glows, the clear burst/banner, and the result artwork; local animation timing also trails the video by up to about 0.75 seconds in the recorded run. Pass 11 does **not** meet the 80%–90% release target. See [Pass 11](research/mobile-review-2026-12-08/pass-11/README.md).

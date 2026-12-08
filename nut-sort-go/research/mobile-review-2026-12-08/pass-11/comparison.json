@@ -1,0 +1,102 @@
+{
+  "method": "Matched native 392x854 RGB frames; no scaling for metrics, registration, or color correction. MAE is an image-error diagnostic, not a similarity score.",
+  "source_video": "https://www.youtube.com/watch?v=IMDGCcRem4s",
+  "states": [
+    {
+      "state": "opening-46.3s",
+      "source": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-04/pass-05/source-frames/opening-46.3-pts-1384000.png",
+        "sha256": "e17c169e6cb0a0df6e19ba91c910a27f122ffee8e6f0f14e0d78afd2229cf513"
+      },
+      "local": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-08/pass-11/pass11-level4-opening-local-392x854.png",
+        "sha256": "1e300e9b5ed606ea74c86c4785456a4fae9075c9eb36c91937a0139148292a4b"
+      },
+      "rgb_mae_0_255": {
+        "board": 20.164,
+        "hud": 10.3245,
+        "full_frame": 9.5747
+      }
+    },
+    {
+      "state": "red-complete-52.0s",
+      "source": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-04/pass-05/source-frames/first-stack-52.0-pts-1555000.png",
+        "sha256": "96fee9df0c08aa96b01743154906db1dfe91689797fbc5d72f3c814ab725b491"
+      },
+      "local": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-08/pass-11/pass11-level4-source-52s-local-392x854.png",
+        "sha256": "4c6a5144c9892cc8d13336f36423bffa70da658b6ce723153c3abc916a3f5fcf"
+      },
+      "rgb_mae_0_255": {
+        "board": 23.6039,
+        "hud": 14.9189,
+        "full_frame": 16.7237
+      }
+    },
+    {
+      "state": "green-and-cyan-54.1s",
+      "source": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-04/pass-05/source-frames/second-stack-54.1-pts-1618000.png",
+        "sha256": "631cbd765bd7394e97a773d5f836637e4cafcb3e13e8ab46133fffb74814193f"
+      },
+      "local": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-08/pass-11/pass11-level4-source-54s-local-392x854.png",
+        "sha256": "f629f1e952dd952175849332fd27e3f7501020fe34c66649de2760b6b33f033d"
+      },
+      "rgb_mae_0_255": {
+        "board": 31.0518,
+        "hud": 14.7514,
+        "full_frame": 18.6258
+      }
+    },
+    {
+      "state": "clear-57.1s",
+      "source": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-04/pass-05/source-frames/clear-57.1-pts-1707000.png",
+        "sha256": "7859814dd8f3d859611f034533470b7f9ff99a85d831da32d471d65f8a40b765"
+      },
+      "local": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-08/pass-11/pass11-level4-clear-local-392x854.png",
+        "sha256": "8346de8bc72c9184acd427be8c313b13de0550fd430e55b925eca1cdfd6129a6"
+      },
+      "rgb_mae_0_255": {
+        "board": 41.1499,
+        "hud": 15.5561,
+        "full_frame": 22.9405
+      }
+    },
+    {
+      "state": "result-wallet-12-at-58.1s",
+      "source": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-04/pass-05/source-frames/result-wallet12-58.1-pts-1737000.png",
+        "sha256": "92df3cc3fa8562d9bdfcaa53bfd622549abd8482adce7b717b0599a435376826"
+      },
+      "local": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-08/pass-11/pass11-level4-result-wallet12-local-392x854.png",
+        "sha256": "eabc85d04191ec4ceb9851626659870d572a809a9239087876e4178ae2661cfe"
+      },
+      "rgb_mae_0_255": {
+        "board": 22.7281,
+        "hud": 29.5678,
+        "full_frame": 24.4632
+      }
+    },
+    {
+      "state": "settled-wallet-28-at-60.0s",
+      "source": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-04/pass-05/source-frames/settled-wallet28-60.0-pts-1794000.png",
+        "sha256": "36a6f4f2cddbae6f32761f7c18225c02e7ca82311168dbe6f08fe9d1f222d8d3"
+      },
+      "local": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-08/pass-11/pass11-level4-result-wallet28-local-392x854.png",
+        "sha256": "b255420f234da481a98fe0d1f81dc371e3349eea76ce81e39d3beaa42519d912"
+      },
+      "rgb_mae_0_255": {
+        "board": 19.7851,
+        "hud": 30.9794,
+        "full_frame": 24.0004
+      }
+    }
+  ]
+}
