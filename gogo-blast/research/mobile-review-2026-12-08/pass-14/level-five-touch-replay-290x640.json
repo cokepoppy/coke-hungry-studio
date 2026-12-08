@@ -1,0 +1,395 @@
+{
+  "runtime": {
+    "browser": "Chrome/158.0.8127.108",
+    "viewportCssPx": [
+      290,
+      640
+    ],
+    "deviceScaleFactor": 1,
+    "mobileTouchEmulation": true,
+    "physicalAndroidChrome": false,
+    "serviceWorkerBypassed": false,
+    "networkOfflineDuringReplay": true
+  },
+  "offline": {
+    "workerState": {
+      "controlled": true,
+      "cacheNames": [
+        "gogo-blast-shell-v37"
+      ]
+    },
+    "reload": {
+      "controlled": true,
+      "title": "GOGO! Blast — Arrow Puzzle",
+      "cacheNames": [
+        "gogo-blast-shell-v37"
+      ],
+      "loaded": true
+    },
+    "verified": true
+  },
+  "source": {
+    "videoSha256": "04c7bf4294adb7f062194dfeed8e3479598693db728c9fc513946217bee719c7",
+    "boardFrame": {
+      "seconds": 67,
+      "pts": 1029120
+    },
+    "supportedMoves": [
+      "l5-blue-southeast-down",
+      "l5-coral-east-up",
+      "l5-green-east-right",
+      "l5-blue-upper-east-right"
+    ],
+    "thirdMoveEvidence": {
+      "before": {
+        "seconds": 78.2,
+        "pts": 1201152,
+        "progress": "4%",
+        "frameSha256": "0767aaa403157541611126db5ba9fbf9a4ee019f43e8b24af39b7e21f078fe9c"
+      },
+      "inFlight": {
+        "seconds": 78.3,
+        "pts": 1202688,
+        "progress": "6%",
+        "frameSha256": "b0c4dc6f1fd5dc7bf42cebf1fd07378db23bf6d15dd8d73129901d38eedbd48d"
+      },
+      "settled": {
+        "seconds": 78.5,
+        "pts": 1205760,
+        "progress": "6%",
+        "frameSha256": "480e3a24344ac8dc0515082b8a968d93d1a3ec6f2d14f9e2c0e5730835fc75e5"
+      }
+    },
+    "fourthMoveEvidence": {
+      "before": {
+        "seconds": 79.3,
+        "pts": 1218048,
+        "progress": "6%",
+        "frameSha256": "e098ac8b3d5a313177fff112d1d47586a07e55dcde1511c9a5d9bcd8b08b2434"
+      },
+      "after": {
+        "seconds": 79.4,
+        "pts": 1219584,
+        "progress": "8%",
+        "frameSha256": "f7aca95bb6b63537d4a6bdf5f9d7d9301b671e5405eb93c293c9c1b2aff9503d"
+      },
+      "settled": {
+        "seconds": 79.5,
+        "pts": 1221120,
+        "progress": "8%",
+        "frameSha256": "8c26e7b82d45134763551d6a63d5dd453e9b114f264c1af5132e8cc1f5a738ee"
+      },
+      "sourceBoardCenterline": [
+        [
+          3,
+          90
+        ],
+        [
+          185,
+          90
+        ]
+      ],
+      "observation": "Blue arrow head advances right across the upper horizontal lane as progress changes 6% to 8%."
+    }
+  },
+  "level5": {
+    "initial": {
+      "level": 5,
+      "progress": "0%",
+      "interactiveSourceMoves": 4,
+      "inferredTotal": 50,
+      "tapTarget": "entire transcribed centerline plus arrowhead"
+    },
+    "moves": [
+      {
+        "id": "l5-blue-southeast-down",
+        "hinted": "l5-blue-southeast-down",
+        "point": {
+          "x": 228.5,
+          "y": 425.05,
+          "target": "lane-path",
+          "distanceFromHead": 30
+        },
+        "hitTarget": {
+          "tag": "path",
+          "className": "level-five-lane-hit",
+          "arrow": "l5-blue-southeast-down"
+        },
+        "touchTarget": "source centerline",
+        "progress": "2%",
+        "remainingInteractiveArrows": 3
+      },
+      {
+        "id": "l5-coral-east-up",
+        "hinted": "l5-coral-east-up",
+        "point": {
+          "x": 246.5,
+          "y": 309.8,
+          "target": "lane-path",
+          "distanceFromHead": 6
+        },
+        "hitTarget": {
+          "tag": "circle",
+          "className": "arrow-hit",
+          "arrow": "l5-coral-east-up"
+        },
+        "touchTarget": "source centerline",
+        "progress": "4%",
+        "remainingInteractiveArrows": 2
+      },
+      {
+        "id": "l5-green-east-right",
+        "hinted": "l5-green-east-right",
+        "point": {
+          "x": 256.5,
+          "y": 302.5,
+          "target": "lane-path",
+          "distanceFromHead": 9
+        },
+        "hitTarget": {
+          "tag": "circle",
+          "className": "arrow-hit",
+          "arrow": "l5-green-east-right"
+        },
+        "touchTarget": "source centerline",
+        "progress": "6%",
+        "remainingInteractiveArrows": 1
+      },
+      {
+        "id": "l5-blue-upper-east-right",
+        "hinted": "l5-blue-upper-east-right",
+        "point": {
+          "x": 118.6,
+          "y": 295.5,
+          "target": "lane-path",
+          "distanceFromHead": 82
+        },
+        "hitTarget": {
+          "tag": "path",
+          "className": "level-five-lane-hit",
+          "arrow": "l5-blue-upper-east-right"
+        },
+        "touchTarget": "source centerline",
+        "progress": "8%",
+        "remainingInteractiveArrows": 0
+      }
+    ],
+    "final": {
+      "level": 5,
+      "progress": "8%",
+      "cleared": 4,
+      "total": 50,
+      "busy": false,
+      "resultVisible": false,
+      "hints": 26,
+      "boardBounds": {
+        "x": 3,
+        "y": 105,
+        "width": 284,
+        "height": 460,
+        "top": 105,
+        "right": 287,
+        "bottom": 565,
+        "left": 3
+      },
+      "boardImageBounds": {
+        "x": 15.5,
+        "y": 205.5,
+        "width": 257,
+        "height": 257,
+        "top": 205.5,
+        "right": 272.5,
+        "bottom": 462.5,
+        "left": 15.5
+      },
+      "arrows": [
+        {
+          "id": "l5-blue-southeast-down",
+          "dir": "down",
+          "color": 0,
+          "cleared": true
+        },
+        {
+          "id": "l5-coral-east-up",
+          "dir": "up",
+          "color": 1,
+          "cleared": true
+        },
+        {
+          "id": "l5-green-east-right",
+          "dir": "right",
+          "color": 3,
+          "cleared": true
+        },
+        {
+          "id": "l5-blue-upper-east-right",
+          "dir": "right",
+          "color": 0,
+          "cleared": true
+        }
+      ]
+    }
+  },
+  "frames": [
+    {
+      "state": "initial-0pct",
+      "screenshot": {
+        "file": "level5-initial-290x640.png",
+        "sha256": "729168b95f8960c6d027a1b2b7a844015b5accce43a44097e425b5f43f71f128"
+      }
+    },
+    {
+      "state": "after-2%",
+      "screenshot": {
+        "file": "level5-after-1-290x640.png",
+        "sha256": "94ca6cd12caf04de9f7dbe986fdf88b5da96e014898939218d5c4ac64fdb7671"
+      }
+    },
+    {
+      "state": "after-4%",
+      "screenshot": {
+        "file": "level5-after-2-290x640.png",
+        "sha256": "d51b2020e7c39988d7f55908074aa7ee0ab7c28bba3557765fb0a13b8c2c2fb6"
+      }
+    },
+    {
+      "state": "after-6%",
+      "screenshot": {
+        "file": "level5-after-3-290x640.png",
+        "sha256": "3adaca1e34532d97c091de0b277846b6fa4603940fcc849d4f307b93ea6592e7"
+      }
+    },
+    {
+      "state": "fourth-route-8pct-exit-in-flight",
+      "snapshot": {
+        "level": 5,
+        "progress": "8%",
+        "cleared": 4,
+        "total": 50,
+        "busy": true,
+        "resultVisible": false,
+        "hints": 26,
+        "boardBounds": {
+          "x": 3,
+          "y": 105,
+          "width": 284,
+          "height": 460,
+          "top": 105,
+          "right": 287,
+          "bottom": 565,
+          "left": 3
+        },
+        "boardImageBounds": {
+          "x": 15.5,
+          "y": 205.5,
+          "width": 257,
+          "height": 257,
+          "top": 205.5,
+          "right": 272.5,
+          "bottom": 462.5,
+          "left": 15.5
+        },
+        "arrows": [
+          {
+            "id": "l5-blue-southeast-down",
+            "dir": "down",
+            "color": 0,
+            "cleared": true
+          },
+          {
+            "id": "l5-coral-east-up",
+            "dir": "up",
+            "color": 1,
+            "cleared": true
+          },
+          {
+            "id": "l5-green-east-right",
+            "dir": "right",
+            "color": 3,
+            "cleared": true
+          },
+          {
+            "id": "l5-blue-upper-east-right",
+            "dir": "right",
+            "color": 0,
+            "cleared": false,
+            "buttonBounds": {
+              "x": 191.5,
+              "y": 286.5,
+              "width": 18,
+              "height": 18,
+              "top": 286.5,
+              "right": 209.5,
+              "bottom": 304.5,
+              "left": 191.5
+            },
+            "hinted": true
+          }
+        ]
+      },
+      "trailLength": 71.5,
+      "screenshot": {
+        "file": "level5-after-4-inflight-290x640.png",
+        "sha256": "6b2acbac8efbd6850ddb56c131c82cae0e0d02b74cd8fbd41fd37b9970908f72"
+      }
+    },
+    {
+      "state": "after-8%",
+      "screenshot": {
+        "file": "level5-after-4-290x640.png",
+        "sha256": "09e4d2118b1eb9d8c7e40f101a33c97329383db6445c2b5d57c5bf8170da1039"
+      }
+    }
+  ],
+  "pointerEvents": [
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "x": 228.5,
+      "y": 425.05
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "x": 228.5,
+      "y": 425.05
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "x": 246.5,
+      "y": 309.8
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "x": 246.5,
+      "y": 309.8
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "x": 256.5,
+      "y": 302.5
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "x": 256.5,
+      "y": 302.5
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "x": 118.6,
+      "y": 295.5
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "x": 118.6,
+      "y": 295.5
+    }
+  ],
+  "runtimeErrors": []
+}

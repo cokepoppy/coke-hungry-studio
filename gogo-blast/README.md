@@ -38,6 +38,8 @@ Pass 10 replaces the reused Level 4 image at Level 5 with a native-resolution cr
 
 Pass 11 makes those two source-observed Level 5 lanes selectable along their full visible route centerlines. Chrome mobile touch replays at 290×640 and 390×844 tap the lanes away from the arrowheads and reproduce 0%→2%→4%, with no runtime errors. This changes hit geometry only; the other 48 arrows and blocker data remain static or inferred. The service worker was bumped to v35, but this pass bypassed the worker and did not verify an offline v35 reload. Original music/effect stems remain unavailable and mixed in the third-party video. The game remains **NOT PASSED**. See the [Pass 11 report](research/mobile-review-2026-12-07/pass-11/README.md).
 
+Pass 14 transcribes the fourth source-observed Level 5 exit, the upper blue arrow that moves right between 79.300 s (6%) and 79.400 s (8%). The complete 4-move touch route reaches 8% at 290×640 and 390×844; both replays first reload the v37 service-worker shell with network disabled. The source camera has panned and zoomed during this sequence, so measurements compare the source's adjacent frames and the local state transition separately; they are not a full-screen similarity score. The route's 50-arrow total remains inferred, 46 routes remain unmodeled, and the current screenshot sprite plus exit effect are still approximations. Audio remains mixed and unverified. Overall status stays **NOT PASSED**. See the [Pass 14 report](research/mobile-review-2026-12-08/pass-14/README.md).
+
 ## Research
 
 See [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for the listing, video review, frame hashes, and audio limits; see the [fidelity scorecard](research/FIDELITY_SCORECARD.md) for the evidence-gated pass status.

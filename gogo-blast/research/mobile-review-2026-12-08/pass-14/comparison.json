@@ -1,0 +1,163 @@
+{
+  "method": "Compare adjacent same-size frames for the source motion and the local 6%-to-8% state change. The source camera zooms/pans during this sequence, so no full-frame source-to-local similarity is claimed.",
+  "sourceTransition": {
+    "videoSha256": "04c7bf4294adb7f062194dfeed8e3479598693db728c9fc513946217bee719c7",
+    "before": {
+      "seconds": 79.3,
+      "pts": 1218048,
+      "progress": "6%",
+      "file": "source-frames/79.300s-290x640.png",
+      "sha256": "e098ac8b3d5a313177fff112d1d47586a07e55dcde1511c9a5d9bcd8b08b2434"
+    },
+    "after": {
+      "seconds": 79.4,
+      "pts": 1219584,
+      "progress": "8%",
+      "file": "source-frames/79.400s-290x640.png",
+      "sha256": "f7aca95bb6b63537d4a6bdf5f9d7d9301b671e5405eb93c293c9c1b2aff9503d"
+    },
+    "regions": {
+      "frame": {
+        "roi": [
+          0,
+          0,
+          290,
+          640
+        ],
+        "rgb_mae": 0.0823,
+        "pixels_with_max_channel_delta_le_16_percent": 99.89,
+        "pixels_with_max_channel_delta_gt_16": 195,
+        "changed_pixel_bbox_max_channel_delta_gt_16": [
+          137,
+          70,
+          212,
+          304
+        ],
+        "interpretation": "Raw same-size pixel-change diagnostic; not a perceptual or whole-game similarity score."
+      },
+      "board": {
+        "roi": [
+          0,
+          150,
+          290,
+          500
+        ],
+        "rgb_mae": 0.0877,
+        "pixels_with_max_channel_delta_le_16_percent": 99.88,
+        "pixels_with_max_channel_delta_gt_16": 121,
+        "changed_pixel_bbox_max_channel_delta_gt_16": [
+          177,
+          291,
+          198,
+          304
+        ],
+        "interpretation": "Raw same-size pixel-change diagnostic; not a perceptual or whole-game similarity score."
+      },
+      "blueHeadMotion": {
+        "roi": [
+          170,
+          280,
+          210,
+          315
+        ],
+        "rgb_mae": 6.3586,
+        "pixels_with_max_channel_delta_le_16_percent": 91.36,
+        "pixels_with_max_channel_delta_gt_16": 121,
+        "changed_pixel_bbox_max_channel_delta_gt_16": [
+          177,
+          291,
+          198,
+          304
+        ],
+        "interpretation": "Raw same-size pixel-change diagnostic; not a perceptual or whole-game similarity score."
+      }
+    }
+  },
+  "localTransition": {
+    "viewport": [
+      290,
+      640
+    ],
+    "before": {
+      "progress": "6%",
+      "file": "level5-after-3-290x640.png",
+      "sha256": "3adaca1e34532d97c091de0b277846b6fa4603940fcc849d4f307b93ea6592e7"
+    },
+    "after": {
+      "progress": "8%",
+      "file": "level5-after-4-290x640.png",
+      "sha256": "09e4d2118b1eb9d8c7e40f101a33c97329383db6445c2b5d57c5bf8170da1039"
+    },
+    "regions": {
+      "frame": {
+        "roi": [
+          0,
+          0,
+          290,
+          640
+        ],
+        "rgb_mae": 0.2174,
+        "pixels_with_max_channel_delta_le_16_percent": 99.64,
+        "pixels_with_max_channel_delta_gt_16": 665,
+        "changed_pixel_bbox_max_channel_delta_gt_16": [
+          16,
+          78,
+          239,
+          577
+        ],
+        "interpretation": "Raw same-size pixel-change diagnostic; not a perceptual or whole-game similarity score."
+      },
+      "board": {
+        "roi": [
+          15,
+          205,
+          273,
+          463
+        ],
+        "rgb_mae": 0.5558,
+        "pixels_with_max_channel_delta_le_16_percent": 99.1,
+        "pixels_with_max_channel_delta_gt_16": 599,
+        "changed_pixel_bbox_max_channel_delta_gt_16": [
+          16,
+          292,
+          204,
+          299
+        ],
+        "interpretation": "Raw same-size pixel-change diagnostic; not a perceptual or whole-game similarity score."
+      },
+      "blueRoute": {
+        "roi": [
+          15,
+          288,
+          205,
+          303
+        ],
+        "rgb_mae": 12.9806,
+        "pixels_with_max_channel_delta_le_16_percent": 78.98,
+        "pixels_with_max_channel_delta_gt_16": 599,
+        "changed_pixel_bbox_max_channel_delta_gt_16": [
+          16,
+          292,
+          204,
+          299
+        ],
+        "interpretation": "Raw same-size pixel-change diagnostic; not a perceptual or whole-game similarity score."
+      }
+    }
+  },
+  "route": {
+    "id": "l5-blue-upper-east-right",
+    "direction": "right",
+    "sourceFrameBoardImageCenterline": [
+      [
+        3,
+        90
+      ],
+      [
+        185,
+        90
+      ]
+    ],
+    "evidence": "The blue head advances right between 79.300s and 79.400s as the source progress changes from 6% to 8%. The preceding 67.000s board crop provides the corresponding full horizontal route; later source frames confirm the exit trail continues through 79.700s."
+  }
+}
