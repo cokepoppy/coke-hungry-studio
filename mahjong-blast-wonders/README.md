@@ -56,6 +56,10 @@ The 390×844 board is now closer to the 39.000s capture in footprint, and the sh
 
 Level 2 now scales its tile width with the stage instead of staying at 38.5px on larger phones. The opening stack moved up toward the 39s source frame. Same-size unregistered board ROI RGB MAE improves from 47.9752 to 46.8470; full-frame MAE improves from 31.8148 to 31.2198. At 390×844, the tile union is about 268×488 CSS px, close to the width-scaled 2025 frame. Fresh-profile v23 offline touch replays at 294×640 and 390×844 open 96 tiles and clear one pair with score `0→30`, Matches `2→3`, and zero runtime errors. See [Pass 13](research/mobile-review-2026-12-08/pass-13/README.md). This is a responsive-geometry improvement, not an 80–90% fidelity pass.
 
+## Level 2 HUD color calibration, 2026-12-08
+
+Pass 14 matched the Level 2 metric label/value colors more closely to the 39.000s gameplay frame. At 294×640, raw RGB MAE improves from 31.2198 to 31.1315 across the full frame and 22.9918 to 22.0498 in the HUD ROI; the board stays at 46.8470. These are pixel-error diagnostics, not similarity percentages. Fresh v24 offline touch replays at 294×640 and 390×844 still open 96 tiles and clear a pair at `0→30`, Matches `2→3`, with no runtime errors. The official current store gallery has eight unique promotional compositions among 24 slots, but no unobstructed live-play screen; the newest third-party video did not play in review. Current-version screens, exact board/deal, original audio, later levels, and physical Android behavior remain open. See [Pass 14](research/mobile-review-2026-12-08/pass-14/README.md). Overall fidelity is **not passed**.
+
 ## Reference and limits
 
 The project keeps the directory title `Mahjong Blast — Wonders Solitaire`. The current Google Play listing is `Mahjong Blast` by Nebula Studio (package `com.nebula.mahjongtile`); the iOS-era title and sampled gameplay video use `Mahjong Wonders`. The Hungry Studio collection name remains the user's catalogue label; these publisher names are not represented as the same studio.

@@ -1,0 +1,87 @@
+{
+  "method": "Same-size, unregistered RGB diagnostics against a third-party 2025 gameplay frame. Metrics are pixel errors, not perceptual similarity percentages. The source deal remains different from the local deal.",
+  "source": {
+    "file": "research/mobile-review-2026-12-04/pass-10/source-39.000s.png",
+    "sha256": "b0a63cf3aa5acf3b229a24ed5537e936d11edcd6eeb63033b7f6ffc06f08ba63",
+    "size_px": [
+      294,
+      640
+    ]
+  },
+  "baseline": {
+    "file": "research/mobile-review-2026-12-08/pass-13/offline-level-2-opening-294x640.png",
+    "sha256": "dc0ca07290dfff3a3197fe8ac9258687558f2d8a5f553a7730e46d6c51e667cc",
+    "regions": {
+      "full_frame": {
+        "rgb_mae_0_255": 31.2198,
+        "pixels_max_channel_delta_le_16": 0.376818
+      },
+      "board": {
+        "rgb_mae_0_255": 46.847,
+        "pixels_max_channel_delta_le_16": 0.224772
+      },
+      "hud": {
+        "rgb_mae_0_255": 22.9918,
+        "pixels_max_channel_delta_le_16": 0.074093
+      },
+      "powerups": {
+        "rgb_mae_0_255": 13.1825,
+        "pixels_max_channel_delta_le_16": 0.812358
+      }
+    }
+  },
+  "trial": {
+    "file": "offline-level-2-opening-294x640.png",
+    "sha256": "61729694bcd114dea7c2f0ebe8f854ab228d2b36191ac814c4632fdcb81db1ed",
+    "regions": {
+      "full_frame": {
+        "rgb_mae_0_255": 31.1315,
+        "pixels_max_channel_delta_le_16": 0.376881
+      },
+      "board": {
+        "rgb_mae_0_255": 46.847,
+        "pixels_max_channel_delta_le_16": 0.224772
+      },
+      "hud": {
+        "rgb_mae_0_255": 22.0498,
+        "pixels_max_channel_delta_le_16": 0.074773
+      },
+      "powerups": {
+        "rgb_mae_0_255": 13.1825,
+        "pixels_max_channel_delta_le_16": 0.812358
+      }
+    }
+  },
+  "regions_xyxy": {
+    "full_frame": [
+      0,
+      0,
+      294,
+      640
+    ],
+    "board": [
+      25,
+      105,
+      270,
+      510
+    ],
+    "hud": [
+      0,
+      35,
+      294,
+      95
+    ],
+    "powerups": [
+      0,
+      500,
+      294,
+      590
+    ]
+  },
+  "css_change": {
+    "hud_labels": "reference-level labels #c1e4fa \u2192 #91a5c1",
+    "hud_values": "reference-level values #fff2c3 \u2192 #ece8e1",
+    "scope": "Level 2 reference HUD only; board geometry and tile faces are unchanged"
+  },
+  "board_mae_reduction_percent": 0.0
+}
