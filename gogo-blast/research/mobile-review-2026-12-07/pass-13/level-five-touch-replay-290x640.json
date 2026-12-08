@@ -1,0 +1,228 @@
+{
+  "runtime": {
+    "browser": "Chrome/158.0.8127.108",
+    "viewportCssPx": [
+      290,
+      640
+    ],
+    "deviceScaleFactor": 1,
+    "mobileTouchEmulation": true,
+    "physicalAndroidChrome": false,
+    "serviceWorkerBypassed": true
+  },
+  "source": {
+    "videoSha256": "04c7bf4294adb7f062194dfeed8e3479598693db728c9fc513946217bee719c7",
+    "boardFrame": {
+      "seconds": 67,
+      "pts": 1029120
+    },
+    "supportedMoves": [
+      "l5-blue-southeast-down",
+      "l5-coral-east-up",
+      "l5-green-east-right"
+    ],
+    "thirdMoveEvidence": {
+      "before": {
+        "seconds": 78.2,
+        "pts": 1201152,
+        "progress": "4%",
+        "frameSha256": "0767aaa403157541611126db5ba9fbf9a4ee019f43e8b24af39b7e21f078fe9c"
+      },
+      "inFlight": {
+        "seconds": 78.3,
+        "pts": 1202688,
+        "progress": "6%",
+        "frameSha256": "b0c4dc6f1fd5dc7bf42cebf1fd07378db23bf6d15dd8d73129901d38eedbd48d"
+      },
+      "settled": {
+        "seconds": 78.5,
+        "pts": 1205760,
+        "progress": "6%",
+        "frameSha256": "480e3a24344ac8dc0515082b8a968d93d1a3ec6f2d14f9e2c0e5730835fc75e5"
+      }
+    }
+  },
+  "level5": {
+    "initial": {
+      "level": 5,
+      "progress": "0%",
+      "interactiveSourceMoves": 3,
+      "inferredTotal": 50,
+      "tapTarget": "entire transcribed centerline plus arrowhead"
+    },
+    "moves": [
+      {
+        "id": "l5-blue-southeast-down",
+        "hinted": "l5-blue-southeast-down",
+        "point": {
+          "x": 228.5,
+          "y": 425.05,
+          "target": "lane-path",
+          "distanceFromHead": 30
+        },
+        "hitTarget": {
+          "tag": "path",
+          "className": "level-five-lane-hit",
+          "arrow": "l5-blue-southeast-down"
+        },
+        "touchTarget": "source centerline",
+        "progress": "2%",
+        "remainingInteractiveArrows": 2
+      },
+      {
+        "id": "l5-coral-east-up",
+        "hinted": "l5-coral-east-up",
+        "point": {
+          "x": 246.5,
+          "y": 309.8,
+          "target": "lane-path",
+          "distanceFromHead": 6
+        },
+        "hitTarget": {
+          "tag": "circle",
+          "className": "arrow-hit",
+          "arrow": "l5-coral-east-up"
+        },
+        "touchTarget": "source centerline",
+        "progress": "4%",
+        "remainingInteractiveArrows": 1
+      },
+      {
+        "id": "l5-green-east-right",
+        "hinted": "l5-green-east-right",
+        "point": {
+          "x": 256.5,
+          "y": 302.5,
+          "target": "lane-path",
+          "distanceFromHead": 9
+        },
+        "hitTarget": {
+          "tag": "circle",
+          "className": "arrow-hit",
+          "arrow": "l5-green-east-right"
+        },
+        "touchTarget": "source centerline",
+        "progress": "6%",
+        "remainingInteractiveArrows": 0
+      }
+    ],
+    "final": {
+      "level": 5,
+      "progress": "6%",
+      "cleared": 3,
+      "total": 50,
+      "busy": false,
+      "resultVisible": false,
+      "hints": 27,
+      "boardBounds": {
+        "x": 3,
+        "y": 105,
+        "width": 284,
+        "height": 460,
+        "top": 105,
+        "right": 287,
+        "bottom": 565,
+        "left": 3
+      },
+      "boardImageBounds": {
+        "x": 15.5,
+        "y": 205.5,
+        "width": 257,
+        "height": 257,
+        "top": 205.5,
+        "right": 272.5,
+        "bottom": 462.5,
+        "left": 15.5
+      },
+      "arrows": [
+        {
+          "id": "l5-blue-southeast-down",
+          "dir": "down",
+          "color": 0,
+          "cleared": true
+        },
+        {
+          "id": "l5-coral-east-up",
+          "dir": "up",
+          "color": 1,
+          "cleared": true
+        },
+        {
+          "id": "l5-green-east-right",
+          "dir": "right",
+          "color": 3,
+          "cleared": true
+        }
+      ]
+    }
+  },
+  "frames": [
+    {
+      "state": "initial-0pct",
+      "screenshot": {
+        "file": "level5-initial-290x640.png",
+        "sha256": "729168b95f8960c6d027a1b2b7a844015b5accce43a44097e425b5f43f71f128"
+      }
+    },
+    {
+      "state": "after-2%",
+      "screenshot": {
+        "file": "level5-after-1-290x640.png",
+        "sha256": "94ca6cd12caf04de9f7dbe986fdf88b5da96e014898939218d5c4ac64fdb7671"
+      }
+    },
+    {
+      "state": "after-4%",
+      "screenshot": {
+        "file": "level5-after-2-290x640.png",
+        "sha256": "6378138220ab3253bb7800e0e4982ffd560e77620b7ed6d436757ab8a6d016d6"
+      }
+    },
+    {
+      "state": "after-6%",
+      "screenshot": {
+        "file": "level5-after-3-290x640.png",
+        "sha256": "333c101266f0a2072c4695aaad2217dcfdc654fbb920c5008903bb822b80cc6b"
+      }
+    }
+  ],
+  "pointerEvents": [
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "x": 228.5,
+      "y": 425.05
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "x": 228.5,
+      "y": 425.05
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "x": 246.5,
+      "y": 309.8
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "x": 246.5,
+      "y": 309.8
+    },
+    {
+      "type": "pointerdown",
+      "pointerType": "touch",
+      "x": 256.5,
+      "y": 302.5
+    },
+    {
+      "type": "pointerup",
+      "pointerType": "touch",
+      "x": 256.5,
+      "y": 302.5
+    }
+  ],
+  "runtimeErrors": []
+}

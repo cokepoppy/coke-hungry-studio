@@ -1,0 +1,39 @@
+{
+  "decision": "not-passed",
+  "published": false,
+  "source": {
+    "title": "GOGO! Blast Gameplay | Line Up & Clear Arrows Effectively",
+    "url": "https://www.youtube.com/watch?v=FstZjKyfxXM",
+    "publisher": "Empty Fellow (third-party gameplay recording)",
+    "sha256": "04c7bf4294adb7f062194dfeed8e3479598693db728c9fc513946217bee719c7",
+    "frameSize": [290, 640],
+    "ptsTimescale": 15360
+  },
+  "thirdMove": {
+    "route": "l5-green-east-right",
+    "shape": [[238, 105], [238, 97], [250, 97]],
+    "direction": "right",
+    "observedFrames": [
+      {"seconds": 78.2, "pts": 1201152, "progress": "4%", "sha256": "0767aaa403157541611126db5ba9fbf9a4ee019f43e8b24af39b7e21f078fe9c"},
+      {"seconds": 78.3, "pts": 1202688, "progress": "6%", "sha256": "b0c4dc6f1fd5dc7bf42cebf1fd07378db23bf6d15dd8d73129901d38eedbd48d"},
+      {"seconds": 78.5, "pts": 1205760, "progress": "6%", "sha256": "480e3a24344ac8dc0515082b8a968d93d1a3ec6f2d14f9e2c0e5730835fc75e5"}
+    ]
+  },
+  "touchReplay": {
+    "browser": "Chrome 158 headless with Android UA",
+    "physicalAndroid": false,
+    "serviceWorkerBypassed": true,
+    "viewports": [[290, 640], [390, 844]],
+    "sequence": ["l5-blue-southeast-down", "l5-coral-east-up", "l5-green-east-right"],
+    "progress": ["0%", "2%", "4%", "6%"],
+    "runtimeErrors": 0
+  },
+  "limits": {
+    "interactiveRoutes": 3,
+    "totalArrowsInferred": 50,
+    "remainingRoutesUnmodeled": 47,
+    "audio": "Original music, voice, and effects were not isolated from the third-party mixed recording.",
+    "offlineShell": "Service worker cache v36 not yet replayed offline.",
+    "vps": "Not deployed; not publish-ready."
+  }
+}

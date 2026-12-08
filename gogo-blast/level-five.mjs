@@ -12,15 +12,17 @@ const sourceArrow = (id, color, dir, row, col, headPixel) => ({
 
 export const SOURCE_LEVEL_FIVE = [
   sourceArrow('l5-blue-southeast-down', 0, 'down', 30, 26, [219, 249]),
-  sourceArrow('l5-coral-east-up', 1, 'up', 12, 28, [231, 98])
+  sourceArrow('l5-coral-east-up', 1, 'up', 12, 28, [231, 98]),
+  sourceArrow('l5-green-east-right', 3, 'right', 12, 30, [250, 97])
 ];
 
 // Direct evidence: the 71.000 s frame reads 0%; at 71.300 s it reads 2% and
-// shows a blue downward exit trail. A second red upward trail and 4% are
-// visible at 78.000 s after 2% is still visible at 77.700 s.
+// shows a blue downward exit trail. A red upward trail and 4% appear at 78.000 s
+// after 2% at 77.700 s; the green right-facing L route departs by 78.300 s at 6%.
 export const SOURCE_LEVEL_FIVE_CLEAR_SEQUENCE = [
   'l5-blue-southeast-down',
-  'l5-coral-east-up'
+  'l5-coral-east-up',
+  'l5-green-east-right'
 ];
 
 // A 50-arrow total is inferred from the observed 2% then 4% increments. The
@@ -28,11 +30,12 @@ export const SOURCE_LEVEL_FIVE_CLEAR_SEQUENCE = [
 export const SOURCE_LEVEL_FIVE_INFERRED_TOTAL = 50;
 
 // Source-frame-derived removal centerlines in image-local pixels. These cover
-// the complete visible one-cell/L-shaped routes for the two observed exits,
+// the complete visible one-cell/L-shaped routes for the three observed exits,
 // rather than erasing only their arrowheads.
 export const SOURCE_LEVEL_FIVE_ERASE_ROUTES = [
   { id: 'l5-blue-southeast-down', width: 9, points: [[204, 184], [204, 201], [213, 201], [213, 232], [220, 232], [220, 249]] },
-  { id: 'l5-coral-east-up', width: 11, points: [[231, 112], [231, 98]] }
+  { id: 'l5-coral-east-up', width: 11, points: [[231, 112], [231, 98]] },
+  { id: 'l5-green-east-right', width: 8, hitWidth: 11, points: [[238, 105], [238, 97], [250, 97]] }
 ];
 
 export const SOURCE_LEVEL_FIVE_BOARD = {
@@ -55,12 +58,18 @@ export const SOURCE_LEVEL_FIVE_BOARD = {
       sourceHeadPixel: { x: 247, y: 304 }, gridCenter: { row: 12, col: 28 },
       before: { seconds: 77.7, pts: 1193472, progress: '2%' },
       after: { seconds: 78, pts: 1198080, progress: '4%', sha256: '22640565d55466f2d67f9ef79d08dab43b1047a1d0ad107449fc421df8822b2d' }
+    },
+    {
+      id: 'l5-green-east-right', color: 'green', dir: 'right',
+      sourceHeadPixel: { x: 266, y: 303 }, gridCenter: { row: 12, col: 30 },
+      before: { seconds: 78.2, pts: 1201152, progress: '4%', sha256: '0767aaa403157541611126db5ba9fbf9a4ee019f43e8b24af39b7e21f078fe9c' },
+      after: { seconds: 78.3, pts: 1202688, progress: '6%', sha256: 'b0c4dc6f1fd5dc7bf42cebf1fd07378db23bf6d15dd8d73129901d38eedbd48d' }
     }
   ],
-  inferred: { totalArrowCount: 50, basis: 'Observed progress changes by 2 percentage points per clear at 71.3 s and 78.0 s; exact total is not shown.' },
+  inferred: { totalArrowCount: 50, basis: 'Observed progress changes by 2 percentage points per clear at 71.3 s, 78.0 s, and 78.3 s; exact total is not shown.' },
   limits: [
     'Static board image shows the full initial 0% maze, but the remaining visible arrow routes are not yet transcribed into collision geometry.',
-    'Only the first two source-timed legal exits are represented as gameplay data.',
+    'Only the first three source-timed legal exits are represented as gameplay data.',
     'The app tap event cannot be recovered from the edited third-party video; before/after frames bound the exit.'
   ]
 };

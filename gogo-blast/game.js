@@ -1,6 +1,6 @@
 import { GameAudio } from './audio.js';
 import { SOURCE_LEVEL_FOUR, SOURCE_LEVEL_FOUR_CLEAR_SEQUENCE } from './level-four.mjs?v=28';
-import { SOURCE_LEVEL_FIVE, SOURCE_LEVEL_FIVE_BOARD, SOURCE_LEVEL_FIVE_CLEAR_SEQUENCE, SOURCE_LEVEL_FIVE_ERASE_ROUTES, SOURCE_LEVEL_FIVE_INFERRED_TOTAL } from './level-five.mjs?v=1';
+import { SOURCE_LEVEL_FIVE, SOURCE_LEVEL_FIVE_BOARD, SOURCE_LEVEL_FIVE_CLEAR_SEQUENCE, SOURCE_LEVEL_FIVE_ERASE_ROUTES, SOURCE_LEVEL_FIVE_INFERRED_TOTAL } from './level-five.mjs?v=2';
 
 const GRID = 12;
 const CELL = 24;
@@ -345,7 +345,7 @@ function renderLevelFiveBoard() {
         d: routePath,
         fill: 'none',
         stroke: 'transparent',
-        'stroke-width': 19,
+        'stroke-width': route.hitWidth || 19,
         'stroke-linecap': 'round',
         'stroke-linejoin': 'round'
       });
