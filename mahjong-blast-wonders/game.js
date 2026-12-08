@@ -344,7 +344,7 @@ function renderBoard() {
   const maxLayer = state.shape.layers.length - 1;
   const denseBoard = state.level > 1 || state.daily;
   const aspect = state.shape.referenceStack ? 1.2 : denseBoard ? (state.shape.stacked ? 1.35 : 1.58) : 1.26;
-  const maxWidth = state.shape.referenceStack ? 38.5 : state.shape.stacked ? Math.min(34, rect.width * .0823) : denseBoard ? 26 : 53;
+  const maxWidth = state.shape.referenceStack ? rect.width * (38.5 / 294) : state.shape.stacked ? Math.min(34, rect.width * .0823) : denseBoard ? 26 : 53;
   const verticalSpanPerTile = state.shape.referenceStack
     ? (state.shape.rows - 1) * (aspect - .18) + aspect + maxLayer * 5 / maxWidth
     : state.shape.rows * aspect;

@@ -52,6 +52,10 @@ Added a cooler tile bevel and layered gray-blue sidewall/contact shadows to the 
 
 The 390×844 board is now closer to the 39.000s capture in footprint, and the shuffle/hint controls use the larger rounded-square blue-and-gold presentation. Same-size diagnostics improve full-frame RGB MAE from 36.47 to 33.15 and board MAE from 59.86 to 57.41; the powerup crop moves from 26.90 to 11.29. These are pixel-error diagnostics, not similarity percentages. Touch still clears three legal pairs at 30→70→120 with Matches 2→3→3→2 and no runtime errors. The fresh v16 worker activates and caches files but this Headless Chrome session reports no controller, so fresh offline reopen is unverified. See the [pass-07 evidence](research/mobile-review-2026-12-03/pass-07/README.md). Exact board deal/art, whole-game screens/progression, original audio, and physical Android behavior remain open; **not passed**.
 
+## Level 2 responsive geometry, 2026-12-08
+
+Level 2 now scales its tile width with the stage instead of staying at 38.5px on larger phones. The opening stack moved up toward the 39s source frame. Same-size unregistered board ROI RGB MAE improves from 47.9752 to 46.8470; full-frame MAE improves from 31.8148 to 31.2198. At 390×844, the tile union is about 268×488 CSS px, close to the width-scaled 2025 frame. Fresh-profile v23 offline touch replays at 294×640 and 390×844 open 96 tiles and clear one pair with score `0→30`, Matches `2→3`, and zero runtime errors. See [Pass 13](research/mobile-review-2026-12-08/pass-13/README.md). This is a responsive-geometry improvement, not an 80–90% fidelity pass.
+
 ## Reference and limits
 
 The project keeps the directory title `Mahjong Blast — Wonders Solitaire`. The current Google Play listing is `Mahjong Blast` by Nebula Studio (package `com.nebula.mahjongtile`); the iOS-era title and sampled gameplay video use `Mahjong Wonders`. The Hungry Studio collection name remains the user's catalogue label; these publisher names are not represented as the same studio.

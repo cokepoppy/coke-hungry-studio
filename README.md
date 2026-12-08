@@ -13,7 +13,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 3 | Block Journey! | [block-journey/](block-journey/) | Classic combo feedback pass; Journey mode not verified; not 80–90% |
 | 4 | Double Tile! Mahjong Puzzle | [double-tile/](double-tile/) | First playable layered-pair slice |
 | 5 | GOGO! Blast | [gogo-blast/](gogo-blast/) | First playable arrow-path slice; Play publisher is Nebula Studio |
-| 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | Level 2 five-column stack and score-tween pass04; exact deal/HUD/home/audio gaps remain; not 80–90% |
+| 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | Level 2 responsive geometry Pass 13; v23 offline first-pair touch verified at 294×640 and 390×844; exact deal/tile art/other screens/audio remain open; not 80–90% |
 | 7 | Match Out! — Triple 3D Puzzle | match-out/ | Queued |
 | 8 | MathCross Master! | mathcross-master/ | Queued |
 | 9 | Nut Sort GO! | nut-sort-go/ | Queued |
