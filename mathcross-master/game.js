@@ -416,8 +416,6 @@ function updateHome() {
   ui.effectsToggle.querySelector('b').textContent = state.effectsEnabled ? 'ON' : 'OFF';
   ui.vibrationToggle.setAttribute('aria-pressed', String(state.vibrationEnabled));
   ui.vibrationToggle.querySelector('b').textContent = state.vibrationEnabled ? 'ON' : 'OFF';
-  const flowerCount = Math.floor(state.flowers / 35);
-  $('#galleryCount').textContent = flowerCount + (flowerCount === 1 ? ' flower collected' : ' flowers collected');
 }
 
 function getValue(cell) {

@@ -1,0 +1,34 @@
+{
+  "source": "/Users/shangguanchenhuan/Documents/home2025/coke-mathcross-review/mathcross-master/research/mobile-review-2026-12-06/pass-08/source/store-screenshot-05-original.png",
+  "local": "/Users/shangguanchenhuan/Documents/home2025/coke-mathcross-review/mathcross-master/research/mobile-review-2026-12-08/pass-09/collection-opening-294x640.png",
+  "source_size": [
+    294,
+    640
+  ],
+  "local_size": [
+    294,
+    640
+  ],
+  "resampling": "Pillow Lanczos from 1320x2868 to 294x640; no crop or registration",
+  "metric": "mean absolute per-channel RGB difference, 0-255; not a similarity percentage",
+  "full_frame_mae": 34.26,
+  "screen_content_roi": {
+    "box": [
+      0,
+      0,
+      294,
+      528
+    ],
+    "mae": 33.659
+  },
+  "trophy_display_roi": {
+    "box": [
+      0,
+      60,
+      294,
+      528
+    ],
+    "mae": 35.76
+  },
+  "excluded_from_content_roi": "Bottom promotional clouds and 'Win the trophies' tagline below the final shelf are not reproduced as in-game UI."
+}

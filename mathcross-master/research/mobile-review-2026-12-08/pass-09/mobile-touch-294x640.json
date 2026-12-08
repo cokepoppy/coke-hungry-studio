@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-08T06:09:56.046Z",
+  "source": {
+    "url": "https://apps.apple.com/us/app/mathcross-master/id6752387377",
+    "screenshot": "store-screenshot-05-original.png",
+    "viewportEquivalent": "294×640; source original 1320×2868"
+  },
+  "browser": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "viewport": {
+      "width": 294,
+      "height": 640,
+      "dpr": 1,
+      "touch": 1
+    },
+    "emulatedTouch": true,
+    "physicalPhone": false,
+    "serviceWorkerBypassed": true
+  },
+  "entry": {
+    "action": "CDP mobile touch tap on home flower collection button",
+    "label": "Open flower collection"
+  },
+  "visualState": {
+    "viewport": {
+      "width": 294,
+      "height": 640,
+      "dpr": 1,
+      "touch": 1
+    },
+    "title": "My collection",
+    "card": {
+      "x": 0,
+      "y": 0,
+      "width": 294,
+      "height": 640,
+      "right": 294,
+      "bottom": 640
+    },
+    "background": "radial-gradient(at 16% 26%, rgba(240, 248, 255, 0.48), rgba(0, 0, 0, 0) 35%), radial-gradient(at 82% 54%, rgba(119, 178, 222, 0.25), rgba(0, 0, 0, 0) 42%), repeating-linear-gradient(132deg, rgba(255, 255, 255, 0.035) 0px, rgba(255, 255, 255, 0.035) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 11px), linear-gradient(155deg, rgb(170, 217, 251) 0%, rgb(143, 199, 238) 52%, rgb(175, 216, 244) 100%)",
+    "images": [
+      {
+        "alt": "Trophy I",
+        "naturalWidth": 347,
+        "box": {
+          "x": 12.9609375,
+          "y": 84.4765625,
+          "width": 77.9375,
+          "height": 108.4765625,
+          "right": 90.8984375,
+          "bottom": 192.953125
+        }
+      },
+      {
+        "alt": "Trophy II",
+        "naturalWidth": 321,
+        "box": {
+          "x": 108.015625,
+          "y": 71.046875,
+          "width": 77.9453125,
+          "height": 121.90625,
+          "right": 185.9609375,
+          "bottom": 192.953125
+        }
+      },
+      {
+        "alt": "Trophy III",
+        "naturalWidth": 316,
+        "box": {
+          "x": 203.078125,
+          "y": 71.046875,
+          "width": 77.9453125,
+          "height": 121.90625,
+          "right": 281.0234375,
+          "bottom": 192.953125
+        }
+      },
+      {
+        "alt": "Trophy IV",
+        "naturalWidth": 305,
+        "box": {
+          "x": 12.9609375,
+          "y": 226.71875,
+          "width": 77.9375,
+          "height": 121.9140625,
+          "right": 90.8984375,
+          "bottom": 348.6328125
+        }
+      },
+      {
+        "alt": "Trophy V",
+        "naturalWidth": 311,
+        "box": {
+          "x": 108.015625,
+          "y": 226.71875,
+          "width": 77.9453125,
+          "height": 121.9140625,
+          "right": 185.9609375,
+          "bottom": 348.6328125
+        }
+      },
+      {
+        "alt": "Trophy VI",
+        "naturalWidth": 318,
+        "box": {
+          "x": 203.078125,
+          "y": 226.71875,
+          "width": 77.9453125,
+          "height": 121.9140625,
+          "right": 281.0234375,
+          "bottom": 348.6328125
+        }
+      },
+      {
+        "alt": "Trophy VII",
+        "naturalWidth": 323,
+        "box": {
+          "x": 12.9609375,
+          "y": 382.3984375,
+          "width": 77.9375,
+          "height": 121.90625,
+          "right": 90.8984375,
+          "bottom": 504.3046875
+        }
+      },
+      {
+        "alt": "Trophy VIII",
+        "naturalWidth": 316,
+        "box": {
+          "x": 108.015625,
+          "y": 382.3984375,
+          "width": 77.9453125,
+          "height": 121.90625,
+          "right": 185.9609375,
+          "bottom": 504.3046875
+        }
+      },
+      {
+        "alt": "Trophy IX",
+        "naturalWidth": 320,
+        "box": {
+          "x": 203.078125,
+          "y": 382.3984375,
+          "width": 77.9453125,
+          "height": 121.90625,
+          "right": 281.0234375,
+          "bottom": 504.3046875
+        }
+      }
+    ],
+    "rows": [
+      {
+        "x": 4.40625,
+        "y": 71.0390625,
+        "width": 285.1796875,
+        "height": 144.953125,
+        "right": 289.5859375,
+        "bottom": 215.9921875
+      },
+      {
+        "x": 4.40625,
+        "y": 226.7109375,
+        "width": 285.1796875,
+        "height": 144.9609375,
+        "right": 289.5859375,
+        "bottom": 371.671875
+      },
+      {
+        "x": 4.40625,
+        "y": 382.390625,
+        "width": 285.1796875,
+        "height": 144.953125,
+        "right": 289.5859375,
+        "bottom": 527.34375
+      }
+    ],
+    "back": {
+      "x": 13.2265625,
+      "y": 10,
+      "width": 38,
+      "height": 38,
+      "right": 51.2265625,
+      "bottom": 48
+    },
+    "modalVisible": true
+  },
+  "backInteraction": {
+    "action": "CDP mobile touch tap on collection back button",
+    "closed": true
+  },
+  "captures": {
+    "opening": {
+      "file": "collection-opening-294x640.png",
+      "sha256": "1c6922021262b1cd3fd508e844ea5b5e703f082bbecab8d811d064425d939aea"
+    },
+    "afterBack": {
+      "file": "collection-after-back-294x640.png",
+      "sha256": "a60682b29dce9c14a549238439a3eae84988cf1e3d3d245a58e570daef23a943"
+    }
+  },
+  "runtimeErrors": [],
+  "status": "mobile-collection-and-back-verified"
+}

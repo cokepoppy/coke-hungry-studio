@@ -1,5 +1,8 @@
-const CACHE = 'mathcross-master-v10';
-const FILES = ['./', './index.html', './styles.css', './game.js', './audio.js', './manifest.webmanifest', './assets/icon.svg', './assets/rose-pot-3d.png'];
+const CACHE = 'mathcross-master-v11';
+const FILES = ['./', './index.html', './styles.css', './game.js', './audio.js', './manifest.webmanifest', './assets/icon.svg', './assets/rose-pot-3d.png',
+  './assets/trophies/trophy-01.webp', './assets/trophies/trophy-02.webp', './assets/trophies/trophy-03.webp',
+  './assets/trophies/trophy-04.webp', './assets/trophies/trophy-05.webp', './assets/trophies/trophy-06.webp',
+  './assets/trophies/trophy-07.webp', './assets/trophies/trophy-08.webp', './assets/trophies/trophy-09.webp'];
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
