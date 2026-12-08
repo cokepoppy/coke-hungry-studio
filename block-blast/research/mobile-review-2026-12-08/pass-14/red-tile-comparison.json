@@ -1,0 +1,161 @@
+{
+  "status": "visible red-tile color calibration only; not whole-game fidelity",
+  "source": {
+    "youtube_url": "https://www.youtube.com/watch?v=v1fSYaYFghE",
+    "video_sha256": "57d438a879d984f98e038bec6dcda1e32dfa03f3e8d98b12e944336e22b3b045",
+    "frame_file": "block-blast/research/local-review-2026-12-07/pass-13/source-green-board/frame-00029-req-029.966657-pts-459776.png",
+    "pts": 459776,
+    "actual_seconds": 29.933333,
+    "board_crop_approximate_source_px": [
+      38,
+      334,
+      683,
+      979
+    ]
+  },
+  "local": {
+    "baseline_file": "block-blast/research/local-review-2026-12-07/pass-13/pass13-green-opening-390x693.png",
+    "revised_file": "block-blast/research/mobile-review-2026-12-08/pass-14/pass14-red-tune-opening-390x693.png",
+    "viewport_css_px": [
+      390,
+      693
+    ],
+    "board_rect_css_px": {
+      "x": 24.859375,
+      "y": 184.859375,
+      "width": 340.265625,
+      "height": 340.265625
+    },
+    "touch_trace_file": "pass14-red-tune-touch-replay.json",
+    "physical_android_chrome": false
+  },
+  "method": "For five visibly unobscured cells in the red lower-left cluster, map the approximate 8x8 source crop to the local board rect. Compare the central 76% of each corresponding cell after resampling to 48x48 RGB pixels. The sixth red cell at row 5, column 1 is excluded because the local Combo callout covers it. This measures a focused color/texture region; it is not a whole-board or full-game similarity percentage.",
+  "cells": [
+    {
+      "cell": [
+        5,
+        0
+      ],
+      "source_center_rgb": [
+        194,
+        45,
+        47
+      ],
+      "baseline_center_rgb": [
+        203,
+        47,
+        46
+      ],
+      "revised_center_rgb": [
+        195,
+        45,
+        47
+      ],
+      "mae_before": 13.8359,
+      "mae_after": 12.9734
+    },
+    {
+      "cell": [
+        6,
+        0
+      ],
+      "source_center_rgb": [
+        195,
+        44,
+        47
+      ],
+      "baseline_center_rgb": [
+        203,
+        47,
+        46
+      ],
+      "revised_center_rgb": [
+        195,
+        45,
+        47
+      ],
+      "mae_before": 12.9975,
+      "mae_after": 12.0584
+    },
+    {
+      "cell": [
+        6,
+        1
+      ],
+      "source_center_rgb": [
+        195,
+        43,
+        47
+      ],
+      "baseline_center_rgb": [
+        202,
+        47,
+        46
+      ],
+      "revised_center_rgb": [
+        195,
+        45,
+        47
+      ],
+      "mae_before": 14.6921,
+      "mae_after": 12.5564
+    },
+    {
+      "cell": [
+        7,
+        0
+      ],
+      "source_center_rgb": [
+        194,
+        44,
+        46
+      ],
+      "baseline_center_rgb": [
+        203,
+        47,
+        46
+      ],
+      "revised_center_rgb": [
+        195,
+        45,
+        47
+      ],
+      "mae_before": 12.2457,
+      "mae_after": 11.0855
+    },
+    {
+      "cell": [
+        7,
+        1
+      ],
+      "source_center_rgb": [
+        194,
+        42,
+        45
+      ],
+      "baseline_center_rgb": [
+        203,
+        47,
+        46
+      ],
+      "revised_center_rgb": [
+        195,
+        45,
+        47
+      ],
+      "mae_before": 12.2323,
+      "mae_after": 11.1771
+    }
+  ],
+  "aggregate_cell_interior_mae": {
+    "before": 13.2007,
+    "after": 11.9702,
+    "absolute_reduction": 1.2305,
+    "reduction_percent": 9.32
+  },
+  "limitations": [
+    "The video has a promo banner and Combo overlay, and the source board crop is approximate.",
+    "The local seed is a test fixture, not a recovered complete source deal.",
+    "Only five corresponding red cells are compared; other colors, HUD, effects, full gameplay, source audio, and physical Android remain unverified."
+  ]
+}

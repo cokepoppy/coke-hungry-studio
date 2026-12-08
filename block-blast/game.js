@@ -9,7 +9,7 @@ const PALETTE = [
   { name: 'green', light: '#8cf496', main: '#38ab3c', dark: '#1f692f' },
   { name: 'orange', light: '#ffb87c', main: '#e46a20', dark: '#913d0c' },
   { name: 'yellow', light: '#ffe068', main: '#e9af34', dark: '#9a6821' },
-  { name: 'red', light: '#ef7e7d', main: '#cb2f2e', dark: '#7f1c20' },
+  { name: 'red', light: '#ef7e7d', main: '#c32d2f', dark: '#7f1c20' },
   { name: 'purple', light: '#e4b1ff', main: '#b674ed', dark: '#8349c9' }
 ];
 

@@ -1,0 +1,575 @@
+{
+  "capturedAtLocal": "2026-12-08T07:14:07.198Z",
+  "prefix": "pass14-red-tune",
+  "runtime": {
+    "browser": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+    "viewportCssPx": [
+      390,
+      693
+    ],
+    "deviceScaleFactor": 1,
+    "mobileTouchEmulation": true,
+    "physicalAndroidChrome": false,
+    "comboAnchorVariant": "pass14-visible-red-cells+green-clear-touch",
+    "comboAnimationStartMs": 1854.5999999642372
+  },
+  "reference": {
+    "url": "https://www.youtube.com/watch?v=v1fSYaYFghE",
+    "originalVideoSha256": "57d438a879d984f98e038bec6dcda1e32dfa03f3e8d98b12e944336e22b3b045",
+    "sourceTimescale": 15360,
+    "frameRate": 30,
+    "sourceFrames": [
+      "../../local-review-2026-12-07/pass-13/source-green-board/frame-00029-req-029.966657-pts-459776.png",
+      "../../local-review-2026-12-07/pass-13/source-green-board/frame-00030-req-029.999990-pts-460288.png"
+    ],
+    "sourceEventNote": "PTS 459776 is 29.933333 s, before the bright green column flash. This pass uses the frame only as a source for the visible 8x8 board and red block color; the banner and Combo overlay obscure parts of the board, so it is not a complete same-state screenshot."
+  },
+  "fixture": {
+    "method": "The same test-only fixture as Pass 13 seeds three inferred top cells in the rightmost column and visible red cells at rows 5–7, columns 0–1. A green vertical five piece is touch-dragged to row 3, column 7 to keep the interaction path reproducible. Local labels and the right-edge column are fixture alignment only; this is not a source score replay."
+  },
+  "opening": {
+    "now": 1313.0999999642372,
+    "score": "691",
+    "combo": "7",
+    "feedback": "",
+    "clearElapsedMs": null,
+    "clearDurationMs": null,
+    "rows": [],
+    "cols": [],
+    "clearingCells": [],
+    "board": [
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    ],
+    "boardRect": {
+      "x": 24.859375,
+      "y": 184.859375,
+      "width": 340.265625,
+      "height": 340.265625
+    },
+    "comboRect": {
+      "x": 132.0918731689453,
+      "y": 405.28936767578125,
+      "width": 160.41001892089844,
+      "height": 37.8900146484375
+    },
+    "pieceCount": 3
+  },
+  "touch": {
+    "start": {
+      "x": 73.328125,
+      "y": 601
+    },
+    "end": {
+      "x": 343.8583984375,
+      "y": 333.7255859375
+    },
+    "destinationRow": 3,
+    "destinationCol": 7,
+    "trace": [
+      {
+        "type": "pointerdown",
+        "pointerType": "touch",
+        "x": 73.33,
+        "y": 601
+      },
+      {
+        "type": "pointermove",
+        "pointerType": "touch",
+        "x": 208.59,
+        "y": 467.36
+      },
+      {
+        "type": "pointermove",
+        "pointerType": "touch",
+        "x": 343.86,
+        "y": 333.73
+      },
+      {
+        "type": "pointerup",
+        "pointerType": "touch",
+        "x": 343.86,
+        "y": 333.73
+      }
+    ]
+  },
+  "comboSnapshots": [
+    {
+      "targetElapsedFromAnimationMs": 0,
+      "file": "pass14-red-tune-combo-000ms-390x693.png",
+      "sha256": "a00fea23d7b811dc309927fdb6cc36239edc7875fe194694c466ff7f0ce5f3e9",
+      "actualElapsedFromAnimationMs": 0,
+      "comboRect": {
+        "x": 129.97686767578125,
+        "y": 405.28936767578125,
+        "width": 164.6400146484375,
+        "height": 37.8900146484375
+      },
+      "widthToBoard": 0.48385732366717177,
+      "centerInBoard": {
+        "x": 0.5508564081370253,
+        "y": 0.703494512559122
+      },
+      "numberRect": {
+        "x": 280.0721130371094,
+        "y": 413.81463623046875,
+        "width": 14.544769287109375,
+        "height": 20.8394775390625
+      },
+      "numberWidthToBoard": 0.042745338401754145,
+      "numberHeightToBoard": 0.06124473354915737,
+      "numberCenterInBoard": {
+        "x": 0.7714124007697342,
+        "y": 0.703494512559122
+      },
+      "numberTransform": "matrix(0.55, 0, 0, 0.55, 0, 0)",
+      "left": "190.438px",
+      "transform": "matrix(0.96, 0, 0, 0.96, -85.75, -19.7344)",
+      "animationName": "combo-pop"
+    },
+    {
+      "targetElapsedFromAnimationMs": 33,
+      "file": "pass14-red-tune-combo-033ms-390x693.png",
+      "sha256": "79a7915f96bb9bc958abfc476daf688aabd7068991f96d69b4e6510808026a23",
+      "actualElapsedFromAnimationMs": 33,
+      "comboRect": {
+        "x": 92.88882446289062,
+        "y": 392.8128662109375,
+        "width": 273.06610107421875,
+        "height": 62.843017578125
+      },
+      "widthToBoard": 0.8025086315263811,
+      "centerInBoard": {
+        "x": 0.6011847361895578,
+        "y": 0.703494512559122
+      },
+      "numberRect": {
+        "x": 296.02142333984375,
+        "y": 374.134521484375,
+        "width": 69.93350219726562,
+        "height": 100.19970703125
+      },
+      "numberWidthToBoard": 0.20552620382169262,
+      "numberHeightToBoard": 0.29447496211599394,
+      "numberCenterInBoard": {
+        "x": 0.899675950041902,
+        "y": 0.703494512559122
+      },
+      "numberTransform": "matrix(1.59444, 0, 0, 1.59444, 0, 0)",
+      "left": "207.562px",
+      "transform": "matrix(1.59222, 0, 0, 1.59222, -85.75, -19.7344)",
+      "animationName": "combo-pop"
+    },
+    {
+      "targetElapsedFromAnimationMs": 67,
+      "file": "pass14-red-tune-combo-067ms-390x693.png",
+      "sha256": "b44681c6c3af815fa69f43a67e2fc4bde38eb85c4ba05ac54834b890ab229815",
+      "actualElapsedFromAnimationMs": 67,
+      "comboRect": {
+        "x": 109.01805877685547,
+        "y": 398.031494140625,
+        "width": 227.7138671875,
+        "height": 52.405731201171875
+      },
+      "widthToBoard": 0.6692238370758139,
+      "centerInBoard": {
+        "x": 0.5819442306892019,
+        "y": 0.7034944677153648
+      },
+      "numberRect": {
+        "x": 285.3221740722656,
+        "y": 387.40478515625,
+        "width": 51.409759521484375,
+        "height": 73.6591796875
+      },
+      "numberWidthToBoard": 0.15108713823644213,
+      "numberHeightToBoard": 0.21647552463608394,
+      "numberCenterInBoard": {
+        "x": 0.8410126025307664,
+        "y": 0.703494512559122
+      },
+      "numberTransform": "matrix(1.40556, 0, 0, 1.40556, 0, 0)",
+      "left": "201.016px",
+      "transform": "matrix(1.32778, 0, 0, 1.32778, -85.75, -19.7344)",
+      "animationName": "combo-pop"
+    }
+  ],
+  "captures": [
+    {
+      "targetElapsedMs": 0,
+      "actualElapsedMs": 14.599999964237213,
+      "state": {
+        "score": "696",
+        "combo": "8",
+        "clearElapsedMs": 25.599999964237213,
+        "clearDurationMs": 250,
+        "rows": [],
+        "cols": [
+          7
+        ]
+      },
+      "file": "pass14-red-tune-board-000ms-540x540.png",
+      "sha256": "269e7ad294513c9a5a3780a9a6c21e04d5ef3338fda2e80a51fba3d833bf3879"
+    },
+    {
+      "targetElapsedMs": 16,
+      "actualElapsedMs": 65.5,
+      "state": {
+        "score": "696",
+        "combo": "8",
+        "clearElapsedMs": 73.09999996423721,
+        "clearDurationMs": 250,
+        "rows": [],
+        "cols": [
+          7
+        ]
+      },
+      "file": "pass14-red-tune-board-016ms-540x540.png",
+      "sha256": "817adec2e8ada3ca0a4746898f52c37666793f68878fc264845d789bc22a44fc"
+    },
+    {
+      "targetElapsedMs": 33,
+      "actualElapsedMs": 116.5,
+      "state": {
+        "score": "696",
+        "combo": "8",
+        "clearElapsedMs": 123.5,
+        "clearDurationMs": 250,
+        "rows": [],
+        "cols": [
+          7
+        ]
+      },
+      "file": "pass14-red-tune-board-033ms-540x540.png",
+      "sha256": "7af25aaa3c54b2a652f53e43e5aa25772dfcde74dc97be3334ee029a86b6cb94"
+    },
+    {
+      "targetElapsedMs": 67,
+      "actualElapsedMs": 171.79999995231628,
+      "state": {
+        "score": "696",
+        "combo": "8",
+        "clearElapsedMs": 173.69999998807907,
+        "clearDurationMs": 250,
+        "rows": [],
+        "cols": [
+          7
+        ]
+      },
+      "file": "pass14-red-tune-board-067ms-540x540.png",
+      "sha256": "af777258ff776598843bcde35d3c8f31b9a665bc021e97822854834d0b131383"
+    },
+    {
+      "targetElapsedMs": 100,
+      "actualElapsedMs": 216.39999997615814,
+      "state": {
+        "score": "696",
+        "combo": "8",
+        "clearElapsedMs": 218.19999998807907,
+        "clearDurationMs": 250,
+        "rows": [],
+        "cols": [
+          7
+        ]
+      },
+      "file": "pass14-red-tune-board-100ms-540x540.png",
+      "sha256": "0e5f4f19ca92cc47cd5734c55cb88ab5d9e01ac3701c210aee968fe45d4e7b6a"
+    },
+    {
+      "targetElapsedMs": 133,
+      "actualElapsedMs": 264.5,
+      "state": {
+        "score": "696",
+        "combo": "8",
+        "clearElapsedMs": 266.2999999523163,
+        "clearDurationMs": 250,
+        "rows": [],
+        "cols": [
+          7
+        ]
+      },
+      "file": "pass14-red-tune-board-133ms-540x540.png",
+      "sha256": "7202a566bb39ec91d9cb26fbe4f40e539a092439a4b354c21e5741fee8d16925"
+    },
+    {
+      "targetElapsedMs": 167,
+      "actualElapsedMs": 307.7999999523163,
+      "state": {
+        "score": "776",
+        "combo": "8",
+        "clearElapsedMs": null,
+        "clearDurationMs": null,
+        "rows": [],
+        "cols": []
+      },
+      "file": "pass14-red-tune-board-167ms-540x540.png",
+      "sha256": "0091a4d17775885450b73d0700f83036a0552caf4c51dbf389bebc3494d308a1"
+    },
+    {
+      "targetElapsedMs": 200,
+      "actualElapsedMs": 352,
+      "state": {
+        "score": "776",
+        "combo": "8",
+        "clearElapsedMs": null,
+        "clearDurationMs": null,
+        "rows": [],
+        "cols": []
+      },
+      "file": "pass14-red-tune-board-200ms-540x540.png",
+      "sha256": "267c16bf17db6e75142bc61c1e10a51493cf30e8dc5947f021ac9fef7a08b9a3"
+    },
+    {
+      "targetElapsedMs": 233,
+      "actualElapsedMs": 398.69999998807907,
+      "state": {
+        "score": "776",
+        "combo": "8",
+        "clearElapsedMs": null,
+        "clearDurationMs": null,
+        "rows": [],
+        "cols": []
+      },
+      "file": "pass14-red-tune-board-233ms-540x540.png",
+      "sha256": "512513c85bb68207b5f8c9d9eabee62d97567183c251401e10fda7e2ae123225"
+    },
+    {
+      "targetElapsedMs": 267,
+      "actualElapsedMs": 435.5999999642372,
+      "state": {
+        "score": "776",
+        "combo": "8",
+        "clearElapsedMs": null,
+        "clearDurationMs": null,
+        "rows": [],
+        "cols": []
+      },
+      "file": "pass14-red-tune-board-267ms-540x540.png",
+      "sha256": "272fb3e365e4fb84d6fded5e6e751e31e0ce581a864ca9720043d475ee0956dc"
+    },
+    {
+      "targetElapsedMs": 300,
+      "actualElapsedMs": 475.69999998807907,
+      "state": {
+        "score": "776",
+        "combo": "8",
+        "clearElapsedMs": null,
+        "clearDurationMs": null,
+        "rows": [],
+        "cols": []
+      },
+      "file": "pass14-red-tune-board-300ms-540x540.png",
+      "sha256": "24461e4d04207ea7ca4a01c619e3c76e9963060aa161d5dec9240516819c65f5"
+    },
+    {
+      "targetElapsedMs": 333,
+      "actualElapsedMs": 515.3999999761581,
+      "state": {
+        "score": "776",
+        "combo": "8",
+        "clearElapsedMs": null,
+        "clearDurationMs": null,
+        "rows": [],
+        "cols": []
+      },
+      "file": "pass14-red-tune-board-333ms-540x540.png",
+      "sha256": "6492b2110c3e4d484e156db76a2a1f106ef4acd2ce91c321c5e6e284ce420232"
+    }
+  ],
+  "finalState": {
+    "now": 2868.099999964237,
+    "score": "776",
+    "combo": "8",
+    "feedback": "",
+    "clearElapsedMs": null,
+    "clearDurationMs": null,
+    "rows": [],
+    "cols": [],
+    "clearingCells": [],
+    "board": [
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    ],
+    "boardRect": {
+      "x": 24.859375,
+      "y": 184.859375,
+      "width": 340.265625,
+      "height": 340.265625
+    },
+    "comboRect": {
+      "x": 109.01805877685547,
+      "y": 398.031494140625,
+      "width": 227.7138671875,
+      "height": 52.405731201171875
+    },
+    "pieceCount": 2
+  },
+  "runtimeErrors": [],
+  "screenshots": {
+    "opening": {
+      "file": "pass14-red-tune-opening-390x693.png",
+      "sha256": "2862ce9e9371bd50ad49048fb7f5f00bfd5544b816a49f4f0689936073ce6b38"
+    },
+    "end": {
+      "file": "pass14-red-tune-end-390x693.png",
+      "sha256": "e245bfa8987fe282cf54085e5c4cf07f9d23d1cd772d1489c083fd094a28ef30"
+    }
+  }
+}
