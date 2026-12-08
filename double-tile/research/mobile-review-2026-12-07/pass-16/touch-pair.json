@@ -1,0 +1,82 @@
+{
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+  },
+  "touchEmulation": true,
+  "physicalAndroid": false,
+  "cache": {
+    "keys": [
+      "double-tile-shell-v44"
+    ],
+    "found": {
+      "tile-40.png": true,
+      "tile-41.png": true,
+      "tile-42.png": true,
+      "tile-43.png": true,
+      "tile-52.png": true,
+      "tile-53.png": true,
+      "tile-54.png": true,
+      "tile-55.png": true,
+      "frame-12.6817s.png": true
+    }
+  },
+  "newFrameTile": {
+    "id": "0",
+    "label": "C-red tile, available",
+    "className": "tile has-source-sprite has-source-frame",
+    "point": {
+      "x": 98,
+      "y": 227.4117431640625
+    },
+    "hitId": "0",
+    "backgroundImage": "url(\"http://127.0.0.1:4340/double-tile/assets/source-level2/frame-12.6817s.png\")",
+    "frameX": "-52px",
+    "frameY": "-95px"
+  },
+  "newFrameSelected": {
+    "file": "local-390x844-new-source-frame-tile-selected.png",
+    "sha256": "1cf369f229078748866d0e23db765e34ec18772aa27071d635338cdff4fbcf02"
+  },
+  "opening": {
+    "level": "2",
+    "tiles": 56,
+    "targetId": "31",
+    "label": "H-blue tile, available",
+    "className": "tile has-source-sprite has-source-frame",
+    "rect": {
+      "x": 96,
+      "y": 595.9117431640625,
+      "width": 48,
+      "height": 53
+    },
+    "centerHitId": "35",
+    "touchPoint": {
+      "x": 120,
+      "y": 605.9117431640625
+    },
+    "hitId": "31"
+  },
+  "selected": {
+    "file": "local-390x844-source-frame-selected.png",
+    "sha256": "81a99f55a19ba4547bae091a0d595d98d0080b3a59f83651e1631a87e6a27591"
+  },
+  "matchingTile": {
+    "id": "47",
+    "x": 265,
+    "y": 401.4117431640625,
+    "label": "H-blue tile, available"
+  },
+  "cleared": {
+    "remaining": 54,
+    "score": "240",
+    "matches": "4"
+  },
+  "after": {
+    "file": "local-390x844-source-frame-pair-cleared.png",
+    "sha256": "b5c8bac62a70cd6cece815c2691a041dcfc79321b9aa3c726661c3b8968d6793"
+  },
+  "runtimeErrors": []
+}

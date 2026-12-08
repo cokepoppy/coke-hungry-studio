@@ -55,6 +55,10 @@ const TUTORIAL_TYPES = {
 // These are local fixture anchors, not recovered game tile IDs. Unreadable
 // cards stay generated and their identities are not inferred from overlap.
 const LEVEL_TWO_SOURCE_RECTS = new Map([
+  [0, [52, 95, 100, 148]], [1, [101, 95, 149, 148]], [4, [249, 95, 297, 148]],
+  [10, [52, 215, 100, 268]], [12, [150, 215, 198, 268]],
+  [13, [198, 215, 246, 268]], [14, [249, 215, 297, 268]],
+  [15, [52, 275, 100, 328]], [16, [120, 273, 168, 326]], [27, [150, 395, 198, 448]],
   [40, [50, 178, 98, 232]], [41, [120, 179, 168, 233]],
   [42, [167, 179, 215, 233]], [43, [243, 179, 291, 233]],
   [44, [73, 269, 121, 322]], [45, [120, 269, 168, 322]],
@@ -71,12 +75,12 @@ const LEVEL_TWO_SOURCE_RECTS = new Map([
   [36, [101, 515, 149, 568]], [37, [150, 515, 198, 568]],
   [38, [199, 515, 247, 568]], [39, [249, 515, 297, 568]]
 ]);
-// Twenty visible fixture cards use crops from the exact source frame instead
-// of generated glyphs. They remain local fixture IDs, not recovered game IDs.
-// Some crops include overlapping source pixels because the reference is a full
-// screenshot, not a set of isolated card assets.
-const LEVEL_TWO_SOURCE_ART = new Set([19, 24, 28, 30, 31, 32, 33, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55]);
-const LEVEL_TWO_SOURCE_FRAME = new Set([19, 24, 28, 30, 31, 32, 33, 35, 36, 37, 38, 39, 44, 45, 46, 47, 48, 49, 50, 51]);
+// Thirty-one visible fixture cards use pixel crops from the exact source frame;
+// the other eight mapped cards use isolated crops. IDs remain local fixtures.
+// Frame crops may include overlapping pixels because the reference is a full
+// screenshot rather than original per-card source art.
+const LEVEL_TWO_SOURCE_ART = new Set([0, 1, 4, 10, 12, 13, 14, 15, 16, 19, 24, 27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55]);
+const LEVEL_TWO_SOURCE_FRAME = new Set([0, 1, 4, 10, 12, 13, 14, 15, 16, 19, 24, 27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 44, 45, 46, 47, 48, 49, 50, 51]);
 
 const LEVEL_TWO_SOURCE_ORIGIN = { x: 50.5, y: 94.1, width: 48, height: 53 };
 

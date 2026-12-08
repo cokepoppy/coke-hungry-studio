@@ -1,0 +1,115 @@
+{
+  "method": "346x640 native-size RGB frames, no alignment or color correction; raw pixel errors are diagnostics, not similarity percentages.",
+  "viewport": {
+    "width": 346,
+    "height": 640,
+    "dpr": 1
+  },
+  "source": {
+    "file": "source-12.6817s.png",
+    "requestedTimeSeconds": 12.6817,
+    "actualTimeSeconds": 12.681656,
+    "pts": "1141349/90000",
+    "sha256": "039f6511fb21273666e17989a6e439a8642943c8936da183c9d7fe7bf3a49b85"
+  },
+  "before": {
+    "file": "local-before-346x640.png",
+    "source": "Pass 15 output copied byte-for-byte",
+    "sha256": "d712743f918e00523ae667a359493aeabf3f294b0258339635332b0425e71e22"
+  },
+  "after": {
+    "file": "local-after-346x640.png",
+    "sha256": "2d11768b10b080ec778563df89f388d677f14ef0420383058cdbe9e328a8a32d"
+  },
+  "newlyMappedCardRegions": {
+    "localFixtureIds": [
+      0,
+      1,
+      4,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16,
+      27,
+      34
+    ],
+    "sourceRectUnionPixels": 27924,
+    "metricNote": "The card-region diagnostic uses the union of the eleven newly patched source rectangles; overlaps are counted once."
+  },
+  "comparisons": {
+    "before": {
+      "full": {
+        "rgb_mae": 26.6298,
+        "pixels_max_channel_delta_le_16_fraction": 0.631828
+      },
+      "hud": {
+        "rgb_mae": 9.8525,
+        "pixels_max_channel_delta_le_16_fraction": 0.877609
+      },
+      "board": {
+        "rgb_mae": 39.1476,
+        "pixels_max_channel_delta_le_16_fraction": 0.514766
+      },
+      "tile-footprint": {
+        "rgb_mae": 40.94,
+        "pixels_max_channel_delta_le_16_fraction": 0.506235
+      },
+      "annotated-front-stack": {
+        "rgb_mae": 29.9292,
+        "pixels_max_channel_delta_le_16_fraction": 0.621454
+      },
+      "mapped-lower-stack": {
+        "rgb_mae": 39.0703,
+        "pixels_max_channel_delta_le_16_fraction": 0.511925
+      },
+      "boosters": {
+        "rgb_mae": 21.4758,
+        "pixels_max_channel_delta_le_16_fraction": 0.400537
+      },
+      "newly-mapped-card-pixels": {
+        "rgb_mae": 58.7316,
+        "pixels_max_channel_delta_le_16_fraction": 0.342931
+      }
+    },
+    "after": {
+      "full": {
+        "rgb_mae": 20.2807,
+        "pixels_max_channel_delta_le_16_fraction": 0.695014
+      },
+      "hud": {
+        "rgb_mae": 9.8525,
+        "pixels_max_channel_delta_le_16_fraction": 0.877609
+      },
+      "board": {
+        "rgb_mae": 27.9631,
+        "pixels_max_channel_delta_le_16_fraction": 0.626082
+      },
+      "tile-footprint": {
+        "rgb_mae": 28.9149,
+        "pixels_max_channel_delta_le_16_fraction": 0.625982
+      },
+      "annotated-front-stack": {
+        "rgb_mae": 21.4063,
+        "pixels_max_channel_delta_le_16_fraction": 0.709643
+      },
+      "mapped-lower-stack": {
+        "rgb_mae": 31.7615,
+        "pixels_max_channel_delta_le_16_fraction": 0.58203
+      },
+      "boosters": {
+        "rgb_mae": 21.4758,
+        "pixels_max_channel_delta_le_16_fraction": 0.400537
+      },
+      "newly-mapped-card-pixels": {
+        "rgb_mae": 8.6643,
+        "pixels_max_channel_delta_le_16_fraction": 0.841463
+      }
+    }
+  },
+  "sheet": {
+    "file": "source-before-after-sheet.png",
+    "sha256": "18fc3f8bfbb3baad4166b899f84cb7fb7f3065d269a584d66a70be28a3acad7d"
+  }
+}

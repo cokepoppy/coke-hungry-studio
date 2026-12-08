@@ -1,0 +1,155 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+  },
+  "touchEmulation": true,
+  "physicalAndroid": false,
+  "online": {
+    "keys": [
+      "double-tile-shell-v44"
+    ],
+    "controller": true,
+    "assets": {
+      "tile-40.png": true,
+      "tile-41.png": true,
+      "tile-42.png": true,
+      "tile-43.png": true,
+      "tile-52.png": true,
+      "tile-53.png": true,
+      "tile-54.png": true,
+      "tile-55.png": true,
+      "frame-12.6817s.png": true
+    }
+  },
+  "offlineState": {
+    "level": "2",
+    "tiles": 56,
+    "sourceSprites": [
+      "0",
+      "1",
+      "4",
+      "10",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "19",
+      "24",
+      "27",
+      "28",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47",
+      "48",
+      "49",
+      "50",
+      "51",
+      "52",
+      "53",
+      "54",
+      "55"
+    ],
+    "sourceFrameSprites": [
+      "0",
+      "1",
+      "4",
+      "10",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "19",
+      "24",
+      "27",
+      "28",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "44",
+      "45",
+      "46",
+      "47",
+      "48",
+      "49",
+      "50",
+      "51"
+    ],
+    "loadedAssets": [
+      {
+        "name": "tile-40.png",
+        "ok": true
+      },
+      {
+        "name": "tile-41.png",
+        "ok": true
+      },
+      {
+        "name": "tile-42.png",
+        "ok": true
+      },
+      {
+        "name": "tile-43.png",
+        "ok": true
+      },
+      {
+        "name": "tile-52.png",
+        "ok": true
+      },
+      {
+        "name": "tile-53.png",
+        "ok": true
+      },
+      {
+        "name": "tile-54.png",
+        "ok": true
+      },
+      {
+        "name": "tile-55.png",
+        "ok": true
+      },
+      {
+        "name": "frame-12.6817s.png",
+        "ok": true
+      }
+    ],
+    "cacheKeys": [
+      "double-tile-shell-v44"
+    ]
+  },
+  "offlinePair": {
+    "tiles": 54,
+    "score": "240",
+    "matches": "4"
+  },
+  "screenshot": {
+    "file": "offline-level2-source-frame-pair-390x844.png",
+    "sha256": "80a7d8702899011d6c467f03b3f88ecffcaa36182e162de0fca9d5ef67f7302d"
+  },
+  "runtimeErrors": []
+}
