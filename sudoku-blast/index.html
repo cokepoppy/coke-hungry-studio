@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-    <meta name="theme-color" content="#fffaf1">
+    <meta name="theme-color" content="#f5f8ff">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,64 +16,53 @@
   <body>
     <main class="app-shell">
       <section class="home-screen" id="homeScreen" aria-label="Sudoku Blast home">
-        <header class="home-topbar">
-          <button class="profile-dot" id="statsButton" type="button" aria-label="View your stats"><span>✦</span></button>
-          <div class="brand-small"><span class="brand-mark">▦</span><b>Sudoku <strong>Blast!</strong></b></div>
-          <button class="icon-button" id="settingsButton" type="button" aria-label="Settings"><span>⚙</span></button>
+        <header class="home-topbar" aria-label="Home shortcuts">
+          <button class="home-action-button" id="homeDailyShortcut" type="button" aria-label="Daily challenge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M4 9.5h16M8 13h3M8 16h6"/></svg></button>
+          <button class="home-action-button" id="statsButton" type="button" aria-label="Statistics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h12v5.2a6 6 0 0 1-12 0V4.5Z"/><path d="M6 7H3.5v2a4 4 0 0 0 4 4M18 7h2.5v2a4 4 0 0 1-4 4M12 15.8v3.7M8.5 20.5h7"/></svg></button>
+          <button class="home-action-button" id="settingsButton" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.7 8.1 4.6v9.4L12 21.3l-8.1-4.6V7.3L12 2.7Z"/><circle cx="12" cy="12" r="2.7"/></svg></button>
         </header>
 
         <div class="home-content">
-          <div class="welcome-copy">
-            <p class="eyebrow"><i></i> A FRESH PUZZLE IS WAITING</p>
-            <h1>Find your<br><span>clear moment.</span></h1>
-            <p class="welcome-description">A little logic, a little calm.<br>One number at a time.</p>
-          </div>
-
-          <div class="home-card-strip" id="homeCardStrip">
+          <div class="home-card-strip" id="homeCardStrip" aria-label="More games">
             <button class="daily-card" id="dailyButton" type="button">
-              <span class="daily-icon" aria-hidden="true"><span>✦</span></span>
-              <span class="daily-copy"><small>DAILY SUDOKU <b id="dailyDate">TODAY</b></small><strong id="dailyStatus">Your daily challenge</strong><span id="streakLabel">Build a streak, one grid at a time</span></span>
-              <span class="daily-arrow" aria-hidden="true">›</span>
+              <strong class="daily-card-title">Daily Challenge</strong>
+              <span class="daily-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29"/><path d="M22 17h20v8c0 8-4 13-10 13s-10-5-10-13v-8ZM21 21h-7v3c0 6 4 9 10 9M43 21h7v3c0 6-4 9-10 9M32 38v8m-10 5h20M25 46h14"/><path d="M26 23h12v3c0 4-2 7-6 7s-6-3-6-7v-3Z"/></svg></span>
+              <span class="daily-date" id="dailyDate">TODAY</span>
+              <span class="daily-play" id="dailyStatus">Play</span>
+              <span class="daily-copy-legacy" id="streakLabel">Build a streak, one grid at a time</span>
             </button>
             <section class="mini-game-section" id="miniGameSection" aria-label="Unlocked mini-games" hidden>
               <button class="mini-game-card arrow-master-card" type="button" data-mini-game="arrow" aria-label="Start Arrow Master">
+                <strong>Arrow Master!</strong>
                 <span class="mini-game-preview arrow-preview" aria-hidden="true">
-                  <i>↗</i><i>↓</i><i>←</i><i>↘</i><i>↑</i><i>→</i><i>↙</i><i>←</i><i>↗</i>
+                  <svg viewBox="0 0 118 94"><path d="M10 12h25v14h60V12h13M10 35h14v24h44M44 35v14M82 35h28v24H84M10 82h26V67h39v15h33M58 35v24"/><path d="m103 6 6 6-6 6M9 53l5 6-5 6M104 53l6 6-6 6M108 76l6 6-6 6"/></svg>
                 </span>
-                <strong>Arrow Master</strong><small>START</small>
+                <span class="mini-card-start">Start</span>
               </button>
               <button class="mini-game-card one-line-card" type="button" data-mini-game="line" aria-label="Start One Line">
-                <span class="mini-game-preview line-preview" aria-hidden="true"><svg viewBox="0 0 70 44"><path d="M8 34V10h18v12h18V10h18v24H44V22H26v12H8Z"/><circle cx="8" cy="34" r="3"/><circle cx="62" cy="34" r="3"/></svg></span>
-                <strong>One Line</strong><small>START</small>
+                <strong>One Line</strong>
+                <span class="mini-game-preview line-preview" aria-hidden="true"><svg viewBox="0 0 118 94"><path class="garden-lines" d="M0 70 14 60l11 5 14-12 12 3 18-16 13 8 16-15 20 8v43H0Z"/><path class="one-line-path" d="M27 28h27v22H38v21h44V29H66v20h19"/><circle class="garden-flower" cx="12" cy="30" r="2"/><circle class="garden-flower" cx="101" cy="17" r="2"/><circle class="garden-flower" cx="96" cy="75" r="2"/><circle class="path-node" cx="27" cy="28" r="3.2"/><circle class="path-node" cx="85" cy="49" r="3.2"/></svg></span>
+                <span class="mini-card-start">Start</span>
               </button>
             </section>
           </div>
 
-          <section class="difficulty-section" aria-label="Choose difficulty">
-            <div class="section-heading"><span>CHOOSE YOUR LEVEL</span><button id="difficultyInfo" type="button" aria-label="Difficulty information">ⓘ</button></div>
-            <div class="difficulty-grid" id="difficultyGrid">
-              <button type="button" class="difficulty-chip is-selected" data-difficulty="0"><strong>Quick</strong><small>Gentle start</small></button>
-              <button type="button" class="difficulty-chip" data-difficulty="1"><strong>Easy</strong><small>Take it slow</small></button>
-              <button type="button" class="difficulty-chip" data-difficulty="2"><strong>Medium</strong><small>Find a rhythm</small></button>
-              <button type="button" class="difficulty-chip" data-difficulty="3"><strong>Hard</strong><small>Stay focused</small></button>
-              <button type="button" class="difficulty-chip" data-difficulty="4"><strong>Expert</strong><small>Think deeper</small></button>
-              <button type="button" class="difficulty-chip" data-difficulty="5"><strong>Master</strong><small>For the bold</small></button>
-            </div>
+          <section class="home-identity" aria-label="Sudoku progress">
+            <h1>Sudoku Master</h1>
+            <span class="streak-caption">Day Streak</span>
+            <span class="streak-value"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c-1.4 2.2-1 4.4.6 6.2.3-1.3 1.1-2.4 2.3-3.1 2.2 2.1 3.7 4.7 3.7 7.6a6.6 6.6 0 1 1-13.2 0c0-4.2 2.7-8 6.6-10.7Z"/><path d="M12 12.4c-1.5 1.1-2.3 2.2-2.3 3.6a2.3 2.3 0 0 0 4.6 0c0-1.4-.8-2.5-2.3-3.6Z"/></svg><b id="homeStreakCount">0</b></span>
           </section>
 
-          <section class="mode-section" aria-label="Choose Sudoku mode">
-            <div class="section-heading"><span>PUZZLE STYLE</span><span class="tiny-note">Switch any time</span></div>
-            <div class="mode-row" id="modeRow">
-              <button type="button" class="mode-choice is-selected" data-mode="classic"><span class="mode-icon classic-icon">▦</span><span><strong>Classic</strong><small>Just the grid</small></span></button>
-              <button type="button" class="mode-choice" data-mode="killer"><span class="mode-icon killer-icon">Σ</span><span><strong>Killer</strong><small>Sum the cages</small></span></button>
-              <button type="button" class="mode-choice" data-mode="super"><span class="mode-icon super-icon">✧</span><span><strong>Super</strong><small>Extra regions</small></span></button>
-            </div>
-          </section>
-
-          <button class="play-button" id="playButton" type="button"><span class="play-glyph" aria-hidden="true">▶</span><span id="playLabel">Start a puzzle</span><span class="play-arrow" aria-hidden="true">›</span></button>
-          <button class="continue-link" id="continueButton" type="button" hidden>Continue your saved game <span>›</span></button>
-          <p class="home-footnote"><span>✦</span> Your progress stays right here on this device.</p>
+          <div class="home-level-actions">
+            <button class="home-level-button" id="continueButton" type="button"><strong>Level <span id="homeLevelNumber">1</span></strong><small id="homeLevelMeta">00:00 - Beginner</small></button>
+            <button class="home-new-game-button" id="homeNewGame" type="button">New Game</button>
+          </div>
         </div>
+        <nav class="home-bottom-nav" aria-label="Main navigation">
+          <button class="home-nav-button is-selected" id="homeHomeTab" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 10 8-6 8 6v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9Z"/><path d="M9 20v-6h6v6"/></svg><span>Home</span></button>
+          <button class="home-nav-button" id="homeDailyTab" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M4 9.5h16M8 13l2 2 4-4"/></svg><span>Daily</span></button>
+          <button class="home-nav-button" id="homeStatsTab" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 2 5-6"/><path d="M16 7h3v3"/></svg><span>Statistics</span></button>
+        </nav>
       </section>
 
       <section class="game-screen" id="gameScreen" hidden aria-label="Sudoku puzzle">
@@ -135,6 +124,31 @@
 
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
       <div class="modal-layer" id="modalLayer" aria-hidden="true" hidden>
+        <section class="dialog-card new-game-dialog" id="newGameDialog" role="dialog" aria-modal="true" aria-labelledby="newGameTitle" hidden>
+          <button class="modal-close" type="button" data-close aria-label="Close new game options">×</button>
+          <div class="dialog-kicker">MAKE IT YOURS</div><h2 id="newGameTitle">New Game</h2>
+          <section class="difficulty-section" aria-label="Choose difficulty">
+            <div class="section-heading"><span>CHOOSE YOUR LEVEL</span><button id="difficultyInfo" type="button" aria-label="Difficulty information">ⓘ</button></div>
+            <div class="difficulty-grid" id="difficultyGrid">
+              <button type="button" class="difficulty-chip is-selected" data-difficulty="0"><strong>Quick</strong><small>Gentle start</small></button>
+              <button type="button" class="difficulty-chip" data-difficulty="1"><strong>Easy</strong><small>Take it slow</small></button>
+              <button type="button" class="difficulty-chip" data-difficulty="2"><strong>Medium</strong><small>Find a rhythm</small></button>
+              <button type="button" class="difficulty-chip" data-difficulty="3"><strong>Hard</strong><small>Stay focused</small></button>
+              <button type="button" class="difficulty-chip" data-difficulty="4"><strong>Expert</strong><small>Think deeper</small></button>
+              <button type="button" class="difficulty-chip" data-difficulty="5"><strong>Master</strong><small>For the bold</small></button>
+            </div>
+          </section>
+          <section class="mode-section" aria-label="Choose Sudoku mode">
+            <div class="section-heading"><span>PUZZLE STYLE</span><span class="tiny-note">Switch any time</span></div>
+            <div class="mode-row" id="modeRow">
+              <button type="button" class="mode-choice is-selected" data-mode="classic"><span class="mode-icon classic-icon">▦</span><span><strong>Classic</strong><small>Just the grid</small></span></button>
+              <button type="button" class="mode-choice" data-mode="killer"><span class="mode-icon killer-icon">Σ</span><span><strong>Killer</strong><small>Sum the cages</small></span></button>
+              <button type="button" class="mode-choice" data-mode="super"><span class="mode-icon super-icon">✧</span><span><strong>Super</strong><small>Extra regions</small></span></button>
+            </div>
+          </section>
+          <button class="play-button" id="playButton" type="button"><span class="play-glyph" aria-hidden="true">▶</span><span id="playLabel">Start a puzzle</span><span class="play-arrow" aria-hidden="true">›</span></button>
+        </section>
+
         <section class="dialog-card settings-dialog" id="settingsDialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
           <button class="modal-close" type="button" data-close aria-label="Close settings">×</button>
           <div class="dialog-kicker">YOUR COMFORT</div><h2 id="settingsTitle">Make it yours</h2>

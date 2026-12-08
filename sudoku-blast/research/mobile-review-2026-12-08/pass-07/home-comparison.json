@@ -1,0 +1,110 @@
+{
+  "method": "Official App Store home screenshot crop resized to 390x800 and compared to local mobile-emulation screenshots; source marketing headline, phone bezel, status bar and iOS status icons are excluded. Raw RGB MAE is a pixel error diagnostic, not a similarity percentage.",
+  "source": {
+    "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9f/31/a0/9f31a01e-d3dc-6d0b-22cc-0862cc33d7be/5.png/1200x1200bb.jpg",
+    "file": "sudoku-blast-apple-home-large-2026-12-08.jpg",
+    "sha256": "884199e81cba12462570b43816e72a35365cd2672014f106bc2b78867c5c47f1",
+    "dimensions": [
+      552,
+      1200
+    ],
+    "phoneScreenCrop": [
+      58,
+      230,
+      495,
+      1124
+    ],
+    "normalizedSize": [
+      390,
+      800
+    ]
+  },
+  "local": {
+    "before": {
+      "file": "local-before-390x800.png",
+      "sha256": "b5e728b1f076c1e9f5b3ff8e41370441d4578db9719a11f374e27ca3d0cf3de5"
+    },
+    "after": {
+      "file": "local-after-390x800.png",
+      "sha256": "ce16f2a05171f9dd5241d42526644eaed264b478149084d64dd07f82794df5ef"
+    }
+  },
+  "regions": {
+    "top-shortcuts": [
+      260,
+      16,
+      390,
+      74
+    ],
+    "game-cards": [
+      0,
+      92,
+      390,
+      342
+    ],
+    "identity-and-streak": [
+      20,
+      356,
+      370,
+      500
+    ],
+    "level-and-new-game": [
+      0,
+      545,
+      390,
+      714
+    ],
+    "bottom-navigation": [
+      0,
+      722,
+      390,
+      800
+    ]
+  },
+  "comparisons": {
+    "before": {
+      "full": {
+        "rgb_mae": 33.8716
+      },
+      "top-shortcuts": {
+        "rgb_mae": 27.4131
+      },
+      "game-cards": {
+        "rgb_mae": 48.9182
+      },
+      "identity-and-streak": {
+        "rgb_mae": 22.5178
+      },
+      "level-and-new-game": {
+        "rgb_mae": 46.7874
+      },
+      "bottom-navigation": {
+        "rgb_mae": 20.9924
+      }
+    },
+    "after": {
+      "full": {
+        "rgb_mae": 16.8998
+      },
+      "top-shortcuts": {
+        "rgb_mae": 21.6291
+      },
+      "game-cards": {
+        "rgb_mae": 30.1691
+      },
+      "identity-and-streak": {
+        "rgb_mae": 13.3621
+      },
+      "level-and-new-game": {
+        "rgb_mae": 12.359
+      },
+      "bottom-navigation": {
+        "rgb_mae": 19.1885
+      }
+    }
+  },
+  "sheet": {
+    "file": "source-before-after-home.png",
+    "sha256": "ac2e95be843a79a973a73650a95bd834155e0c573a8b0b300935775bab403201"
+  }
+}

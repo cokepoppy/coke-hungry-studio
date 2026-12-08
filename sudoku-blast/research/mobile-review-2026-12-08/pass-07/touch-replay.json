@@ -1,0 +1,431 @@
+{
+  "date": "2026-12-08",
+  "source": {
+    "listing": "https://apps.apple.com/us/app/sudoku-blast/id1618041797",
+    "lookup": "https://itunes.apple.com/lookup?id=1618041797&country=us",
+    "version": "2.6.8",
+    "lookupReleaseDate": "2026-11-26T02:53:36Z",
+    "screenshotBoardAndKeys": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d0/fb/c6/d0fbc616-cbf2-1f13-c34b-63ddebd85f0b/2.png/1200x1200bb.jpg",
+    "screenshotHeader": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/dc/e1/fa/dce1fae9-a83e-91d6-ddb1-7175fd691cee/1.png/1200x1200bb.jpg",
+    "screenshotBoardSHA256": "9131f5ffeeab66affa87e94810442f8daa3fbcbae7dc95a7c8e50c7c87a6a0c0",
+    "screenshotHeaderSHA256": "b629b59c9e6aaabe48261148ea424b2a0790bdb6f3fe4eaa2b7d08be122faa94",
+    "screenshotDimensions": "552×1200 JPEG each; Apple CDN 1200x1200bb variant (delivered width respects original aspect)",
+    "stateNotice": "Screenshots 1 and 6 are separate App Store promotional stills. Screenshot 1 supplies the Master/timer/header cues; screenshot 6 supplies its own fixed board and keypad counts. They are not represented as one original play moment."
+  },
+  "browser": "Google Chrome headless, DevTools Protocol, mobile emulation",
+  "input": "Input.dispatchTouchEvent touchStart/touchEnd",
+  "viewport": {
+    "width": 390,
+    "height": 800,
+    "dpr": 3
+  },
+  "puzzleFixture": {
+    "givens": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      1,
+      5,
+      1,
+      0,
+      6,
+      3,
+      5,
+      0,
+      7,
+      0,
+      0,
+      0,
+      7,
+      8,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      9,
+      3,
+      5,
+      2,
+      0,
+      0,
+      6,
+      8,
+      1,
+      6,
+      8,
+      4,
+      0,
+      0,
+      3,
+      2,
+      0,
+      7,
+      7,
+      1,
+      2,
+      0,
+      0,
+      6,
+      0,
+      0,
+      0,
+      3,
+      6,
+      9,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
+      0,
+      0,
+      1,
+      0,
+      3,
+      2,
+      9,
+      0,
+      6,
+      4,
+      2,
+      7,
+      0,
+      0,
+      0,
+      8,
+      0,
+      0
+    ],
+    "selectedCell": 2,
+    "solutionCount": 1,
+    "answer": [
+      2,
+      9,
+      3,
+      6,
+      7,
+      8,
+      4,
+      1,
+      5,
+      1,
+      4,
+      6,
+      3,
+      5,
+      9,
+      7,
+      2,
+      8,
+      5,
+      7,
+      8,
+      1,
+      2,
+      4,
+      3,
+      6,
+      9,
+      9,
+      3,
+      5,
+      2,
+      4,
+      7,
+      6,
+      8,
+      1,
+      6,
+      8,
+      4,
+      5,
+      1,
+      3,
+      2,
+      9,
+      7,
+      7,
+      1,
+      2,
+      8,
+      9,
+      6,
+      5,
+      3,
+      4,
+      3,
+      6,
+      9,
+      4,
+      8,
+      5,
+      1,
+      7,
+      2,
+      8,
+      5,
+      1,
+      7,
+      3,
+      2,
+      9,
+      4,
+      6,
+      4,
+      2,
+      7,
+      9,
+      6,
+      1,
+      8,
+      5,
+      3
+    ],
+    "seconds": 13,
+    "visibleGivenCount": 41
+  },
+  "sourceKeyCounts": [
+    4,
+    4,
+    3,
+    7,
+    6,
+    2,
+    3,
+    5,
+    6
+  ],
+  "before": {
+    "viewport": {
+      "width": 390,
+      "height": 800,
+      "dpr": 3
+    },
+    "gameVisible": true,
+    "filled": 41,
+    "difficulty": "Master",
+    "seconds": "00:14",
+    "keys": [
+      {
+        "number": 1,
+        "remaining": 4,
+        "disabled": false,
+        "ariaLabel": "Enter 1, 4 remaining"
+      },
+      {
+        "number": 2,
+        "remaining": 4,
+        "disabled": false,
+        "ariaLabel": "Enter 2, 4 remaining"
+      },
+      {
+        "number": 3,
+        "remaining": 3,
+        "disabled": false,
+        "ariaLabel": "Enter 3, 3 remaining"
+      },
+      {
+        "number": 4,
+        "remaining": 7,
+        "disabled": false,
+        "ariaLabel": "Enter 4, 7 remaining"
+      },
+      {
+        "number": 5,
+        "remaining": 6,
+        "disabled": false,
+        "ariaLabel": "Enter 5, 6 remaining"
+      },
+      {
+        "number": 6,
+        "remaining": 2,
+        "disabled": false,
+        "ariaLabel": "Enter 6, 2 remaining"
+      },
+      {
+        "number": 7,
+        "remaining": 3,
+        "disabled": false,
+        "ariaLabel": "Enter 7, 3 remaining"
+      },
+      {
+        "number": 8,
+        "remaining": 5,
+        "disabled": false,
+        "ariaLabel": "Enter 8, 5 remaining"
+      },
+      {
+        "number": 9,
+        "remaining": 6,
+        "disabled": false,
+        "ariaLabel": "Enter 9, 6 remaining"
+      }
+    ],
+    "selected": {
+      "x": 92.765625,
+      "y": 181,
+      "width": 40.890625,
+      "height": 40.875,
+      "classes": "sudoku-cell box-right is-given is-axis-peer is-selected has-value",
+      "color": "rgb(80, 103, 171)",
+      "text": "3"
+    },
+    "sameNumber": {
+      "x": 51.875,
+      "y": 303.65625,
+      "width": 40.890625,
+      "height": 40.890625,
+      "classes": "sudoku-cell is-given is-same",
+      "color": "rgb(206, 221, 252)",
+      "text": "3"
+    },
+    "axisPeer": {
+      "x": 51.875,
+      "y": 181,
+      "width": 40.890625,
+      "height": 40.875,
+      "classes": "sudoku-cell is-axis-peer is-peer",
+      "color": "rgb(239, 242, 251)",
+      "text": ""
+    },
+    "boardWrap": {
+      "x": 9,
+      "y": 179,
+      "width": 372,
+      "height": 372
+    },
+    "board": {
+      "x": 11,
+      "y": 181,
+      "width": 368,
+      "height": 368
+    },
+    "tools": {
+      "x": 9,
+      "y": 559,
+      "width": 372,
+      "height": 56
+    },
+    "numberPad": {
+      "x": 9,
+      "y": 625,
+      "width": 372,
+      "height": 66.296875
+    },
+    "header": {
+      "x": 16,
+      "y": 68,
+      "width": 358,
+      "height": 49
+    },
+    "status": {
+      "x": 9,
+      "y": 137,
+      "width": 372,
+      "height": 42
+    },
+    "document": {
+      "width": 390,
+      "height": 836,
+      "bodyWidth": 390
+    },
+    "runtimeErrors": []
+  },
+  "touchAction": {
+    "cell": 0,
+    "number": 2,
+    "before": 4,
+    "after": 3,
+    "filledAfter": 42,
+    "mistakesAfter": 3
+  },
+  "afterEntry": {
+    "filled": 42,
+    "cell": "2",
+    "numberRemaining": 3,
+    "mistakes": 3
+  },
+  "afterUndo": {
+    "filled": 41,
+    "cell": "",
+    "numberRemaining": 4
+  },
+  "offline": {
+    "warmReload": {
+      "controlled": true,
+      "activeState": "activated",
+      "scope": "http://127.0.0.1:18147/sudoku-blast/"
+    },
+    "cacheContents": [
+      {
+        "name": "sudoku-blast-mobile-v19",
+        "urls": [
+          "/sudoku-blast/",
+          "/sudoku-blast/index.html",
+          "/sudoku-blast/styles.css",
+          "/sudoku-blast/game.js",
+          "/sudoku-blast/audio.js",
+          "/sudoku-blast/manifest.webmanifest",
+          "/sudoku-blast/assets/icon.svg"
+        ]
+      }
+    ],
+    "offlineShell": {
+      "loaded": true,
+      "continueVisible": true,
+      "title": "Sudoku Blast!",
+      "controller": true
+    },
+    "offlineReload": {
+      "visible": true,
+      "boardCells": 81,
+      "filled": 41,
+      "keypad": 9,
+      "controller": true,
+      "cacheName": "sudoku-blast-mobile-v19"
+    },
+    "verified": true,
+    "screenshot": "offline-cache-resumed-board-390x800-dpr3.png",
+    "screenshotViewport": "390×800 CSS px, DPR 3 (full local viewport)"
+  },
+  "runtimeErrors": [],
+  "checks": {
+    "officialBoardAndCountsRecreated": true,
+    "uniqueSourceScreenshotBoardFixture": true,
+    "sourceNumberCounts": [
+      4,
+      4,
+      3,
+      7,
+      6,
+      2,
+      3,
+      5,
+      6
+    ],
+    "correctTouchDecrementsMatchingCount": true,
+    "undoRestoresMatchingCount": true,
+    "noHorizontalOverflow": true,
+    "noRuntimeErrorsBeforeInteraction": true,
+    "offlineShellReload": true,
+    "cache": "sudoku-blast-mobile-v19"
+  },
+  "screenshots": [
+    "apple-shot6-matched-board-390x800-dpr3.png",
+    "apple-shot6-after-correct-touch-390x800-dpr3.png",
+    "offline-cache-resumed-board-390x800-dpr3.png"
+  ],
+  "screenshotSha256": {
+    "apple-shot6-matched-board-390x800-dpr3.png": "5a8be0b04d2650ea62831e6289d156ba8440383aa6ce2b34eb5a577d103261ee",
+    "apple-shot6-after-correct-touch-390x800-dpr3.png": "e10f66eb8c96429595365866ebc2c4c5b2338ab19d5c76d7f76150e5bd235065",
+    "offline-cache-resumed-board-390x800-dpr3.png": "a3d5c39ef0b510e77e3d4d44683a6625b57abc8be6aaf470b3767e61fa0036e9"
+  },
+  "fidelityDecision": "NOT PASSED: this pass recreates one official still board and validates live keypad counts. The screenshots are promotional static states, not a full session; home/variant/minigame sequences and isolated game audio remain unverified."
+}

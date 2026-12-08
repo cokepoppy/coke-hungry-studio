@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-08",
+  "browser": "Chrome Headless via DevTools Protocol",
+  "touchEmulation": true,
+  "physicalAndroid": false,
+  "sourceBefore": "http://127.0.0.1:18148/sudoku-blast/",
+  "sourceAfter": "http://127.0.0.1:18147/sudoku-blast/",
+  "before": {
+    "state": {
+      "title": "Find yourclear moment.",
+      "viewport": {
+        "width": 390,
+        "height": 800,
+        "dpr": 1
+      },
+      "document": {
+        "width": 390,
+        "height": 800
+      }
+    },
+    "file": "local-before-390x800.png",
+    "sha256": "b5e728b1f076c1e9f5b3ff8e41370441d4578db9719a11f374e27ca3d0cf3de5"
+  },
+  "after": {
+    "state": {
+      "title": "Sudoku Master",
+      "viewport": {
+        "width": 390,
+        "height": 800,
+        "dpr": 1
+      },
+      "visibleHome": true,
+      "cards": [
+        {
+          "label": "Daily Challenge",
+          "visible": true
+        },
+        {
+          "label": "Start Arrow Master",
+          "visible": true
+        },
+        {
+          "label": "Start One Line",
+          "visible": true
+        }
+      ],
+      "level": "2",
+      "levelMeta": "00:00 - Beginner",
+      "streak": "1",
+      "boxes": {
+        "top": {
+          "x": 260,
+          "y": 31,
+          "width": 108,
+          "height": 32
+        },
+        "cards": {
+          "x": -38,
+          "y": 98,
+          "width": 466,
+          "height": 234
+        },
+        "identity": {
+          "x": 103.90625,
+          "y": 380,
+          "width": 182.171875,
+          "height": 79.390625
+        },
+        "level": {
+          "x": 31,
+          "y": 567.390625,
+          "width": 328,
+          "height": 60
+        },
+        "newGame": {
+          "x": 31,
+          "y": 640.390625,
+          "width": 328,
+          "height": 58
+        },
+        "nav": {
+          "x": 0,
+          "y": 734,
+          "width": 390,
+          "height": 66
+        }
+      },
+      "document": {
+        "width": 390,
+        "height": 800,
+        "bodyWidth": 390
+      }
+    },
+    "file": "local-after-390x800.png",
+    "sha256": "ce16f2a05171f9dd5241d42526644eaed264b478149084d64dd07f82794df5ef"
+  },
+  "interactions": {
+    "statsDialog": true,
+    "newGame": {
+      "difficulty": "1",
+      "mode": "killer"
+    },
+    "newGameResult": {
+      "visible": true,
+      "mode": "Killer Sudoku",
+      "difficulty": "Easy"
+    },
+    "resume": true,
+    "daily": {
+      "visible": true,
+      "label": "DAILY CHALLENGE · 2026-12-08"
+    }
+  },
+  "compact320x568": {
+    "viewport": {
+      "width": 320,
+      "height": 568
+    },
+    "document": {
+      "width": 320,
+      "height": 568
+    },
+    "scroll": {
+      "top": 0,
+      "height": 568,
+      "clientHeight": 568
+    },
+    "level": {
+      "top": 359.59375,
+      "bottom": 403.59375,
+      "height": 44
+    },
+    "newGame": {
+      "top": 411.59375,
+      "bottom": 455.59375,
+      "height": 44
+    },
+    "nav": {
+      "top": 502,
+      "bottom": 568,
+      "height": 66
+    },
+    "controlsAboveNav": true
+  },
+  "runtimeErrors": [],
+  "fidelityDecision": "NOT PASSED: one current store home screenshot is now directly compared; puzzle modes, complete level progression, other screens, original audio and physical Android remain unverified."
+}

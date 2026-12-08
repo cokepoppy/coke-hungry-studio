@@ -220,15 +220,15 @@
   function updateDailyCard() {
     const today = dateKey();
     const completed = loadJson('sudokuBlastDailyV1', '');
-    const options = { month: 'short', day: 'numeric' };
-    el.dailyDate.textContent = new Date().toLocaleDateString(undefined, options).toUpperCase();
-    if (completed === today) { el.dailyStatus.textContent = 'Daily puzzle complete'; el.streak.textContent = Math.max(1, stats.streak) + ' day streak — lovely work'; }
-    else { el.dailyStatus.textContent = 'Your daily challenge'; el.streak.textContent = stats.streak ? stats.streak + ' day streak · keep it going' : 'Build a streak, one grid at a time'; }
+    const options = { month: 'long', day: 'numeric' };
+    el.dailyDate.textContent = new Date().toLocaleDateString('en-US', options);
+    el.dailyStatus.textContent = completed === today ? 'Done' : 'Play';
+    el.streak.textContent = stats.streak ? stats.streak + ' day streak' : 'Daily puzzle';
   }
 
   function updateHome() {
     updateDailyCard();
-    el.continue.hidden = !(savedGame && !savedGame.finished);
+    el.continue.hidden = false;
     const solved = stats.solved || 0;
     $('#miniGameSection').hidden = !stats.miniGamesUnlocked;
     el.home.classList.toggle('has-mini-games', Boolean(stats.miniGamesUnlocked));
@@ -236,6 +236,14 @@
     $('#statStreak').textContent = stats.streak || 0;
     $('#statBest').textContent = stats.bestSeconds ? formatTime(stats.bestSeconds) : '—';
     $('#statHints').textContent = stats.hints || 0;
+    $('#homeStreakCount').textContent = Math.max(Number(stats.streak) || 0, solved ? 1 : 0);
+    const activeSave = savedGame && !savedGame.finished ? savedGame : null;
+    const homeLevel = activeSave ? activeSave.puzzleNumber : solved + 1;
+    const homeDifficulty = activeSave ? activeSave.difficulty : selectedDifficulty;
+    const homeSeconds = activeSave ? activeSave.seconds || 0 : 0;
+    const homeDifficultyName = homeDifficulty === 0 ? 'Beginner' : (DIFFICULTIES[homeDifficulty] || DIFFICULTIES[0]).name;
+    $('#homeLevelNumber').textContent = homeLevel;
+    $('#homeLevelMeta').textContent = `${formatTime(homeSeconds)} - ${homeDifficultyName}`;
   }
 
   function startMiniGame(kind, level = Number(miniProgress[kind] || 1)) {
@@ -755,11 +763,17 @@
   $('#miniGameBack').addEventListener('click', goHome);
   $('#miniGameNext').addEventListener('click', nextMiniLevel);
   $('#miniGameReset').addEventListener('click', resetMiniLevel);
-  el.continue.addEventListener('click', () => startPuzzle({ resume: true }));
-  $('#dailyButton').addEventListener('click', () => {
+  el.continue.addEventListener('click', () => startPuzzle({ resume: Boolean(savedGame && !savedGame.finished) }));
+  $('#homeNewGame').addEventListener('click', () => { audio && audio.playTap(); openModal('newGameDialog'); });
+  function startDailyPuzzle() {
     if (loadJson('sudokuBlastDailyV1', '') === dateKey()) { showToast('Today’s daily puzzle is complete. Come back tomorrow for a fresh one.'); return; }
     startPuzzle({ daily: true });
-  });
+  }
+  $('#dailyButton').addEventListener('click', startDailyPuzzle);
+  $('#homeDailyShortcut').addEventListener('click', startDailyPuzzle);
+  $('#homeDailyTab').addEventListener('click', startDailyPuzzle);
+  $('#homeHomeTab').addEventListener('click', () => { updateHome(); window.scrollTo(0, 0); });
+  $('#homeStatsTab').addEventListener('click', () => { updateHome(); openModal('statsDialog'); });
   $('#backButton').addEventListener('click', goHome);
   $('#pauseButton').addEventListener('click', pausePuzzle);
   $('#resumeButton').addEventListener('click', resumePuzzle);
