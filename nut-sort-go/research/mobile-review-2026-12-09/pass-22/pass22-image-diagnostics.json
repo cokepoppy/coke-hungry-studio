@@ -1,0 +1,88 @@
+[
+  {
+    "state": "Opening + rule tip (11.0 s)",
+    "source": "../pass-19/source-frames/l12-opening-11.0.png",
+    "local": "pass22-level1-392x854-online-frame-opening.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "fullFrameRGBMAE": 6.6,
+    "interpretation": "localized image-distance diagnostic; not a similarity percentage",
+    "boardRegionRGBMAE": 10.106,
+    "boardRegion": [
+      45,
+      330,
+      347,
+      505
+    ],
+    "ruleTipRegionRGBMAE": 30.596,
+    "ruleTipRegion": [
+      35,
+      520,
+      357,
+      670
+    ]
+  },
+  {
+    "state": "Mid-play (17.7 s)",
+    "source": "../pass-19/source-frames/l12-midplay-17.7.png",
+    "local": "pass22-level1-392x854-online-frame-move-final-pre-clear.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "fullFrameRGBMAE": 13.009,
+    "interpretation": "localized image-distance diagnostic; not a similarity percentage",
+    "boardRegionRGBMAE": 12.823,
+    "boardRegion": [
+      45,
+      330,
+      347,
+      505
+    ],
+    "ruleTipRegionRGBMAE": 31.82,
+    "ruleTipRegion": [
+      35,
+      520,
+      357,
+      670
+    ]
+  },
+  {
+    "state": "Clear expanded (19.0 s)",
+    "source": "../pass-19/source-frames/l12-clear-expanded-19.0.png",
+    "local": "pass22-level1-392x854-online-frame-clear-animation-expanded-50ms.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "fullFrameRGBMAE": 8.12,
+    "interpretation": "localized image-distance diagnostic; not a similarity percentage",
+    "boardRegionRGBMAE": 29.487,
+    "boardRegion": [
+      0,
+      310,
+      392,
+      500
+    ]
+  },
+  {
+    "state": "Clear settled (19.4 s)",
+    "source": "../pass-19/source-frames/l12-clear-settled-19.4.png",
+    "local": "pass22-level1-392x854-online-frame-clear-animation-settled-420ms.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "fullFrameRGBMAE": 7.059,
+    "interpretation": "localized image-distance diagnostic; not a similarity percentage",
+    "boardRegionRGBMAE": 21.629,
+    "boardRegion": [
+      0,
+      310,
+      392,
+      500
+    ]
+  }
+]

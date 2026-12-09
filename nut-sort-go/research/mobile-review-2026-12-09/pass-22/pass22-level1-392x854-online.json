@@ -1,0 +1,339 @@
+{
+  "date": "2026-12-09T07:50:35.998Z",
+  "browser": "Chrome headless touch emulation; not a physical handset",
+  "viewportCssPx": [
+    392,
+    854
+  ],
+  "offlineMode": false,
+  "sourceTimedRoute": true,
+  "routeSource": "source-backed-route-fixture",
+  "input": {
+    "firstMove": "tap source then tap destination",
+    "remainingMoves": "tap source then tap destination"
+  },
+  "serviceWorkerController": "http://127.0.0.1:8777/sw.js",
+  "cacheState": {
+    "keys": [
+      "nut-sort-go-v58"
+    ],
+    "css": true,
+    "game": true,
+    "cacheVersion": "nut-sort-go-v58",
+    "assets": [
+      {
+        "name": "bolt-hardware.png",
+        "ok": true
+      },
+      {
+        "name": "bolt-tip.png",
+        "ok": true
+      },
+      {
+        "name": "progress-token.png",
+        "ok": true
+      },
+      {
+        "name": "nut-red.png",
+        "ok": true
+      },
+      {
+        "name": "nut-yellow.png",
+        "ok": true
+      },
+      {
+        "name": "nut-green.png",
+        "ok": true
+      },
+      {
+        "name": "nut-cyan.png",
+        "ok": true
+      },
+      {
+        "name": "tool-undo.png",
+        "ok": true
+      },
+      {
+        "name": "tool-hint.png",
+        "ok": true
+      },
+      {
+        "name": "tool-add-bolt.png",
+        "ok": true
+      },
+      {
+        "name": "reward-wheel.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet12.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet28.png",
+        "ok": true
+      }
+    ]
+  },
+  "offlineReload": null,
+  "opening": {
+    "title": "LEVEL 1-2",
+    "viewport": [
+      392,
+      854,
+      1
+    ],
+    "bolts": [
+      {
+        "i": 0,
+        "x": 117.59,
+        "y": 421.5,
+        "count": 4,
+        "colors": [
+          "red",
+          "red",
+          "yellow",
+          "red"
+        ]
+      },
+      {
+        "i": 1,
+        "x": 195.98,
+        "y": 421.5,
+        "count": 4,
+        "colors": [
+          "yellow",
+          "yellow",
+          "yellow",
+          "red"
+        ]
+      },
+      {
+        "i": 2,
+        "x": 274.39,
+        "y": 421.5,
+        "count": 0,
+        "colors": []
+      }
+    ],
+    "tutorialGuide": {
+      "message": "A nut can only go on top of\na nut of the same color",
+      "visible": true,
+      "handVisible": false,
+      "handDisplay": "none",
+      "handOpacity": "1",
+      "handRect": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rect": [
+        35.3,
+        557,
+        321.4,
+        48.8
+      ]
+    },
+    "overflow": {
+      "document": 392,
+      "body": 392
+    }
+  },
+  "checkpoints": [
+    {
+      "move": 1,
+      "progress": "4",
+      "counts": [
+        4,
+        3,
+        1
+      ]
+    },
+    {
+      "move": 2,
+      "progress": "4",
+      "counts": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "move": 3,
+      "progress": "6",
+      "counts": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "move": 4,
+      "progress": "6",
+      "counts": [
+        1,
+        4,
+        3
+      ]
+    },
+    {
+      "move": 5,
+      "progress": "8",
+      "counts": [
+        0,
+        4,
+        4
+      ]
+    }
+  ],
+  "clearState": {
+    "progress": "12",
+    "banner": "WELL DONE",
+    "bannerStyle": false,
+    "earlyBannerStyle": true,
+    "bannerVisual": {
+      "opacity": "1",
+      "display": "grid",
+      "transform": "matrix(1, 0, 0, 1, 0, -30)",
+      "animationName": "early-clear-plate-in",
+      "animationDuration": "0.42s",
+      "animationCurrentTime": 0,
+      "animationPlayState": "running",
+      "rect": [
+        15.7,
+        361,
+        360.6,
+        72
+      ]
+    },
+    "clearHidden": false,
+    "winModalHidden": true,
+    "toastVisible": false,
+    "toastText": "A nut can only go on top ofa nut of the same color",
+    "colors": [
+      null,
+      "yellow",
+      "red"
+    ],
+    "completed": 2,
+    "bolts": 3
+  },
+  "clearScreenshot": {
+    "file": "pass22-level1-392x854-online-clear.png",
+    "sha256": "53e9466884c31b67605cf64b1ba62db01bab03a0ad15f0f1c1d58c8bfc2fec97"
+  },
+  "frameCaptures": [
+    {
+      "phase": "opening",
+      "file": "pass22-level1-392x854-online-frame-opening.png",
+      "sha256": "b93afb1ff509ed08420a5136670243fc0b3e68b2cf613803ebb679289642bafc"
+    },
+    {
+      "phase": "move-01",
+      "file": "pass22-level1-392x854-online-frame-move-01.png",
+      "sha256": "69a855d8d9a549ad7bcfd61a2284fa12f3fc6a1440559178912006f6ca07a515"
+    },
+    {
+      "phase": "move-02",
+      "file": "pass22-level1-392x854-online-frame-move-02.png",
+      "sha256": "171c07854acce87dec0736b0055438ed72892bccd318bfcae8e27bdc104a23a8"
+    },
+    {
+      "phase": "move-03",
+      "file": "pass22-level1-392x854-online-frame-move-03.png",
+      "sha256": "c85b6489af2249b2d4b54fe33f48585ad86cbfb4783fa149dc7a5b4be69596fd"
+    },
+    {
+      "phase": "move-04",
+      "file": "pass22-level1-392x854-online-frame-move-04.png",
+      "sha256": "35cdf7622d2d12abfa33237604f1d6fd3128524f323dc4731519346f7ccff63a"
+    },
+    {
+      "phase": "move-final-pre-clear",
+      "file": "pass22-level1-392x854-online-frame-move-final-pre-clear.png",
+      "sha256": "017ecfc44604feec5fa0d30e7c2c097e7e98072e200bbe21534525f04f1f8fb2"
+    },
+    {
+      "phase": "clear-animation-expanded-50ms",
+      "file": "pass22-level1-392x854-online-frame-clear-animation-expanded-50ms.png",
+      "sha256": "14e6addf20530b9fe7f8c06b9a49b343b4d1cee1d4e995313a216819c8b06385"
+    },
+    {
+      "phase": "clear-animation-settled-420ms",
+      "file": "pass22-level1-392x854-online-frame-clear-animation-settled-420ms.png",
+      "sha256": "9be5605daaba580dbad9265dbdf573a3aaf4f2451ede08780f6087f64210fbc0"
+    },
+    {
+      "phase": "clear",
+      "file": "pass22-level1-392x854-online-clear.png",
+      "sha256": "53e9466884c31b67605cf64b1ba62db01bab03a0ad15f0f1c1d58c8bfc2fec97"
+    },
+    {
+      "phase": "clear-settled",
+      "file": "pass22-level1-392x854-online-frame-clear-settled.png",
+      "sha256": "d4a68f92d0e60236dffaad2070d8f32daff9c69d75ea0354c1917b32f7998209"
+    },
+    {
+      "phase": "result-reveal",
+      "file": "pass22-level1-392x854-online-frame-result-reveal.png",
+      "sha256": "8ccbaec07d19baacbd3dedb7ebcef8d282ec1209e4e6d23ee42d8e11a40b0c0d"
+    },
+    {
+      "phase": "result-home-tutorial",
+      "file": "pass22-level1-392x854-online-frame-result-home-tutorial.png",
+      "sha256": "5d720642ab5957aa19a6c61590825dac0de8e9dc849cba01717d8021fdeae86e"
+    }
+  ],
+  "captureWinDelayOverrideMs": 1450,
+  "captureClearDelayOverrideMs": 1300,
+  "finalBoard": {
+    "move": 5,
+    "progress": "8",
+    "counts": [
+      0,
+      4,
+      4
+    ]
+  },
+  "resultWalletAtReveal": {
+    "wallet": "0",
+    "reward": "x12",
+    "progress": "12",
+    "settled": false,
+    "earlyResultStyle": true,
+    "firstRoomResultStyle": true,
+    "levelThreeStyle": false,
+    "sourceFrame": "l12-result-reveal-20.6.png",
+    "pointerOpacity": 0,
+    "pointerVisible": false
+  },
+  "resultPointerAfter400ms": {
+    "opacity": 0,
+    "sourceFrame": "l12-result-home-tutorial-21.0.png",
+    "visible": true,
+    "homeHit": {
+      "target": "winHomeButton",
+      "active": true
+    },
+    "nextHit": {
+      "target": "nextButton",
+      "active": true
+    }
+  },
+  "resultWalletAfter1700ms": {
+    "wallet": "0",
+    "reward": "x12",
+    "settled": false
+  },
+  "resultActionEvidence": null,
+  "roomLoopEvidence": null,
+  "noOverflow": true,
+  "routeComplete": true,
+  "runtimeErrors": [],
+  "browserContextExceptions": [],
+  "screenshot": {
+    "file": "pass22-level1-392x854-online.png",
+    "sha256": "5d720642ab5957aa19a6c61590825dac0de8e9dc849cba01717d8021fdeae86e"
+  }
+}

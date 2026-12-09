@@ -522,7 +522,9 @@ function renderTutorialGuide() {
     return;
   }
   const messages = ['Tap to select a nut', 'Tap to move the nut', 'A nut can only go on top of a nut of the same color'];
-  ui.callout.textContent = messages[state.tutorialStep];
+  if (state.tutorialStep === 2 && state.sublevel === 2) {
+    ui.callout.replaceChildren('A nut can only go on top of', document.createElement('br'), 'a nut of the same color');
+  } else ui.callout.textContent = messages[state.tutorialStep];
   ui.callout.classList.add('is-visible');
   const stage = ui.callout.closest('.sort-stage');
   let targetIndex = state.tutorialStep === 1 ? state.selectedBolt : null;
@@ -531,7 +533,7 @@ function renderTutorialGuide() {
   } else if (state.tutorialStep === 0) {
     targetIndex = state.tubes.findIndex((tube) => tube.length > 0);
   }
-  if (targetIndex >= 0) {
+  if (Number.isInteger(targetIndex) && targetIndex >= 0) {
     const bolt = ui.boltField.querySelector('[data-index="' + targetIndex + '"]');
     const boltRect = bolt.getBoundingClientRect();
     const stageRect = stage.getBoundingClientRect();
@@ -545,7 +547,10 @@ function renderTutorialGuide() {
       state.tutorialStep = 3;
       renderTutorialGuide();
       saveState();
-    }, 9000);
+    // The source Level 1-2 rule tip remains through the 17.7 s mid-play
+    // frame, then is gone by the 19.0 s clear. Its visible window is about
+    // 6.7–8.0 s from this board's opening, so settle near the midpoint.
+    }, 7600);
   }
 }
 
