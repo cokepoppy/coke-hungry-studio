@@ -1,0 +1,97 @@
+{
+  "sourceWindowMs": [
+    9800,
+    14500
+  ],
+  "timestampClock": "CDP monotonic timestamp calibrated to host wall time using first received screencast frame",
+  "clearEventMs": 10811.599999964237,
+  "resultEventMs": 14799.4,
+  "selectedFrames": {
+    "clear": {
+      "targetElapsedMs": 10800,
+      "actualElapsedMs": 10801.7,
+      "deltaMs": 1.7,
+      "file": "pass13-level4-clear-local-392x854.png",
+      "frame": 5
+    },
+    "resultWallet12": {
+      "targetElapsedMs": 11800,
+      "actualElapsedMs": 12301.7,
+      "deltaMs": 501.7,
+      "file": "pass13-level4-result-wallet12-local-392x854.png",
+      "frame": 7
+    },
+    "settledWallet28": {
+      "targetElapsedMs": 13700,
+      "actualElapsedMs": 12901.6,
+      "deltaMs": -798.4,
+      "file": "pass13-level4-settled-wallet28-local-392x854.png",
+      "frame": 9
+    }
+  },
+  "frames": [
+    {
+      "file": "pass13-animation-frames/frame-001-10635ms.png",
+      "elapsedMs": 10635,
+      "timestamp": 1796714161.612994,
+      "frame": 1,
+      "receivedAt": "2026-12-08T07:16:01.677Z"
+    },
+    {
+      "file": "pass13-animation-frames/frame-002-10668ms.png",
+      "elapsedMs": 10668.3,
+      "timestamp": 1796714161.646327,
+      "frame": 2,
+      "receivedAt": "2026-12-08T07:16:01.758Z"
+    },
+    {
+      "file": "pass13-animation-frames/frame-003-10702ms.png",
+      "elapsedMs": 10701.7,
+      "timestamp": 1796714161.679659,
+      "frame": 3,
+      "receivedAt": "2026-12-08T07:16:01.866Z"
+    },
+    {
+      "file": "pass13-animation-frames/frame-004-10768ms.png",
+      "elapsedMs": 10768.3,
+      "timestamp": 1796714161.746325,
+      "frame": 4,
+      "receivedAt": "2026-12-08T07:16:03.114Z"
+    },
+    {
+      "file": "pass13-animation-frames/frame-005-10802ms.png",
+      "elapsedMs": 10801.7,
+      "timestamp": 1796714161.779657,
+      "frame": 5,
+      "receivedAt": "2026-12-08T07:16:03.634Z"
+    },
+    {
+      "file": "pass13-animation-frames/frame-006-11035ms.png",
+      "elapsedMs": 11035,
+      "timestamp": 1796714162.013001,
+      "frame": 6,
+      "receivedAt": "2026-12-08T07:16:04.291Z"
+    },
+    {
+      "file": "pass13-animation-frames/frame-007-12302ms.png",
+      "elapsedMs": 12301.7,
+      "timestamp": 1796714163.279658,
+      "frame": 7,
+      "receivedAt": "2026-12-08T07:16:05.601Z"
+    },
+    {
+      "file": "pass13-animation-frames/frame-008-12852ms.png",
+      "elapsedMs": 12851.6,
+      "timestamp": 1796714163.829641,
+      "frame": 8,
+      "receivedAt": "2026-12-08T07:16:05.754Z"
+    },
+    {
+      "file": "pass13-animation-frames/frame-009-12902ms.png",
+      "elapsedMs": 12901.6,
+      "timestamp": 1796714163.879643,
+      "frame": 9,
+      "receivedAt": "2026-12-08T07:16:05.772Z"
+    }
+  ]
+}

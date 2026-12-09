@@ -1,0 +1,37 @@
+{
+  "captureMode": "result",
+  "sourceVideo": "https://www.youtube.com/watch?v=IMDGCcRem4s",
+  "sourceOpeningSeconds": 46.3,
+  "captureClock": "performance.now; Page.captureScreenshot request and response timing recorded separately from host transport latency",
+  "captures": [
+    {
+      "name": "result-wallet12",
+      "sourceTargetElapsedMs": 11800,
+      "screenshotRequestElapsedMs": 11902.8,
+      "deltaMs": 102.8,
+      "screenshot": "pass13-level4-result-wallet12-local-392x854.png",
+      "screenshotTiming": {
+        "requestAt": 13673.400000035763,
+        "responseAt": 13797.600000023842,
+        "hostCommandLatencyMs": 123
+      },
+      "timingNote": "Page.captureScreenshot snapshots the rendered surface near command dispatch; hostCommandLatencyMs measures response/encoding and is not used as the phase timestamp."
+    },
+    {
+      "name": "settled-wallet28",
+      "sourceTargetElapsedMs": 13700,
+      "screenshotRequestElapsedMs": 13701.1,
+      "deltaMs": 1.1,
+      "screenshot": "pass13-level4-settled-wallet28-local-392x854.png",
+      "screenshotTiming": {
+        "requestAt": 15471.699999988079,
+        "responseAt": 15597.199999988079,
+        "hostCommandLatencyMs": 125
+      },
+      "timingNote": "Page.captureScreenshot snapshots the rendered surface near command dispatch; hostCommandLatencyMs measures response/encoding and is not used as the phase timestamp."
+    }
+  ],
+  "clearEventMs": 10778,
+  "resultEventMs": 11779.199999988079,
+  "rewardSettledEventMs": 13330.699999988079
+}
