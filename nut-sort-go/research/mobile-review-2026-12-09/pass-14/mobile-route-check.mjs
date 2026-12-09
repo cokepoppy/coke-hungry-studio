@@ -1,0 +1,187 @@
+#!/usr/bin/env node
+import { spawn } from 'node:child_process';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const appDir = process.env.NUT_SORT_APP_DIR || resolve(here, '../../../..');
+const width = process.env.NUT_SORT_WIDTH === '360' ? 360 : 390;
+const height = width === 360 ? 640 : 844;
+const offlineMode = process.env.NUT_SORT_OFFLINE === '1';
+const dragFirstMove = process.env.NUT_SORT_DRAG === '1';
+const port = 8775;
+const url = `http://127.0.0.1:${port}/`;
+const profile = `/tmp/nut-sort-pass14-mobile-${width}-${offlineMode ? 'offline' : 'online'}-profile`;
+const screenshotName = `pass14-level4-${width}x${height}-${offlineMode ? 'offline' : 'online'}.png`;
+const reportName = `pass14-level4-${width}x${height}-${offlineMode ? 'offline' : 'online'}.json`;
+const moves = [[3,4],[3,4],[0,5],[0,5],[0,5],[0,4],[1,0],[1,0],[1,4],[1,0],[2,1],[2,1],[3,1],[3,0],[2,1],[2,5]];
+const preset = {
+  level: 4, sublevel: 1, screws: 0, runScrews: 0, runSolvedCount: 0,
+  buildStage: 0, roomBuildPrompt: false, tutorialSeen: true,
+  musicEnabled: true, effectsEnabled: true, vibrationEnabled: false,
+  pendingWin: false, pendingReward: 0, run: null,
+};
+const chromePath = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const constrainedProcessMode = process.env.NUT_SORT_SINGLE_PROCESS === '1';
+await rm(profile, { recursive: true, force: true });
+await mkdir(profile, { recursive: true });
+const server = spawn('python3', ['-m', 'http.server', String(port), '--bind', '127.0.0.1'], { cwd: join(appDir, 'nut-sort-go'), stdio: 'ignore' });
+const chrome = spawn(chromePath, [
+  '--headless=new', '--no-first-run', '--no-default-browser-check',
+  '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+  ...(constrainedProcessMode ? ['--single-process', '--no-zygote'] : []),
+  '--disable-background-networking', '--disable-component-update', '--disable-gpu',
+], { stdio: 'ignore' });
+
+let socket;
+let nextId = 1;
+const pending = new Map();
+const errors = [];
+const browserContextExceptions = [];
+const sleep = (ms) => new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
+
+async function waitFor(fn, label, timeoutMs = 10000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    const value = await fn();
+    if (value) return value;
+    await sleep(80);
+  }
+  throw new Error(`Timed out waiting for ${label}`);
+}
+
+async function send(method, params = {}) {
+  const id = nextId++;
+  const resultPromise = new Promise((resolvePromise, reject) => {
+    pending.set(id, { resolve: resolvePromise, reject });
+    setTimeout(() => {
+      if (pending.has(id)) { pending.delete(id); reject(new Error(`CDP timeout: ${method}`)); }
+    }, 15000).unref();
+  });
+  socket.send(JSON.stringify({ id, method, params }));
+  const response = await resultPromise;
+  if (response.error) throw new Error(response.error.message);
+  return response.result;
+}
+
+async function evaluate(expression) {
+  const response = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+  if (response.exceptionDetails) throw new Error(response.exceptionDetails.text || 'Runtime.evaluate failed');
+  return response.result?.value;
+}
+
+async function touch(type, x, y) {
+  const touchPoints = type === 'touchEnd' ? [] : [{ x, y, id: 1, radiusX: 1, radiusY: 1, force: 1 }];
+  return send('Input.dispatchTouchEvent', { type, touchPoints });
+}
+
+async function tap(x, y, settleMs = 75) {
+  await Promise.all([touch('touchStart', x, y), touch('touchEnd', x, y)]);
+  await sleep(settleMs);
+}
+
+async function drag(fromX, fromY, toX, toY, settleMs = 100) {
+  await touch('touchStart', fromX, fromY);
+  await sleep(45);
+  await touch('touchMove', toX, toY);
+  await sleep(45);
+  await touch('touchEnd', toX, toY);
+  await sleep(settleMs);
+}
+
+try {
+  await waitFor(async () => { try { return (await fetch(url)).ok; } catch { return false; } }, 'local server');
+  const activePortFile = join(profile, 'DevToolsActivePort');
+  const portLines = await waitFor(async () => {
+    try { return (await readFile(activePortFile, 'utf8')).trim().split('\n'); } catch { return null; }
+  }, 'Chrome DevTools endpoint');
+  const targets = await waitFor(async () => {
+    try { return await (await fetch(`http://127.0.0.1:${portLines[0]}/json/list`)).json(); } catch { return null; }
+  }, 'Chrome page');
+  const page = targets.find((target) => target.type === 'page');
+  if (!page) throw new Error('Chrome has no page target');
+  socket = new WebSocket(page.webSocketDebuggerUrl);
+  await new Promise((resolvePromise, reject) => {
+    socket.addEventListener('open', resolvePromise, { once: true });
+    socket.addEventListener('error', reject, { once: true });
+  });
+  socket.addEventListener('message', (event) => {
+    const message = JSON.parse(event.data);
+    if (message.method === 'Runtime.exceptionThrown') {
+      const detail = message.params.exceptionDetails || {};
+      const entry = { text: detail.text, exception: detail.exception?.description, line: detail.lineNumber, url: detail.url };
+      if (detail.url?.startsWith('chrome-error://')) browserContextExceptions.push(entry);
+      else errors.push(entry);
+    }
+    if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error') {
+      errors.push({ type: 'console.error', message: message.params.args?.map((item) => item.value || item.description || '').join(' ') });
+    }
+    if (message.id && pending.has(message.id)) {
+      const slot = pending.get(message.id);
+      pending.delete(message.id);
+      slot.resolve(message);
+    }
+  });
+
+  await send('Page.enable');
+  await send('Runtime.enable');
+  await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true, screenWidth: width, screenHeight: height });
+  await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: `localStorage.setItem('nut-sort-go-progress-v1', ${JSON.stringify(JSON.stringify(preset))});` });
+  await send('Page.navigate', { url });
+  await waitFor(async () => evaluate(`document.readyState === 'complete' && !!document.querySelector('#playButton')`), 'initial app load');
+  const controller = offlineMode
+    ? await waitFor(async () => evaluate('navigator.serviceWorker.controller?.scriptURL || null'), 'service worker control')
+    : await waitFor(async () => evaluate('navigator.serviceWorker.controller?.scriptURL || null'), 'service worker control');
+  const cacheState = await evaluate(`(async()=>({keys:await caches.keys(),css:!!await caches.match(new URL('./styles.css',location.href).href),game:!!await caches.match(new URL('./game.js',location.href).href),cacheVersion:(await caches.keys()).find(key=>key.startsWith('nut-sort-go-'))||null,assets:await Promise.all(['bolt-hardware.png','bolt-tip.png','progress-token.png','nut-red.png','nut-yellow.png','nut-green.png','nut-cyan.png','tool-undo.png','tool-hint.png','tool-add-bolt.png'].map(async name=>({name,ok:!!await caches.match(new URL('./assets/nut-sort/'+name,location.href).href)}))) }))()`);
+  let offlineReload = null;
+  if (offlineMode) {
+    await send('Network.enable');
+    await send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0, connectionType: 'none' });
+    await send('Page.reload', { ignoreCache: true });
+    await waitFor(async () => evaluate(`document.readyState === 'complete' && !!document.querySelector('#playButton') && !!navigator.serviceWorker.controller`), 'offline reload');
+    offlineReload = await evaluate(`({href:location.href,css:[...document.styleSheets].some(sheet=>sheet.href?.endsWith('/styles.css')),gameScript:!!document.querySelector('script[src$="game.js"]'),controller:navigator.serviceWorker.controller?.scriptURL})`);
+  }
+
+  const startRect = await evaluate(`(()=>{const r=document.querySelector('#playButton').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+  await tap(startRect.x, startRect.y);
+  await waitFor(async () => evaluate(`!document.querySelector('#gameScreen').hidden && document.querySelectorAll('.bolt').length===6`), 'Level 4 board');
+  const opening = await evaluate(`({title:document.querySelector('#levelTitle').textContent,viewport:[innerWidth,innerHeight,devicePixelRatio],bolts:[...document.querySelectorAll('.bolt')].map((b,i)=>{const r=b.getBoundingClientRect();return{i,x:+(r.x+r.width/2).toFixed(2),y:+(r.y+r.height/2).toFixed(2),count:b.querySelectorAll('.nut').length}}),overflow:{document:document.documentElement.scrollWidth,body:document.body.scrollWidth}})`);
+  const checkpoints = [];
+  for (let index = 0; index < moves.length; index += 1) {
+    const [from, to] = moves[index];
+    const centers = await evaluate(`(()=>[${from},${to}].map(i=>{const r=document.querySelectorAll('.bolt')[i].getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}}))()`);
+    if (index === 0 && dragFirstMove) await drag(centers[0].x, centers[0].y, centers[1].x, centers[1].y);
+    else {
+      await tap(centers[0].x, centers[0].y, 55);
+      await tap(centers[1].x, centers[1].y, 65);
+    }
+    checkpoints.push(await evaluate(`({move:${index+1},progress:document.querySelector('#progressCount').textContent,counts:[...document.querySelectorAll('.bolt')].map(b=>b.querySelectorAll('.nut').length)})`));
+  }
+  await waitFor(async () => evaluate(`!document.querySelector('#clearEffect').hidden`), 'clear animation');
+  await waitFor(async () => evaluate(`!document.querySelector('#winModal').hidden`), 'result screen', 5000);
+  const resultWallet12 = await evaluate(`({wallet:document.querySelector('#winWalletValue').textContent,reward:document.querySelector('#rewardValue').textContent,progress:document.querySelector('#progressCount').textContent,settled:document.querySelector('#winModal').classList.contains('reward-settled')})`);
+  await sleep(1700);
+  const resultWallet28 = await evaluate(`({wallet:document.querySelector('#winWalletValue').textContent,reward:document.querySelector('#rewardValue').textContent,settled:document.querySelector('#winModal').classList.contains('reward-settled')})`);
+  const shot = await send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false });
+  const screenshot = Buffer.from(shot.data, 'base64');
+  await writeFile(join(here, screenshotName), screenshot);
+  const finalBoard = checkpoints.at(-1);
+  const routeComplete = finalBoard.counts.join(',') === '4,4,0,0,4,4' && resultWallet12.reward === 'x16' && resultWallet28.wallet === '28';
+  const noOverflow = opening.overflow.document <= width && opening.overflow.body <= width && opening.bolts.every((bolt) => bolt.x > 0 && bolt.x < width);
+  const result = {
+    date: new Date().toISOString(), browser: `Chrome headless touch emulation${constrainedProcessMode ? ' single-process' : ''}; not a physical handset`, viewportCssPx: [width, height], offlineMode, input: { firstMove: dragFirstMove ? 'touchStart→touchMove→touchEnd drag' : 'tap source then tap destination', remainingMoves: 'tap source then tap destination' },
+    serviceWorkerController: controller, cacheState, offlineReload, opening, checkpoints,
+    finalBoard, resultWallet12, resultWallet28, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions,
+    screenshot: { file: screenshotName, sha256: createHash('sha256').update(screenshot).digest('hex') },
+  };
+  await writeFile(join(here, reportName), JSON.stringify(result, null, 2) + '\n');
+  console.log(JSON.stringify({ viewportCssPx: [width,height], offlineMode, input: result.input, serviceWorkerController: controller, cacheKeys: cacheState.keys, finalBoard, resultWallet12, resultWallet28, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions, screenshot: result.screenshot, report: reportName }, null, 2));
+  if (!routeComplete || !noOverflow || errors.length) throw new Error('Route, viewport fit, or runtime-error assertion failed');
+} finally {
+  if (socket) socket.close();
+  chrome.kill('SIGTERM');
+  server.kill('SIGTERM');
+}

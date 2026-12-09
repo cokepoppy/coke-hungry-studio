@@ -1,0 +1,50 @@
+{
+  "captureMode": "all",
+  "sourceVideo": "https://www.youtube.com/watch?v=IMDGCcRem4s",
+  "sourceOpeningSeconds": 46.3,
+  "captureClock": "performance.now; Page.captureScreenshot request and response timing recorded separately from host transport latency",
+  "captures": [
+    {
+      "name": "clear",
+      "sourceTargetElapsedMs": 10800,
+      "screenshotRequestElapsedMs": 10807.5,
+      "deltaMs": 7.5,
+      "screenshot": "baseline-level4-clear-local-392x854.png",
+      "screenshotTiming": {
+        "requestAt": 11994.5,
+        "responseAt": 12223,
+        "hostCommandLatencyMs": 228
+      },
+      "timingNote": "Page.captureScreenshot snapshots the rendered surface near command dispatch; hostCommandLatencyMs measures response/encoding and is not used as the phase timestamp."
+    },
+    {
+      "name": "result-wallet12",
+      "sourceTargetElapsedMs": 11800,
+      "screenshotRequestElapsedMs": 11902.2,
+      "deltaMs": 102.2,
+      "screenshot": "baseline-level4-result-wallet12-local-392x854.png",
+      "screenshotTiming": {
+        "requestAt": 13089.200000047684,
+        "responseAt": 13314.300000011921,
+        "hostCommandLatencyMs": 224
+      },
+      "timingNote": "Page.captureScreenshot snapshots the rendered surface near command dispatch; hostCommandLatencyMs measures response/encoding and is not used as the phase timestamp."
+    },
+    {
+      "name": "settled-wallet28",
+      "sourceTargetElapsedMs": 13700,
+      "screenshotRequestElapsedMs": 13702,
+      "deltaMs": 2,
+      "screenshot": "baseline-level4-settled-wallet28-local-392x854.png",
+      "screenshotTiming": {
+        "requestAt": 14889,
+        "responseAt": 14980.300000011921,
+        "hostCommandLatencyMs": 89
+      },
+      "timingNote": "Page.captureScreenshot snapshots the rendered surface near command dispatch; hostCommandLatencyMs measures response/encoding and is not used as the phase timestamp."
+    }
+  ],
+  "clearEventMs": 10775.800000011921,
+  "resultEventMs": 11777,
+  "rewardSettledEventMs": 13328.600000023842
+}
