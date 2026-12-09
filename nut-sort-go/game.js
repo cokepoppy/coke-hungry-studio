@@ -451,6 +451,7 @@ function renderBoard() {
   if (!state.tubes.length) return;
   ui.game.classList.toggle('is-early-source-loop', state.level <= 3);
   ui.game.classList.toggle('is-first-room-loop', state.level === 1 && state.sublevel === 2);
+  ui.game.classList.toggle('is-late-source-screen', state.level >= 8);
   const layout = boltLayout(state.tubes.length);
   ui.boltField.style.setProperty('--layout-cols', String(layout.cols));
   ui.boltField.style.setProperty('--layout-rows', String(layout.rows));
@@ -495,7 +496,7 @@ function renderBoard() {
     tube.forEach((color, nutIndex) => {
       const nut = document.createElement('span');
       nut.className = 'nut color-' + color + (state.lastMovedTo === index && nutIndex === tube.length - 1 ? ' just-moved' : '');
-      nut.style.bottom = (nutIndex * 25) + 'px';
+      nut.style.bottom = (nutIndex * (state.level >= 8 ? 31 : 25)) + 'px';
       nut.setAttribute('aria-hidden', 'true');
       stack.appendChild(nut);
     });

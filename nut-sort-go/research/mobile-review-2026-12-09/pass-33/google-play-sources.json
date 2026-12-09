@@ -1,0 +1,54 @@
+{
+  "listing": "https://play.google.com/store/apps/details?id=com.nebula.nutsort",
+  "storeUpdatedOn": "2025-11-25",
+  "publisher": "Nebula Studio",
+  "appId": "com.nebula.nutsort",
+  "imagesCommitted": false,
+  "screenshots": [
+    {
+      "id": "play-01",
+      "content": "logo splash",
+      "source": "https://play-lh.googleusercontent.com/WESbfE3-Hb8h_yZiRGu86OVKFZHPrAQ0JdH7_Lsxf544CnDlOWIOG3NKLaX9AgXqrJryVqQM1sTvlgi5o7JIQQ=w526-h296",
+      "localInspectionFile": "../google-play/play-01.png",
+      "width": 506,
+      "height": 900,
+      "sha256": "846a321598aa3e2508e3d06396ef6b057e9e96f71b53200e970e759c06771367"
+    },
+    {
+      "id": "play-02",
+      "content": "level 11 gameplay with airborne pink nut",
+      "source": "https://play-lh.googleusercontent.com/d0M-eFezti9genl8uIqfMvmx3Qi7aWCGaDXIPrUFZ_XrtcJdBJ8Q81XSvn9XQI5Ar0M-EVQ7Ba_JC5ESb9TT_w=w526-h296",
+      "localInspectionFile": "../google-play/play-02.png",
+      "width": 506,
+      "height": 900,
+      "sha256": "3a6c987925de35c9736e54489b90f84926b7bee4ad15b9977c85f1153d2685ee"
+    },
+    {
+      "id": "play-03",
+      "content": "level 8 clear celebration",
+      "source": "https://play-lh.googleusercontent.com/3Kykt0528jZCHA0ZIzSXfpAsL1EBRfDPjakUMMn0KyTqn0tSGJVm8Gfe4FvnMQ8soEx1Z77UU59SCzZWdAKTQ=w526-h296",
+      "localInspectionFile": "../google-play/play-03.png",
+      "width": 506,
+      "height": 900,
+      "sha256": "082015d799516875286c06894dc0a8dc8a053b87da0defb248b76b97d94d4dc8"
+    },
+    {
+      "id": "play-04",
+      "content": "level 10 gameplay stack-clear effect",
+      "source": "https://play-lh.googleusercontent.com/QxKxKMNrblWTUbjI4BHkW4tFSB4A-UhstkqmGFlnKhASn3xbBgrPVnum8Ylanjkde8N76sDiNPLHIYf2q-nYDw=w526-h296",
+      "localInspectionFile": "../google-play/play-04.png",
+      "width": 506,
+      "height": 900,
+      "sha256": "1ca07a8aac9a4c7789f4d51c5ec1c0a5aa5966e55fa3fb5ae3e21286bc709a7c"
+    },
+    {
+      "id": "play-05",
+      "content": "result and reward screen",
+      "source": "https://play-lh.googleusercontent.com/GJnSTjU7VSPyNvjYWkjrRpmVV6Te18kHUA_5WAhLmmwnbRUwUz2wuRNq5_KYGMKSMG1km0eMUBApTBMROqEj0jY=w526-h296",
+      "localInspectionFile": "../google-play/play-05.png",
+      "width": 506,
+      "height": 900,
+      "sha256": "656e04eabea210253324c9c79ab368afddbe27e17d35406872984ff38a4ea679"
+    }
+  ]
+}
