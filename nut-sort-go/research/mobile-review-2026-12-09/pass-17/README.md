@@ -6,7 +6,7 @@
 
 ## New source observations
 
-The [Google Play listing](https://play.google.com/store/apps/details?id=com.nebula.nutsort) exposes 15 gallery items. The visible sequence includes a cover, a Level 11 board with progress 0, a Level 8 clear frame, a Level 10 in-progress board with progress 8, and a `WELL DONE` result card showing x20. In the Level 8 still, the four-column/two-row solved layout is:
+The [Google Play listing](https://play.google.com/store/apps/details?id=com.nebula.nutsort) exposes 15 gallery slots that repeat five compositions three times: a cover, a Level 11 board with progress 0, a Level 8 clear frame, a Level 10 in-progress board with progress 8, and a `WELL DONE` result card showing x20. In the Level 8 still, the four-column/two-row solved layout is:
 
 ```text
 purple | empty | red   | empty
@@ -14,6 +14,8 @@ pink   | cyan  | green | yellow
 ```
 
 The clear banner is orange and reads `AWESOME`; the counter shows 24. This is a promotional still, not a gameplay capture. The listing's recent reviews report that the installed build differed from its promotional material, so these observations are treated as visible art/composition evidence only.
+
+The Level 8 promo also omits the lower tool row visible in the playable local screen and places the board at a different height. We match its verifiable stack order, progress, and banner, but do not claim full-screen pixel alignment to that still.
 
 The Level 4 reference is still the third-party [IOSTouchplayHD YouTube capture](https://www.youtube.com/watch?v=IMDGCcRem4s): its clear banner is blue `EXCELLENT`, and its result sequence shows wallet 12 / x16 followed by wallet 28. No developer-published gameplay walkthrough was found in the publisher site or the sources checked for this pass.
 
