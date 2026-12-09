@@ -19,6 +19,7 @@ const captureSourceFrames = process.env.NUT_SORT_CAPTURE_SOURCE === '1';
 const testResultHome = process.env.NUT_SORT_TEST_RESULT_HOME === '1';
 const testResultNext = process.env.NUT_SORT_TEST_RESULT_NEXT === '1';
 const sourceTimedRoute = process.env.NUT_SORT_SOURCE_TIMED_ROUTE === '1';
+const directCapture = process.env.NUT_SORT_DIRECT_CAPTURE === '1';
 const captureClearPhase = process.env.NUT_SORT_CAPTURE_CLEAR_PHASE || null;
 const clearCapturePhases = ['clear-onset-000ms', 'clear-score-200ms', 'clear-ribbon-400ms', 'clear-expanded-900ms', 'clear-settled-1300ms', 'clear-effects-2100ms'];
 if (captureClearPhase && (!sourceTimedRoute || !clearCapturePhases.includes(captureClearPhase))) throw new Error(`Unsupported clear capture phase: ${captureClearPhase}`);
@@ -26,7 +27,7 @@ const routeStepDelayMs = Math.min(3000, Math.max(250, Number(process.env.NUT_SOR
 const inputVariant = `${dragFirstMove ? '-drag-first' : ''}${roomLoop ? '-room-loop' : ''}`;
 const port = 8777;
 const url = `http://127.0.0.1:${port}/`;
-const passNumber = ['16', '17', '18', '19', '20', '21', '22', '23', '24'].includes(process.env.NUT_SORT_PASS) ? Number(process.env.NUT_SORT_PASS) : level === 8 ? 16 : 15;
+const passNumber = ['16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31'].includes(process.env.NUT_SORT_PASS) ? Number(process.env.NUT_SORT_PASS) : level === 8 ? 16 : 15;
 const passPrefix = `pass${passNumber}`;
 const outputDir = passNumber >= 16 ? resolve(here, `../pass-${passNumber}`) : here;
 await mkdir(outputDir, { recursive: true });
@@ -133,18 +134,19 @@ async function captureFrame(phase) {
   return capture;
 }
 
-async function captureTriggeredFrame({ phase, requestedAtMs }) {
-  const frame = latestScreencastFrame;
+async function captureTriggeredFrame({ phase, requestedAtMs, requestedAtWallMs }, freshScreenshot = false) {
+  const frame = freshScreenshot ? null : latestScreencastFrame;
   const shot = frame ? null : await send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false });
   const screenshot = frame?.data || Buffer.from(shot.data, 'base64');
   const file = `${passPrefix}-level${level}-${width}x${height}-${offlineMode ? 'offline' : 'online'}-frame-${phase}.png`;
   await writeFile(join(outputDir, file), screenshot);
+  const capturedAt = sourceTimedRoute && requestedAtMs !== null ? await evaluate(`({ms:+(performance.now()-window.__clearStartMs).toFixed(1),wall:performance.timeOrigin+performance.now()})`) : null;
   frameCaptures.push({
     phase,
     file,
     sha256: createHash('sha256').update(screenshot).digest('hex'),
     requestedAtMs,
-    ...(sourceTimedRoute ? { captureMethod: frame ? 'Page.startScreencast' : 'Page.captureScreenshot', screencastFrameNumber: frame?.frameNumber ?? null, screencastTimestamp: frame?.metadata?.timestamp ?? null, screencastReceivedAtMs: frame?.receivedAtMs ?? null } : {}),
+    ...(sourceTimedRoute ? { requestedAtWallMs, ...(capturedAt ? { capturedAtMs: capturedAt.ms, frameOffsetMs: Number((capturedAt.ms - requestedAtMs).toFixed(2)) } : {}), captureMethod: frame ? 'Page.startScreencast' : 'Page.captureScreenshot', screencastFrameNumber: frame?.frameNumber ?? null, screencastTimestamp: frame?.metadata?.timestamp ?? null, screencastReceivedAtMs: frame?.receivedAtMs ?? null } : {}),
   });
 }
 
@@ -200,7 +202,7 @@ try {
     if (message.method === 'Runtime.bindingCalled' && message.params.name === '__nutSortClearCapture') {
       try {
         const capture = JSON.parse(message.params.payload);
-        if (screencastStarted && capture.phase !== 'opening') requestedScreencastCaptures.push(capture);
+        if (screencastStarted && capture.phase !== 'opening') triggeredCaptureJobs.push(captureTriggeredFrame(capture, true));
         else triggeredCaptureJobs.push(captureTriggeredFrame(capture));
       }
       catch (error) { errors.push({ type: 'capture-trigger', message: error.message }); }
@@ -280,7 +282,7 @@ try {
     await Promise.all(triggeredCaptureJobs.splice(0));
   }
   else if (captureSourceFrames) await captureFrame('opening');
-  if (captureSourceFrames && sourceTimedRoute) {
+  if (captureSourceFrames && sourceTimedRoute && !directCapture) {
     await send('Page.startScreencast', { format: 'png', everyNthFrame: 1, maxWidth: width, maxHeight: height });
     screencastStarted = true;
   }
@@ -291,7 +293,7 @@ try {
   const routeMoveCount = routeMoves.length;
   let finalMoveElapsedMs = null;
   let finalTutorialCheckpoint = null;
-  if (captureSourceFrames && sourceTimedRoute) await evaluate(`(()=>{window.__clearStartMs=null;window.__clearCaptureCount=0;window.__clearTimingSamples=[];const effect=document.querySelector('#clearEffect');new MutationObserver(()=>{if(effect.hidden||window.__clearStartMs!==null)return;window.__clearStartMs=performance.now();window.__clearStartWallMs=performance.timeOrigin+window.__clearStartMs;const phases=[[0,'clear-onset-000ms'],[200,'clear-score-200ms'],[400,'clear-ribbon-400ms'],[900,'clear-expanded-900ms'],[1300,'clear-settled-1300ms'],[2100,'clear-effects-2100ms']];const phaseOffsets=Object.fromEntries(phases.map(([offset,phase])=>[phase,offset])),capturePhaseFilter=${JSON.stringify(captureClearPhase)};for(const[offset,phase]of phases)if(!capturePhaseFilter||phase===capturePhaseFilter)setTimeout(()=>{const requestedAtMs=+(performance.now()-window.__clearStartMs).toFixed(1);window.__nutSortClearCapture(JSON.stringify({phase,requestedAtMs,requestedAtWallMs:window.__clearStartWallMs+requestedAtMs}));window.__clearCaptureCount++},offset);for(const offset of [0,100,200,400,900,1300,2100].filter(value=>!capturePhaseFilter||value<phaseOffsets[capturePhaseFilter]))setTimeout(()=>{const banner=document.querySelector('.clear-banner'),rect=banner.getBoundingClientRect(),rays=document.querySelector('.clear-rays'),animation=rays.getAnimations()[0],nut=document.querySelector('.clear-reward-nut'),nutStyle=getComputedStyle(nut),nutRect=nut.getBoundingClientRect(),nutAnimation=nut.getAnimations()[0],pop=document.querySelector('.clear-banner-pop'),popStyle=getComputedStyle(pop),popAnimation=pop.getAnimations()[0],labelStyle=getComputedStyle(document.querySelector('.clear-banner-label'));window.__clearTimingSamples.push({popOpacity:popStyle.opacity,popAnimationTime:popAnimation?.currentTime??null,labelOpacity:labelStyle.opacity,nutOpacity:nutStyle.opacity,nutTransform:nutStyle.transform,nutRect:[+nutRect.x.toFixed(1),+nutRect.y.toFixed(1),+nutRect.width.toFixed(1),+nutRect.height.toFixed(1)],nutAnimationTime:nutAnimation?.currentTime??null,offsetMs:offset,elapsedMs:+(performance.now()-window.__clearStartMs).toFixed(1),progress:document.querySelector('#progressCount').textContent,bannerOpacity:getComputedStyle(banner).opacity,bannerWidth:+rect.width.toFixed(1),rayOpacity:getComputedStyle(rays).opacity,rayAnimationName:getComputedStyle(rays).animationName,rayAnimationTime:animation?.currentTime??null,rayAnimationState:animation?.playState??null})},offset)}).observe(effect,{attributes:true,attributeFilter:['hidden']})})()`);
+  if (captureSourceFrames && sourceTimedRoute) await evaluate(`(()=>{window.__clearStartMs=null;window.__clearCaptureCount=0;window.__clearTimingSamples=[];const effect=document.querySelector('#clearEffect');new MutationObserver(()=>{if(effect.hidden||window.__clearStartMs!==null)return;window.__clearStartMs=performance.now();window.__clearStartWallMs=performance.timeOrigin+window.__clearStartMs;const phases=[[0,'clear-onset-000ms'],[200,'clear-score-200ms'],[400,'clear-ribbon-400ms'],[900,'clear-expanded-900ms'],[1300,'clear-settled-1300ms'],[2100,'clear-effects-2100ms']];const phaseOffsets=Object.fromEntries(phases.map(([offset,phase])=>[phase,offset])),capturePhaseFilter=${JSON.stringify(captureClearPhase)};for(const[offset,phase]of phases)if(!capturePhaseFilter||phase===capturePhaseFilter)setTimeout(()=>{const requestedAtMs=+(performance.now()-window.__clearStartMs).toFixed(1);window.__nutSortClearCapture(JSON.stringify({phase,requestedAtMs,requestedAtWallMs:window.__clearStartWallMs+requestedAtMs}));window.__clearCaptureCount++},offset);for(const offset of [0,100,200,400,900,1300,2100].filter(value=>!capturePhaseFilter||value<phaseOffsets[capturePhaseFilter]))setTimeout(()=>{const banner=document.querySelector('.clear-banner'),rect=banner.getBoundingClientRect(),rays=document.querySelector('.clear-rays'),animation=rays.getAnimations()[0],nut=document.querySelector('.clear-reward-nut'),nutStyle=getComputedStyle(nut),nutRect=nut.getBoundingClientRect(),nutAnimation=nut.getAnimations()[0],pop=document.querySelector('.clear-banner-pop'),popStyle=getComputedStyle(pop),popAnimation=pop.getAnimations()[0],label=document.querySelector('.clear-banner-label'),labelStyle=getComputedStyle(label),labelAnimation=label.getAnimations()[0];window.__clearTimingSamples.push({popOpacity:popStyle.opacity,popAnimationName:popStyle.animationName,popAnimationTime:popAnimation?.currentTime??null,popAnimationDuration:popStyle.animationDuration,popAnimationDelay:popStyle.animationDelay,labelOpacity:labelStyle.opacity,labelAnimationName:labelStyle.animationName,labelAnimationTime:labelAnimation?.currentTime??null,labelAnimationDuration:labelStyle.animationDuration,labelAnimationDelay:labelStyle.animationDelay,nutOpacity:nutStyle.opacity,nutTransform:nutStyle.transform,nutRect:[+nutRect.x.toFixed(1),+nutRect.y.toFixed(1),+nutRect.width.toFixed(1),+nutRect.height.toFixed(1)],nutAnimationTime:nutAnimation?.currentTime??null,offsetMs:offset,elapsedMs:+(performance.now()-window.__clearStartMs).toFixed(1),progress:document.querySelector('#progressCount').textContent,bannerOpacity:getComputedStyle(banner).opacity,bannerWidth:+rect.width.toFixed(1),rayOpacity:getComputedStyle(rays).opacity,rayAnimationName:getComputedStyle(rays).animationName,rayAnimationTime:animation?.currentTime??null,rayAnimationState:animation?.playState??null})},offset)}).observe(effect,{attributes:true,attributeFilter:['hidden']})})()`);
   for (let index = 0; index < routeMoveCount; index += 1) {
     const move = routeMoves[index] || null;
     if (!move) break;
@@ -412,7 +414,7 @@ try {
   const expectedNextLevel = level === 1 ? '3' : String(level + 1);
   const resultActionPassed = !(testResultHome || testResultNext) || Boolean(resultActionEvidence?.homeVisible && resultActionEvidence?.modalHidden && resultActionEvidence?.level === `LEVEL ${expectedNextLevel}`);
   const result = {
-    date: new Date().toISOString(), browser: `Chrome headless touch emulation${constrainedProcessMode ? ' single-process' : ''}; not a physical handset`, viewportCssPx: [width, height], offlineMode, sourceTimedRoute, routeStepDelayMs: sourceTimedRoute ? routeStepDelayMs : null, routeSource, input: { firstMove: dragFirstMove ? 'touchStart→touchMove→touchEnd drag' : 'tap source then tap destination', remainingMoves: 'tap source then tap destination' },
+    date: new Date().toISOString(), browser: `Chrome headless touch emulation${constrainedProcessMode ? ' single-process' : ''}; not a physical handset`, viewportCssPx: [width, height], offlineMode, sourceTimedRoute, directCapture, routeStepDelayMs: sourceTimedRoute ? routeStepDelayMs : null, routeSource, input: { firstMove: dragFirstMove ? 'touchStart→touchMove→touchEnd drag' : 'tap source then tap destination', remainingMoves: 'tap source then tap destination' },
     serviceWorkerController: controller, cacheState, offlineReload, opening, checkpoints,
     clearState, clearScreenshot, clearTimingSamples, clearScorePacing, boardOpeningMs, finalMoveElapsedMs, finalTutorialCheckpoint, frameCaptures, captureWinDelayOverrideMs, captureClearDelayOverrideMs, finalBoard, resultWalletAtReveal, resultPointerAfter400ms, resultWalletAfter1700ms, resultActionEvidence, roomLoopEvidence, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions,
     screenshot: { file: screenshotName, sha256: createHash('sha256').update(screenshot).digest('hex') },

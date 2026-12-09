@@ -1,0 +1,502 @@
+{
+  "date": "2026-12-09T13:37:52.863Z",
+  "browser": "Chrome headless touch emulation; not a physical handset",
+  "viewportCssPx": [
+    392,
+    854
+  ],
+  "offlineMode": false,
+  "sourceTimedRoute": true,
+  "directCapture": true,
+  "routeStepDelayMs": 250,
+  "routeSource": "source-backed-route-fixture",
+  "input": {
+    "firstMove": "tap source then tap destination",
+    "remainingMoves": "tap source then tap destination"
+  },
+  "serviceWorkerController": "http://127.0.0.1:8777/sw.js",
+  "cacheState": {
+    "keys": [
+      "nut-sort-go-v91"
+    ],
+    "css": true,
+    "game": true,
+    "cacheVersion": "nut-sort-go-v91",
+    "assets": [
+      {
+        "name": "bolt-hardware.png",
+        "ok": true
+      },
+      {
+        "name": "bolt-tip.png",
+        "ok": true
+      },
+      {
+        "name": "progress-token.png",
+        "ok": true
+      },
+      {
+        "name": "nut-red.png",
+        "ok": true
+      },
+      {
+        "name": "nut-yellow.png",
+        "ok": true
+      },
+      {
+        "name": "nut-green.png",
+        "ok": true
+      },
+      {
+        "name": "nut-cyan.png",
+        "ok": true
+      },
+      {
+        "name": "tool-undo.png",
+        "ok": true
+      },
+      {
+        "name": "tool-hint.png",
+        "ok": true
+      },
+      {
+        "name": "tool-add-bolt.png",
+        "ok": true
+      },
+      {
+        "name": "reward-wheel.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet12.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet28.png",
+        "ok": true
+      }
+    ]
+  },
+  "offlineReload": null,
+  "opening": {
+    "title": "LEVEL 3",
+    "viewport": [
+      392,
+      854,
+      1
+    ],
+    "bolts": [
+      {
+        "i": 0,
+        "x": 154.59,
+        "y": 354,
+        "count": 4,
+        "colors": [
+          "red",
+          "yellow",
+          "yellow",
+          "yellow"
+        ]
+      },
+      {
+        "i": 1,
+        "x": 232.98,
+        "y": 354,
+        "count": 4,
+        "colors": [
+          "green",
+          "red",
+          "red",
+          "red"
+        ]
+      },
+      {
+        "i": 2,
+        "x": 117.59,
+        "y": 489,
+        "count": 4,
+        "colors": [
+          "yellow",
+          "green",
+          "green",
+          "green"
+        ]
+      },
+      {
+        "i": 3,
+        "x": 195.98,
+        "y": 489,
+        "count": 0,
+        "colors": []
+      },
+      {
+        "i": 4,
+        "x": 274.39,
+        "y": 489,
+        "count": 0,
+        "colors": []
+      }
+    ],
+    "tutorialGuide": {
+      "message": "",
+      "visible": false,
+      "handVisible": false,
+      "handDisplay": "none",
+      "handOpacity": "1",
+      "handRect": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rect": [
+        6.4,
+        568.3,
+        379.3,
+        0
+      ]
+    },
+    "overflow": {
+      "document": 392,
+      "body": 392
+    }
+  },
+  "checkpoints": [
+    {
+      "move": 1,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        3,
+        1,
+        0
+      ]
+    },
+    {
+      "move": 2,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "move": 3,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 4,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 5,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        3,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 6,
+      "progress": "4",
+      "counts": [
+        1,
+        4,
+        4,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 7,
+      "progress": "4",
+      "counts": [
+        2,
+        3,
+        4,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 8,
+      "progress": "4",
+      "counts": [
+        3,
+        2,
+        4,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 9,
+      "progress": "8",
+      "counts": [
+        4,
+        1,
+        4,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 10,
+      "progress": "8",
+      "counts": [
+        4,
+        0,
+        4,
+        4,
+        0
+      ]
+    }
+  ],
+  "clearState": {
+    "progress": "12",
+    "banner": "WELL DONE",
+    "bannerStyle": false,
+    "earlyBannerStyle": true,
+    "bannerVisual": {
+      "opacity": "1",
+      "display": "grid",
+      "transform": "matrix(1, 0, 0, 1, 0, -30)",
+      "animationName": "early-clear-plate-in-l3",
+      "animationDuration": "0.14s",
+      "animationCurrentTime": 320,
+      "animationPlayState": "finished",
+      "rect": [
+        10.8,
+        361,
+        370.4,
+        72
+      ]
+    },
+    "clearHidden": false,
+    "winModalHidden": true,
+    "clearStartMs": 6900.700000047684,
+    "toastVisible": false,
+    "toastText": "",
+    "colors": [
+      "red",
+      null,
+      "yellow",
+      "green",
+      null
+    ],
+    "completed": 3,
+    "bolts": 5
+  },
+  "clearScreenshot": null,
+  "clearTimingSamples": [
+    {
+      "popOpacity": "0",
+      "popAnimationName": "early-clear-pop-l3",
+      "popAnimationTime": 0,
+      "popAnimationDuration": "1.4s",
+      "popAnimationDelay": "0.05s",
+      "labelOpacity": "0",
+      "labelAnimationName": "early-clear-label-in",
+      "labelAnimationTime": 0,
+      "labelAnimationDuration": "0.25s",
+      "labelAnimationDelay": "0.62s",
+      "nutOpacity": "0",
+      "nutTransform": "none",
+      "nutRect": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nutAnimationTime": null,
+      "offsetMs": 0,
+      "elapsedMs": 15.7,
+      "progress": "8",
+      "bannerOpacity": "0",
+      "bannerWidth": 0,
+      "rayOpacity": "0",
+      "rayAnimationName": "none",
+      "rayAnimationTime": null,
+      "rayAnimationState": null
+    },
+    {
+      "popOpacity": "0",
+      "popAnimationName": "early-clear-pop-l3",
+      "popAnimationTime": 0,
+      "popAnimationDuration": "1.4s",
+      "popAnimationDelay": "0.05s",
+      "labelOpacity": "0",
+      "labelAnimationName": "early-clear-label-in",
+      "labelAnimationTime": 0,
+      "labelAnimationDuration": "0.25s",
+      "labelAnimationDelay": "0.62s",
+      "nutOpacity": "0",
+      "nutTransform": "none",
+      "nutRect": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nutAnimationTime": null,
+      "offsetMs": 100,
+      "elapsedMs": 101.7,
+      "progress": "8",
+      "bannerOpacity": "0",
+      "bannerWidth": 0,
+      "rayOpacity": "0",
+      "rayAnimationName": "none",
+      "rayAnimationTime": null,
+      "rayAnimationState": null
+    },
+    {
+      "popOpacity": "0",
+      "popAnimationName": "early-clear-pop-l3",
+      "popAnimationTime": 0,
+      "popAnimationDuration": "1.4s",
+      "popAnimationDelay": "0.05s",
+      "labelOpacity": "0",
+      "labelAnimationName": "early-clear-label-in",
+      "labelAnimationTime": 0,
+      "labelAnimationDuration": "0.25s",
+      "labelAnimationDelay": "0.62s",
+      "nutOpacity": "0",
+      "nutTransform": "none",
+      "nutRect": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nutAnimationTime": null,
+      "offsetMs": 200,
+      "elapsedMs": 209,
+      "progress": "12",
+      "bannerOpacity": "0",
+      "bannerWidth": 0,
+      "rayOpacity": "0",
+      "rayAnimationName": "none",
+      "rayAnimationTime": null,
+      "rayAnimationState": null
+    }
+  ],
+  "clearScorePacing": true,
+  "boardOpeningMs": 2081.600000023842,
+  "finalMoveElapsedMs": 4604.699999988079,
+  "finalTutorialCheckpoint": {
+    "visible": false,
+    "text": "",
+    "handVisible": false
+  },
+  "frameCaptures": [
+    {
+      "phase": "opening",
+      "file": "pass31-level3-392x854-online-frame-opening.png",
+      "sha256": "f3bb37c71bc172f2a0eb112a15d8107168b07d47bd2a3b55115307388a89490d",
+      "requestedAtMs": null,
+      "captureMethod": "Page.captureScreenshot",
+      "screencastFrameNumber": null,
+      "screencastTimestamp": null,
+      "screencastReceivedAtMs": null
+    },
+    {
+      "phase": "clear-ribbon-400ms",
+      "file": "pass31-level3-392x854-online-frame-clear-ribbon-400ms.png",
+      "sha256": "4b5bbb3badd1604cc71ef93b6562008edb6fdba4061bed6fc2d67113e4cfe8f2",
+      "requestedAtMs": 403.1,
+      "requestedAtWallMs": 1796823468498.7,
+      "capturedAtMs": 1674.6,
+      "frameOffsetMs": 1271.5,
+      "captureMethod": "Page.captureScreenshot",
+      "screencastFrameNumber": null,
+      "screencastTimestamp": null,
+      "screencastReceivedAtMs": null
+    },
+    {
+      "phase": "result-reveal",
+      "file": "pass31-level3-392x854-online-frame-result-reveal.png",
+      "sha256": "c82290dfcba330243cc8f514d4ef5986bd867e8cd27a91d3a07f442bf492a95d",
+      "sinceClearMs": 2806.1
+    },
+    {
+      "phase": "result-home-tutorial",
+      "file": "pass31-level3-392x854-online-frame-result-home-tutorial.png",
+      "sha256": "2f62eff1d748e28a31f4d64e23c17302c9caaf8a8d2daa6ee0dda2460234813e",
+      "sinceClearMs": 3339.8
+    }
+  ],
+  "captureWinDelayOverrideMs": null,
+  "captureClearDelayOverrideMs": null,
+  "finalBoard": {
+    "move": 10,
+    "progress": "8",
+    "counts": [
+      4,
+      0,
+      4,
+      4,
+      0
+    ]
+  },
+  "resultWalletAtReveal": {
+    "wallet": "0",
+    "reward": "x12",
+    "progress": "12",
+    "settled": false,
+    "earlyResultStyle": true,
+    "firstRoomResultStyle": false,
+    "levelThreeStyle": true,
+    "sourceFrame": "l3-result-reveal-43.5.png",
+    "pointerOpacity": 1,
+    "pointerVisible": false
+  },
+  "resultPointerAfter400ms": {
+    "opacity": 1,
+    "sourceFrame": "l3-result-home-tutorial-44.0.png",
+    "visible": false,
+    "homeHit": {
+      "target": "winHomeButton",
+      "active": true
+    },
+    "nextHit": {
+      "target": "nextButton",
+      "active": true
+    }
+  },
+  "resultWalletAfter1700ms": {
+    "wallet": "0",
+    "reward": "x12",
+    "settled": false
+  },
+  "resultActionEvidence": null,
+  "roomLoopEvidence": null,
+  "noOverflow": true,
+  "routeComplete": true,
+  "runtimeErrors": [],
+  "browserContextExceptions": [],
+  "screenshot": {
+    "file": "pass31-level3-392x854-online.png",
+    "sha256": "2f62eff1d748e28a31f4d64e23c17302c9caaf8a8d2daa6ee0dda2460234813e"
+  }
+}

@@ -1,0 +1,238 @@
+[
+  {
+    "level": "l3",
+    "state": "Opening (37.0 s)",
+    "source": "pass-19/source-frames/l3-opening-37.0.png",
+    "local": "pass25-level3-392x854-online-frame-opening.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "fullFrameRGBMAE": 5.112,
+    "interpretation": "Localized RGB image-distance diagnostic, not a fidelity percentage.",
+    "boardRegionRGBMAE": 12.066,
+    "boardRegion": [
+      60,
+      270,
+      340,
+      540
+    ],
+    "scoreAndTitleRegionRGBMAE": 8.371,
+    "scoreAndTitleRegion": [
+      110,
+      70,
+      280,
+      175
+    ]
+  },
+  {
+    "level": "l3",
+    "state": "Clear onset (41.0 s / +0 ms)",
+    "source": "source-frames/l3-clear-score-8-41.0.png",
+    "local": "pass25-level3-392x854-online-frame-clear-onset-000ms.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "fullFrameRGBMAE": 12.847,
+    "interpretation": "Localized RGB image-distance diagnostic, not a fidelity percentage.",
+    "boardRegionRGBMAE": 20.698,
+    "boardRegion": [
+      60,
+      270,
+      340,
+      540
+    ],
+    "scoreAndTitleRegionRGBMAE": 12.172,
+    "scoreAndTitleRegion": [
+      110,
+      70,
+      280,
+      175
+    ],
+    "clearBannerRegionRGBMAE": 21.102,
+    "clearBannerRegion": [
+      0,
+      330,
+      392,
+      505
+    ]
+  },
+  {
+    "level": "l3",
+    "state": "Score +4 (41.2 s / +200 ms)",
+    "source": "source-frames/l3-clear-score-12-41.2.png",
+    "local": "pass25-level3-392x854-online-frame-clear-score-200ms.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "fullFrameRGBMAE": 10.958,
+    "interpretation": "Localized RGB image-distance diagnostic, not a fidelity percentage.",
+    "boardRegionRGBMAE": 20.384,
+    "boardRegion": [
+      60,
+      270,
+      340,
+      540
+    ],
+    "scoreAndTitleRegionRGBMAE": 22.285,
+    "scoreAndTitleRegion": [
+      110,
+      70,
+      280,
+      175
+    ],
+    "clearBannerRegionRGBMAE": 18.787,
+    "clearBannerRegion": [
+      0,
+      330,
+      392,
+      505
+    ]
+  },
+  {
+    "level": "l3",
+    "state": "Green ribbon begins (41.4 s / +400 ms)",
+    "source": "source-frames/l3-clear-ribbon-41.4.png",
+    "local": "pass25-level3-392x854-online-frame-clear-ribbon-400ms.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "fullFrameRGBMAE": 14.338,
+    "interpretation": "Localized RGB image-distance diagnostic, not a fidelity percentage.",
+    "boardRegionRGBMAE": 36.468,
+    "boardRegion": [
+      60,
+      270,
+      340,
+      540
+    ],
+    "scoreAndTitleRegionRGBMAE": 12.64,
+    "scoreAndTitleRegion": [
+      110,
+      70,
+      280,
+      175
+    ],
+    "clearBannerRegionRGBMAE": 43.331,
+    "clearBannerRegion": [
+      0,
+      330,
+      392,
+      505
+    ]
+  },
+  {
+    "level": "l3",
+    "state": "Wordmark expanded (42.0 s / +900 ms)",
+    "source": "source-frames/l3-clear-expanded-42.0.png",
+    "local": "pass25-level3-392x854-online-frame-clear-expanded-900ms.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "fullFrameRGBMAE": 15.36,
+    "interpretation": "Localized RGB image-distance diagnostic, not a fidelity percentage.",
+    "boardRegionRGBMAE": 25.499,
+    "boardRegion": [
+      60,
+      270,
+      340,
+      540
+    ],
+    "scoreAndTitleRegionRGBMAE": 9.573,
+    "scoreAndTitleRegion": [
+      110,
+      70,
+      280,
+      175
+    ],
+    "clearBannerRegionRGBMAE": 37.107,
+    "clearBannerRegion": [
+      0,
+      330,
+      392,
+      505
+    ]
+  },
+  {
+    "level": "l3",
+    "state": "Settled + flash (42.4 s / +1300 ms)",
+    "source": "source-frames/l3-clear-settled-42.4.png",
+    "local": "pass25-level3-392x854-online-frame-clear-settled-1300ms.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "fullFrameRGBMAE": 18.999,
+    "interpretation": "Localized RGB image-distance diagnostic, not a fidelity percentage.",
+    "boardRegionRGBMAE": 47.431,
+    "boardRegion": [
+      60,
+      270,
+      340,
+      540
+    ],
+    "scoreAndTitleRegionRGBMAE": 9.691,
+    "scoreAndTitleRegion": [
+      110,
+      70,
+      280,
+      175
+    ],
+    "clearBannerRegionRGBMAE": 48.409,
+    "clearBannerRegion": [
+      0,
+      330,
+      392,
+      505
+    ]
+  },
+  {
+    "level": "l3",
+    "state": "Effects continue (43.0 s / +2100 ms)",
+    "source": "source-frames/l3-clear-effects-43.0.png",
+    "local": "pass25-level3-392x854-online-frame-clear-effects-2100ms.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "fullFrameRGBMAE": 20.227,
+    "interpretation": "Localized RGB image-distance diagnostic, not a fidelity percentage.",
+    "boardRegionRGBMAE": 40.445,
+    "boardRegion": [
+      60,
+      270,
+      340,
+      540
+    ],
+    "scoreAndTitleRegionRGBMAE": 25.061,
+    "scoreAndTitleRegion": [
+      110,
+      70,
+      280,
+      175
+    ],
+    "clearBannerRegionRGBMAE": 34.753,
+    "clearBannerRegion": [
+      0,
+      330,
+      392,
+      505
+    ]
+  },
+  {
+    "level": "l3",
+    "state": "Result reveal (43.5 s / +2500 ms)",
+    "source": "source-frames/l3-result-reveal-43.5.png",
+    "local": "pass25-level3-392x854-online-frame-result-reveal.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "fullFrameRGBMAE": 6.726,
+    "interpretation": "Localized RGB image-distance diagnostic, not a fidelity percentage."
+  }
+]

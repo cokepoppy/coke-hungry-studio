@@ -1,0 +1,48 @@
+{
+  "source": "pass-23/source-frames/l3-clear-settled-42.4.png",
+  "local": "pass28-level3-392x854-online-frame-clear-settled-1300ms.png",
+  "dimensions": [
+    392,
+    854
+  ],
+  "captureMethod": "Page.captureScreenshot; request 1300 ms, completion offset +111.3 ms",
+  "regions": {
+    "fullFrame": {
+      "bounds": [
+        0,
+        0,
+        392,
+        854
+      ],
+      "rgbMAE": 16.082
+    },
+    "banner": {
+      "bounds": [
+        0,
+        350,
+        392,
+        435
+      ],
+      "rgbMAE": 61.732
+    },
+    "board": {
+      "bounds": [
+        60,
+        270,
+        340,
+        540
+      ],
+      "rgbMAE": 41.379
+    },
+    "ring": {
+      "bounds": [
+        190,
+        180,
+        392,
+        410
+      ],
+      "rgbMAE": 52.772
+    }
+  },
+  "interpretation": "RGB distance is a frame diagnostic, not a fidelity percentage. The screenshot is approximately 111 ms after the requested source checkpoint."
+}

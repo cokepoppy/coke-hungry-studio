@@ -22,7 +22,7 @@ const COLORS = [
 const audio = new NutSortAudio();
 const state = {
   level: 1, sublevel: 1, screws: 0, runScrews: 0, runSolvedCount: 0, buildStage: 0, roomBuildPrompt: false, buildPointerActive: false, buildProgress: 0, tutorialSeen: false, musicEnabled: true, effectsEnabled: true,
-  vibrationEnabled: true, tubes: [], colors: [], capacity: CAPACITY, selectedBolt: null, solutionPath: [],
+  vibrationEnabled: true, tubes: [], colors: [], capacity: CAPACITY, selectedBolt: null, solutionPath: [], clearRingTimer: null, clearRingEndTimer: null,
   undoStack: [], lastMovedTo: -1, stackSparkle: null, hintMove: null, won: false, pendingWin: false, pendingReward: 0, pendingRewardTimer: null,
   displayedEarlyScrews: null, displayedEarlyScoreTimer: null,
   suppressClick: false, suppressPlayClick: false, suppressPlayClickTimer: null, toastId: null, tutorialStep: 0, tutorialTimer: null, buildTimer: null, buildStartedAt: 0, draggingBolt: undefined,
@@ -698,8 +698,13 @@ function completeLevel() {
   ui.clearEffect.querySelector('.clear-banner-pop').textContent = clearMessage;
   ui.clearBanner.classList.toggle('is-early-level', earlyLevel);
   ui.clearEffect.classList.toggle('is-early-level', earlyLevel);
+  ui.clearEffect.classList.toggle('is-level-three', state.level === 3);
   ui.clearBanner.classList.toggle('is-level-eight', levelEight);
-  ui.clearEffect.hidden = false;
+  window.clearTimeout(state.clearRingTimer);
+  window.clearTimeout(state.clearRingEndTimer);
+  ui.clearEffect.classList.remove('is-level-three-ring');
+  const revealAfterBoardRender = state.level === 3;
+  if (!revealAfterBoardRender) ui.clearEffect.hidden = false;
   state.pendingReward = (state.level === 1 && state.sublevel === 2) ? 4 : state.level === 3 ? 0 : state.level === 4 ? 12 : 10 + Math.min(36, state.level * 2);
   const rewardDelay = state.level === 1 && state.sublevel === 2 ? 200 : 0;
   if (rewardDelay) {
@@ -712,6 +717,14 @@ function completeLevel() {
   renderBoard();
   updateHome();
   saveState();
+  if (revealAfterBoardRender) {
+    // Rebuild the solved board before revealing the overlay so its CSS
+    // animation clock starts on the first painted clear frame.
+    ui.clearEffect.hidden = false;
+    void ui.clearEffect.offsetHeight;
+    state.clearRingTimer = window.setTimeout(() => ui.clearEffect.classList.add('is-level-three-ring'), 1080);
+    state.clearRingEndTimer = window.setTimeout(() => ui.clearEffect.classList.remove('is-level-three-ring'), 1820);
+  }
   // Both sampled early clears show their result screen about 2.5 seconds
   // after the clear effect begins.
   window.setTimeout(showWinDialog, earlyLevel ? 2500 : 1000);
@@ -736,6 +749,9 @@ function flashScoreBadge() {
 }
 
 function showWinDialog() {
+  window.clearTimeout(state.clearRingTimer);
+  window.clearTimeout(state.clearRingEndTimer);
+  ui.clearEffect.classList.remove('is-level-three-ring');
   ui.clearEffect.hidden = true;
   $('#winLevel').textContent = String(state.level);
   const levelFour = state.level === 4;
