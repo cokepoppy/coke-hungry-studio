@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-09T16:44:22.167Z",
+  "browser": "Chrome headless touch emulation; not a physical handset",
+  "viewportCssPx": [
+    392,
+    854
+  ],
+  "level": 11,
+  "opening": {
+    "title": "LEVEL 11",
+    "viewport": [
+      392,
+      854,
+      1
+    ],
+    "bolts": [
+      {
+        "i": 0,
+        "x": 78.4,
+        "y": 419.06,
+        "count": 4,
+        "colors": [
+          "red",
+          "red",
+          "red",
+          "cyan"
+        ]
+      },
+      {
+        "i": 1,
+        "x": 156.8,
+        "y": 419.06,
+        "count": 3,
+        "colors": [
+          "yellow",
+          "yellow",
+          "pink"
+        ]
+      },
+      {
+        "i": 2,
+        "x": 235.2,
+        "y": 419.06,
+        "count": 4,
+        "colors": [
+          "green",
+          "green",
+          "green",
+          "purple"
+        ]
+      },
+      {
+        "i": 3,
+        "x": 313.59,
+        "y": 419.06,
+        "count": 4,
+        "colors": [
+          "cyan",
+          "cyan",
+          "yellow",
+          "pink"
+        ]
+      },
+      {
+        "i": 4,
+        "x": 78.4,
+        "y": 606.94,
+        "count": 0,
+        "colors": []
+      },
+      {
+        "i": 5,
+        "x": 156.8,
+        "y": 606.94,
+        "count": 4,
+        "colors": [
+          "purple",
+          "purple",
+          "purple",
+          "pink"
+        ]
+      },
+      {
+        "i": 6,
+        "x": 235.2,
+        "y": 606.94,
+        "count": 4,
+        "colors": [
+          "red",
+          "cyan",
+          "green",
+          "yellow"
+        ]
+      },
+      {
+        "i": 7,
+        "x": 313.59,
+        "y": 606.94,
+        "count": 1,
+        "colors": [
+          "pink"
+        ]
+      }
+    ],
+    "tutorialGuide": {
+      "message": "",
+      "visible": false,
+      "handVisible": false,
+      "handDisplay": "none",
+      "handOpacity": "1",
+      "handRect": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rect": [
+        6.4,
+        625.5,
+        379.3,
+        0
+      ]
+    },
+    "overflow": {
+      "document": 392,
+      "body": 392
+    }
+  },
+  "noOverflow": true,
+  "offlineMode": true,
+  "serviceWorkerController": "http://127.0.0.1:8777/sw.js",
+  "cacheState": {
+    "keys": [
+      "nut-sort-go-v97"
+    ],
+    "css": true,
+    "game": true,
+    "cacheVersion": "nut-sort-go-v97",
+    "assets": [
+      {
+        "name": "bolt-hardware.png",
+        "ok": true
+      },
+      {
+        "name": "bolt-tip.png",
+        "ok": true
+      },
+      {
+        "name": "nut-mask.svg",
+        "ok": true
+      },
+      {
+        "name": "progress-token.png",
+        "ok": true
+      },
+      {
+        "name": "nut-red.png",
+        "ok": true
+      },
+      {
+        "name": "nut-yellow.png",
+        "ok": true
+      },
+      {
+        "name": "nut-green.png",
+        "ok": true
+      },
+      {
+        "name": "nut-cyan.png",
+        "ok": true
+      },
+      {
+        "name": "tool-undo.png",
+        "ok": true
+      },
+      {
+        "name": "tool-hint.png",
+        "ok": true
+      },
+      {
+        "name": "tool-add-bolt.png",
+        "ok": true
+      },
+      {
+        "name": "reward-wheel.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet12.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet28.png",
+        "ok": true
+      }
+    ]
+  },
+  "offlineReload": {
+    "href": "http://127.0.0.1:8777/",
+    "css": true,
+    "gameScript": true,
+    "controller": "http://127.0.0.1:8777/sw.js"
+  },
+  "screenshot": {
+    "file": "pass34-level11-392x854-opening-only.png",
+    "sha256": "2f84b33830d9c1c66e19a16f82f6dda0a0de745a544d8d6b09474e2278f723ac"
+  },
+  "frameCaptures": [],
+  "touchCheck": {
+    "action": "tap top nut from bolt 1 onto empty bolt 5",
+    "before": [
+      4,
+      3,
+      4,
+      4,
+      0,
+      4,
+      4,
+      1
+    ],
+    "after": [
+      3,
+      3,
+      4,
+      4,
+      1,
+      4,
+      4,
+      1
+    ],
+    "passed": true
+  }
+}

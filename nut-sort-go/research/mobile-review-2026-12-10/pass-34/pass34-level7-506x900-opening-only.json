@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-09T16:42:10.842Z",
+  "browser": "Chrome headless touch emulation; not a physical handset",
+  "viewportCssPx": [
+    506,
+    900
+  ],
+  "level": 7,
+  "opening": {
+    "title": "LEVEL 7",
+    "viewport": [
+      506,
+      900,
+      1
+    ],
+    "bolts": [
+      {
+        "i": 0,
+        "x": 151.75,
+        "y": 377,
+        "count": 4,
+        "colors": [
+          "red",
+          "red",
+          "purple",
+          "cyan"
+        ]
+      },
+      {
+        "i": 1,
+        "x": 219.25,
+        "y": 377,
+        "count": 4,
+        "colors": [
+          "yellow",
+          "yellow",
+          "yellow",
+          "green"
+        ]
+      },
+      {
+        "i": 2,
+        "x": 286.75,
+        "y": 377,
+        "count": 4,
+        "colors": [
+          "green",
+          "green",
+          "green",
+          "purple"
+        ]
+      },
+      {
+        "i": 3,
+        "x": 354.25,
+        "y": 377,
+        "count": 4,
+        "colors": [
+          "cyan",
+          "cyan",
+          "cyan",
+          "purple"
+        ]
+      },
+      {
+        "i": 4,
+        "x": 151.75,
+        "y": 512,
+        "count": 4,
+        "colors": [
+          "pink",
+          "pink",
+          "pink",
+          "red"
+        ]
+      },
+      {
+        "i": 5,
+        "x": 219.25,
+        "y": 512,
+        "count": 4,
+        "colors": [
+          "pink",
+          "red",
+          "yellow",
+          "purple"
+        ]
+      },
+      {
+        "i": 6,
+        "x": 286.75,
+        "y": 512,
+        "count": 0,
+        "colors": []
+      },
+      {
+        "i": 7,
+        "x": 354.25,
+        "y": 512,
+        "count": 0,
+        "colors": []
+      }
+    ],
+    "tutorialGuide": {
+      "message": "",
+      "visible": false,
+      "handVisible": false,
+      "handDisplay": "none",
+      "handOpacity": "1",
+      "handRect": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rect": [
+        58.3,
+        600.4,
+        389.4,
+        0
+      ]
+    },
+    "overflow": {
+      "document": 506,
+      "body": 506
+    }
+  },
+  "noOverflow": true,
+  "offlineMode": false,
+  "serviceWorkerController": "http://127.0.0.1:8777/sw.js",
+  "cacheState": {
+    "keys": [
+      "nut-sort-go-v97"
+    ],
+    "css": true,
+    "game": true,
+    "cacheVersion": "nut-sort-go-v97",
+    "assets": [
+      {
+        "name": "bolt-hardware.png",
+        "ok": true
+      },
+      {
+        "name": "bolt-tip.png",
+        "ok": true
+      },
+      {
+        "name": "nut-mask.svg",
+        "ok": true
+      },
+      {
+        "name": "progress-token.png",
+        "ok": true
+      },
+      {
+        "name": "nut-red.png",
+        "ok": true
+      },
+      {
+        "name": "nut-yellow.png",
+        "ok": true
+      },
+      {
+        "name": "nut-green.png",
+        "ok": true
+      },
+      {
+        "name": "nut-cyan.png",
+        "ok": true
+      },
+      {
+        "name": "tool-undo.png",
+        "ok": true
+      },
+      {
+        "name": "tool-hint.png",
+        "ok": true
+      },
+      {
+        "name": "tool-add-bolt.png",
+        "ok": true
+      },
+      {
+        "name": "reward-wheel.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet12.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet28.png",
+        "ok": true
+      }
+    ]
+  },
+  "offlineReload": null,
+  "screenshot": {
+    "file": "pass34-level7-506x900-opening-only.png",
+    "sha256": "d0caeab3ef4a729fbbc62c29df82b068802de9d00646f28a1ecd5cb90b7b6ee0"
+  },
+  "frameCaptures": [],
+  "touchCheck": null
+}

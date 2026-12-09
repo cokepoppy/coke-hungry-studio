@@ -1,0 +1,480 @@
+{
+  "date": "2026-12-09T16:51:28.874Z",
+  "browser": "Chrome headless touch emulation; not a physical handset",
+  "viewportCssPx": [
+    392,
+    854
+  ],
+  "offlineMode": false,
+  "sourceTimedRoute": true,
+  "directCapture": false,
+  "routeStepDelayMs": 250,
+  "routeSource": "saved-run",
+  "input": {
+    "firstMove": "tap source then tap destination",
+    "remainingMoves": "tap source then tap destination"
+  },
+  "serviceWorkerController": "http://127.0.0.1:8777/sw.js",
+  "cacheState": {
+    "keys": [
+      "nut-sort-go-v97"
+    ],
+    "css": true,
+    "game": true,
+    "cacheVersion": "nut-sort-go-v97",
+    "assets": [
+      {
+        "name": "bolt-hardware.png",
+        "ok": true
+      },
+      {
+        "name": "bolt-tip.png",
+        "ok": true
+      },
+      {
+        "name": "nut-mask.svg",
+        "ok": true
+      },
+      {
+        "name": "progress-token.png",
+        "ok": true
+      },
+      {
+        "name": "nut-red.png",
+        "ok": true
+      },
+      {
+        "name": "nut-yellow.png",
+        "ok": true
+      },
+      {
+        "name": "nut-green.png",
+        "ok": true
+      },
+      {
+        "name": "nut-cyan.png",
+        "ok": true
+      },
+      {
+        "name": "tool-undo.png",
+        "ok": true
+      },
+      {
+        "name": "tool-hint.png",
+        "ok": true
+      },
+      {
+        "name": "tool-add-bolt.png",
+        "ok": true
+      },
+      {
+        "name": "reward-wheel.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet12.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet28.png",
+        "ok": true
+      }
+    ]
+  },
+  "offlineReload": null,
+  "opening": {
+    "title": "LEVEL 7",
+    "viewport": [
+      392,
+      854,
+      1
+    ],
+    "bolts": [
+      {
+        "i": 0,
+        "x": 107.8,
+        "y": 354,
+        "count": 4,
+        "colors": [
+          "red",
+          "red",
+          "purple",
+          "cyan"
+        ]
+      },
+      {
+        "i": 1,
+        "x": 166.6,
+        "y": 354,
+        "count": 4,
+        "colors": [
+          "yellow",
+          "yellow",
+          "yellow",
+          "green"
+        ]
+      },
+      {
+        "i": 2,
+        "x": 225.4,
+        "y": 354,
+        "count": 4,
+        "colors": [
+          "green",
+          "green",
+          "green",
+          "purple"
+        ]
+      },
+      {
+        "i": 3,
+        "x": 284.2,
+        "y": 354,
+        "count": 4,
+        "colors": [
+          "cyan",
+          "cyan",
+          "cyan",
+          "purple"
+        ]
+      },
+      {
+        "i": 4,
+        "x": 107.8,
+        "y": 489,
+        "count": 4,
+        "colors": [
+          "pink",
+          "pink",
+          "pink",
+          "red"
+        ]
+      },
+      {
+        "i": 5,
+        "x": 166.6,
+        "y": 489,
+        "count": 4,
+        "colors": [
+          "pink",
+          "red",
+          "yellow",
+          "purple"
+        ]
+      },
+      {
+        "i": 6,
+        "x": 225.4,
+        "y": 489,
+        "count": 0,
+        "colors": []
+      },
+      {
+        "i": 7,
+        "x": 284.2,
+        "y": 489,
+        "count": 0,
+        "colors": []
+      }
+    ],
+    "tutorialGuide": {
+      "message": "",
+      "visible": false,
+      "handVisible": false,
+      "handDisplay": "none",
+      "handOpacity": "1",
+      "handRect": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rect": [
+        6.4,
+        568.3,
+        379.3,
+        0
+      ]
+    },
+    "overflow": {
+      "document": 392,
+      "body": 392
+    }
+  },
+  "checkpoints": [
+    {
+      "move": 1,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        0,
+        1
+      ]
+    },
+    {
+      "move": 2,
+      "progress": "4",
+      "counts": [
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        0,
+        1
+      ]
+    },
+    {
+      "move": 3,
+      "progress": "4",
+      "counts": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "move": 4,
+      "progress": "4",
+      "counts": [
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        1,
+        0
+      ]
+    },
+    {
+      "move": 5,
+      "progress": "8",
+      "counts": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        1,
+        0
+      ]
+    },
+    {
+      "move": 6,
+      "progress": "8",
+      "counts": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ]
+    },
+    {
+      "move": 7,
+      "progress": "12",
+      "counts": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "move": 8,
+      "progress": "12",
+      "counts": [
+        3,
+        4,
+        4,
+        4,
+        4,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 9,
+      "progress": "16",
+      "counts": [
+        2,
+        4,
+        4,
+        4,
+        4,
+        2,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 10,
+      "progress": "16",
+      "counts": [
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 11,
+      "progress": "20",
+      "counts": [
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 12,
+      "progress": "24",
+      "counts": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        0,
+        4,
+        0
+      ]
+    }
+  ],
+  "routeMoveCount": 12,
+  "clearState": {
+    "progress": "24",
+    "banner": "EXCELLENT",
+    "bannerStyle": false,
+    "earlyBannerStyle": false,
+    "bannerVisual": {
+      "opacity": "0.542196",
+      "display": "grid",
+      "transform": "matrix(0.936572, 0, 0, 0.936572, 0, -25.1329)",
+      "animationName": "clear-banner-in",
+      "animationDuration": "0.2s",
+      "animationCurrentTime": 16.669999970774896,
+      "animationPlayState": "running",
+      "rect": [
+        32.6,
+        368.2,
+        326.7,
+        67.4
+      ]
+    },
+    "clearHidden": false,
+    "winModalHidden": true,
+    "clearStartMs": null,
+    "toastVisible": false,
+    "toastText": "",
+    "colors": [
+      "red",
+      "yellow",
+      "green",
+      "cyan",
+      "pink",
+      null,
+      "purple",
+      null
+    ],
+    "completed": 6,
+    "bolts": 8
+  },
+  "clearScreenshot": null,
+  "clearTimingSamples": [],
+  "clearScorePacing": false,
+  "boardOpeningMs": 2470.600000023842,
+  "finalMoveElapsedMs": 5022.800000011921,
+  "finalTutorialCheckpoint": {
+    "visible": false,
+    "text": "",
+    "handVisible": false
+  },
+  "frameCaptures": [],
+  "captureWinDelayOverrideMs": null,
+  "captureClearDelayOverrideMs": null,
+  "finalBoard": {
+    "move": 12,
+    "progress": "24",
+    "counts": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      0,
+      4,
+      0
+    ]
+  },
+  "resultWalletAtReveal": {
+    "wallet": "24",
+    "reward": "x24",
+    "progress": "24",
+    "settled": false,
+    "earlyResultStyle": false,
+    "firstRoomResultStyle": false,
+    "levelThreeStyle": false,
+    "sourceFrame": null,
+    "pointerOpacity": 1,
+    "pointerVisible": true
+  },
+  "resultPointerAfter400ms": {
+    "opacity": 1,
+    "sourceFrame": null,
+    "visible": true,
+    "homeHit": {
+      "target": "winHomeButton",
+      "active": true
+    },
+    "nextHit": {
+      "target": "nextButton",
+      "active": true
+    }
+  },
+  "resultWalletAfter1700ms": {
+    "wallet": "24",
+    "reward": "x24",
+    "settled": false
+  },
+  "resultActionEvidence": null,
+  "roomLoopEvidence": null,
+  "noOverflow": true,
+  "routeComplete": true,
+  "runtimeErrors": [],
+  "browserContextExceptions": [],
+  "screenshot": {
+    "file": "pass34-level7-392x854-online.png",
+    "sha256": "b1d8aa984541da1c209551f780291c3acca7b62d9be53b6fc954835ff2ec901a"
+  }
+}

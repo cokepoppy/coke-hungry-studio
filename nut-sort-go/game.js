@@ -55,7 +55,7 @@ function clonePath(path) { return path ? path.map((move) => ({ ...move })) : nul
 function sameColor(tube) { return tube.length > 0 && tube.every((color) => color === tube[0]); }
 function topColor(tube) { return tube.length ? tube[tube.length - 1] : null; }
 
-function colorCountFor(level) { return level >= 8 ? 6 : Math.min(6, 2 + Math.floor((level - 1) / 2)); }
+function colorCountFor(level) { return level >= 7 ? 6 : Math.min(6, 2 + Math.floor((level - 1) / 2)); }
 function emptyCountFor(level) { return level <= 2 ? 1 : 2; }
 function puzzleKey(level) { return 'level-' + level; }
 function currentPuzzleKey() {
@@ -140,9 +140,26 @@ function buildPuzzle(level) {
     reverseSteps.push({ from: move.to, to: move.from, color });
     lastReverse = move;
   }
+  const solutionPath = reverseSteps.reverse();
+  if (level === 7 && tubes.length === 8) {
+    // The available Level 7 recording groups its two empty bolts at the lower
+    // right. Preserve the generated puzzle and solution, changing only slot order.
+    const emptySlots = tubes.map((tube, index) => tube.length ? -1 : index).filter((index) => index >= 0);
+    if (emptySlots.length === 2) {
+      const slotOrder = tubes.map((_, index) => index).filter((index) => tubes[index].length).concat(emptySlots);
+      const newIndex = [];
+      slotOrder.forEach((oldIndex, index) => { newIndex[oldIndex] = index; });
+      const reordered = slotOrder.map((oldIndex) => tubes[oldIndex]);
+      tubes.splice(0, tubes.length, ...reordered);
+      for (const move of solutionPath) {
+        move.from = newIndex[move.from];
+        move.to = newIndex[move.to];
+      }
+    }
+  }
   return {
     key: puzzleKey(level), level, colors: palette.map((color) => color.id), capacity: CAPACITY,
-    tubes, solutionPath: reverseSteps.reverse(),
+    tubes, solutionPath,
   };
 }
 
