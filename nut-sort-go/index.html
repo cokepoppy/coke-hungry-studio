@@ -19,6 +19,8 @@
         <header class="home-hud">
           <div class="brand-mark" aria-label="Nut Sort GO"><b>NUT</b><strong>SORT</strong><i>GO!</i></div>
           <div class="screw-wallet"><span class="screw-coin">✿</span><b id="homeScrews">0</b><button id="screwInfo" type="button" aria-label="Screws info">＋</button></div>
+          <button class="home-shortcut" id="mapOpenButton" type="button" aria-label="Open world map">⌖</button>
+          <button class="home-shortcut gift-shortcut" id="dailyOpenButton" type="button" aria-label="Open daily bonus">✦</button>
           <button class="settings-icon" id="homeSettings" type="button" aria-label="Settings">⚙</button>
           <button class="build-close" id="buildCloseButton" type="button" aria-label="Close room restoration" hidden>×</button>
         </header>
@@ -98,6 +100,52 @@
         <nav class="home-nav" aria-label="Room navigation">
           <button class="is-active" type="button" aria-label="Room">⌂</button><button id="roomsButton" type="button" aria-label="Rooms">▦</button><button id="homeSettingsNav" type="button" aria-label="Settings">⚙</button>
         </nav>
+      </section>
+
+      <section class="world-screen" id="worldMapScreen" aria-label="World map" hidden>
+        <header class="subscreen-hud">
+          <button class="subscreen-back" id="mapBackButton" type="button" aria-label="Back to room">‹</button>
+          <div><small>ADVENTURE</small><h1>WORLD MAP</h1></div>
+          <div class="screw-wallet"><span class="screw-coin" aria-hidden="true"></span><b id="mapScrews">0</b></div>
+        </header>
+        <div class="world-sky" aria-hidden="true"><i class="map-cloud cloud-one"></i><i class="map-cloud cloud-two"></i><i class="map-cloud cloud-three"></i><span class="map-spark">✦</span></div>
+        <svg class="world-path" viewBox="0 0 392 760" preserveAspectRatio="none" aria-hidden="true"><path d="M87 78 C145 92 266 145 309 189 S160 261 102 292 S245 365 302 395 S147 469 83 498 S228 573 305 601 S214 681 169 704"/></svg>
+        <div class="world-islands" id="worldIslands">
+          <button class="world-island island-sand" data-world-level="1" type="button" aria-label="Level 1, Sunlit Shores"><i class="island-tree">🌴</i><b>1</b><small>SUNLIT SHORES</small><em></em></button>
+          <button class="world-island island-forest" data-world-level="2" type="button" aria-label="Level 2, Nutty Grove"><i class="island-house">🏡</i><b>2</b><small>NUTTY GROVE</small><em></em></button>
+          <button class="world-island island-frost" data-world-level="3" type="button" aria-label="Level 3, Frosty Peaks"><i class="island-tree">🌲</i><b>3</b><small>FROSTY PEAKS</small><em></em></button>
+          <button class="world-island island-coral" data-world-level="4" type="button" aria-label="Level 4, Coral Cove"><i class="island-house">🏠</i><b>4</b><small>CORAL COVE</small><em></em></button>
+          <button class="world-island island-jungle" data-world-level="5" type="button" aria-label="Level 5, Vine Valley"><i class="island-tree">🌿</i><b>5</b><small>VINE VALLEY</small><em></em></button>
+          <button class="world-island island-cloud" data-world-level="6" type="button" aria-label="Level 6, Cloud Kingdom"><i class="island-house">🏰</i><b>6</b><small>CLOUD KINGDOM</small><em></em></button>
+          <button class="world-island island-garden" data-world-level="7" type="button" aria-label="Level 7, Blooming Bay"><i class="island-tree">🌳</i><b>7</b><small>BLOOMING BAY</small><em></em></button>
+        </div>
+        <footer class="world-footer"><div><b id="mapCurrentTitle">LEVEL 1</b><span id="mapCurrentSubtitle">Your next sorting adventure</span></div><button id="mapPlayButton" type="button">PLAY <i>›</i></button></footer>
+      </section>
+
+      <section class="daily-screen" id="dailyBonusScreen" aria-label="Daily bonus" hidden>
+        <header class="subscreen-hud daily-hud">
+          <button class="subscreen-back" id="dailyBackButton" type="button" aria-label="Back to room">‹</button>
+          <div><small>FREE REWARDS</small><h1>DAILY BONUS</h1></div>
+          <div class="screw-wallet"><span class="screw-coin" aria-hidden="true"></span><b id="dailyScrews">0</b></div>
+        </header>
+        <div class="bonus-book">
+          <div class="bonus-tab">Daily Bonus!</div>
+          <div class="bonus-flourish">✧ ────── ❀ ────── ✧</div>
+          <div class="bonus-grid" id="bonusGrid" aria-label="Eight-day reward calendar">
+            <div class="bonus-day" data-day="1"><span class="bonus-art coins">✿</span><b>DAY 1</b><small>FREE GIFT</small></div>
+            <div class="bonus-day" data-day="2"><span class="bonus-art bolt">＋</span><b>DAY 2</b><small>FREE GIFT</small></div>
+            <div class="bonus-day" data-day="3"><span class="bonus-art bag">◆</span><b>DAY 3</b><small>FREE GIFT</small></div>
+            <div class="bonus-day" data-day="4"><span class="bonus-art hint">☼</span><b>DAY 4</b><small>FREE GIFT</small></div>
+            <div class="bonus-day bonus-center-card" aria-hidden="true"><span class="bonus-art bolt">★</span></div>
+            <div class="bonus-heart" aria-label="Daily gifts"><span>∞</span></div>
+            <div class="bonus-day" data-day="5"><span class="bonus-art undo">↶</span><b>DAY 5</b><small>FREE GIFT</small></div>
+            <div class="bonus-day" data-day="6"><span class="bonus-art purse">▣</span><b>DAY 6</b><small>FREE GIFT</small></div>
+            <div class="bonus-day" data-day="7"><span class="bonus-art chest">◆</span><b>DAY 7</b><small>FREE GIFT</small></div>
+            <div class="bonus-day" data-day="8"><span class="bonus-art coins">✿</span><b>DAY 8</b><small>FREE GIFT</small></div>
+          </div>
+          <div class="bonus-status" id="bonusStatus">Come back every day for a new gift</div>
+          <button class="bonus-claim" id="bonusClaimButton" type="button">CLAIM TODAY'S GIFT</button>
+        </div>
       </section>
 
       <section class="game-screen" id="gameScreen" hidden aria-label="Nut sorting puzzle">

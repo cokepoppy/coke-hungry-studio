@@ -3,6 +3,8 @@ import { NutSortAudio } from './audio.js';
 const $ = (selector) => document.querySelector(selector);
 const ui = {
   home: $('#homeScreen'), game: $('#gameScreen'), homeScrews: $('#homeScrews'), homeLevel: $('#homeLevel'), buildCloseButton: $('#buildCloseButton'),
+  world: $('#worldMapScreen'), mapScrews: $('#mapScrews'), mapCurrentTitle: $('#mapCurrentTitle'), mapCurrentSubtitle: $('#mapCurrentSubtitle'),
+  daily: $('#dailyBonusScreen'), dailyScrews: $('#dailyScrews'), bonusStatus: $('#bonusStatus'), bonusClaimButton: $('#bonusClaimButton'),
   room: $('#roomDiorama'), roomTitle: $('#roomTitle'), roomStageLabel: $('#roomStageLabel'), roomHint: $('#roomHint'), roomRestorePercent: $('#roomRestorePercent'), buildIcon: $('.build-icon'),
   roomDots: $('#roomDots'), buildButton: $('#buildButton'), buildLabel: $('#buildLabel'), buildCost: $('#buildCost'),
   buildProgress: $('#buildProgress'), levelTitle: $('#levelTitle'), progressCount: $('#progressCount'),
@@ -22,6 +24,7 @@ const COLORS = [
 const audio = new NutSortAudio();
 const state = {
   level: 1, sublevel: 1, screws: 0, runScrews: 0, runSolvedCount: 0, buildStage: 0, roomBuildPrompt: false, buildPointerActive: false, buildProgress: 0, tutorialSeen: false, musicEnabled: true, effectsEnabled: true,
+  dailyStreak: 0, dailyLastDate: '',
   vibrationEnabled: true, tubes: [], colors: [], capacity: CAPACITY, selectedBolt: null, solutionPath: [], clearRingTimer: null, clearRingEndTimer: null,
   undoStack: [], lastMovedTo: -1, stackSparkle: null, hintMove: null, won: false, pendingWin: false, pendingReward: 0, pendingRewardTimer: null,
   displayedEarlyScrews: null, displayedEarlyScoreTimer: null,
@@ -157,6 +160,8 @@ function readSavedState() {
     state.musicEnabled = saved.musicEnabled !== false;
     state.effectsEnabled = saved.effectsEnabled !== false;
     state.vibrationEnabled = saved.vibrationEnabled !== false;
+    state.dailyStreak = Math.max(0, Math.min(8, Number(saved.dailyStreak) || 0));
+    state.dailyLastDate = typeof saved.dailyLastDate === 'string' ? saved.dailyLastDate : '';
     state.pendingWin = Boolean(saved.pendingWin);
     state.pendingReward = Math.max(0, Number(saved.pendingReward) || 0);
     // Recover a clear bonus if the page reloads during its brief source-timed delay.
@@ -180,6 +185,7 @@ function saveState() {
       runSolvedCount: state.runSolvedCount,
       buildStage: state.buildStage, roomBuildPrompt: state.roomBuildPrompt, tutorialSeen: state.tutorialSeen,
       musicEnabled: state.musicEnabled, effectsEnabled: state.effectsEnabled, vibrationEnabled: state.vibrationEnabled,
+      dailyStreak: state.dailyStreak, dailyLastDate: state.dailyLastDate,
       pendingWin: state.pendingWin, pendingReward: state.pendingReward,
       run,
     }));
@@ -223,6 +229,97 @@ function updateHome() {
   ui.effectsToggle.querySelector('b').textContent = state.effectsEnabled ? 'ON' : 'OFF';
   ui.vibrationToggle.setAttribute('aria-pressed', String(state.vibrationEnabled));
   ui.vibrationToggle.querySelector('b').textContent = state.vibrationEnabled ? 'ON' : 'OFF';
+  updateWorldMap();
+  updateDailyBonus();
+}
+
+function localDateKey(date = new Date()) {
+  return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+}
+
+function dayDistance(from, to) {
+  if (!from || !to) return Infinity;
+  const [fy, fm, fd] = from.split('-').map(Number);
+  const [ty, tm, td] = to.split('-').map(Number);
+  return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(fy, fm - 1, fd)) / 86400000);
+}
+
+function currentMapLevel() { return state.level === 1 && state.sublevel === 2 ? 2 : state.level; }
+
+function updateWorldMap() {
+  const unlocked = currentMapLevel();
+  ui.mapScrews.textContent = String(state.screws);
+  ui.mapCurrentTitle.textContent = state.level === 1 && state.sublevel === 2 ? 'LEVEL 1-2' : 'LEVEL ' + state.level;
+  ui.mapCurrentSubtitle.textContent = 'Your next sorting adventure';
+  document.querySelectorAll('.world-island').forEach((island) => {
+    const level = Number(island.dataset.worldLevel);
+    const isComplete = level < unlocked;
+    const isCurrent = level === unlocked;
+    island.classList.toggle('is-complete', isComplete);
+    island.classList.toggle('is-current', isCurrent);
+    island.classList.toggle('is-locked', level > unlocked);
+    island.disabled = !isCurrent;
+    island.setAttribute('aria-current', isCurrent ? 'step' : 'false');
+    island.querySelector('em').textContent = isComplete ? '✓' : isCurrent ? '✦' : '🔒';
+  });
+}
+
+function dailyClaimDay() {
+  const today = localDateKey();
+  if (state.dailyLastDate === today) return state.dailyStreak || 1;
+  return dayDistance(state.dailyLastDate, today) === 1 ? state.dailyStreak % 8 + 1 : 1;
+}
+
+function updateDailyBonus() {
+  if (!ui.daily) return;
+  const today = localDateKey();
+  const claimed = state.dailyLastDate === today;
+  const claimDay = dailyClaimDay();
+  ui.dailyScrews.textContent = String(state.screws);
+  document.querySelectorAll('.bonus-day').forEach((card) => {
+    const day = Number(card.dataset.day);
+    card.classList.toggle('is-received', claimed && day <= state.dailyStreak);
+    card.classList.toggle('is-today', day === claimDay);
+  });
+  ui.bonusStatus.textContent = claimed ? 'Gift collected! Come back tomorrow for another.' : 'Day ' + claimDay + ' gift · Collect once each day';
+  ui.bonusClaimButton.disabled = claimed;
+  ui.bonusClaimButton.textContent = claimed ? 'TODAY’S GIFT COLLECTED' : 'CLAIM TODAY’S GIFT';
+}
+
+function showWorldMap() {
+  updateWorldMap();
+  ui.home.hidden = true;
+  ui.daily.hidden = true;
+  ui.world.hidden = false;
+}
+
+function showDailyBonus() {
+  updateDailyBonus();
+  ui.home.hidden = true;
+  ui.world.hidden = true;
+  ui.daily.hidden = false;
+}
+
+function returnToRoom() {
+  ui.world.hidden = true;
+  ui.daily.hidden = true;
+  ui.home.hidden = false;
+  updateHome();
+}
+
+function claimDailyBonus() {
+  const today = localDateKey();
+  if (state.dailyLastDate === today) return;
+  const claimDay = dailyClaimDay();
+  state.dailyStreak = claimDay;
+  state.dailyLastDate = today;
+  state.screws += 8;
+  audio.unlock();
+  audio.playBuild();
+  vibrate([12, 18, 24]);
+  updateHome();
+  saveState();
+  flashToast('Daily gift collected · +8 screws');
 }
 
 function levelLabel(level) { return level === 1 ? (state.sublevel === 2 ? 'LEVEL 1-2' : '') : 'LEVEL ' + level; }
@@ -990,7 +1087,20 @@ function startFromRoom(event) {
   beginLevel(true);
 }
 
+function playFromWorldMap() {
+  ui.world.hidden = true;
+  ui.daily.hidden = true;
+  beginLevel(true);
+}
+
 $('#playButton').addEventListener('click', startFromRoom);
+$('#mapOpenButton').addEventListener('click', showWorldMap);
+$('#dailyOpenButton').addEventListener('click', showDailyBonus);
+$('#mapBackButton').addEventListener('click', returnToRoom);
+$('#dailyBackButton').addEventListener('click', returnToRoom);
+$('#mapPlayButton').addEventListener('click', playFromWorldMap);
+document.querySelectorAll('.world-island').forEach((island) => island.addEventListener('click', playFromWorldMap));
+$('#bonusClaimButton').addEventListener('click', claimDailyBonus);
 $('#tutorialContinue').addEventListener('click', () => {
   state.tutorialSeen = true;
   closeDialog();
@@ -1026,6 +1136,7 @@ window.addEventListener('pointercancel', () => { if (state.buildPointerActive) e
 document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', closeDialog));
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !ui.modal.hidden) closeDialog();
+  if (event.key === 'Escape' && (!ui.world.hidden || !ui.daily.hidden)) returnToRoom();
   if (event.key === 'Escape' && !ui.game.hidden) goHome();
 });
 

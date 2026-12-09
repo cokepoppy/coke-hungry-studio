@@ -12,6 +12,7 @@ Serve this directory as a static site, then open its URL in mobile Chrome. For e
 - One-nut moves onto an empty bolt or a bolt topped by the same color; four matching nuts complete a stack.
 - Tutorial, tap and drag controls, undo, hint, extra-bolt booster, restart, and progress persistence.
 - Level-clear reward, screw wallet, and the observed one-hold, 12-screw room-restoration loop.
+- A store-backed World Map and Daily Bonus screen; the map opens the active level, and a local-date claim adds an inferred 8-screw gift once per day.
 - CSS/SVG game UI and nut bodies, source-capture-derived metal bolt hardware for the Level 4 board, a detailed isometric room render for the fully restored room, animated sorting feedback, vibration, and original procedural Web Audio music/effects.
 
 ## References
@@ -24,6 +25,8 @@ Serve this directory as a static site, then open its URL in mobile Chrome. For e
 ## Fidelity limits
 
 The source video exposes only a short tutorial, early levels, and one room loop. This recreation models the observed rules and progression shape with generated levels; it does not reproduce the original full level catalog, 3D assets, ads, purchases, or complete room catalog. The video audio is a mixed track, so the web music and effects are original synthesized cues with similar light, bright feedback rather than copied recordings.
+
+Pass 32 reviewed the current official Apple listing's 1.1.2 screenshot set and added the visible island map and daily-reward surfaces. The eight-slot calendar layout is screenshot-backed, while reward quantities, daily reset behavior, and map route semantics are inferred. The locked-bolt/scroll puzzle shown in the store remains unimplemented; source-matched full catalogs, visual assets, original audio stems and physical Android Chrome checks are still open. The game remains below the 80–90% release gate and has not been deployed. See [Pass 32](research/mobile-review-2026-12-09/pass-32/README.md) and the [screenshot manifest](research/mobile-review-2026-12-09/store-1.1.2/manifest.json).
 
 ## Release status
 

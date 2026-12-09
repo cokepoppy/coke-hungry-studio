@@ -1,0 +1,52 @@
+{
+  "source": "https://apps.apple.com/us/app/nut-sort-go/id6754952717",
+  "version": "1.1.2",
+  "updated": "2026-10-29T02:50:26Z",
+  "screenshots": [
+    {
+      "file": "iphone-01.png",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ff/8c/18/ff8c1861-e920-3747-b438-033046592371/nutsort_go__iphone_1320x2868-2.png/1320x2868bb.png",
+      "dimensions": [
+        1320,
+        2868
+      ],
+      "sha256": "63c220ebbfaf0b867742bb1da7236e790417b042893524de10069e22c63bbbf3"
+    },
+    {
+      "file": "iphone-02.png",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3a/86/03/3a8603da-b33c-ffc8-3b83-6b22c9f94e80/nutsort_go_U0021_iphone_1320x2868-3.png/1320x2868bb.png",
+      "dimensions": [
+        1320,
+        2868
+      ],
+      "sha256": "1bfc66d0d14c9212b715776855d67fce3bead33dd370d02279a1c3db2b84b318"
+    },
+    {
+      "file": "iphone-03.png",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e0/27/da/e027da3b-4fb8-4254-5169-44e4a123c7ec/nutsort_go__iphone_1320x2868-1.png/1320x2868bb.png",
+      "dimensions": [
+        1320,
+        2868
+      ],
+      "sha256": "19860635303efe179ea7812804dfd307c0fe44830f48b375f94e367f5950e2e5"
+    },
+    {
+      "file": "iphone-04.png",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/19/7e/f3/197ef3d6-1060-f3cf-c578-9a7f01b094f2/nutsort_go__iphone_1320x2868-5.png/1320x2868bb.png",
+      "dimensions": [
+        1320,
+        2868
+      ],
+      "sha256": "3e0869fcae4585ef2d0782b65368064fcb58e46314f45c8e591c9aac31a966db"
+    },
+    {
+      "file": "iphone-05.png",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d2/db/f6/d2dbf641-4303-b6e1-244a-9ca002045691/nutsort_go__iphone_1320x2868-4.png/1320x2868bb.png",
+      "dimensions": [
+        1320,
+        2868
+      ],
+      "sha256": "760d9206b1a9d698097470b1a2a540ea5aefd312cefa02a1e25793da53202b72"
+    }
+  ]
+}
