@@ -16,7 +16,7 @@ Each game lives in its own directory and is developed on its own branch. The tar
 | 6 | Mahjong Blast — Wonders Solitaire | [mahjong-blast-wonders/](mahjong-blast-wonders/) | [Pass 14](https://github.com/cokepoppy/coke-hungry-studio/blob/codex/mahjong-blast-wonders/mahjong-blast-wonders/research/mobile-review-2026-12-08/pass-14/README.md) calibrates Level 2 HUD colors; tile deal/art and whole-game fidelity remain open |
 | 7 | Match Out! — Triple 3D Puzzle | [match-out/](match-out/) | Pass 09 improves Level 2 pile framing and verifies triple-clear touch plus offline launch; 3D art and full campaign remain below fidelity target |
 | 8 | MathCross Master! | [mathcross-master/](mathcross-master/) | [Pass 09](https://github.com/cokepoppy/coke-hungry-studio/blob/codex/mathcross-master/mathcross-master/research/mobile-review-2026-12-08/pass-09/README.md) updates the nine-trophy gallery; campaign, board art and audio remain open |
-| 9 | Nut Sort GO! | [nut-sort-go/](nut-sort-go/) | [`2546e72`](https://github.com/cokepoppy/coke-hungry-studio/commit/2546e72) / [Pass 14](https://github.com/cokepoppy/coke-hungry-studio/blob/codex/nut-sort-go/nut-sort-go/research/mobile-review-2026-12-09/pass-14/README.md) aligns the opening/tool art to a source frame and verifies a 16-touch Level 4 route online/offline; result art and audio remain open |
+| 9 | Nut Sort GO! | [nut-sort-go/](nut-sort-go/) | [`95a2d9f`](https://github.com/cokepoppy/coke-hungry-studio/commit/95a2d9f) / [Pass 15](https://github.com/cokepoppy/coke-hungry-studio/blob/codex/nut-sort-go/nut-sort-go/research/mobile-review-2026-12-09/pass-15/README.md) extracts result-screen sprites and records 360×640 plus 390×844 online/offline Level 4 routes; whole-game fidelity remains below target |
 | 10 | Rotate Rings | [rotate-rings/](rotate-rings/) | Pass 08 calibrates Level 11 to a source video and replays seven mobile touch drags through the 800-point result; full-game visual, campaign, and audio fidelity remain unverified |
 | 11 | Splash Buster — Cannon Smash 3D | [splash-buster/](splash-buster/) | Pass 06 calibrates the shared cannon silhouette to an official store still and checks first-shot touch at two phone sizes; full 3D fidelity and audio remain open |
 | 12 | Sudoku Blast! — Classic 9×9 Puzzle | [sudoku-blast/](sudoku-blast/) | First playable 9×9 slice with six difficulties, daily puzzles, notes, hints, Killer, and Super variant |
@@ -34,7 +34,7 @@ This is the work order, not a fidelity score. Only one game is active at a time.
 
 | Order | Game | Why it is next in this queue |
 |---:|---|---|
-| 1 | Nut Sort GO! | Active. A source-timed Level 4 route and clear/result checkpoints exist; the result art and audio comparison still need work. |
+| 1 | Nut Sort GO! | Active. Pass 15 improves source-matched result art and records a 16-touch route at three phone sizes/modes; other levels, room flows, source-isolated audio, and physical Android remain unverified. Do not start the next game until Nut Sort has a source-backed release review and is deployed. |
 | 2 | Rotate Rings | The 60 fps recording supports exact Level 10–12 checkpoints and a complete seven-drag Level 11 clear. |
 | 3 | GOGO! Blast | Official listings and several source-timed levels/routes are available; a short gameplay route can be reviewed without inventing rules. |
 | 4 | Double Tile! Mahjong Puzzle | A first-party listing, Level 1–20 capture, native-size frames, and a source-art fixture map support a focused board pass. |
