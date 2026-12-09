@@ -19,7 +19,7 @@ const captureSourceFrames = process.env.NUT_SORT_CAPTURE_SOURCE === '1';
 const inputVariant = `${dragFirstMove ? '-drag-first' : ''}${roomLoop ? '-room-loop' : ''}`;
 const port = 8777;
 const url = `http://127.0.0.1:${port}/`;
-const passNumber = ['16', '17', '18', '19'].includes(process.env.NUT_SORT_PASS) ? Number(process.env.NUT_SORT_PASS) : level === 8 ? 16 : 15;
+const passNumber = ['16', '17', '18', '19', '20'].includes(process.env.NUT_SORT_PASS) ? Number(process.env.NUT_SORT_PASS) : level === 8 ? 16 : 15;
 const passPrefix = `pass${passNumber}`;
 const outputDir = passNumber >= 16 ? resolve(here, `../pass-${passNumber}`) : here;
 await mkdir(outputDir, { recursive: true });
@@ -202,7 +202,7 @@ try {
   // its animation state or choosing compositor frames.
   await evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
   if (captureSourceFrames) {
-    await evaluate(`(()=>{const banner=document.querySelector('.clear-banner'),pop=document.querySelector('.clear-banner-pop'),animations=[...banner.getAnimations(),...banner.querySelector('.clear-banner-label').getAnimations(),...pop.getAnimations()];window.__bannerAnimationsForCapture=animations;animations.forEach(animation=>{animation.pause();animation.currentTime=50})})()`);
+    await evaluate(`(()=>{const banner=document.querySelector('.clear-banner'),pop=document.querySelector('.clear-banner-pop'),flash=document.querySelector('.clear-rays'),animations=[...banner.getAnimations(),...banner.querySelector('.clear-banner-label').getAnimations(),...pop.getAnimations(),...flash.getAnimations()];window.__bannerAnimationsForCapture=animations;animations.forEach(animation=>{animation.pause();animation.currentTime=50})})()`);
     await captureFrame('clear-animation-expanded-50ms');
     await evaluate('window.__bannerAnimationsForCapture.forEach(animation=>animation.currentTime=420)');
     await captureFrame('clear-animation-settled-420ms');

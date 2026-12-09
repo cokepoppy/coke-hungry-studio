@@ -341,6 +341,7 @@ function isWon() {
 
 function renderBoard() {
   if (!state.tubes.length) return;
+  ui.game.classList.toggle('is-early-source-loop', state.level <= 3);
   const layout = boltLayout(state.tubes.length);
   ui.boltField.style.setProperty('--layout-cols', String(layout.cols));
   ui.boltField.style.setProperty('--layout-rows', String(layout.rows));

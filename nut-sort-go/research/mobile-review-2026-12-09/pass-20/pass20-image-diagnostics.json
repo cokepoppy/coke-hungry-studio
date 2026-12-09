@@ -1,0 +1,67 @@
+[
+  {
+    "comparison": "Level 3 expanded clear",
+    "sourceFile": "../pass-19/source-frames/l3-clear-expanded-42.0.png",
+    "localFile": "pass20-level3-392x854-online-frame-clear-animation-expanded-50ms.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "meanAbsoluteRGBError": 9.688,
+    "pass19MeanAbsoluteRGBError": 20.808,
+    "deltaFromPass19": -11.12,
+    "interpretation": "localized image-distance diagnostic; not a fidelity percentage"
+  },
+  {
+    "comparison": "Level 3 settled clear",
+    "sourceFile": "../pass-19/source-frames/l3-clear-settled-42.3.png",
+    "localFile": "pass20-level3-392x854-online-frame-clear-animation-settled-420ms.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "meanAbsoluteRGBError": 10.428,
+    "pass19MeanAbsoluteRGBError": 23.767,
+    "deltaFromPass19": -13.339,
+    "interpretation": "localized image-distance diagnostic; not a fidelity percentage"
+  },
+  {
+    "comparison": "Level 3 result reveal",
+    "sourceFile": "../pass-19/source-frames/l3-result-reveal-43.5.png",
+    "localFile": "pass20-level3-392x854-online-frame-result-reveal.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "meanAbsoluteRGBError": 29.122,
+    "pass19MeanAbsoluteRGBError": 29.122,
+    "deltaFromPass19": 0.0,
+    "interpretation": "localized image-distance diagnostic; not a fidelity percentage"
+  },
+  {
+    "comparison": "Level 1-2 settled clear",
+    "sourceFile": "../pass-19/source-frames/l12-clear-settled-19.4.png",
+    "localFile": "pass20-level1-392x854-online-frame-clear-animation-settled-420ms.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "meanAbsoluteRGBError": 7.059,
+    "pass19MeanAbsoluteRGBError": 20.352,
+    "deltaFromPass19": -13.293,
+    "interpretation": "localized image-distance diagnostic; not a fidelity percentage"
+  },
+  {
+    "comparison": "Level 1-2 result reveal",
+    "sourceFile": "../pass-19/source-frames/l12-result-reveal-20.6.png",
+    "localFile": "pass20-level1-392x854-online-frame-result-reveal.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "meanAbsoluteRGBError": 18.029,
+    "pass19MeanAbsoluteRGBError": 18.029,
+    "deltaFromPass19": 0.0,
+    "interpretation": "localized image-distance diagnostic; not a fidelity percentage"
+  }
+]
