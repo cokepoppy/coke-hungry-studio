@@ -1,0 +1,50 @@
+{
+  "captureMode": "all",
+  "sourceVideo": "https://www.youtube.com/watch?v=IMDGCcRem4s",
+  "sourceOpeningSeconds": 46.3,
+  "captureClock": "performance.now; Page.captureScreenshot request and response timing recorded separately from host transport latency",
+  "captures": [
+    {
+      "name": "clear",
+      "sourceTargetElapsedMs": 10800,
+      "screenshotRequestElapsedMs": 10839.5,
+      "deltaMs": 39.5,
+      "screenshot": "baseline-level4-clear-local-392x854.png",
+      "screenshotTiming": {
+        "requestAt": 12245,
+        "responseAt": 12498.799999952316,
+        "hostCommandLatencyMs": 253
+      },
+      "timingNote": "Page.captureScreenshot snapshots the rendered surface near command dispatch; hostCommandLatencyMs measures response/encoding and is not used as the phase timestamp."
+    },
+    {
+      "name": "result-wallet12",
+      "sourceTargetElapsedMs": 11800,
+      "screenshotRequestElapsedMs": 11906.1,
+      "deltaMs": 106.1,
+      "screenshot": "baseline-level4-result-wallet12-local-392x854.png",
+      "screenshotTiming": {
+        "requestAt": 13311.599999964237,
+        "responseAt": 13414.299999952316,
+        "hostCommandLatencyMs": 101
+      },
+      "timingNote": "Page.captureScreenshot snapshots the rendered surface near command dispatch; hostCommandLatencyMs measures response/encoding and is not used as the phase timestamp."
+    },
+    {
+      "name": "settled-wallet28",
+      "sourceTargetElapsedMs": 13700,
+      "screenshotRequestElapsedMs": 13701.5,
+      "deltaMs": 1.5,
+      "screenshot": "baseline-level4-settled-wallet28-local-392x854.png",
+      "screenshotTiming": {
+        "requestAt": 15107,
+        "responseAt": 15204.699999988079,
+        "hostCommandLatencyMs": 97
+      },
+      "timingNote": "Page.captureScreenshot snapshots the rendered surface near command dispatch; hostCommandLatencyMs measures response/encoding and is not used as the phase timestamp."
+    }
+  ],
+  "clearEventMs": 10783.599999964237,
+  "resultEventMs": 11785.099999964237,
+  "rewardSettledEventMs": 13335.699999988079
+}

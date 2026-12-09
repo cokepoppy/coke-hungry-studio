@@ -23,7 +23,7 @@ const audio = new NutSortAudio();
 const state = {
   level: 1, sublevel: 1, screws: 0, runScrews: 0, runSolvedCount: 0, buildStage: 0, roomBuildPrompt: false, buildPointerActive: false, buildProgress: 0, tutorialSeen: false, musicEnabled: true, effectsEnabled: true,
   vibrationEnabled: true, tubes: [], colors: [], capacity: CAPACITY, selectedBolt: null, solutionPath: [],
-  undoStack: [], lastMovedTo: -1, hintMove: null, won: false, pendingWin: false, pendingReward: 0,
+  undoStack: [], lastMovedTo: -1, stackSparkle: null, hintMove: null, won: false, pendingWin: false, pendingReward: 0,
   suppressClick: false, suppressPlayClick: false, suppressPlayClickTimer: null, toastId: null, tutorialStep: 0, tutorialTimer: null, buildTimer: null, buildStartedAt: 0, draggingBolt: undefined,
   currentLevelKey: '', savedRun: null, resultTimer: null, displayedRunScrews: null, progressDisplayGeneration: 0,
 };
@@ -268,6 +268,7 @@ function beginLevel(resume) {
   state.selectedBolt = null;
   state.undoStack = [];
   state.lastMovedTo = -1;
+  state.stackSparkle = null;
   state.hintMove = null;
   state.won = Boolean(savedRun && savedRun.won && state.pendingWin);
   const boardIntro = state.level === 4 && !savedRun;
@@ -364,7 +365,16 @@ function renderBoard() {
     bolt.setAttribute('aria-label', tube.length ? 'Bolt ' + (index + 1) + ', top nut ' + colorName(topColor(tube)) + ', ' + tube.length + ' of ' + CAPACITY + ' nuts' : 'Empty bolt ' + (index + 1));
     if (state.selectedBolt === index) bolt.classList.add('is-selected');
     if (state.hintMove && (state.hintMove.from === index || state.hintMove.to === index)) bolt.classList.add('is-hinted');
-    if (tube.length === CAPACITY && sameColor(tube)) bolt.classList.add('is-complete');
+    if (tube.length === CAPACITY && sameColor(tube)) {
+      bolt.classList.add('is-complete');
+      if (state.stackSparkle?.bolt === index) {
+        const elapsed = performance.now() - state.stackSparkle.startedAt;
+        if (elapsed < 1800) {
+          bolt.classList.add('is-newly-complete');
+          bolt.style.setProperty('--sparkle-elapsed', '-' + Math.max(0, elapsed).toFixed(1) + 'ms');
+        }
+      }
+    }
     const shaft = document.createElement('span'); shaft.className = 'bolt-shaft';
     const tip = document.createElement('span'); tip.className = 'bolt-tip';
     const stack = document.createElement('span'); stack.className = 'nut-stack';
@@ -419,6 +429,7 @@ function moveNut(from, to) {
   state.selectedBolt = null;
   state.hintMove = null;
   state.lastMovedTo = to;
+  if (state.tubes[to].length === CAPACITY && sameColor(state.tubes[to])) state.stackSparkle = { bolt: to, startedAt: performance.now() };
   audio.playMove();
   vibrate(8);
   renderBoard();
@@ -714,6 +725,7 @@ function resetCurrentLevel() {
   state.selectedBolt = null;
   state.hintMove = null;
   state.undoStack = [];
+  state.stackSparkle = null;
   renderBoard();
   saveState();
   flashToast('Level restarted');

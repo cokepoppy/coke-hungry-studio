@@ -1,0 +1,260 @@
+{
+  "method": "Same native 392x854 RGB source frames and same replay script / viewport. Before images were captured from commit 2546e72 in a clean worktree; after images were captured from this working tree. Both use the same source-time touch sequence and screenshot-request timing. No image registration or color correction. MAE is image error, not a similarity percentage.",
+  "source_video": "https://www.youtube.com/watch?v=IMDGCcRem4s",
+  "regions": {
+    "full_frame": [
+      0,
+      0,
+      392,
+      854
+    ],
+    "board": [
+      84,
+      268,
+      316,
+      562
+    ],
+    "hud": [
+      12,
+      38,
+      380,
+      171
+    ],
+    "tools": [
+      63,
+      712,
+      329,
+      802
+    ],
+    "result_title": [
+      28,
+      205,
+      364,
+      354
+    ]
+  },
+  "states": [
+    {
+      "state": "opening-46.3s",
+      "source": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-04/pass-05/source-frames/opening-46.3-pts-1384000.png",
+        "sha256": "e17c169e6cb0a0df6e19ba91c910a27f122ffee8e6f0f14e0d78afd2229cf513"
+      },
+      "before": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-09/pass-15/baseline-level4-opening-local-392x854.png",
+        "sha256": "c7157c6d826551bd36f6b5f651f63b8b9677d1c849800e2b2cc4b2b6ed153233",
+        "revision": "2546e72 (unmodified Nut Sort branch HEAD in a clean worktree)",
+        "rgb_mae_0_255": {
+          "full_frame": 5.3238,
+          "board": 18.3179,
+          "hud": 6.7459,
+          "tools": 7.1968,
+          "result_title": 6.3797
+        }
+      },
+      "after": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-09/pass-15/pass15-level4-opening-local-392x854.png",
+        "sha256": "f6dbdb44a56bbf19ef7ca5eae5c6ccce0e9b81e21310f15c28eb6d224ceb76ed",
+        "rgb_mae_0_255": {
+          "full_frame": 5.3178,
+          "board": 18.3179,
+          "hud": 6.7051,
+          "tools": 7.1968,
+          "result_title": 6.3797
+        }
+      },
+      "change_in_mae": {
+        "full_frame": -0.006,
+        "board": 0.0,
+        "hud": -0.0408,
+        "tools": 0.0,
+        "result_title": 0.0
+      }
+    },
+    {
+      "state": "red-complete-52.0s",
+      "source": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-04/pass-05/source-frames/first-stack-52.0-pts-1555000.png",
+        "sha256": "96fee9df0c08aa96b01743154906db1dfe91689797fbc5d72f3c814ab725b491"
+      },
+      "before": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-09/pass-15/baseline-level4-source-52s-local-392x854.png",
+        "sha256": "66425ae448dc052276eff9e367ffea220910d0f0cf051407f10453702aee8674",
+        "revision": "2546e72 (unmodified Nut Sort branch HEAD in a clean worktree)",
+        "rgb_mae_0_255": {
+          "full_frame": 10.5158,
+          "board": 23.4042,
+          "hud": 11.8513,
+          "tools": 13.9512,
+          "result_title": 8.6436
+        }
+      },
+      "after": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-09/pass-15/pass15-level4-source-52s-local-392x854.png",
+        "sha256": "9629ec8f04fe2a2935243207808739880c1ddce667cf9c74aae2912dbf06075d",
+        "rgb_mae_0_255": {
+          "full_frame": 10.7903,
+          "board": 24.4651,
+          "hud": 11.813,
+          "tools": 13.9512,
+          "result_title": 8.6436
+        }
+      },
+      "change_in_mae": {
+        "full_frame": 0.2745,
+        "board": 1.0609,
+        "hud": -0.0383,
+        "tools": 0.0,
+        "result_title": 0.0
+      }
+    },
+    {
+      "state": "green-and-cyan-54.1s",
+      "source": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-04/pass-05/source-frames/second-stack-54.1-pts-1618000.png",
+        "sha256": "631cbd765bd7394e97a773d5f836637e4cafcb3e13e8ab46133fffb74814193f"
+      },
+      "before": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-09/pass-15/baseline-level4-source-54s-local-392x854.png",
+        "sha256": "ef34af2255b2634bf9e792b26de41d9ec704064b41cbe295d41309c3b3a1a387",
+        "revision": "2546e72 (unmodified Nut Sort branch HEAD in a clean worktree)",
+        "rgb_mae_0_255": {
+          "full_frame": 12.5871,
+          "board": 32.0393,
+          "hud": 11.4792,
+          "tools": 13.9307,
+          "result_title": 18.8515
+        }
+      },
+      "after": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-09/pass-15/pass15-level4-source-54s-local-392x854.png",
+        "sha256": "88355360c8cbb4f9fa24b8d64102dd0e07f9a95e06bb2518ff28ca7d40094b38",
+        "rgb_mae_0_255": {
+          "full_frame": 12.8086,
+          "board": 32.99,
+          "hud": 11.4409,
+          "tools": 13.9307,
+          "result_title": 19.613
+        }
+      },
+      "change_in_mae": {
+        "full_frame": 0.2215,
+        "board": 0.9507,
+        "hud": -0.0383,
+        "tools": 0.0,
+        "result_title": 0.7615
+      }
+    },
+    {
+      "state": "clear-57.1s",
+      "source": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-04/pass-05/source-frames/clear-57.1-pts-1707000.png",
+        "sha256": "7859814dd8f3d859611f034533470b7f9ff99a85d831da32d471d65f8a40b765"
+      },
+      "before": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-09/pass-15/baseline-level4-clear-local-392x854.png",
+        "sha256": "25ed53af5c4368492e853a875fab60a1b6d0a6d94e59e22603da60c2bdd11c0e",
+        "revision": "2546e72 (unmodified Nut Sort branch HEAD in a clean worktree)",
+        "rgb_mae_0_255": {
+          "full_frame": 25.3059,
+          "board": 40.4736,
+          "hud": 19.0324,
+          "tools": 17.3192,
+          "result_title": 28.2922
+        }
+      },
+      "after": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-09/pass-15/pass15-level4-clear-local-392x854.png",
+        "sha256": "4b950e8cc0498de91d54ed6711227369c14284934d05fd2b8eec84ec7f075b57",
+        "rgb_mae_0_255": {
+          "full_frame": 25.0504,
+          "board": 41.0906,
+          "hud": 18.3056,
+          "tools": 16.3326,
+          "result_title": 28.1756
+        }
+      },
+      "change_in_mae": {
+        "full_frame": -0.2555,
+        "board": 0.617,
+        "hud": -0.7268,
+        "tools": -0.9866,
+        "result_title": -0.1166
+      }
+    },
+    {
+      "state": "result-wallet-12-at-58.1s",
+      "source": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-04/pass-05/source-frames/result-wallet12-58.1-pts-1737000.png",
+        "sha256": "92df3cc3fa8562d9bdfcaa53bfd622549abd8482adce7b717b0599a435376826"
+      },
+      "before": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-09/pass-15/baseline-level4-result-wallet12-local-392x854.png",
+        "sha256": "d197c42e83e88374fcfd85f114f1de02e2a44f47a89ada3ddf7f5648d42555cf",
+        "revision": "2546e72 (unmodified Nut Sort branch HEAD in a clean worktree)",
+        "rgb_mae_0_255": {
+          "full_frame": 24.1665,
+          "board": 22.4416,
+          "hud": 29.5678,
+          "tools": 32.7552,
+          "result_title": 34.6072
+        }
+      },
+      "after": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-09/pass-15/pass15-level4-result-wallet12-local-392x854.png",
+        "sha256": "b4c9e3a210bd70dc23a49223a940c0524ebb2b2b1b3fe2eea152fcfab52c82a6",
+        "rgb_mae_0_255": {
+          "full_frame": 22.0974,
+          "board": 17.712,
+          "hud": 28.0076,
+          "tools": 26.1736,
+          "result_title": 26.5234
+        }
+      },
+      "change_in_mae": {
+        "full_frame": -2.0691,
+        "board": -4.7296,
+        "hud": -1.5602,
+        "tools": -6.5816,
+        "result_title": -8.0838
+      }
+    },
+    {
+      "state": "settled-wallet-28-at-60.0s",
+      "source": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-04/pass-05/source-frames/settled-wallet28-60.0-pts-1794000.png",
+        "sha256": "36a6f4f2cddbae6f32761f7c18225c02e7ca82311168dbe6f08fe9d1f222d8d3"
+      },
+      "before": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-09/pass-15/baseline-level4-settled-wallet28-local-392x854.png",
+        "sha256": "b255420f234da481a98fe0d1f81dc371e3349eea76ce81e39d3beaa42519d912",
+        "revision": "2546e72 (unmodified Nut Sort branch HEAD in a clean worktree)",
+        "rgb_mae_0_255": {
+          "full_frame": 24.0004,
+          "board": 19.7851,
+          "hud": 30.9794,
+          "tools": 32.6262,
+          "result_title": 33.1148
+        }
+      },
+      "after": {
+        "file": "nut-sort-go/research/mobile-review-2026-12-09/pass-15/pass15-level4-settled-wallet28-local-392x854.png",
+        "sha256": "58358f55671fcfd1981be14d79c1ba3dda43ff97edb7375231bdadff8c325eb7",
+        "rgb_mae_0_255": {
+          "full_frame": 22.2084,
+          "board": 15.9554,
+          "hud": 29.8621,
+          "tools": 26.1657,
+          "result_title": 24.7373
+        }
+      },
+      "change_in_mae": {
+        "full_frame": -1.792,
+        "board": -3.8297,
+        "hud": -1.1173,
+        "tools": -6.4605,
+        "result_title": -8.3775
+      }
+    }
+  ]
+}
