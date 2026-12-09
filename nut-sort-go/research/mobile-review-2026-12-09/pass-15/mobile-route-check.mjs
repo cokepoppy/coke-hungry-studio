@@ -7,18 +7,19 @@ import { createHash } from 'node:crypto';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const appDir = process.env.NUT_SORT_APP_DIR || resolve(here, '../../../..');
-const width = ['294', '360'].includes(process.env.NUT_SORT_WIDTH) ? Number(process.env.NUT_SORT_WIDTH) : 390;
-const height = width === 390 ? 844 : 640;
+const width = ['294', '360', '392'].includes(process.env.NUT_SORT_WIDTH) ? Number(process.env.NUT_SORT_WIDTH) : 390;
+const height = width === 392 ? 854 : width === 390 ? 844 : 640;
 const requestedLevel = Number(process.env.NUT_SORT_LEVEL);
 const level = [1, 3, 4, 8].includes(requestedLevel) ? requestedLevel : 4;
 const sublevel = level === 1 && process.env.NUT_SORT_SUBLEVEL === '2' ? 2 : 1;
 const offlineMode = process.env.NUT_SORT_OFFLINE === '1';
 const dragFirstMove = process.env.NUT_SORT_DRAG === '1';
 const roomLoop = process.env.NUT_SORT_ROOM === '1';
+const captureSourceFrames = process.env.NUT_SORT_CAPTURE_SOURCE === '1';
 const inputVariant = `${dragFirstMove ? '-drag-first' : ''}${roomLoop ? '-room-loop' : ''}`;
 const port = 8777;
 const url = `http://127.0.0.1:${port}/`;
-const passNumber = ['16', '17', '18'].includes(process.env.NUT_SORT_PASS) ? Number(process.env.NUT_SORT_PASS) : level === 8 ? 16 : 15;
+const passNumber = ['16', '17', '18', '19'].includes(process.env.NUT_SORT_PASS) ? Number(process.env.NUT_SORT_PASS) : level === 8 ? 16 : 15;
 const passPrefix = `pass${passNumber}`;
 const outputDir = passNumber >= 16 ? resolve(here, `../pass-${passNumber}`) : here;
 await mkdir(outputDir, { recursive: true });
@@ -40,6 +41,7 @@ const server = spawn('python3', ['-m', 'http.server', String(port), '--bind', '1
 const chrome = spawn(chromePath, [
   '--headless=new', '--no-first-run', '--no-default-browser-check',
   '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+  '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
   ...(constrainedProcessMode ? ['--single-process', '--no-zygote'] : []),
   '--disable-background-networking', '--disable-component-update', '--disable-gpu',
 ], { stdio: 'ignore' });
@@ -47,6 +49,7 @@ const chrome = spawn(chromePath, [
 let socket;
 let nextId = 1;
 const pending = new Map();
+let captureWinDelayOverrideMs = null;
 const errors = [];
 const browserContextExceptions = [];
 const sleep = (ms) => new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
@@ -100,6 +103,17 @@ async function drag(fromX, fromY, toX, toY, settleMs = 100) {
   await sleep(settleMs);
 }
 
+const frameCaptures = [];
+async function captureFrame(phase) {
+  const shot = await send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false });
+  const screenshot = Buffer.from(shot.data, 'base64');
+  const file = `${passPrefix}-level${level}-${width}x${height}-online-frame-${phase}.png`;
+  await writeFile(join(outputDir, file), screenshot);
+  const capture = { phase, file, sha256: createHash('sha256').update(screenshot).digest('hex') };
+  frameCaptures.push(capture);
+  return capture;
+}
+
 try {
   await waitFor(async () => { try { return (await fetch(url)).ok; } catch { return false; } }, 'local server');
   const activePortFile = join(profile, 'DevToolsActivePort');
@@ -138,8 +152,10 @@ try {
   await send('Runtime.enable');
   await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true, screenWidth: width, screenHeight: height });
   await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
   await send('Page.addScriptToEvaluateOnNewDocument', { source: `localStorage.setItem('nut-sort-go-progress-v1', ${JSON.stringify(JSON.stringify(preset))});` });
   await send('Page.navigate', { url });
+  await send('Page.bringToFront');
   await waitFor(async () => evaluate(`document.readyState === 'complete' && !!document.querySelector('#playButton')`), 'initial app load');
   const controller = offlineMode
     ? await waitFor(async () => evaluate('navigator.serviceWorker.controller?.scriptURL || null'), 'service worker control')
@@ -158,12 +174,18 @@ try {
   await tap(startRect.x, startRect.y);
   const expectedBolts = level === 1 ? 3 : level === 3 ? 5 : level === 8 ? 8 : 6;
   await waitFor(async () => evaluate(`!document.querySelector('#gameScreen').hidden && document.querySelectorAll('.bolt').length===${expectedBolts}`), `Level ${level} board`);
-  const opening = await evaluate(`({title:document.querySelector('#levelTitle').textContent,viewport:[innerWidth,innerHeight,devicePixelRatio],bolts:[...document.querySelectorAll('.bolt')].map((b,i)=>{const r=b.getBoundingClientRect();return{i,x:+(r.x+r.width/2).toFixed(2),y:+(r.y+r.height/2).toFixed(2),count:b.querySelectorAll('.nut').length}}),overflow:{document:document.documentElement.scrollWidth,body:document.body.scrollWidth}})`);
+  const opening = await evaluate(`({title:document.querySelector('#levelTitle').textContent,viewport:[innerWidth,innerHeight,devicePixelRatio],bolts:[...document.querySelectorAll('.bolt')].map((b,i)=>{const r=b.getBoundingClientRect();return{i,x:+(r.x+r.width/2).toFixed(2),y:+(r.y+r.height/2).toFixed(2),count:b.querySelectorAll('.nut').length,colors:[...b.querySelectorAll('.nut')].map(n=>[...n.classList].find(name=>name.startsWith('color-'))?.slice(6)||null)}}),overflow:{document:document.documentElement.scrollWidth,body:document.body.scrollWidth}})`);
+  if (captureSourceFrames) await captureFrame('opening');
   const checkpoints = [];
-  for (let index = 0; index < (level === 4 ? moves.length : 100); index += 1) {
+  const routeMoveCount = level === 4 ? moves.length : Number(await evaluate(`JSON.parse(localStorage.getItem('nut-sort-go-progress-v1')).run.solutionPath.length`));
+  for (let index = 0; index < routeMoveCount; index += 1) {
     const move = level === 4 ? { from: moves[index][0], to: moves[index][1] } : await evaluate(`JSON.parse(localStorage.getItem('nut-sort-go-progress-v1')).run.solutionPath[0] || null`);
     if (!move) break;
     const { from, to } = move;
+    if (captureSourceFrames && [1, 3].includes(level) && index === routeMoveCount - 1) {
+      captureWinDelayOverrideMs = 3000;
+      await evaluate(`(()=>{const original=window.setTimeout.bind(window);window.setTimeout=(callback,delay,...args)=>original(callback,delay===1450?${captureWinDelayOverrideMs}:delay,...args)})()`);
+    }
     const centers = await evaluate(`(()=>[${from},${to}].map(i=>{const r=document.querySelectorAll('.bolt')[i].getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}}))()`);
     if (index === 0 && dragFirstMove) await drag(centers[0].x, centers[0].y, centers[1].x, centers[1].y);
     else {
@@ -171,19 +193,38 @@ try {
       await tap(centers[1].x, centers[1].y, 65);
     }
     checkpoints.push(await evaluate(`({move:${index+1},progress:document.querySelector('#progressCount').textContent,counts:[...document.querySelectorAll('.bolt')].map(b=>b.querySelectorAll('.nut').length)})`));
+    if (captureSourceFrames && index !== routeMoveCount - 1) await captureFrame(`move-${String(index + 1).padStart(2, '0')}`);
   }
   await waitFor(async () => evaluate(`!document.querySelector('#clearEffect').hidden`), 'clear animation');
-  const clearState = await evaluate(`({progress:document.querySelector('#progressCount').textContent,banner:document.querySelector('.clear-banner').textContent,bannerStyle:document.querySelector('.clear-banner').classList.contains('is-level-eight'),colors:[...document.querySelectorAll('.bolt')].map(b=>{const n=b.querySelector('.nut');return n?[...n.classList].find(name=>name.startsWith('color-'))?.slice(6)||null:null}),completed:document.querySelectorAll('.bolt.is-complete').length,bolts:document.querySelectorAll('.bolt').length})`);
+  // Keep the page's animation timeline advancing while CDP captures frames.
+  await evaluate(`(()=>{const loop=()=>{if(!document.querySelector('#winModal').hidden)return;requestAnimationFrame(loop)};requestAnimationFrame(loop)})()`);
+  // Let Chromium commit the newly unhidden celebration layer before reading
+  // its animation state or choosing compositor frames.
+  await evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
+  if (captureSourceFrames) {
+    await evaluate(`(()=>{const banner=document.querySelector('.clear-banner'),pop=document.querySelector('.clear-banner-pop'),animations=[...banner.getAnimations(),...banner.querySelector('.clear-banner-label').getAnimations(),...pop.getAnimations()];window.__bannerAnimationsForCapture=animations;animations.forEach(animation=>{animation.pause();animation.currentTime=50})})()`);
+    await captureFrame('clear-animation-expanded-50ms');
+    await evaluate('window.__bannerAnimationsForCapture.forEach(animation=>animation.currentTime=420)');
+    await captureFrame('clear-animation-settled-420ms');
+    await evaluate('window.__bannerAnimationsForCapture.forEach(animation=>animation.play())');
+  }
+  const clearState = await evaluate(`(()=>{const banner=document.querySelector('.clear-banner'),style=getComputedStyle(banner),animation=banner.getAnimations()[0],rect=banner.getBoundingClientRect();return{progress:document.querySelector('#progressCount').textContent,banner:banner.textContent,bannerStyle:banner.classList.contains('is-level-eight'),earlyBannerStyle:banner.classList.contains('is-early-level'),bannerVisual:{opacity:style.opacity,display:style.display,transform:style.transform,animationName:style.animationName,animationDuration:style.animationDuration,animationCurrentTime:animation?.currentTime??null,animationPlayState:animation?.playState??null,rect:[+rect.x.toFixed(1),+rect.y.toFixed(1),+rect.width.toFixed(1),+rect.height.toFixed(1)]},clearHidden:document.querySelector('#clearEffect').hidden,winModalHidden:document.querySelector('#winModal').hidden,toastVisible:document.querySelector('#moveCallout').classList.contains('is-visible'),toastText:document.querySelector('#moveCallout').textContent,colors:[...document.querySelectorAll('.bolt')].map(b=>{const n=b.querySelector('.nut');return n?[...n.classList].find(name=>name.startsWith('color-'))?.slice(6)||null:null}),completed:document.querySelectorAll('.bolt.is-complete').length,bolts:document.querySelectorAll('.bolt').length}})()`);
   let clearScreenshot = null;
-  if (level === 8) {
+  if (level === 8 || captureSourceFrames) {
     const clearShot = await send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false });
     const clearImage = Buffer.from(clearShot.data, 'base64');
     const clearFile = `${passPrefix}-level${level}-${width}x${height}-${offlineMode ? 'offline' : 'online'}-clear.png`;
     await writeFile(join(outputDir, clearFile), clearImage);
     clearScreenshot = { file: clearFile, sha256: createHash('sha256').update(clearImage).digest('hex') };
+    if (captureSourceFrames) frameCaptures.push({ phase: 'clear', ...clearScreenshot });
+  }
+  if (captureSourceFrames) {
+    await sleep(520);
+    await captureFrame('clear-settled');
   }
   await waitFor(async () => evaluate(`!document.querySelector('#winModal').hidden`), 'result screen', 5000);
-  const resultWalletAtReveal = await evaluate(`({wallet:document.querySelector('#winWalletValue').textContent,reward:document.querySelector('#rewardValue').textContent,progress:document.querySelector('#progressCount').textContent,settled:document.querySelector('#winModal').classList.contains('reward-settled')})`);
+  const resultWalletAtReveal = await evaluate(`({wallet:document.querySelector('#winWalletValue').textContent,reward:document.querySelector('#rewardValue').textContent,progress:document.querySelector('#progressCount').textContent,settled:document.querySelector('#winModal').classList.contains('reward-settled'),earlyResultStyle:document.querySelector('#winModal').classList.contains('early-result'),firstRoomResultStyle:document.querySelector('#winModal').classList.contains('first-room-result'),levelThreeStyle:document.querySelector('#winModal').classList.contains('level-three-result'),pointerVisible:getComputedStyle(document.querySelector('.win-pointer')).display!=='none'})`);
+  if (captureSourceFrames) await captureFrame('result-reveal');
   await sleep(1700);
   const resultWalletAfter1700ms = await evaluate(`({wallet:document.querySelector('#winWalletValue').textContent,reward:document.querySelector('#rewardValue').textContent,settled:document.querySelector('#winModal').classList.contains('reward-settled')})`);
   const shot = await send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false });
@@ -213,17 +254,17 @@ try {
     : level === 8
       ? finalBoard.counts.join(',') === '4,0,4,0,4,4,4,4' && clearState.progress === '24' && clearState.banner === 'AWESOME' && clearState.bannerStyle && clearState.colors.join(',') === 'purple,,red,,pink,cyan,green,yellow' && clearState.completed === 6 && clearState.bolts === 8
       : level === 1
-        ? finalBoard.counts.join(',') === '0,4,4' && clearState.completed === 2 && clearState.bolts === 3
-        : finalBoard.counts.join(',') === '0,0,4,4,4' && clearState.completed === 3 && clearState.bolts === 5;
+        ? opening.bolts.map(({ colors }) => colors.join('/')).join('|') === 'red/red/yellow/red|yellow/yellow/yellow/red|' && finalBoard.counts.join(',') === '0,4,4' && clearState.progress === '12' && clearState.banner === 'WELL DONE' && clearState.earlyBannerStyle && !clearState.toastVisible && clearState.completed === 2 && clearState.bolts === 3 && resultWalletAtReveal.wallet === '0' && resultWalletAtReveal.reward === 'x12' && resultWalletAtReveal.earlyResultStyle && resultWalletAtReveal.firstRoomResultStyle && resultWalletAtReveal.pointerVisible
+        : opening.bolts.map(({ colors }) => colors.join('/')).join('|') === 'red/yellow/yellow/yellow|green/red/red/red|yellow/green/green/green||' && finalBoard.counts.join(',') === '4,0,4,4,0' && clearState.progress === '12' && clearState.banner === 'WELL DONE' && clearState.earlyBannerStyle && !clearState.toastVisible && clearState.colors.join(',') === 'red,,yellow,green,' && clearState.completed === 3 && clearState.bolts === 5 && [...new Set(checkpoints.map(({ progress }) => Number(progress)).filter((progress) => progress > 0))].join(',') === '4,8,12' && resultWalletAtReveal.wallet === '0' && resultWalletAtReveal.reward === 'x12' && resultWalletAtReveal.earlyResultStyle && !resultWalletAtReveal.firstRoomResultStyle && resultWalletAtReveal.levelThreeStyle && !resultWalletAtReveal.pointerVisible;
   const noOverflow = opening.overflow.document <= width && opening.overflow.body <= width && opening.bolts.every((bolt) => bolt.x > 0 && bolt.x < width);
   const result = {
     date: new Date().toISOString(), browser: `Chrome headless touch emulation${constrainedProcessMode ? ' single-process' : ''}; not a physical handset`, viewportCssPx: [width, height], offlineMode, input: { firstMove: dragFirstMove ? 'touchStart→touchMove→touchEnd drag' : 'tap source then tap destination', remainingMoves: 'tap source then tap destination' },
     serviceWorkerController: controller, cacheState, offlineReload, opening, checkpoints,
-    clearState, clearScreenshot, finalBoard, resultWalletAtReveal, resultWalletAfter1700ms, roomLoopEvidence, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions,
+    clearState, clearScreenshot, frameCaptures, captureWinDelayOverrideMs, finalBoard, resultWalletAtReveal, resultWalletAfter1700ms, roomLoopEvidence, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions,
     screenshot: { file: screenshotName, sha256: createHash('sha256').update(screenshot).digest('hex') },
   };
   await writeFile(join(outputDir, reportName), JSON.stringify(result, null, 2) + '\n');
-  console.log(JSON.stringify({ level, viewportCssPx: [width,height], offlineMode, input: result.input, serviceWorkerController: controller, cacheKeys: cacheState.keys, clearState, clearScreenshot, finalBoard, resultWalletAtReveal, resultWalletAfter1700ms, roomLoopEvidence, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions, screenshot: result.screenshot, report: reportName }, null, 2));
+  console.log(JSON.stringify({ level, viewportCssPx: [width,height], offlineMode, input: result.input, serviceWorkerController: controller, cacheKeys: cacheState.keys, clearState, clearScreenshot, frameCaptures, captureWinDelayOverrideMs, finalBoard, resultWalletAtReveal, resultWalletAfter1700ms, roomLoopEvidence, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions, screenshot: result.screenshot, report: reportName }, null, 2));
   if (!routeComplete || !noOverflow || errors.length || (roomLoop && !roomLoopEvidence?.complete)) throw new Error('Route, room loop, viewport fit, or runtime-error assertion failed');
 } finally {
   if (socket) socket.close();

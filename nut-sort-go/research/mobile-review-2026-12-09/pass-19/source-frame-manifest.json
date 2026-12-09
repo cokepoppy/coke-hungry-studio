@@ -1,0 +1,191 @@
+{
+  "source": {
+    "url": "https://www.youtube.com/watch?v=IMDGCcRem4s",
+    "uploader": "IOSTouchplayHD (third-party gameplay recording)",
+    "capture": "yt-dlp video-only format 135, H.264, 392x854, 30fps",
+    "videoFileStored": false,
+    "videoSha256": "31b8e31b5959a0096927fd99e47e4c1c61464f28909e470625652c67ef826fb0"
+  },
+  "frames": [
+    {
+      "level": "l12",
+      "timestampSeconds": 11.0,
+      "purpose": "opening-11.0",
+      "originalExtractedFilename": "frame-00000-req-011.000000-pts-328000.png",
+      "storedFile": "source-frames/l12-opening-11.0.png",
+      "sha256": "237be1d92f9af9dc19d803926b577f56357816ce644dc01a0b51e59da887f162",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l12",
+      "timestampSeconds": 17.7,
+      "purpose": "midplay-17.7",
+      "originalExtractedFilename": "frame-00067-req-017.700000-pts-529000.png",
+      "storedFile": "source-frames/l12-midplay-17.7.png",
+      "sha256": "2c6d4271cfc48a59137632700ee98b149a5e9964c0b50e7c486fec63c7c3a945",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l12",
+      "timestampSeconds": 19.0,
+      "purpose": "clear-expanded-19.0",
+      "originalExtractedFilename": "frame-00080-req-019.000000-pts-568000.png",
+      "storedFile": "source-frames/l12-clear-expanded-19.0.png",
+      "sha256": "474e6d1573d97b0ee4bf1473a968946ac38a6e642de81645d19f7a08b5e5e337",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l12",
+      "timestampSeconds": 19.4,
+      "purpose": "clear-settled-19.4",
+      "originalExtractedFilename": "frame-00084-req-019.400000-pts-580000.png",
+      "storedFile": "source-frames/l12-clear-settled-19.4.png",
+      "sha256": "5173859f1f646fce8a1450ed3dc8fa8732e48f69182afe4a4a7d65455794919e",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l12",
+      "timestampSeconds": 20.2,
+      "purpose": "clear-effects-20.2",
+      "originalExtractedFilename": "frame-00092-req-020.200000-pts-604000.png",
+      "storedFile": "source-frames/l12-clear-effects-20.2.png",
+      "sha256": "21b15ddd9e654706a9685902a2936c1f1a112eeef4ebc7d0805fe2d7db67c6f2",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l12",
+      "timestampSeconds": 20.6,
+      "purpose": "result-reveal-20.6",
+      "originalExtractedFilename": "frame-00096-req-020.600000-pts-616000.png",
+      "storedFile": "source-frames/l12-result-reveal-20.6.png",
+      "sha256": "72edd24a13ee65c873bd8d93842b502e4b9a82392864a8911e12b8e361764ba2",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l12",
+      "timestampSeconds": 21.0,
+      "purpose": "result-home-tutorial-21.0",
+      "originalExtractedFilename": "frame-00100-req-021.000000-pts-628000.png",
+      "storedFile": "source-frames/l12-result-home-tutorial-21.0.png",
+      "sha256": "e7a35c2bf53c40a2eeb7c9b157e10d78d83cb8ea759c6deedacec6b0481ffb8e",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l3",
+      "timestampSeconds": 37.0,
+      "purpose": "opening-37.0",
+      "originalExtractedFilename": "frame-00000-req-037.000000-pts-1106000.png",
+      "storedFile": "source-frames/l3-opening-37.0.png",
+      "sha256": "722f81d85990f7ecc94a9ec6e0d66059cc77f080659cae3862df653433d250b5",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l3",
+      "timestampSeconds": 40.0,
+      "purpose": "midplay-40.0",
+      "originalExtractedFilename": "frame-00030-req-040.000000-pts-1196000.png",
+      "storedFile": "source-frames/l3-midplay-40.0.png",
+      "sha256": "712cde3d605647dbbf9330c1e00f5e4f10e000e5eb4efb2cbf11cb0245c4f0eb",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l3",
+      "timestampSeconds": 41.0,
+      "purpose": "score-8-41.0",
+      "originalExtractedFilename": "frame-00040-req-041.000000-pts-1226000.png",
+      "storedFile": "source-frames/l3-score-8-41.0.png",
+      "sha256": "24bda201e79e3599baa3bbe4306ce5815e9fa25d2bdd5b8c313786a24bbcae0a",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l3",
+      "timestampSeconds": 42.0,
+      "purpose": "clear-expanded-42.0",
+      "originalExtractedFilename": "frame-00050-req-042.000000-pts-1256000.png",
+      "storedFile": "source-frames/l3-clear-expanded-42.0.png",
+      "sha256": "294b4287d46abd27e4c94e84d7bc071a7e2bc295e790e0b0f6735f8ac4cfba9a",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l3",
+      "timestampSeconds": 42.3,
+      "purpose": "clear-settled-42.3",
+      "originalExtractedFilename": "frame-00053-req-042.300000-pts-1265000.png",
+      "storedFile": "source-frames/l3-clear-settled-42.3.png",
+      "sha256": "5708096c049012b76e07b09183649ade5460c466970c2b7b3efc5b2b67800c8e",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l3",
+      "timestampSeconds": 43.0,
+      "purpose": "clear-effects-43.0",
+      "originalExtractedFilename": "frame-00060-req-043.000000-pts-1286000.png",
+      "storedFile": "source-frames/l3-clear-effects-43.0.png",
+      "sha256": "bf95b9208548f77bac6b06dfc54b3f222b55f51c457d97aca09cf30c47b699ee",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l3",
+      "timestampSeconds": 43.5,
+      "purpose": "result-reveal-43.5",
+      "originalExtractedFilename": "frame-00065-req-043.500000-pts-1301000.png",
+      "storedFile": "source-frames/l3-result-reveal-43.5.png",
+      "sha256": "4fa8a9ebfae549a89e77464d67b19b42dc7a431cabee1addf326695088570d13",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l3",
+      "timestampSeconds": 44.0,
+      "purpose": "result-home-tutorial-44.0",
+      "originalExtractedFilename": "frame-00070-req-044.000000-pts-1315000.png",
+      "storedFile": "source-frames/l3-result-home-tutorial-44.0.png",
+      "sha256": "db16491779fa02aa951c30166d3786f292b70672c8bfa1b2ec5937e5ad2f5e66",
+      "dimensions": [
+        392,
+        854
+      ]
+    }
+  ]
+}

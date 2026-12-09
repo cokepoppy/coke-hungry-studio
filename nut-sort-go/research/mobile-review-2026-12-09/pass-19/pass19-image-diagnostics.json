@@ -1,0 +1,57 @@
+[
+  {
+    "comparison": "Level 3 expanded clear",
+    "sourceFile": "source-frames/l3-clear-expanded-42.0.png",
+    "localFile": "pass19-level3-392x854-online-frame-clear-animation-expanded-50ms.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "meanAbsoluteRGBError": 20.808,
+    "interpretation": "localized image-distance diagnostic; not a fidelity percentage"
+  },
+  {
+    "comparison": "Level 3 settled clear",
+    "sourceFile": "source-frames/l3-clear-settled-42.3.png",
+    "localFile": "pass19-level3-392x854-online-frame-clear-animation-settled-420ms.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "meanAbsoluteRGBError": 23.767,
+    "interpretation": "localized image-distance diagnostic; not a fidelity percentage"
+  },
+  {
+    "comparison": "Level 3 result",
+    "sourceFile": "source-frames/l3-result-reveal-43.5.png",
+    "localFile": "pass19-level3-392x854-online-frame-result-reveal.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "meanAbsoluteRGBError": 29.122,
+    "interpretation": "localized image-distance diagnostic; not a fidelity percentage"
+  },
+  {
+    "comparison": "Level 1-2 settled clear",
+    "sourceFile": "source-frames/l12-clear-settled-19.4.png",
+    "localFile": "pass19-level1-392x854-online-frame-clear-animation-settled-420ms.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "meanAbsoluteRGBError": 20.352,
+    "interpretation": "localized image-distance diagnostic; not a fidelity percentage"
+  },
+  {
+    "comparison": "Level 1-2 result",
+    "sourceFile": "source-frames/l12-result-reveal-20.6.png",
+    "localFile": "pass19-level1-392x854-online-frame-result-reveal.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "meanAbsoluteRGBError": 18.029,
+    "interpretation": "localized image-distance diagnostic; not a fidelity percentage"
+  }
+]

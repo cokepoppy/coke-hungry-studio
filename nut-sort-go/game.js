@@ -77,9 +77,9 @@ function buildPuzzle(level) {
       tubes: [['red', 'yellow', 'yellow', 'yellow'], ['green', 'red', 'red', 'red'], ['yellow', 'green', 'green', 'green'], [], []],
       solutionPath: [
         { from: 2, to: 3 }, { from: 2, to: 3 }, { from: 2, to: 3 },
-        { from: 1, to: 4 }, { from: 1, to: 4 }, { from: 1, to: 4 },
         { from: 0, to: 2 }, { from: 0, to: 2 }, { from: 0, to: 2 },
-        { from: 1, to: 3 }, { from: 0, to: 4 },
+        { from: 1, to: 0 }, { from: 1, to: 0 }, { from: 1, to: 0 },
+        { from: 1, to: 3 },
       ],
     };
   }
@@ -441,7 +441,7 @@ function moveNut(from, to) {
     if (solved > state.runSolvedCount) {
       const newlySolved = solved - state.runSolvedCount;
       state.runSolvedCount = solved;
-      const screwsPerSolvedStack = state.level >= 4 ? 4 : 2;
+      const screwsPerSolvedStack = state.level === 3 || state.level >= 4 ? 4 : 2;
       state.screws += newlySolved * screwsPerSolvedStack;
       state.runScrews += newlySolved * screwsPerSolvedStack;
       updateHome();
@@ -470,7 +470,6 @@ function moveNut(from, to) {
   }
   if (state.tubes[to].length === CAPACITY && sameColor(state.tubes[to])) {
     audio.playSort(solvedTubeCount());
-    if (state.level < 4 && state.tutorialStep !== 2 && !isWon()) callout('Color sorted!');
     vibrate([8, 16, 8]);
   }
   if (isWon()) window.setTimeout(completeLevel, 260);
@@ -662,11 +661,16 @@ function completeLevel() {
   }
   state.won = true;
   state.pendingWin = true;
+  const earlyLevel = state.level <= 3;
   const levelEight = state.level === 8;
-  ui.clearBanner.textContent = levelEight ? 'AWESOME' : 'EXCELLENT';
+  const clearMessage = levelEight ? 'AWESOME' : earlyLevel ? 'WELL DONE' : 'EXCELLENT';
+  ui.clearBanner.querySelector('.clear-banner-label').textContent = clearMessage;
+  ui.clearEffect.querySelector('.clear-banner-pop').textContent = clearMessage;
+  ui.clearBanner.classList.toggle('is-early-level', earlyLevel);
+  ui.clearEffect.classList.toggle('is-early-level', earlyLevel);
   ui.clearBanner.classList.toggle('is-level-eight', levelEight);
   ui.clearEffect.hidden = false;
-  state.pendingReward = (state.level === 1 && state.sublevel === 2) ? 4 : state.level === 4 ? 12 : 10 + Math.min(36, state.level * 2);
+  state.pendingReward = (state.level === 1 && state.sublevel === 2) ? 4 : state.level === 3 ? 0 : state.level === 4 ? 12 : 10 + Math.min(36, state.level * 2);
   state.screws += state.pendingReward;
   state.selectedBolt = null;
   audio.playWin();
@@ -674,7 +678,9 @@ function completeLevel() {
   renderBoard();
   updateHome();
   saveState();
-  window.setTimeout(showWinDialog, 1000);
+  // Early-level source footage keeps the board and WELL DONE banner visible
+  // for about 1.3–1.6 s before showing its reward screen.
+  window.setTimeout(showWinDialog, earlyLevel ? 1450 : 1000);
 }
 
 function showWinDialog() {
@@ -682,8 +688,13 @@ function showWinDialog() {
   $('#winLevel').textContent = String(state.level);
   const levelFour = state.level === 4;
   const hasRunReward = state.level >= 4;
-  $('#winWalletValue').textContent = String(hasRunReward ? Math.max(0, state.screws - state.runScrews) : state.screws);
-  $('#rewardValue').textContent = 'x' + (hasRunReward ? state.runScrews : state.screws);
+  const earlyResult = state.level <= 3;
+  const firstRoomResult = state.level === 1 && state.sublevel === 2;
+  ui.win.classList.toggle('early-result', earlyResult);
+  ui.win.classList.toggle('first-room-result', firstRoomResult);
+  ui.win.classList.toggle('level-three-result', state.level === 3);
+  $('#winWalletValue').textContent = String(earlyResult ? 0 : hasRunReward ? Math.max(0, state.screws - state.runScrews) : state.screws);
+  $('#rewardValue').textContent = 'x' + (earlyResult ? state.screws : hasRunReward ? state.runScrews : state.screws);
   ui.win.classList.remove('reward-settled');
   ui.win.classList.toggle('level-four-result', levelFour);
   renderWinBoard();
