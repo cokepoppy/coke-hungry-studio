@@ -1,0 +1,220 @@
+{
+  "source": {
+    "url": "https://www.youtube.com/watch?v=IMDGCcRem4s",
+    "uploader": "IOSTouchplayHD (third-party gameplay recording)",
+    "capture": "yt-dlp video-only format 135, H.264, 392x854, 30fps",
+    "videoFileStored": false,
+    "videoSha256": "31b8e31b5959a0096927fd99e47e4c1c61464f28909e470625652c67ef826fb0",
+    "frameExtraction": "ffmpeg frame sampling using explicit requested timestamps; PTS values recorded per frame"
+  },
+  "frames": [
+    {
+      "level": "l12",
+      "timestampSeconds": 18.1,
+      "pts": 541000,
+      "purpose": "clear-onset",
+      "originalExtractedFilename": "frame-00018-req-018.100000-pts-541000.png",
+      "storedFile": "source-frames/l12-clear-onset-18.1.png",
+      "sha256": "70e2168d43f473469161717c9e3b9736904092c3439fdd20125924c88f0dc9eb",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l12",
+      "timestampSeconds": 18.3,
+      "pts": 547000,
+      "purpose": "clear-score",
+      "originalExtractedFilename": "frame-00024-req-018.300000-pts-547000.png",
+      "storedFile": "source-frames/l12-clear-score-18.3.png",
+      "sha256": "9a5111454c3ff02aca33d69ddde7f06dc89e4c030af5917980c48bb60b751b6e",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l12",
+      "timestampSeconds": 18.5,
+      "pts": 553000,
+      "purpose": "clear-ribbon",
+      "originalExtractedFilename": "frame-00030-req-018.500000-pts-553000.png",
+      "storedFile": "source-frames/l12-clear-ribbon-18.5.png",
+      "sha256": "f005c34bfdde75d181ee87620ee368940efa73ebae0f7d5d91cc49ca24f8202d",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l12",
+      "timestampSeconds": 18.9,
+      "pts": 565000,
+      "purpose": "clear-text",
+      "originalExtractedFilename": "frame-00042-req-018.900000-pts-565000.png",
+      "storedFile": "source-frames/l12-clear-text-18.9.png",
+      "sha256": "ca35991957da1b4ab385dce927c616e6a122a660330653ac2569613926109315",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l12",
+      "timestampSeconds": 19.0,
+      "pts": 568000,
+      "purpose": "clear-expanded",
+      "originalExtractedFilename": "frame-00045-req-019.000000-pts-568000.png",
+      "storedFile": "source-frames/l12-clear-expanded-19.0.png",
+      "sha256": "474e6d1573d97b0ee4bf1473a968946ac38a6e642de81645d19f7a08b5e5e337",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l12",
+      "timestampSeconds": 19.4,
+      "pts": 580000,
+      "purpose": "clear-settled",
+      "originalExtractedFilename": "frame-00057-req-019.400000-pts-580000.png",
+      "storedFile": "source-frames/l12-clear-settled-19.4.png",
+      "sha256": "5173859f1f646fce8a1450ed3dc8fa8732e48f69182afe4a4a7d65455794919e",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l12",
+      "timestampSeconds": 20.2,
+      "pts": 604000,
+      "purpose": "clear-effects",
+      "originalExtractedFilename": "frame-00081-req-020.200000-pts-604000.png",
+      "storedFile": "source-frames/l12-clear-effects-20.2.png",
+      "sha256": "21b15ddd9e654706a9685902a2936c1f1a112eeef4ebc7d0805fe2d7db67c6f2",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l12",
+      "timestampSeconds": 20.6,
+      "pts": 616000,
+      "purpose": "result-reveal",
+      "originalExtractedFilename": "frame-00093-req-020.600000-pts-616000.png",
+      "storedFile": "source-frames/l12-result-reveal-20.6.png",
+      "sha256": "72edd24a13ee65c873bd8d93842b502e4b9a82392864a8911e12b8e361764ba2",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l3",
+      "timestampSeconds": 41.0,
+      "pts": 1226000,
+      "purpose": "clear-score-8",
+      "originalExtractedFilename": "frame-00006-req-041.000000-pts-1226000.png",
+      "storedFile": "source-frames/l3-clear-score-8-41.0.png",
+      "sha256": "24bda201e79e3599baa3bbe4306ce5815e9fa25d2bdd5b8c313786a24bbcae0a",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l3",
+      "timestampSeconds": 41.2,
+      "pts": 1232000,
+      "purpose": "clear-score-12",
+      "originalExtractedFilename": "frame-00012-req-041.200000-pts-1232000.png",
+      "storedFile": "source-frames/l3-clear-score-12-41.2.png",
+      "sha256": "da9d3ffea0a4397553484531cbbb4514eb50a8ce2b7de1c5138a62727d08911b",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l3",
+      "timestampSeconds": 41.4,
+      "pts": 1238000,
+      "purpose": "clear-ribbon",
+      "originalExtractedFilename": "frame-00018-req-041.400000-pts-1238000.png",
+      "storedFile": "source-frames/l3-clear-ribbon-41.4.png",
+      "sha256": "f00fa4650089cf4d86796d2f6d5a6afeff3dc66ad43aadd6204a3ba72253fd82",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l3",
+      "timestampSeconds": 41.8,
+      "pts": 1250000,
+      "purpose": "clear-text",
+      "originalExtractedFilename": "frame-00030-req-041.800000-pts-1250000.png",
+      "storedFile": "source-frames/l3-clear-text-41.8.png",
+      "sha256": "ae428d23e892d78c2109f7dc1888f629dc6fbf1a601bce78ad15ca40b6f5044b",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l3",
+      "timestampSeconds": 42.0,
+      "pts": 1256000,
+      "purpose": "clear-expanded",
+      "originalExtractedFilename": "frame-00036-req-042.000000-pts-1256000.png",
+      "storedFile": "source-frames/l3-clear-expanded-42.0.png",
+      "sha256": "294b4287d46abd27e4c94e84d7bc071a7e2bc295e790e0b0f6735f8ac4cfba9a",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l3",
+      "timestampSeconds": 42.4,
+      "pts": 1268000,
+      "purpose": "clear-settled",
+      "originalExtractedFilename": "frame-00048-req-042.400000-pts-1268000.png",
+      "storedFile": "source-frames/l3-clear-settled-42.4.png",
+      "sha256": "801b0dbe084fc084da2d417871e2e8f515bc3b52a7d964255ac869e35c363345",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l3",
+      "timestampSeconds": 43.0,
+      "pts": 1286000,
+      "purpose": "clear-effects",
+      "originalExtractedFilename": "frame-00066-req-043.000000-pts-1286000.png",
+      "storedFile": "source-frames/l3-clear-effects-43.0.png",
+      "sha256": "bf95b9208548f77bac6b06dfc54b3f222b55f51c457d97aca09cf30c47b699ee",
+      "dimensions": [
+        392,
+        854
+      ]
+    },
+    {
+      "level": "l3",
+      "timestampSeconds": 43.5,
+      "pts": 1301000,
+      "purpose": "result-reveal",
+      "originalExtractedFilename": "frame-00081-req-043.500000-pts-1301000.png",
+      "storedFile": "source-frames/l3-result-reveal-43.5.png",
+      "sha256": "4fa8a9ebfae549a89e77464d67b19b42dc7a431cabee1addf326695088570d13",
+      "dimensions": [
+        392,
+        854
+      ]
+    }
+  ]
+}

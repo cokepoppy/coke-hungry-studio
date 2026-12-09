@@ -23,7 +23,8 @@ const audio = new NutSortAudio();
 const state = {
   level: 1, sublevel: 1, screws: 0, runScrews: 0, runSolvedCount: 0, buildStage: 0, roomBuildPrompt: false, buildPointerActive: false, buildProgress: 0, tutorialSeen: false, musicEnabled: true, effectsEnabled: true,
   vibrationEnabled: true, tubes: [], colors: [], capacity: CAPACITY, selectedBolt: null, solutionPath: [],
-  undoStack: [], lastMovedTo: -1, stackSparkle: null, hintMove: null, won: false, pendingWin: false, pendingReward: 0,
+  undoStack: [], lastMovedTo: -1, stackSparkle: null, hintMove: null, won: false, pendingWin: false, pendingReward: 0, pendingRewardTimer: null,
+  displayedEarlyScrews: null, displayedEarlyScoreTimer: null,
   suppressClick: false, suppressPlayClick: false, suppressPlayClickTimer: null, toastId: null, tutorialStep: 0, tutorialTimer: null, buildTimer: null, buildStartedAt: 0, draggingBolt: undefined,
   currentLevelKey: '', savedRun: null, resultTimer: null, resultFrameTimer: null, displayedRunScrews: null, progressDisplayGeneration: 0,
 };
@@ -158,6 +159,11 @@ function readSavedState() {
     state.vibrationEnabled = saved.vibrationEnabled !== false;
     state.pendingWin = Boolean(saved.pendingWin);
     state.pendingReward = Math.max(0, Number(saved.pendingReward) || 0);
+    // Recover a clear bonus if the page reloads during its brief source-timed delay.
+    if (state.pendingWin && state.pendingReward > 0) {
+      state.screws += state.pendingReward;
+      state.pendingReward = 0;
+    }
     state.savedRun = saved.run || null;
   } catch (_) { /* Start clean if browser storage is unavailable. */ }
 }
@@ -272,6 +278,7 @@ function beginLevel(resume) {
   state.solutionPath = clonePath(puzzle.solutionPath) || [];
   state.progressDisplayGeneration += 1;
   state.displayedRunScrews = state.runScrews;
+  state.displayedEarlyScrews = null;
   state.selectedBolt = null;
   state.undoStack = [];
   state.lastMovedTo = -1;
@@ -358,7 +365,8 @@ function renderBoard() {
   $('#levelTitle').textContent = levelLabel(state.level);
   $('#levelTitle').hidden = !levelLabel(state.level);
   $('#levelTitle').parentElement.classList.toggle('is-title-hidden', !levelLabel(state.level));
-  $('#progressCount').textContent = String(state.level >= 4 ? (state.displayedRunScrews ?? state.runScrews) : state.screws);
+  const displayedScore = state.level >= 4 ? (state.displayedRunScrews ?? state.runScrews) : state.level === 3 && state.displayedEarlyScrews !== null ? state.displayedEarlyScrews : state.screws;
+  $('#progressCount').textContent = String(displayedScore);
   $('#progressCount').parentElement.classList.toggle('has-progress', state.level >= 4 && state.runScrews > 0);
   for (let index = 0; index < state.tubes.length; index += 1) {
     const tube = state.tubes[index];
@@ -447,10 +455,22 @@ function moveNut(from, to) {
       const newlySolved = solved - state.runSolvedCount;
       state.runSolvedCount = solved;
       const screwsPerSolvedStack = state.level === 3 || state.level >= 4 ? 4 : 2;
-      state.screws += newlySolved * screwsPerSolvedStack;
-      state.runScrews += newlySolved * screwsPerSolvedStack;
+      const newlyEarned = newlySolved * screwsPerSolvedStack;
+      const lastLevelThreeStack = state.level === 3 && isWon();
+      if (lastLevelThreeStack) state.displayedEarlyScrews = state.screws;
+      state.screws += newlyEarned;
+      state.runScrews += newlyEarned;
       updateHome();
       renderBoard();
+      if (lastLevelThreeStack) {
+        window.clearTimeout(state.displayedEarlyScoreTimer);
+        state.displayedEarlyScoreTimer = window.setTimeout(() => {
+          if (state.level !== 3) return;
+          state.displayedEarlyScrews = null;
+          flashScoreBadge();
+          renderBoard();
+        }, 460);
+      }
       if (state.level === 4) {
         // The source video shows a short gap between a completed stack's glow
         // and the matching progress counter update. Keep the earn value live,
@@ -547,10 +567,9 @@ function renderTutorialGuide() {
       state.tutorialStep = 3;
       renderTutorialGuide();
       saveState();
-    // The source Level 1-2 rule tip remains through the 17.7 s mid-play
-    // frame, then is gone by the 19.0 s clear. Its visible window is about
-    // 6.7–8.0 s from this board's opening, so settle near the midpoint.
-    }, 7600);
+    // The source tip is visible at 17.7 s and gone by the 18.1 s clear onset.
+    // Relative to the 11.0 s opening, that bounds its lifetime to 6.7–7.1 s.
+    }, 6900);
   }
 }
 
@@ -681,16 +700,38 @@ function completeLevel() {
   ui.clearBanner.classList.toggle('is-level-eight', levelEight);
   ui.clearEffect.hidden = false;
   state.pendingReward = (state.level === 1 && state.sublevel === 2) ? 4 : state.level === 3 ? 0 : state.level === 4 ? 12 : 10 + Math.min(36, state.level * 2);
-  state.screws += state.pendingReward;
+  const rewardDelay = state.level === 1 && state.sublevel === 2 ? 200 : 0;
+  if (rewardDelay) {
+    window.clearTimeout(state.pendingRewardTimer);
+    state.pendingRewardTimer = window.setTimeout(awardPendingReward, rewardDelay);
+  } else awardPendingReward();
   state.selectedBolt = null;
   audio.playWin();
   vibrate([18, 22, 36]);
   renderBoard();
   updateHome();
   saveState();
-  // Early-level source footage keeps the board and WELL DONE banner visible
-  // for about 1.3–1.6 s before showing its reward screen.
-  window.setTimeout(showWinDialog, earlyLevel ? 1450 : 1000);
+  // Both sampled early clears show their result screen about 2.5 seconds
+  // after the clear effect begins.
+  window.setTimeout(showWinDialog, earlyLevel ? 2500 : 1000);
+}
+
+function awardPendingReward() {
+  window.clearTimeout(state.pendingRewardTimer);
+  state.pendingRewardTimer = null;
+  if (!state.pendingReward) return;
+  state.screws += state.pendingReward;
+  state.pendingReward = 0;
+  if (state.level === 1 && state.sublevel === 2) flashScoreBadge();
+  updateHome();
+  renderBoard();
+  saveState();
+}
+
+function flashScoreBadge() {
+  const scoreBadge = $('.sort-progress');
+  scoreBadge.classList.add('is-reward-flash');
+  window.setTimeout(() => scoreBadge.classList.remove('is-reward-flash'), 550);
 }
 
 function showWinDialog() {
@@ -739,6 +780,7 @@ function showWinDialog() {
 }
 
 function continueToRoom() {
+  awardPendingReward();
   window.clearTimeout(state.resultTimer);
   closeDialog();
   state.level += state.level === 1 ? 2 : 1;
