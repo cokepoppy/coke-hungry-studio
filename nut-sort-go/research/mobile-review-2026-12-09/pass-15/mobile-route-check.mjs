@@ -9,18 +9,22 @@ const here = dirname(fileURLToPath(import.meta.url));
 const appDir = process.env.NUT_SORT_APP_DIR || resolve(here, '../../../..');
 const width = process.env.NUT_SORT_WIDTH === '360' ? 360 : 390;
 const height = width === 360 ? 640 : 844;
+const level = process.env.NUT_SORT_LEVEL === '8' ? 8 : 4;
 const offlineMode = process.env.NUT_SORT_OFFLINE === '1';
 const dragFirstMove = process.env.NUT_SORT_DRAG === '1';
 const roomLoop = process.env.NUT_SORT_ROOM === '1';
 const inputVariant = `${dragFirstMove ? '-drag-first' : ''}${roomLoop ? '-room-loop' : ''}`;
 const port = 8777;
 const url = `http://127.0.0.1:${port}/`;
-const profile = `/tmp/nut-sort-pass15-mobile-${width}-${offlineMode ? 'offline' : 'online'}-profile`;
-const screenshotName = `pass15-level4-${width}x${height}-${offlineMode ? 'offline' : 'online'}${inputVariant}.png`;
-const reportName = `pass15-level4-${width}x${height}-${offlineMode ? 'offline' : 'online'}${inputVariant}.json`;
+const passPrefix = level === 8 || process.env.NUT_SORT_PASS === '16' ? 'pass16' : 'pass15';
+const outputDir = passPrefix === 'pass16' ? resolve(here, '../pass-16') : here;
+await mkdir(outputDir, { recursive: true });
+const profile = `/tmp/nut-sort-pass16-level${level}-mobile-${width}-${offlineMode ? 'offline' : 'online'}-profile`;
+const screenshotName = `${passPrefix}-level${level}-${width}x${height}-${offlineMode ? 'offline' : 'online'}${inputVariant}.png`;
+const reportName = `${passPrefix}-level${level}-${width}x${height}-${offlineMode ? 'offline' : 'online'}${inputVariant}.json`;
 const moves = [[3,4],[3,4],[0,5],[0,5],[0,5],[0,4],[1,0],[1,0],[1,4],[1,0],[2,1],[2,1],[3,1],[3,0],[2,1],[2,5]];
 const preset = {
-  level: 4, sublevel: 1, screws: 0, runScrews: 0, runSolvedCount: 0,
+  level, sublevel: 1, screws: 0, runScrews: 0, runSolvedCount: 0,
   buildStage: 0, roomBuildPrompt: false, tutorialSeen: true,
   musicEnabled: true, effectsEnabled: true, vibrationEnabled: false,
   pendingWin: false, pendingReward: 0, run: null,
@@ -149,11 +153,14 @@ try {
 
   const startRect = await evaluate(`(()=>{const r=document.querySelector('#playButton').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})()`);
   await tap(startRect.x, startRect.y);
-  await waitFor(async () => evaluate(`!document.querySelector('#gameScreen').hidden && document.querySelectorAll('.bolt').length===6`), 'Level 4 board');
+  const expectedBolts = level === 8 ? 8 : 6;
+  await waitFor(async () => evaluate(`!document.querySelector('#gameScreen').hidden && document.querySelectorAll('.bolt').length===${expectedBolts}`), `Level ${level} board`);
   const opening = await evaluate(`({title:document.querySelector('#levelTitle').textContent,viewport:[innerWidth,innerHeight,devicePixelRatio],bolts:[...document.querySelectorAll('.bolt')].map((b,i)=>{const r=b.getBoundingClientRect();return{i,x:+(r.x+r.width/2).toFixed(2),y:+(r.y+r.height/2).toFixed(2),count:b.querySelectorAll('.nut').length}}),overflow:{document:document.documentElement.scrollWidth,body:document.body.scrollWidth}})`);
   const checkpoints = [];
-  for (let index = 0; index < moves.length; index += 1) {
-    const [from, to] = moves[index];
+  for (let index = 0; index < (level === 4 ? moves.length : 100); index += 1) {
+    const move = level === 4 ? { from: moves[index][0], to: moves[index][1] } : await evaluate(`JSON.parse(localStorage.getItem('nut-sort-go-progress-v1')).run.solutionPath[0] || null`);
+    if (!move) break;
+    const { from, to } = move;
     const centers = await evaluate(`(()=>[${from},${to}].map(i=>{const r=document.querySelectorAll('.bolt')[i].getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}}))()`);
     if (index === 0 && dragFirstMove) await drag(centers[0].x, centers[0].y, centers[1].x, centers[1].y);
     else {
@@ -163,13 +170,22 @@ try {
     checkpoints.push(await evaluate(`({move:${index+1},progress:document.querySelector('#progressCount').textContent,counts:[...document.querySelectorAll('.bolt')].map(b=>b.querySelectorAll('.nut').length)})`));
   }
   await waitFor(async () => evaluate(`!document.querySelector('#clearEffect').hidden`), 'clear animation');
+  const clearState = await evaluate(`({progress:document.querySelector('#progressCount').textContent,banner:document.querySelector('.clear-banner').textContent,completed:document.querySelectorAll('.bolt.is-complete').length,bolts:document.querySelectorAll('.bolt').length})`);
+  let clearScreenshot = null;
+  if (level === 8) {
+    const clearShot = await send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false });
+    const clearImage = Buffer.from(clearShot.data, 'base64');
+    const clearFile = `${passPrefix}-level${level}-${width}x${height}-${offlineMode ? 'offline' : 'online'}-clear.png`;
+    await writeFile(join(outputDir, clearFile), clearImage);
+    clearScreenshot = { file: clearFile, sha256: createHash('sha256').update(clearImage).digest('hex') };
+  }
   await waitFor(async () => evaluate(`!document.querySelector('#winModal').hidden`), 'result screen', 5000);
   const resultWallet12 = await evaluate(`({wallet:document.querySelector('#winWalletValue').textContent,reward:document.querySelector('#rewardValue').textContent,progress:document.querySelector('#progressCount').textContent,settled:document.querySelector('#winModal').classList.contains('reward-settled')})`);
   await sleep(1700);
   const resultWallet28 = await evaluate(`({wallet:document.querySelector('#winWalletValue').textContent,reward:document.querySelector('#rewardValue').textContent,settled:document.querySelector('#winModal').classList.contains('reward-settled')})`);
   const shot = await send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false });
   const screenshot = Buffer.from(shot.data, 'base64');
-  await writeFile(join(here, screenshotName), screenshot);
+  await writeFile(join(outputDir, screenshotName), screenshot);
   let roomLoopEvidence = null;
   if (roomLoop) {
     const next = await evaluate(`(()=>{const r=document.querySelector('#nextButton').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})()`);
@@ -184,21 +200,23 @@ try {
     const roomAfter = await evaluate(`({wallet:document.querySelector('#homeScrews').textContent,stage:document.querySelector('#roomDiorama').dataset.stage,buildButtonHidden:document.querySelector('#buildButton').hidden,playButtonVisible:!document.querySelector('#playButton').hidden})`);
     const roomShot = await send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false });
     const roomScreenshot = Buffer.from(roomShot.data, 'base64');
-    const roomScreenshotFile = `pass15-level4-${width}x${height}-${offlineMode ? 'offline' : 'online'}${inputVariant}-room-built.png`;
-    await writeFile(join(here, roomScreenshotFile), roomScreenshot);
+    const roomScreenshotFile = `${passPrefix}-level${level}-${width}x${height}-${offlineMode ? 'offline' : 'online'}${inputVariant}-room-built.png`;
+    await writeFile(join(outputDir, roomScreenshotFile), roomScreenshot);
     roomLoopEvidence = { roomBefore, roomAfter, complete: roomBefore.wallet === '28' && roomBefore.stage === '0' && roomAfter.wallet === '16' && roomAfter.stage === '3' && roomAfter.buildButtonHidden, screenshot: { file: roomScreenshotFile, sha256: createHash('sha256').update(roomScreenshot).digest('hex') } };
   }
   const finalBoard = checkpoints.at(-1);
-  const routeComplete = finalBoard.counts.join(',') === '4,4,0,0,4,4' && resultWallet12.reward === 'x16' && resultWallet28.wallet === '28';
+  const routeComplete = level === 4
+    ? finalBoard.counts.join(',') === '4,4,0,0,4,4' && resultWallet12.reward === 'x16' && resultWallet28.wallet === '28'
+    : finalBoard.counts.join(',') === '4,4,4,4,4,4,0,0' && clearState.progress === '24' && clearState.banner === 'AWESOME' && clearState.completed === 6 && clearState.bolts === 8;
   const noOverflow = opening.overflow.document <= width && opening.overflow.body <= width && opening.bolts.every((bolt) => bolt.x > 0 && bolt.x < width);
   const result = {
     date: new Date().toISOString(), browser: `Chrome headless touch emulation${constrainedProcessMode ? ' single-process' : ''}; not a physical handset`, viewportCssPx: [width, height], offlineMode, input: { firstMove: dragFirstMove ? 'touchStart→touchMove→touchEnd drag' : 'tap source then tap destination', remainingMoves: 'tap source then tap destination' },
     serviceWorkerController: controller, cacheState, offlineReload, opening, checkpoints,
-    finalBoard, resultWallet12, resultWallet28, roomLoopEvidence, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions,
+    clearState, clearScreenshot, finalBoard, resultWallet12, resultWallet28, roomLoopEvidence, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions,
     screenshot: { file: screenshotName, sha256: createHash('sha256').update(screenshot).digest('hex') },
   };
-  await writeFile(join(here, reportName), JSON.stringify(result, null, 2) + '\n');
-  console.log(JSON.stringify({ viewportCssPx: [width,height], offlineMode, input: result.input, serviceWorkerController: controller, cacheKeys: cacheState.keys, finalBoard, resultWallet12, resultWallet28, roomLoopEvidence, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions, screenshot: result.screenshot, report: reportName }, null, 2));
+  await writeFile(join(outputDir, reportName), JSON.stringify(result, null, 2) + '\n');
+  console.log(JSON.stringify({ level, viewportCssPx: [width,height], offlineMode, input: result.input, serviceWorkerController: controller, cacheKeys: cacheState.keys, clearState, clearScreenshot, finalBoard, resultWallet12, resultWallet28, roomLoopEvidence, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions, screenshot: result.screenshot, report: reportName }, null, 2));
   if (!routeComplete || !noOverflow || errors.length || (roomLoop && !roomLoopEvidence?.complete)) throw new Error('Route, room loop, viewport fit, or runtime-error assertion failed');
 } finally {
   if (socket) socket.close();

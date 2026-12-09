@@ -6,7 +6,7 @@ const ui = {
   room: $('#roomDiorama'), roomTitle: $('#roomTitle'), roomStageLabel: $('#roomStageLabel'), roomHint: $('#roomHint'), roomRestorePercent: $('#roomRestorePercent'), buildIcon: $('.build-icon'),
   roomDots: $('#roomDots'), buildButton: $('#buildButton'), buildLabel: $('#buildLabel'), buildCost: $('#buildCost'),
   buildProgress: $('#buildProgress'), levelTitle: $('#levelTitle'), progressCount: $('#progressCount'),
-  boltField: $('#boltField'), callout: $('#moveCallout'), hand: $('#tutorialHand'), ghost: $('#nutGhost'), clearEffect: $('#clearEffect'), modal: $('#modalLayer'),
+  boltField: $('#boltField'), callout: $('#moveCallout'), hand: $('#tutorialHand'), ghost: $('#nutGhost'), clearEffect: $('#clearEffect'), clearBanner: $('.clear-banner'), modal: $('#modalLayer'),
   tutorial: $('#tutorialModal'), settings: $('#settingsModal'), win: $('#winModal'), roomModal: $('#roomModal'),
   toast: $('#toast'), musicToggle: $('#musicToggle'), effectsToggle: $('#effectsToggle'), vibrationToggle: $('#vibrationToggle'),
 };
@@ -51,7 +51,7 @@ function clonePath(path) { return path ? path.map((move) => ({ ...move })) : nul
 function sameColor(tube) { return tube.length > 0 && tube.every((color) => color === tube[0]); }
 function topColor(tube) { return tube.length ? tube[tube.length - 1] : null; }
 
-function colorCountFor(level) { return Math.min(6, 2 + Math.floor((level - 1) / 2)); }
+function colorCountFor(level) { return level >= 8 ? 6 : Math.min(6, 2 + Math.floor((level - 1) / 2)); }
 function emptyCountFor(level) { return level <= 2 ? 1 : 2; }
 function puzzleKey(level) { return 'level-' + level; }
 function currentPuzzleKey() {
@@ -350,8 +350,8 @@ function renderBoard() {
   $('#levelTitle').textContent = levelLabel(state.level);
   $('#levelTitle').hidden = !levelLabel(state.level);
   $('#levelTitle').parentElement.classList.toggle('is-title-hidden', !levelLabel(state.level));
-  $('#progressCount').textContent = String(state.level === 4 ? (state.displayedRunScrews ?? state.runScrews) : state.screws);
-  $('#progressCount').parentElement.classList.toggle('has-progress', state.level === 4 && state.runScrews > 0);
+  $('#progressCount').textContent = String(state.level >= 4 ? (state.displayedRunScrews ?? state.runScrews) : state.screws);
+  $('#progressCount').parentElement.classList.toggle('has-progress', state.level >= 4 && state.runScrews > 0);
   for (let index = 0; index < state.tubes.length; index += 1) {
     const tube = state.tubes[index];
     const position = layout.positions[index];
@@ -438,7 +438,7 @@ function moveNut(from, to) {
     if (solved > state.runSolvedCount) {
       const newlySolved = solved - state.runSolvedCount;
       state.runSolvedCount = solved;
-      const screwsPerSolvedStack = state.level === 4 ? 4 : 2;
+      const screwsPerSolvedStack = state.level >= 4 ? 4 : 2;
       state.screws += newlySolved * screwsPerSolvedStack;
       state.runScrews += newlySolved * screwsPerSolvedStack;
       updateHome();
@@ -450,10 +450,13 @@ function moveNut(from, to) {
         const displayedScore = state.runScrews;
         const generation = state.progressDisplayGeneration;
         window.setTimeout(() => {
-          if (generation !== state.progressDisplayGeneration || state.level !== 4) return;
+          if (generation !== state.progressDisplayGeneration || state.level < 4) return;
           state.displayedRunScrews = Math.max(state.displayedRunScrews ?? 0, displayedScore);
           renderBoard();
         }, 800);
+      } else if (state.level >= 4) {
+        state.displayedRunScrews = state.runScrews;
+        renderBoard();
       }
     }
   }
@@ -464,7 +467,7 @@ function moveNut(from, to) {
   }
   if (state.tubes[to].length === CAPACITY && sameColor(state.tubes[to])) {
     audio.playSort(solvedTubeCount());
-    if (state.level !== 4 && state.tutorialStep !== 2 && !isWon()) callout('Color sorted!');
+    if (state.level < 4 && state.tutorialStep !== 2 && !isWon()) callout('Color sorted!');
     vibrate([8, 16, 8]);
   }
   if (isWon()) window.setTimeout(completeLevel, 260);
@@ -650,12 +653,13 @@ function completeLevel() {
     saveState();
     return;
   }
-  if (state.level === 4) {
+  if (state.level >= 4) {
     state.progressDisplayGeneration += 1;
     state.displayedRunScrews = state.runScrews;
   }
   state.won = true;
   state.pendingWin = true;
+  ui.clearBanner.textContent = state.level === 8 ? 'AWESOME' : 'EXCELLENT';
   ui.clearEffect.hidden = false;
   state.pendingReward = (state.level === 1 && state.sublevel === 2) ? 4 : state.level === 4 ? 12 : 10 + Math.min(36, state.level * 2);
   state.screws += state.pendingReward;
@@ -672,8 +676,9 @@ function showWinDialog() {
   ui.clearEffect.hidden = true;
   $('#winLevel').textContent = String(state.level);
   const levelFour = state.level === 4;
-  $('#winWalletValue').textContent = String(levelFour ? Math.max(0, state.screws - state.runScrews) : state.screws);
-  $('#rewardValue').textContent = 'x' + (levelFour ? state.runScrews : state.screws);
+  const hasRunReward = state.level >= 4;
+  $('#winWalletValue').textContent = String(hasRunReward ? Math.max(0, state.screws - state.runScrews) : state.screws);
+  $('#rewardValue').textContent = 'x' + (hasRunReward ? state.runScrews : state.screws);
   ui.win.classList.remove('reward-settled');
   ui.win.classList.toggle('level-four-result', levelFour);
   renderWinBoard();

@@ -1,4 +1,4 @@
-const CACHE = 'nut-sort-go-v49';
+const CACHE = 'nut-sort-go-v50';
 const FILES = ['./', './index.html', './styles.css', './game.js', './audio.js', './manifest.webmanifest', './assets/icon.svg', './assets/room-sunlit-3d.png', './assets/nut-sort/bolt-hardware.png', './assets/nut-sort/bolt-tip.png', './assets/nut-sort/progress-token.png', './assets/nut-sort/nut-red.png', './assets/nut-sort/nut-yellow.png', './assets/nut-sort/nut-green.png', './assets/nut-sort/nut-cyan.png', './assets/nut-sort/tool-undo.png', './assets/nut-sort/tool-hint.png', './assets/nut-sort/tool-add-bolt.png', './assets/nut-sort/reward-wheel.png', './assets/nut-sort/result-wordmark-wallet12.png', './assets/nut-sort/result-wordmark-wallet28.png'];
 self.addEventListener('install', (event) => event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (event) => event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith('nut-sort-go-') && key !== CACHE).map((key) => caches.delete(key)))).then(() => self.clients.claim())));
