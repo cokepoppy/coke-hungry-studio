@@ -2,7 +2,7 @@
 
 ## Source set
 
-The official [Apple App Store listing](https://apps.apple.com/us/app/nut-sort-go/id6754952717) reports version **1.1.2**, updated 2026-10-29, and exposes five iPhone screenshots at 1320×2868. The exact asset URLs and SHA-256 digests are recorded in [`../store-1.1.2/manifest.json`](../store-1.1.2/manifest.json); those Apple-hosted images are intentionally not copied into the code commit. The [Google Play listing](https://play.google.com/store/apps/details?id=com.nebula.nutsort) is another first-party store reference. The playable recording available for frame study is still the older third-party [IOSTouchplayHD YouTube capture](https://www.youtube.com/watch?v=IMDGCcRem4s), so it does not prove the full 1.1.2 feature set.
+The official [Apple App Store listing](https://apps.apple.com/us/app/nut-sort-go/id6754952717) reports version **1.1.2**, updated 2026-10-29, and exposes five iPhone screenshots at 1320×2868. The exact asset URLs and SHA-256 digests are recorded in [`../store-1.1.2/manifest.json`](../store-1.1.2/manifest.json); those Apple-hosted images are intentionally not copied into the code commit. The official [Google Play listing](https://play.google.com/store/apps/details?id=com.nebula.nutsort) still reports an update date of 2025-11-25. The playable recording available for frame study is a third-party [IOSTouchplayHD YouTube capture](https://www.youtube.com/watch?v=IMDGCcRem4s), published 2025-12-26 and identified as iOS gameplay. That leaves an unresolved platform/build gap: Apple 1.1.2 map, daily-reward and obstacle-puzzle screens are screenshot evidence, but their presence and rules in the Android build targeted by mobile Chrome are not verified.
 
 ## Screenshot-backed gap ledger
 
@@ -23,4 +23,4 @@ The official [Apple App Store listing](https://apps.apple.com/us/app/nut-sort-go
 
 ## Release decision
 
-**Still below the requested 80–90% whole-game target; do not deploy.** Pass 32 closes two visible navigation gaps but does not close the special locked-obstacle mode, full level/room catalogs, source-like 3D assets, matched latest-version gameplay frames, physical Android Chrome behavior, or original audio. The video remains a mixed stereo recording and no isolated original music/effect stems were found. Do not claim a fidelity percentage from this pass.
+**Still below the requested 80–90% whole-game target; do not deploy.** Pass 32 closes two Apple-store screenshot gaps but does not close the special locked-obstacle mode, full level/room catalogs, source-like 3D assets, matched latest-version gameplay frames, physical Android Chrome behavior, or original audio. The iOS/Android build difference also prevents treating those Apple-only screens as verified Android behavior. The video remains a mixed stereo recording and no isolated original music/effect stems were found. Do not claim a fidelity percentage from this pass.
