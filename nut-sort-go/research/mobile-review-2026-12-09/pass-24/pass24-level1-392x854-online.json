@@ -1,0 +1,546 @@
+{
+  "date": "2026-12-09T12:08:32.588Z",
+  "browser": "Chrome headless touch emulation; not a physical handset",
+  "viewportCssPx": [
+    392,
+    854
+  ],
+  "offlineMode": false,
+  "sourceTimedRoute": true,
+  "routeStepDelayMs": 1500,
+  "routeSource": "source-backed-route-fixture",
+  "input": {
+    "firstMove": "tap source then tap destination",
+    "remainingMoves": "tap source then tap destination"
+  },
+  "serviceWorkerController": "http://127.0.0.1:8777/sw.js",
+  "cacheState": {
+    "keys": [
+      "nut-sort-go-v80"
+    ],
+    "css": true,
+    "game": true,
+    "cacheVersion": "nut-sort-go-v80",
+    "assets": [
+      {
+        "name": "bolt-hardware.png",
+        "ok": true
+      },
+      {
+        "name": "bolt-tip.png",
+        "ok": true
+      },
+      {
+        "name": "progress-token.png",
+        "ok": true
+      },
+      {
+        "name": "nut-red.png",
+        "ok": true
+      },
+      {
+        "name": "nut-yellow.png",
+        "ok": true
+      },
+      {
+        "name": "nut-green.png",
+        "ok": true
+      },
+      {
+        "name": "nut-cyan.png",
+        "ok": true
+      },
+      {
+        "name": "tool-undo.png",
+        "ok": true
+      },
+      {
+        "name": "tool-hint.png",
+        "ok": true
+      },
+      {
+        "name": "tool-add-bolt.png",
+        "ok": true
+      },
+      {
+        "name": "reward-wheel.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet12.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet28.png",
+        "ok": true
+      }
+    ]
+  },
+  "offlineReload": null,
+  "opening": {
+    "title": "LEVEL 1-2",
+    "viewport": [
+      392,
+      854,
+      1
+    ],
+    "bolts": [
+      {
+        "i": 0,
+        "x": 117.59,
+        "y": 421.5,
+        "count": 4,
+        "colors": [
+          "red",
+          "red",
+          "yellow",
+          "red"
+        ]
+      },
+      {
+        "i": 1,
+        "x": 195.98,
+        "y": 421.5,
+        "count": 4,
+        "colors": [
+          "yellow",
+          "yellow",
+          "yellow",
+          "red"
+        ]
+      },
+      {
+        "i": 2,
+        "x": 274.39,
+        "y": 421.5,
+        "count": 0,
+        "colors": []
+      }
+    ],
+    "tutorialGuide": {
+      "message": "A nut can only go on top of\na nut of the same color",
+      "visible": true,
+      "handVisible": false,
+      "handDisplay": "none",
+      "handOpacity": "1",
+      "handRect": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rect": [
+        6.4,
+        558.3,
+        379.3,
+        79.7
+      ]
+    },
+    "overflow": {
+      "document": 392,
+      "body": 392
+    }
+  },
+  "checkpoints": [
+    {
+      "move": 1,
+      "progress": "4",
+      "counts": [
+        4,
+        3,
+        1
+      ]
+    },
+    {
+      "move": 2,
+      "progress": "4",
+      "counts": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "move": 3,
+      "progress": "6",
+      "counts": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "move": 4,
+      "progress": "6",
+      "counts": [
+        1,
+        4,
+        3
+      ]
+    },
+    {
+      "move": 5,
+      "progress": "8",
+      "counts": [
+        0,
+        4,
+        4
+      ]
+    }
+  ],
+  "clearState": {
+    "progress": "12",
+    "banner": "WELL DONE",
+    "bannerStyle": false,
+    "earlyBannerStyle": true,
+    "bannerVisual": {
+      "opacity": "1",
+      "display": "grid",
+      "transform": "matrix(1, 0, 0, 1, 0, -33)",
+      "animationName": "early-clear-plate-in",
+      "animationDuration": "0.14s",
+      "animationCurrentTime": 260,
+      "animationPlayState": "finished",
+      "rect": [
+        15.7,
+        358,
+        360.6,
+        72
+      ]
+    },
+    "clearHidden": false,
+    "winModalHidden": true,
+    "clearStartMs": 7612.600000023842,
+    "toastVisible": false,
+    "toastText": "A nut can only go on top ofa nut of the same color",
+    "colors": [
+      null,
+      "yellow",
+      "red"
+    ],
+    "completed": 2,
+    "bolts": 3
+  },
+  "clearScreenshot": {
+    "file": "pass24-level1-392x854-online-frame-clear-onset-000ms.png",
+    "sha256": "220e08709a2bbbbeadad79581b018fc3e95c724841fa8ca74987b0e72652dbbb"
+  },
+  "clearTimingSamples": [
+    {
+      "popOpacity": "0",
+      "popAnimationTime": 0,
+      "labelOpacity": "0",
+      "nutOpacity": "0",
+      "nutTransform": "matrix(0.342352, -0.0727691, 0.0727691, 0.342352, -37, 8)",
+      "nutRect": [
+        180.6,
+        405.4,
+        30.7,
+        30.7
+      ],
+      "nutAnimationTime": 0,
+      "offsetMs": 0,
+      "elapsedMs": 6.2,
+      "progress": "8",
+      "bannerOpacity": "0",
+      "bannerWidth": 0,
+      "rayOpacity": "0",
+      "rayAnimationName": "source-clear-flash",
+      "rayAnimationTime": 0,
+      "rayAnimationState": "running"
+    },
+    {
+      "popOpacity": "0",
+      "popAnimationTime": 0,
+      "labelOpacity": "0",
+      "nutOpacity": "0",
+      "nutTransform": "matrix(0.342352, -0.0727691, 0.0727691, 0.342352, -37, 8)",
+      "nutRect": [
+        180.6,
+        405.4,
+        30.7,
+        30.7
+      ],
+      "nutAnimationTime": 0,
+      "offsetMs": 100,
+      "elapsedMs": 100.8,
+      "progress": "8",
+      "bannerOpacity": "0",
+      "bannerWidth": 0,
+      "rayOpacity": "0",
+      "rayAnimationName": "source-clear-flash",
+      "rayAnimationTime": 0,
+      "rayAnimationState": "running"
+    },
+    {
+      "popOpacity": "0",
+      "popAnimationTime": 49.99200002811843,
+      "labelOpacity": "0",
+      "nutOpacity": "1",
+      "nutTransform": "matrix(1.08734, 0.0605142, -0.0605142, 1.08734, -37, -3.13597)",
+      "nutRect": [
+        153.5,
+        367.1,
+        84.9,
+        84.9
+      ],
+      "nutAnimationTime": 49.99200002811843,
+      "offsetMs": 200,
+      "elapsedMs": 203.8,
+      "progress": "12",
+      "bannerOpacity": "0",
+      "bannerWidth": 0,
+      "rayOpacity": "0",
+      "rayAnimationName": "source-clear-flash",
+      "rayAnimationTime": 49.99200002811843,
+      "rayAnimationState": "running"
+    },
+    {
+      "popOpacity": "0.989292",
+      "popAnimationTime": 266.592000028119,
+      "labelOpacity": "0",
+      "nutOpacity": "0",
+      "nutTransform": "matrix(0.707327, 0.113504, -0.113504, 0.707327, -37, -25.3236)",
+      "nutRect": [
+        165.6,
+        357.1,
+        60.7,
+        60.7
+      ],
+      "nutAnimationTime": 266.592000028119,
+      "offsetMs": 400,
+      "elapsedMs": 403,
+      "progress": "12",
+      "bannerOpacity": "1",
+      "bannerWidth": 360.6,
+      "rayOpacity": "0",
+      "rayAnimationName": "source-clear-flash",
+      "rayAnimationTime": 266.592000028119,
+      "rayAnimationState": "running"
+    },
+    {
+      "popOpacity": "1",
+      "popAnimationTime": 749.9920000281186,
+      "labelOpacity": "0",
+      "nutOpacity": "0",
+      "nutTransform": "matrix(0.711136, 0.112633, -0.112633, 0.711136, -37, -25)",
+      "nutRect": [
+        165.5,
+        357.3,
+        61,
+        61
+      ],
+      "nutAnimationTime": 380,
+      "offsetMs": 900,
+      "elapsedMs": 901.1,
+      "progress": "12",
+      "bannerOpacity": "1",
+      "bannerWidth": 360.6,
+      "rayOpacity": "0",
+      "rayAnimationName": "source-clear-flash",
+      "rayAnimationTime": 749.9920000281186,
+      "rayAnimationState": "running"
+    },
+    {
+      "popOpacity": "0",
+      "popAnimationTime": 1050,
+      "labelOpacity": "1",
+      "nutOpacity": "0",
+      "nutTransform": "matrix(0.711136, 0.112633, -0.112633, 0.711136, -37, -25)",
+      "nutRect": [
+        165.5,
+        357.3,
+        61,
+        61
+      ],
+      "nutAnimationTime": 380,
+      "offsetMs": 1300,
+      "elapsedMs": 1302.3,
+      "progress": "12",
+      "bannerOpacity": "1",
+      "bannerWidth": 360.6,
+      "rayOpacity": "0.905708",
+      "rayAnimationName": "source-clear-flash",
+      "rayAnimationTime": 1166.5920000281194,
+      "rayAnimationState": "running"
+    },
+    {
+      "popOpacity": "0",
+      "popAnimationTime": 1050,
+      "labelOpacity": "1",
+      "nutOpacity": "0",
+      "nutTransform": "matrix(0.711136, 0.112633, -0.112633, 0.711136, -37, -25)",
+      "nutRect": [
+        165.5,
+        357.3,
+        61,
+        61
+      ],
+      "nutAnimationTime": 380,
+      "offsetMs": 2100,
+      "elapsedMs": 2103,
+      "progress": "12",
+      "bannerOpacity": "1",
+      "bannerWidth": 360.6,
+      "rayOpacity": "0",
+      "rayAnimationName": "source-clear-flash",
+      "rayAnimationTime": 1500,
+      "rayAnimationState": "finished"
+    }
+  ],
+  "clearScorePacing": true,
+  "boardOpeningMs": 623.1999999880791,
+  "finalMoveElapsedMs": 6793.400000035763,
+  "finalTutorialCheckpoint": {
+    "visible": true,
+    "text": "A nut can only go on top of\na nut of the same color",
+    "handVisible": false
+  },
+  "frameCaptures": [
+    {
+      "phase": "opening",
+      "file": "pass24-level1-392x854-online-frame-opening.png",
+      "sha256": "2abe4323a45ab6ef340f521639b3563d8d1a111d6ee966e635bc3f82fed5430e",
+      "requestedAtMs": null,
+      "captureMethod": "Page.captureScreenshot",
+      "screencastFrameNumber": null,
+      "screencastTimestamp": null,
+      "screencastReceivedAtMs": null
+    },
+    {
+      "phase": "clear-onset-000ms",
+      "file": "pass24-level1-392x854-online-frame-clear-onset-000ms.png",
+      "sha256": "220e08709a2bbbbeadad79581b018fc3e95c724841fa8ca74987b0e72652dbbb",
+      "requestedAtMs": 0.3,
+      "requestedAtWallMs": 1796818108044.2002,
+      "captureMethod": "Page.startScreencast",
+      "screencastFrameNumber": 256,
+      "screencastTimestamp": 1796818108.044915,
+      "frameOffsetMs": 0.71,
+      "screencastReceivedAtMs": 1796818108045
+    },
+    {
+      "phase": "clear-score-200ms",
+      "file": "pass24-level1-392x854-online-frame-clear-score-200ms.png",
+      "sha256": "c8579c9b8856168621ebdf5bd9995d13a978b2a7b6873eba85593a4c1b0bd43c",
+      "requestedAtMs": 202.1,
+      "requestedAtWallMs": 1796818108246.0002,
+      "captureMethod": "Page.startScreencast",
+      "screencastFrameNumber": 258,
+      "screencastTimestamp": 1796818108.194909,
+      "frameOffsetMs": -51.09,
+      "screencastReceivedAtMs": 1796818108202
+    },
+    {
+      "phase": "clear-ribbon-400ms",
+      "file": "pass24-level1-392x854-online-frame-clear-ribbon-400ms.png",
+      "sha256": "c241c243fbdf30a8339ce8fc4feffa0c08c05cbefbbeb0413258d9fd1e2d2440",
+      "requestedAtMs": 402.8,
+      "requestedAtWallMs": 1796818108446.7002,
+      "captureMethod": "Page.startScreencast",
+      "screencastFrameNumber": 263,
+      "screencastTimestamp": 1796818108.444901,
+      "frameOffsetMs": -1.8,
+      "screencastReceivedAtMs": 1796818108450
+    },
+    {
+      "phase": "clear-expanded-900ms",
+      "file": "pass24-level1-392x854-online-frame-clear-expanded-900ms.png",
+      "sha256": "1df6b51b646c737ebec9ca28d0fd5a122674bc7236acebb5da941bc03fa98a21",
+      "requestedAtMs": 901,
+      "requestedAtWallMs": 1796818108944.9001,
+      "captureMethod": "Page.startScreencast",
+      "screencastFrameNumber": 293,
+      "screencastTimestamp": 1796818108.944884,
+      "frameOffsetMs": -0.02,
+      "screencastReceivedAtMs": 1796818108944
+    },
+    {
+      "phase": "clear-settled-1300ms",
+      "file": "pass24-level1-392x854-online-frame-clear-settled-1300ms.png",
+      "sha256": "3e988afeefc5dfc77779584c85f9157ff9d77a08af162eea3b4e763c635e5b6a",
+      "requestedAtMs": 1302.2,
+      "requestedAtWallMs": 1796818109346.1,
+      "captureMethod": "Page.startScreencast",
+      "screencastFrameNumber": 308,
+      "screencastTimestamp": 1796818109.444867,
+      "frameOffsetMs": 98.77,
+      "screencastReceivedAtMs": 1796818109446
+    },
+    {
+      "phase": "clear-effects-2100ms",
+      "file": "pass24-level1-392x854-online-frame-clear-effects-2100ms.png",
+      "sha256": "cddfe8035c16b5f4b9af23f56f2c74998f81f138835562167533b55db22e6c09",
+      "requestedAtMs": 2102.8,
+      "requestedAtWallMs": 1796818110146.7002,
+      "captureMethod": "Page.startScreencast",
+      "screencastFrameNumber": 350,
+      "screencastTimestamp": 1796818110.144843,
+      "frameOffsetMs": -1.86,
+      "screencastReceivedAtMs": 1796818110149
+    },
+    {
+      "phase": "result-reveal",
+      "file": "pass24-level1-392x854-online-frame-result-reveal.png",
+      "sha256": "8ccbaec07d19baacbd3dedb7ebcef8d282ec1209e4e6d23ee42d8e11a40b0c0d",
+      "sinceClearMs": 2674.2
+    },
+    {
+      "phase": "result-home-tutorial",
+      "file": "pass24-level1-392x854-online-frame-result-home-tutorial.png",
+      "sha256": "5d720642ab5957aa19a6c61590825dac0de8e9dc849cba01717d8021fdeae86e",
+      "sinceClearMs": 3159.8
+    }
+  ],
+  "captureWinDelayOverrideMs": null,
+  "captureClearDelayOverrideMs": null,
+  "finalBoard": {
+    "move": 5,
+    "progress": "8",
+    "counts": [
+      0,
+      4,
+      4
+    ]
+  },
+  "resultWalletAtReveal": {
+    "wallet": "0",
+    "reward": "x12",
+    "progress": "12",
+    "settled": false,
+    "earlyResultStyle": true,
+    "firstRoomResultStyle": true,
+    "levelThreeStyle": false,
+    "sourceFrame": "l12-result-reveal-20.6.png",
+    "pointerOpacity": 0,
+    "pointerVisible": false
+  },
+  "resultPointerAfter400ms": {
+    "opacity": 0,
+    "sourceFrame": "l12-result-home-tutorial-21.0.png",
+    "visible": true,
+    "homeHit": {
+      "target": "winHomeButton",
+      "active": true
+    },
+    "nextHit": {
+      "target": "nextButton",
+      "active": true
+    }
+  },
+  "resultWalletAfter1700ms": {
+    "wallet": "0",
+    "reward": "x12",
+    "settled": false
+  },
+  "resultActionEvidence": null,
+  "roomLoopEvidence": null,
+  "noOverflow": true,
+  "routeComplete": true,
+  "runtimeErrors": [],
+  "browserContextExceptions": [],
+  "screenshot": {
+    "file": "pass24-level1-392x854-online.png",
+    "sha256": "5d720642ab5957aa19a6c61590825dac0de8e9dc849cba01717d8021fdeae86e"
+  }
+}

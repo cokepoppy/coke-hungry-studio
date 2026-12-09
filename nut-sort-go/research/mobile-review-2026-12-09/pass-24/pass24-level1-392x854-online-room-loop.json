@@ -1,0 +1,305 @@
+{
+  "date": "2026-12-09T12:13:55.347Z",
+  "browser": "Chrome headless touch emulation; not a physical handset",
+  "viewportCssPx": [
+    392,
+    854
+  ],
+  "offlineMode": false,
+  "sourceTimedRoute": false,
+  "routeStepDelayMs": null,
+  "routeSource": "source-backed-route-fixture",
+  "input": {
+    "firstMove": "tap source then tap destination",
+    "remainingMoves": "tap source then tap destination"
+  },
+  "serviceWorkerController": "http://127.0.0.1:8777/sw.js",
+  "cacheState": {
+    "keys": [
+      "nut-sort-go-v80"
+    ],
+    "css": true,
+    "game": true,
+    "cacheVersion": "nut-sort-go-v80",
+    "assets": [
+      {
+        "name": "bolt-hardware.png",
+        "ok": true
+      },
+      {
+        "name": "bolt-tip.png",
+        "ok": true
+      },
+      {
+        "name": "progress-token.png",
+        "ok": true
+      },
+      {
+        "name": "nut-red.png",
+        "ok": true
+      },
+      {
+        "name": "nut-yellow.png",
+        "ok": true
+      },
+      {
+        "name": "nut-green.png",
+        "ok": true
+      },
+      {
+        "name": "nut-cyan.png",
+        "ok": true
+      },
+      {
+        "name": "tool-undo.png",
+        "ok": true
+      },
+      {
+        "name": "tool-hint.png",
+        "ok": true
+      },
+      {
+        "name": "tool-add-bolt.png",
+        "ok": true
+      },
+      {
+        "name": "reward-wheel.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet12.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet28.png",
+        "ok": true
+      }
+    ]
+  },
+  "offlineReload": null,
+  "opening": {
+    "title": "LEVEL 1-2",
+    "viewport": [
+      392,
+      854,
+      1
+    ],
+    "bolts": [
+      {
+        "i": 0,
+        "x": 117.59,
+        "y": 421.5,
+        "count": 4,
+        "colors": [
+          "red",
+          "red",
+          "yellow",
+          "red"
+        ]
+      },
+      {
+        "i": 1,
+        "x": 195.98,
+        "y": 421.5,
+        "count": 4,
+        "colors": [
+          "yellow",
+          "yellow",
+          "yellow",
+          "red"
+        ]
+      },
+      {
+        "i": 2,
+        "x": 274.39,
+        "y": 421.5,
+        "count": 0,
+        "colors": []
+      }
+    ],
+    "tutorialGuide": {
+      "message": "",
+      "visible": false,
+      "handVisible": false,
+      "handDisplay": "none",
+      "handOpacity": "1",
+      "handRect": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rect": [
+        6.4,
+        568.3,
+        379.3,
+        0
+      ]
+    },
+    "overflow": {
+      "document": 392,
+      "body": 392
+    }
+  },
+  "checkpoints": [
+    {
+      "move": 1,
+      "progress": "4",
+      "counts": [
+        4,
+        3,
+        1
+      ]
+    },
+    {
+      "move": 2,
+      "progress": "4",
+      "counts": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "move": 3,
+      "progress": "6",
+      "counts": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "move": 4,
+      "progress": "6",
+      "counts": [
+        1,
+        4,
+        3
+      ]
+    },
+    {
+      "move": 5,
+      "progress": "8",
+      "counts": [
+        0,
+        4,
+        4
+      ]
+    }
+  ],
+  "clearState": {
+    "progress": "12",
+    "banner": "WELL DONE",
+    "bannerStyle": false,
+    "earlyBannerStyle": true,
+    "bannerVisual": {
+      "opacity": "0",
+      "display": "grid",
+      "transform": "matrix(0, 0, 0, 1, 0, -33)",
+      "animationName": "early-clear-plate-in",
+      "animationDuration": "0.14s",
+      "animationCurrentTime": 116.6580000423827,
+      "animationPlayState": "running",
+      "rect": [
+        196,
+        358,
+        0,
+        72
+      ]
+    },
+    "clearHidden": false,
+    "winModalHidden": true,
+    "clearStartMs": null,
+    "toastVisible": false,
+    "toastText": "",
+    "colors": [
+      null,
+      "yellow",
+      "red"
+    ],
+    "completed": 2,
+    "bolts": 3
+  },
+  "clearScreenshot": null,
+  "clearTimingSamples": [],
+  "clearScorePacing": false,
+  "boardOpeningMs": 792.1000000238419,
+  "finalMoveElapsedMs": null,
+  "finalTutorialCheckpoint": null,
+  "frameCaptures": [],
+  "captureWinDelayOverrideMs": null,
+  "captureClearDelayOverrideMs": null,
+  "finalBoard": {
+    "move": 5,
+    "progress": "8",
+    "counts": [
+      0,
+      4,
+      4
+    ]
+  },
+  "resultWalletAtReveal": {
+    "wallet": "0",
+    "reward": "x12",
+    "progress": "12",
+    "settled": false,
+    "earlyResultStyle": true,
+    "firstRoomResultStyle": true,
+    "levelThreeStyle": false,
+    "sourceFrame": "l12-result-reveal-20.6.png",
+    "pointerOpacity": 0,
+    "pointerVisible": false
+  },
+  "resultPointerAfter400ms": {
+    "opacity": 0,
+    "sourceFrame": "l12-result-home-tutorial-21.0.png",
+    "visible": true,
+    "homeHit": {
+      "target": "winHomeButton",
+      "active": true
+    },
+    "nextHit": {
+      "target": "nextButton",
+      "active": true
+    }
+  },
+  "resultWalletAfter1700ms": {
+    "wallet": "0",
+    "reward": "x12",
+    "settled": false
+  },
+  "resultActionEvidence": null,
+  "roomLoopEvidence": {
+    "roomBefore": {
+      "level": "LEVEL 3",
+      "wallet": "12",
+      "stage": "0",
+      "buildLabel": "HOLD TO BUILD",
+      "cost": "12 SCREWS",
+      "viewport": [
+        392,
+        854
+      ]
+    },
+    "roomAfter": {
+      "wallet": "0",
+      "stage": "3",
+      "buildButtonHidden": true,
+      "playButtonVisible": true
+    },
+    "complete": true,
+    "screenshot": {
+      "file": "pass24-level1-392x854-online-room-loop-room-built.png",
+      "sha256": "85482bc58e969d66ba418df16ab622dc8833bd39dfb912c69456f488c469242d"
+    }
+  },
+  "noOverflow": true,
+  "routeComplete": true,
+  "runtimeErrors": [],
+  "browserContextExceptions": [],
+  "screenshot": {
+    "file": "pass24-level1-392x854-online-room-loop.png",
+    "sha256": "5d720642ab5957aa19a6c61590825dac0de8e9dc849cba01717d8021fdeae86e"
+  }
+}
