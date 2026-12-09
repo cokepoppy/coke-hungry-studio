@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-09T03:58:14.215Z",
+  "browser": "Chrome headless touch emulation; not a physical handset",
+  "viewportCssPx": [
+    294,
+    640
+  ],
+  "offlineMode": false,
+  "input": {
+    "firstMove": "tap source then tap destination",
+    "remainingMoves": "tap source then tap destination"
+  },
+  "serviceWorkerController": "http://127.0.0.1:8777/sw.js",
+  "cacheState": {
+    "keys": [
+      "nut-sort-go-v51"
+    ],
+    "css": true,
+    "game": true,
+    "cacheVersion": "nut-sort-go-v51",
+    "assets": [
+      {
+        "name": "bolt-hardware.png",
+        "ok": true
+      },
+      {
+        "name": "bolt-tip.png",
+        "ok": true
+      },
+      {
+        "name": "progress-token.png",
+        "ok": true
+      },
+      {
+        "name": "nut-red.png",
+        "ok": true
+      },
+      {
+        "name": "nut-yellow.png",
+        "ok": true
+      },
+      {
+        "name": "nut-green.png",
+        "ok": true
+      },
+      {
+        "name": "nut-cyan.png",
+        "ok": true
+      },
+      {
+        "name": "tool-undo.png",
+        "ok": true
+      },
+      {
+        "name": "tool-hint.png",
+        "ok": true
+      },
+      {
+        "name": "tool-add-bolt.png",
+        "ok": true
+      },
+      {
+        "name": "reward-wheel.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet12.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet28.png",
+        "ok": true
+      }
+    ]
+  },
+  "offlineReload": null,
+  "opening": {
+    "title": "LEVEL 1-2",
+    "viewport": [
+      294,
+      640,
+      1
+    ],
+    "bolts": [
+      {
+        "i": 0,
+        "x": 88.2,
+        "y": 312.98,
+        "count": 4
+      },
+      {
+        "i": 1,
+        "x": 146.99,
+        "y": 312.98,
+        "count": 4
+      },
+      {
+        "i": 2,
+        "x": 205.79,
+        "y": 312.98,
+        "count": 0
+      }
+    ],
+    "overflow": {
+      "document": 294,
+      "body": 294
+    }
+  },
+  "checkpoints": [
+    {
+      "move": 1,
+      "progress": "4",
+      "counts": [
+        4,
+        3,
+        1
+      ]
+    },
+    {
+      "move": 2,
+      "progress": "4",
+      "counts": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "move": 3,
+      "progress": "6",
+      "counts": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "move": 4,
+      "progress": "6",
+      "counts": [
+        1,
+        4,
+        3
+      ]
+    },
+    {
+      "move": 5,
+      "progress": "8",
+      "counts": [
+        0,
+        4,
+        4
+      ]
+    }
+  ],
+  "clearState": {
+    "progress": "12",
+    "banner": "EXCELLENT",
+    "bannerStyle": false,
+    "colors": [
+      null,
+      "yellow",
+      "red"
+    ],
+    "completed": 2,
+    "bolts": 3
+  },
+  "clearScreenshot": null,
+  "finalBoard": {
+    "move": 5,
+    "progress": "8",
+    "counts": [
+      0,
+      4,
+      4
+    ]
+  },
+  "resultWalletAtReveal": {
+    "wallet": "12",
+    "reward": "x12",
+    "progress": "12",
+    "settled": false
+  },
+  "resultWalletAfter1700ms": {
+    "wallet": "12",
+    "reward": "x12",
+    "settled": false
+  },
+  "roomLoopEvidence": null,
+  "noOverflow": true,
+  "routeComplete": true,
+  "runtimeErrors": [],
+  "browserContextExceptions": [],
+  "screenshot": {
+    "file": "pass18-level1-294x640-online.png",
+    "sha256": "b462408d40a7ece4e60172b6e5f74a0bf9b09da525f8ea6f44608157bdee8dbb"
+  }
+}

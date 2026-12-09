@@ -7,16 +7,18 @@ import { createHash } from 'node:crypto';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const appDir = process.env.NUT_SORT_APP_DIR || resolve(here, '../../../..');
-const width = process.env.NUT_SORT_WIDTH === '360' ? 360 : 390;
-const height = width === 360 ? 640 : 844;
-const level = process.env.NUT_SORT_LEVEL === '8' ? 8 : 4;
+const width = ['294', '360'].includes(process.env.NUT_SORT_WIDTH) ? Number(process.env.NUT_SORT_WIDTH) : 390;
+const height = width === 390 ? 844 : 640;
+const requestedLevel = Number(process.env.NUT_SORT_LEVEL);
+const level = [1, 3, 4, 8].includes(requestedLevel) ? requestedLevel : 4;
+const sublevel = level === 1 && process.env.NUT_SORT_SUBLEVEL === '2' ? 2 : 1;
 const offlineMode = process.env.NUT_SORT_OFFLINE === '1';
 const dragFirstMove = process.env.NUT_SORT_DRAG === '1';
 const roomLoop = process.env.NUT_SORT_ROOM === '1';
 const inputVariant = `${dragFirstMove ? '-drag-first' : ''}${roomLoop ? '-room-loop' : ''}`;
 const port = 8777;
 const url = `http://127.0.0.1:${port}/`;
-const passNumber = ['16', '17'].includes(process.env.NUT_SORT_PASS) ? Number(process.env.NUT_SORT_PASS) : level === 8 ? 16 : 15;
+const passNumber = ['16', '17', '18'].includes(process.env.NUT_SORT_PASS) ? Number(process.env.NUT_SORT_PASS) : level === 8 ? 16 : 15;
 const passPrefix = `pass${passNumber}`;
 const outputDir = passNumber >= 16 ? resolve(here, `../pass-${passNumber}`) : here;
 await mkdir(outputDir, { recursive: true });
@@ -25,7 +27,7 @@ const screenshotName = `${passPrefix}-level${level}-${width}x${height}-${offline
 const reportName = `${passPrefix}-level${level}-${width}x${height}-${offlineMode ? 'offline' : 'online'}${inputVariant}.json`;
 const moves = [[3,4],[3,4],[0,5],[0,5],[0,5],[0,4],[1,0],[1,0],[1,4],[1,0],[2,1],[2,1],[3,1],[3,0],[2,1],[2,5]];
 const preset = {
-  level, sublevel: 1, screws: 0, runScrews: 0, runSolvedCount: 0,
+  level, sublevel, screws: level === 1 && sublevel === 2 ? 4 : 0, runScrews: 0, runSolvedCount: 0,
   buildStage: 0, roomBuildPrompt: false, tutorialSeen: true,
   musicEnabled: true, effectsEnabled: true, vibrationEnabled: false,
   pendingWin: false, pendingReward: 0, run: null,
@@ -154,7 +156,7 @@ try {
 
   const startRect = await evaluate(`(()=>{const r=document.querySelector('#playButton').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})()`);
   await tap(startRect.x, startRect.y);
-  const expectedBolts = level === 8 ? 8 : 6;
+  const expectedBolts = level === 1 ? 3 : level === 3 ? 5 : level === 8 ? 8 : 6;
   await waitFor(async () => evaluate(`!document.querySelector('#gameScreen').hidden && document.querySelectorAll('.bolt').length===${expectedBolts}`), `Level ${level} board`);
   const opening = await evaluate(`({title:document.querySelector('#levelTitle').textContent,viewport:[innerWidth,innerHeight,devicePixelRatio],bolts:[...document.querySelectorAll('.bolt')].map((b,i)=>{const r=b.getBoundingClientRect();return{i,x:+(r.x+r.width/2).toFixed(2),y:+(r.y+r.height/2).toFixed(2),count:b.querySelectorAll('.nut').length}}),overflow:{document:document.documentElement.scrollWidth,body:document.body.scrollWidth}})`);
   const checkpoints = [];
@@ -181,9 +183,9 @@ try {
     clearScreenshot = { file: clearFile, sha256: createHash('sha256').update(clearImage).digest('hex') };
   }
   await waitFor(async () => evaluate(`!document.querySelector('#winModal').hidden`), 'result screen', 5000);
-  const resultWallet12 = await evaluate(`({wallet:document.querySelector('#winWalletValue').textContent,reward:document.querySelector('#rewardValue').textContent,progress:document.querySelector('#progressCount').textContent,settled:document.querySelector('#winModal').classList.contains('reward-settled')})`);
+  const resultWalletAtReveal = await evaluate(`({wallet:document.querySelector('#winWalletValue').textContent,reward:document.querySelector('#rewardValue').textContent,progress:document.querySelector('#progressCount').textContent,settled:document.querySelector('#winModal').classList.contains('reward-settled')})`);
   await sleep(1700);
-  const resultWallet28 = await evaluate(`({wallet:document.querySelector('#winWalletValue').textContent,reward:document.querySelector('#rewardValue').textContent,settled:document.querySelector('#winModal').classList.contains('reward-settled')})`);
+  const resultWalletAfter1700ms = await evaluate(`({wallet:document.querySelector('#winWalletValue').textContent,reward:document.querySelector('#rewardValue').textContent,settled:document.querySelector('#winModal').classList.contains('reward-settled')})`);
   const shot = await send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false });
   const screenshot = Buffer.from(shot.data, 'base64');
   await writeFile(join(outputDir, screenshotName), screenshot);
@@ -207,17 +209,21 @@ try {
   }
   const finalBoard = checkpoints.at(-1);
   const routeComplete = level === 4
-    ? finalBoard.counts.join(',') === '4,4,0,0,4,4' && resultWallet12.reward === 'x16' && resultWallet28.wallet === '28'
-    : finalBoard.counts.join(',') === '4,0,4,0,4,4,4,4' && clearState.progress === '24' && clearState.banner === 'AWESOME' && clearState.bannerStyle && clearState.colors.join(',') === 'purple,,red,,pink,cyan,green,yellow' && clearState.completed === 6 && clearState.bolts === 8;
+    ? finalBoard.counts.join(',') === '4,4,0,0,4,4' && resultWalletAtReveal.reward === 'x16' && resultWalletAfter1700ms.wallet === '28'
+    : level === 8
+      ? finalBoard.counts.join(',') === '4,0,4,0,4,4,4,4' && clearState.progress === '24' && clearState.banner === 'AWESOME' && clearState.bannerStyle && clearState.colors.join(',') === 'purple,,red,,pink,cyan,green,yellow' && clearState.completed === 6 && clearState.bolts === 8
+      : level === 1
+        ? finalBoard.counts.join(',') === '0,4,4' && clearState.completed === 2 && clearState.bolts === 3
+        : finalBoard.counts.join(',') === '0,0,4,4,4' && clearState.completed === 3 && clearState.bolts === 5;
   const noOverflow = opening.overflow.document <= width && opening.overflow.body <= width && opening.bolts.every((bolt) => bolt.x > 0 && bolt.x < width);
   const result = {
     date: new Date().toISOString(), browser: `Chrome headless touch emulation${constrainedProcessMode ? ' single-process' : ''}; not a physical handset`, viewportCssPx: [width, height], offlineMode, input: { firstMove: dragFirstMove ? 'touchStart→touchMove→touchEnd drag' : 'tap source then tap destination', remainingMoves: 'tap source then tap destination' },
     serviceWorkerController: controller, cacheState, offlineReload, opening, checkpoints,
-    clearState, clearScreenshot, finalBoard, resultWallet12, resultWallet28, roomLoopEvidence, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions,
+    clearState, clearScreenshot, finalBoard, resultWalletAtReveal, resultWalletAfter1700ms, roomLoopEvidence, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions,
     screenshot: { file: screenshotName, sha256: createHash('sha256').update(screenshot).digest('hex') },
   };
   await writeFile(join(outputDir, reportName), JSON.stringify(result, null, 2) + '\n');
-  console.log(JSON.stringify({ level, viewportCssPx: [width,height], offlineMode, input: result.input, serviceWorkerController: controller, cacheKeys: cacheState.keys, clearState, clearScreenshot, finalBoard, resultWallet12, resultWallet28, roomLoopEvidence, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions, screenshot: result.screenshot, report: reportName }, null, 2));
+  console.log(JSON.stringify({ level, viewportCssPx: [width,height], offlineMode, input: result.input, serviceWorkerController: controller, cacheKeys: cacheState.keys, clearState, clearScreenshot, finalBoard, resultWalletAtReveal, resultWalletAfter1700ms, roomLoopEvidence, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions, screenshot: result.screenshot, report: reportName }, null, 2));
   if (!routeComplete || !noOverflow || errors.length || (roomLoop && !roomLoopEvidence?.complete)) throw new Error('Route, room loop, viewport fit, or runtime-error assertion failed');
 } finally {
   if (socket) socket.close();
