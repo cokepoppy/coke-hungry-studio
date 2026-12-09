@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-09T02:26:41.967Z",
+  "date": "2026-12-09T02:48:30.290Z",
   "browser": "Chrome headless touch emulation; not a physical handset",
   "viewportCssPx": [
     390,
@@ -13,11 +13,11 @@
   "serviceWorkerController": "http://127.0.0.1:8777/sw.js",
   "cacheState": {
     "keys": [
-      "nut-sort-go-v47"
+      "nut-sort-go-v49"
     ],
     "css": true,
     "game": true,
-    "cacheVersion": "nut-sort-go-v47",
+    "cacheVersion": "nut-sort-go-v49",
     "assets": [
       {
         "name": "bolt-hardware.png",
@@ -346,6 +346,7 @@
     "reward": "x16",
     "settled": true
   },
+  "roomLoopEvidence": null,
   "noOverflow": true,
   "routeComplete": true,
   "runtimeErrors": [],
@@ -359,6 +360,6 @@
   ],
   "screenshot": {
     "file": "pass15-level4-390x844-offline.png",
-    "sha256": "325980b8245c481fc9cb91b5bdad26c8f060da30c743643c37c2c51860704b65"
+    "sha256": "3a2e4d21711d96ac687372aa409a9e685b35e2c0043eb28752d8a28925ddf409"
   }
 }

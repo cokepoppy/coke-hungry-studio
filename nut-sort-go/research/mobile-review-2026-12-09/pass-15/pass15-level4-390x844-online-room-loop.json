@@ -1,0 +1,376 @@
+{
+  "date": "2026-12-09T02:48:41.497Z",
+  "browser": "Chrome headless touch emulation; not a physical handset",
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "offlineMode": false,
+  "input": {
+    "firstMove": "tap source then tap destination",
+    "remainingMoves": "tap source then tap destination"
+  },
+  "serviceWorkerController": "http://127.0.0.1:8777/sw.js",
+  "cacheState": {
+    "keys": [
+      "nut-sort-go-v49"
+    ],
+    "css": true,
+    "game": true,
+    "cacheVersion": "nut-sort-go-v49",
+    "assets": [
+      {
+        "name": "bolt-hardware.png",
+        "ok": true
+      },
+      {
+        "name": "bolt-tip.png",
+        "ok": true
+      },
+      {
+        "name": "progress-token.png",
+        "ok": true
+      },
+      {
+        "name": "nut-red.png",
+        "ok": true
+      },
+      {
+        "name": "nut-yellow.png",
+        "ok": true
+      },
+      {
+        "name": "nut-green.png",
+        "ok": true
+      },
+      {
+        "name": "nut-cyan.png",
+        "ok": true
+      },
+      {
+        "name": "tool-undo.png",
+        "ok": true
+      },
+      {
+        "name": "tool-hint.png",
+        "ok": true
+      },
+      {
+        "name": "tool-add-bolt.png",
+        "ok": true
+      },
+      {
+        "name": "reward-wheel.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet12.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet28.png",
+        "ok": true
+      }
+    ]
+  },
+  "offlineReload": null,
+  "opening": {
+    "title": "LEVEL 4",
+    "viewport": [
+      390,
+      844,
+      1
+    ],
+    "bolts": [
+      {
+        "i": 0,
+        "x": 133.93,
+        "y": 349,
+        "count": 4
+      },
+      {
+        "i": 1,
+        "x": 211.93,
+        "y": 349,
+        "count": 4
+      },
+      {
+        "i": 2,
+        "x": 289.93,
+        "y": 349,
+        "count": 4
+      },
+      {
+        "i": 3,
+        "x": 133.93,
+        "y": 484,
+        "count": 4
+      },
+      {
+        "i": 4,
+        "x": 211.93,
+        "y": 484,
+        "count": 0
+      },
+      {
+        "i": 5,
+        "x": 289.93,
+        "y": 484,
+        "count": 0
+      }
+    ],
+    "overflow": {
+      "document": 390,
+      "body": 390
+    }
+  },
+  "checkpoints": [
+    {
+      "move": 1,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        1,
+        0
+      ]
+    },
+    {
+      "move": 2,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        4,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "move": 3,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "move": 4,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        4,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "move": 5,
+      "progress": "0",
+      "counts": [
+        1,
+        4,
+        4,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "move": 6,
+      "progress": "0",
+      "counts": [
+        0,
+        4,
+        4,
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "move": 7,
+      "progress": "0",
+      "counts": [
+        1,
+        3,
+        4,
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "move": 8,
+      "progress": "0",
+      "counts": [
+        2,
+        2,
+        4,
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "move": 9,
+      "progress": "0",
+      "counts": [
+        2,
+        1,
+        4,
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "move": 10,
+      "progress": "0",
+      "counts": [
+        3,
+        0,
+        4,
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "move": 11,
+      "progress": "0",
+      "counts": [
+        3,
+        1,
+        3,
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "move": 12,
+      "progress": "0",
+      "counts": [
+        3,
+        2,
+        2,
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "move": 13,
+      "progress": "0",
+      "counts": [
+        3,
+        3,
+        2,
+        1,
+        4,
+        3
+      ]
+    },
+    {
+      "move": 14,
+      "progress": "4",
+      "counts": [
+        4,
+        3,
+        2,
+        0,
+        4,
+        3
+      ]
+    },
+    {
+      "move": 15,
+      "progress": "4",
+      "counts": [
+        4,
+        4,
+        1,
+        0,
+        4,
+        3
+      ]
+    },
+    {
+      "move": 16,
+      "progress": "4",
+      "counts": [
+        4,
+        4,
+        0,
+        0,
+        4,
+        4
+      ]
+    }
+  ],
+  "finalBoard": {
+    "move": 16,
+    "progress": "4",
+    "counts": [
+      4,
+      4,
+      0,
+      0,
+      4,
+      4
+    ]
+  },
+  "resultWallet12": {
+    "wallet": "12",
+    "reward": "x16",
+    "progress": "16",
+    "settled": false
+  },
+  "resultWallet28": {
+    "wallet": "28",
+    "reward": "x16",
+    "settled": true
+  },
+  "roomLoopEvidence": {
+    "roomBefore": {
+      "level": "LEVEL 5",
+      "wallet": "28",
+      "stage": "0",
+      "buildLabel": "HOLD TO BUILD",
+      "cost": "12 SCREWS",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "roomAfter": {
+      "wallet": "16",
+      "stage": "3",
+      "buildButtonHidden": true,
+      "playButtonVisible": true
+    },
+    "complete": true,
+    "screenshot": {
+      "file": "pass15-level4-390x844-online-room-loop-room-built.png",
+      "sha256": "0c89df598ef4792704657b3168c6465d13c781403bd0a58a1114c63ca6c4b65c"
+    }
+  },
+  "noOverflow": true,
+  "routeComplete": true,
+  "runtimeErrors": [],
+  "browserContextExceptions": [],
+  "screenshot": {
+    "file": "pass15-level4-390x844-online-room-loop.png",
+    "sha256": "325980b8245c481fc9cb91b5bdad26c8f060da30c743643c37c2c51860704b65"
+  }
+}

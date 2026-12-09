@@ -315,6 +315,7 @@ try {
   }
   if (shouldCapture('result')) {
     await waitUntilElapsed(11900, replayStartedAt);
+    await waitForPage(`!document.querySelector('#winModal').hidden && document.querySelector('#winWalletValue').textContent === '12'`, 2000);
     const resultShotTiming = await screenshot('pass15-level4-result-wallet12-local-392x854.png');
     phaseAlignedCaptures.push(recordPhaseCapture('result-wallet12', 11800, 'pass15-level4-result-wallet12-local-392x854.png', resultShotTiming, replayStartedAt));
   }

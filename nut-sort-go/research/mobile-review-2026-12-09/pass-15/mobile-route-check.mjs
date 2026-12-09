@@ -11,11 +11,13 @@ const width = process.env.NUT_SORT_WIDTH === '360' ? 360 : 390;
 const height = width === 360 ? 640 : 844;
 const offlineMode = process.env.NUT_SORT_OFFLINE === '1';
 const dragFirstMove = process.env.NUT_SORT_DRAG === '1';
+const roomLoop = process.env.NUT_SORT_ROOM === '1';
+const inputVariant = `${dragFirstMove ? '-drag-first' : ''}${roomLoop ? '-room-loop' : ''}`;
 const port = 8777;
 const url = `http://127.0.0.1:${port}/`;
 const profile = `/tmp/nut-sort-pass15-mobile-${width}-${offlineMode ? 'offline' : 'online'}-profile`;
-const screenshotName = `pass15-level4-${width}x${height}-${offlineMode ? 'offline' : 'online'}.png`;
-const reportName = `pass15-level4-${width}x${height}-${offlineMode ? 'offline' : 'online'}.json`;
+const screenshotName = `pass15-level4-${width}x${height}-${offlineMode ? 'offline' : 'online'}${inputVariant}.png`;
+const reportName = `pass15-level4-${width}x${height}-${offlineMode ? 'offline' : 'online'}${inputVariant}.json`;
 const moves = [[3,4],[3,4],[0,5],[0,5],[0,5],[0,4],[1,0],[1,0],[1,4],[1,0],[2,1],[2,1],[3,1],[3,0],[2,1],[2,5]];
 const preset = {
   level: 4, sublevel: 1, screws: 0, runScrews: 0, runSolvedCount: 0,
@@ -168,18 +170,36 @@ try {
   const shot = await send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false });
   const screenshot = Buffer.from(shot.data, 'base64');
   await writeFile(join(here, screenshotName), screenshot);
+  let roomLoopEvidence = null;
+  if (roomLoop) {
+    const next = await evaluate(`(()=>{const r=document.querySelector('#nextButton').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+    await tap(next.x,next.y);
+    await waitFor(async () => evaluate(`!document.querySelector('#homeScreen').hidden && document.querySelector('#gameScreen').hidden && !document.querySelector('#buildButton').hidden`), 'room build prompt');
+    const roomBefore = await evaluate(`({level:document.querySelector('#homeLevel').textContent,wallet:document.querySelector('#homeScrews').textContent,stage:document.querySelector('#roomDiorama').dataset.stage,buildLabel:document.querySelector('#buildLabel').textContent,cost:document.querySelector('#buildCost').textContent,viewport:[innerWidth,innerHeight]})`);
+    const buildPoint = await evaluate(`(()=>{const r=document.querySelector('#buildButton').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+    await touch('touchStart',buildPoint.x,buildPoint.y);
+    await sleep(2700);
+    await touch('touchEnd',buildPoint.x,buildPoint.y);
+    await sleep(120);
+    const roomAfter = await evaluate(`({wallet:document.querySelector('#homeScrews').textContent,stage:document.querySelector('#roomDiorama').dataset.stage,buildButtonHidden:document.querySelector('#buildButton').hidden,playButtonVisible:!document.querySelector('#playButton').hidden})`);
+    const roomShot = await send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false });
+    const roomScreenshot = Buffer.from(roomShot.data, 'base64');
+    const roomScreenshotFile = `pass15-level4-${width}x${height}-${offlineMode ? 'offline' : 'online'}${inputVariant}-room-built.png`;
+    await writeFile(join(here, roomScreenshotFile), roomScreenshot);
+    roomLoopEvidence = { roomBefore, roomAfter, complete: roomBefore.wallet === '28' && roomBefore.stage === '0' && roomAfter.wallet === '16' && roomAfter.stage === '3' && roomAfter.buildButtonHidden, screenshot: { file: roomScreenshotFile, sha256: createHash('sha256').update(roomScreenshot).digest('hex') } };
+  }
   const finalBoard = checkpoints.at(-1);
   const routeComplete = finalBoard.counts.join(',') === '4,4,0,0,4,4' && resultWallet12.reward === 'x16' && resultWallet28.wallet === '28';
   const noOverflow = opening.overflow.document <= width && opening.overflow.body <= width && opening.bolts.every((bolt) => bolt.x > 0 && bolt.x < width);
   const result = {
     date: new Date().toISOString(), browser: `Chrome headless touch emulation${constrainedProcessMode ? ' single-process' : ''}; not a physical handset`, viewportCssPx: [width, height], offlineMode, input: { firstMove: dragFirstMove ? 'touchStart→touchMove→touchEnd drag' : 'tap source then tap destination', remainingMoves: 'tap source then tap destination' },
     serviceWorkerController: controller, cacheState, offlineReload, opening, checkpoints,
-    finalBoard, resultWallet12, resultWallet28, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions,
+    finalBoard, resultWallet12, resultWallet28, roomLoopEvidence, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions,
     screenshot: { file: screenshotName, sha256: createHash('sha256').update(screenshot).digest('hex') },
   };
   await writeFile(join(here, reportName), JSON.stringify(result, null, 2) + '\n');
-  console.log(JSON.stringify({ viewportCssPx: [width,height], offlineMode, input: result.input, serviceWorkerController: controller, cacheKeys: cacheState.keys, finalBoard, resultWallet12, resultWallet28, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions, screenshot: result.screenshot, report: reportName }, null, 2));
-  if (!routeComplete || !noOverflow || errors.length) throw new Error('Route, viewport fit, or runtime-error assertion failed');
+  console.log(JSON.stringify({ viewportCssPx: [width,height], offlineMode, input: result.input, serviceWorkerController: controller, cacheKeys: cacheState.keys, finalBoard, resultWallet12, resultWallet28, roomLoopEvidence, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions, screenshot: result.screenshot, report: reportName }, null, 2));
+  if (!routeComplete || !noOverflow || errors.length || (roomLoop && !roomLoopEvidence?.complete)) throw new Error('Route, room loop, viewport fit, or runtime-error assertion failed');
 } finally {
   if (socket) socket.close();
   chrome.kill('SIGTERM');

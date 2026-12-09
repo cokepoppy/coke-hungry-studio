@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-09T02:25:58.218Z",
+  "date": "2026-12-09T02:37:24.202Z",
   "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
   "touchReplay": {
     "viewport": [
@@ -274,7 +274,7 @@
     "checkpoints": [
       {
         "move": 1,
-        "elapsedMs": 486.4,
+        "elapsedMs": 512.8,
         "progress": "0",
         "counts": [
           4,
@@ -289,7 +289,7 @@
       },
       {
         "move": 2,
-        "elapsedMs": 1053.6,
+        "elapsedMs": 1042.7,
         "progress": "0",
         "counts": [
           4,
@@ -304,7 +304,7 @@
       },
       {
         "move": 3,
-        "elapsedMs": 1609.5,
+        "elapsedMs": 1592.6,
         "progress": "0",
         "counts": [
           3,
@@ -319,7 +319,7 @@
       },
       {
         "move": 4,
-        "elapsedMs": 2154.4,
+        "elapsedMs": 2147.3,
         "progress": "0",
         "counts": [
           2,
@@ -334,7 +334,7 @@
       },
       {
         "move": 5,
-        "elapsedMs": 2706.6,
+        "elapsedMs": 2696.2,
         "progress": "0",
         "counts": [
           1,
@@ -349,7 +349,7 @@
       },
       {
         "move": 6,
-        "elapsedMs": 3232.3,
+        "elapsedMs": 3287.8,
         "progress": "0",
         "counts": [
           0,
@@ -364,7 +364,7 @@
       },
       {
         "move": 7,
-        "elapsedMs": 3807.5,
+        "elapsedMs": 3793.2,
         "progress": "0",
         "counts": [
           1,
@@ -379,7 +379,7 @@
       },
       {
         "move": 8,
-        "elapsedMs": 4362.2,
+        "elapsedMs": 4354.1,
         "progress": "0",
         "counts": [
           2,
@@ -394,7 +394,7 @@
       },
       {
         "move": 9,
-        "elapsedMs": 4902.2,
+        "elapsedMs": 4902.1,
         "progress": "0",
         "counts": [
           2,
@@ -409,8 +409,8 @@
       },
       {
         "move": 10,
-        "elapsedMs": 5450.4,
-        "progress": "0",
+        "elapsedMs": 5463.9,
+        "progress": "4",
         "counts": [
           3,
           0,
@@ -424,7 +424,7 @@
       },
       {
         "move": 11,
-        "elapsedMs": 5829.5,
+        "elapsedMs": 5943.7,
         "progress": "4",
         "counts": [
           3,
@@ -439,7 +439,7 @@
       },
       {
         "move": 12,
-        "elapsedMs": 6285.2,
+        "elapsedMs": 6291.3,
         "progress": "4",
         "counts": [
           3,
@@ -454,7 +454,7 @@
       },
       {
         "move": 13,
-        "elapsedMs": 6720.8,
+        "elapsedMs": 6692.4,
         "progress": "4",
         "counts": [
           3,
@@ -469,7 +469,7 @@
       },
       {
         "move": 14,
-        "elapsedMs": 7085.2,
+        "elapsedMs": 7288.9,
         "progress": "4",
         "counts": [
           4,
@@ -484,8 +484,8 @@
       },
       {
         "move": 15,
-        "elapsedMs": 7501.3,
-        "progress": "4",
+        "elapsedMs": 8380.5,
+        "progress": "8",
         "counts": [
           4,
           4,
@@ -499,7 +499,7 @@
       },
       {
         "move": 16,
-        "elapsedMs": 10593.1,
+        "elapsedMs": 10699.3,
         "progress": "12",
         "counts": [
           4,
@@ -518,7 +518,7 @@
         "file": "pass15-level4-source-52s-local-392x854.png",
         "phase": "selected-nut-before-drop",
         "move": 11,
-        "elapsedMs": 5704.4,
+        "elapsedMs": 5705.2,
         "progress": "4",
         "counts": [
           3,
@@ -532,21 +532,21 @@
           {
             "index": 4,
             "newlyComplete": true,
-            "delay": "-816.0ms",
+            "delay": "-831.2ms",
             "animation": "stack-sparkle-burst",
-            "opacity": "0.921572"
+            "opacity": "0.92138"
           }
         ],
         "screenshotTiming": {
-          "requestElapsedMs": 5704.4,
-          "responseLatencyMs": 122
+          "requestElapsedMs": 5705.2,
+          "responseLatencyMs": 244
         }
       },
       {
         "file": "pass15-level4-source-54s-local-392x854.png",
         "phase": "selected-nut-before-drop",
         "move": 16,
-        "elapsedMs": 7894.7,
+        "elapsedMs": 8529.7,
         "progress": "8",
         "counts": [
           4,
@@ -560,20 +560,20 @@
           {
             "index": 1,
             "newlyComplete": true,
-            "delay": "-415.5ms",
+            "delay": "-239.6ms",
             "animation": "stack-sparkle-burst",
-            "opacity": "0.959931"
+            "opacity": "0.999449"
           }
         ],
         "screenshotTiming": {
-          "requestElapsedMs": 7894.7,
-          "responseLatencyMs": 120
+          "requestElapsedMs": 8529.7,
+          "responseLatencyMs": 419
         }
       },
       {
         "phase": "clear-event",
         "move": 16,
-        "elapsedMs": 10805.1,
+        "elapsedMs": 11002.2,
         "progress": "16",
         "counts": [
           4,
@@ -660,7 +660,7 @@
     "mobileScreenshot": "pass15-level4-opening-local-392x854.png"
   },
   "resultAtWallet12": {
-    "elapsedMs": 12021.2,
+    "elapsedMs": 12913.5,
     "wallet": "12",
     "reward": "x16",
     "visible": true,
@@ -671,7 +671,7 @@
     ]
   },
   "resultAtWallet28": {
-    "elapsedMs": 15433.4,
+    "elapsedMs": 16805.9,
     "wallet": "28",
     "reward": "x16",
     "settled": true
@@ -680,39 +680,39 @@
     {
       "name": "clear",
       "sourceTargetElapsedMs": 10800,
-      "screenshotRequestElapsedMs": 10808.5,
-      "deltaMs": 8.5,
+      "screenshotRequestElapsedMs": 11126.7,
+      "deltaMs": 326.7,
       "screenshot": "pass15-level4-clear-local-392x854.png",
       "screenshotTiming": {
-        "requestAt": 11769,
-        "responseAt": 12023.5,
-        "hostCommandLatencyMs": 254
+        "requestAt": 12768,
+        "responseAt": 14215.5,
+        "hostCommandLatencyMs": 1438
       },
       "timingNote": "Page.captureScreenshot snapshots the rendered surface near command dispatch; hostCommandLatencyMs measures response/encoding and is not used as the phase timestamp."
     },
     {
       "name": "result-wallet12",
       "sourceTargetElapsedMs": 11800,
-      "screenshotRequestElapsedMs": 11902.8,
-      "deltaMs": 102.8,
+      "screenshotRequestElapsedMs": 12599.3,
+      "deltaMs": 799.3,
       "screenshot": "pass15-level4-result-wallet12-local-392x854.png",
       "screenshotTiming": {
-        "requestAt": 12863.300000011921,
-        "responseAt": 12974.600000023842,
-        "hostCommandLatencyMs": 110
+        "requestAt": 14240.600000023842,
+        "responseAt": 14540.5,
+        "hostCommandLatencyMs": 293
       },
       "timingNote": "Page.captureScreenshot snapshots the rendered surface near command dispatch; hostCommandLatencyMs measures response/encoding and is not used as the phase timestamp."
     },
     {
       "name": "settled-wallet28",
       "sourceTargetElapsedMs": 13700,
-      "screenshotRequestElapsedMs": 13703.4,
-      "deltaMs": 3.4,
+      "screenshotRequestElapsedMs": 13709.2,
+      "deltaMs": 9.2,
       "screenshot": "pass15-level4-settled-wallet28-local-392x854.png",
       "screenshotTiming": {
-        "requestAt": 14663.900000035763,
-        "responseAt": 14783.800000011921,
-        "hostCommandLatencyMs": 118
+        "requestAt": 15350.5,
+        "responseAt": 15637.300000011921,
+        "hostCommandLatencyMs": 280
       },
       "timingNote": "Page.captureScreenshot snapshots the rendered surface near command dispatch; hostCommandLatencyMs measures response/encoding and is not used as the phase timestamp."
     }
@@ -720,217 +720,240 @@
   "screenshotTimings": [
     {
       "requestElapsedMs": 0,
-      "responseLatencyMs": 40
+      "responseLatencyMs": 62
     },
     {
-      "requestElapsedMs": 5704.4,
-      "responseLatencyMs": 122
+      "requestElapsedMs": 5705.2,
+      "responseLatencyMs": 244
     },
     {
-      "requestElapsedMs": 7894.7,
-      "responseLatencyMs": 120
+      "requestElapsedMs": 8529.7,
+      "responseLatencyMs": 419
     }
   ],
   "milestones": {
-    "clearEffectAt": 10780.5,
-    "resultAt": 11782.3,
-    "rewardSettledAt": 13332.7
+    "clearEffectAt": 10817.9,
+    "resultAt": 11818.9,
+    "rewardSettledAt": 13370.6
   },
   "winOscillatorEvents": [
     {
       "frequency": 523.25,
-      "contextTime": 10.661,
-      "wallMs": 11734.1,
-      "elapsedMs": 10773.6
+      "contextTime": 10.645,
+      "wallMs": 12456.4,
+      "elapsedMs": 10815.1
     },
     {
       "frequency": 659.25,
-      "contextTime": 10.751,
-      "wallMs": 11734.6,
-      "elapsedMs": 10774.1
+      "contextTime": 10.735,
+      "wallMs": 12456.7,
+      "elapsedMs": 10815.4
     },
     {
       "frequency": 783.99,
-      "contextTime": 10.841,
-      "wallMs": 11734.7,
-      "elapsedMs": 10774.2
+      "contextTime": 10.825,
+      "wallMs": 12456.8,
+      "elapsedMs": 10815.5
     },
     {
       "frequency": 1046.5,
-      "contextTime": 10.931,
-      "wallMs": 11734.8,
-      "elapsedMs": 10774.3
+      "contextTime": 10.915,
+      "wallMs": 12456.9,
+      "elapsedMs": 10815.6
     },
     {
       "frequency": 1318.51,
-      "contextTime": 11.021,
-      "wallMs": 11734.8,
-      "elapsedMs": 10774.3
+      "contextTime": 11.005,
+      "wallMs": 12457,
+      "elapsedMs": 10815.7
     },
     {
       "frequency": 523.25,
-      "contextTime": 11.028,
-      "wallMs": 12077,
-      "elapsedMs": 11116.5
+      "contextTime": 10.964,
+      "wallMs": 12752.8,
+      "elapsedMs": 11111.5
     },
     {
       "frequency": 392,
-      "contextTime": 11.62,
-      "wallMs": 12667.8,
-      "elapsedMs": 11707.3
+      "contextTime": 11.551,
+      "wallMs": 13342.8,
+      "elapsedMs": 11701.5
     },
     {
       "frequency": 196,
-      "contextTime": 11.69,
-      "wallMs": 12667.8,
-      "elapsedMs": 11707.3
+      "contextTime": 11.621,
+      "wallMs": 13342.9,
+      "elapsedMs": 11701.6
     },
     {
       "frequency": 784,
-      "contextTime": 11.77,
-      "wallMs": 12667.8,
-      "elapsedMs": 11707.3
+      "contextTime": 11.701,
+      "wallMs": 13343,
+      "elapsedMs": 11701.7
     }
   ],
   "audioEvidence": {
     "file": "pass15-level4-local-audio-capture-392x854.webm",
     "mime": "audio/webm;codecs=opus",
-    "bytes": 215271,
-    "durationMs": 15498,
+    "bytes": 235304,
+    "durationMs": 17344,
     "settings": {
       "channelCount": 2,
-      "deviceId": "WebAudio-20792386-aa2f-4ed2-a99e-2baa3f835d04",
+      "deviceId": "WebAudio-b8547cb3-18d5-49cc-8ddf-0a8ad303b784",
       "latency": 0.01,
       "sampleRate": 48000,
       "sampleSize": 16
     },
-    "sha256": "c3ab7dc6833c47bbd6d3e70efbc2244d9897af87639ee37b46f48d1a82699844",
-    "startOffsetMs": 5.4,
+    "sha256": "f89b8ffaed1757eb1311b638faaa1c4364bdc86c1d256424ac92c6f6e49fa8ff",
+    "startOffsetMs": 8.2,
     "analysis": {
       "sampleRate": 48000,
       "channels": 2,
-      "durationSeconds": 15.3,
+      "durationSeconds": 16.74,
       "windowMs": 100,
       "rms100ms": [
-        0.00266,
-        0.00398,
-        0.00018,
-        0.00008,
-        0.00032,
-        0.00012,
-        0.00255,
-        0.00391,
-        0.00002,
-        0,
-        0.00032,
         0.00256,
-        0.00386,
-        0.00073,
-        0,
-        0.00001,
-        0.00032,
-        0.00255,
-        0.00385,
-        0.00002,
-        0,
-        0.00013,
-        0.00253,
-        0.00385,
-        0.00066,
-        0.00006,
-        0.00003,
-        0.00022,
-        0.00369,
-        0.00285,
-        0.00003,
-        0,
-        0,
-        0.00255,
-        0.00378,
-        0.00053,
-        0.00001,
-        0,
-        0,
-        0.00254,
-        0.00388,
-        0.00005,
-        0.00001,
-        0,
-        0.00247,
-        0.00738,
-        0.00588,
-        0.00545,
-        0.00112,
-        0.00009,
-        0.00253,
-        0.00392,
-        0.00016,
-        0.00255,
-        0.00017,
-        0,
-        0.00393,
-        0.00031,
-        0.00012,
-        0.00003,
-        0.0042,
-        0.00185,
-        0,
-        0.00032,
-        0.00252,
         0.0039,
-        0.00002,
+        0.00016,
+        0.00029,
+        0.00018,
+        0.00252,
+        0.00387,
+        0.00006,
         0,
-        0.00645,
-        0.00656,
-        0.00578,
-        0.00192,
-        0.00284,
-        0.00857,
-        0.00551,
-        0.00309,
-        0.00021,
-        0.00254,
+        0.0003,
+        0.00016,
+        0.0038,
+        0.00262,
+        0,
+        0,
+        0.00031,
+        0.00252,
+        0.00389,
+        0.00009,
+        0,
+        0,
+        0.00034,
+        0.00328,
+        0.00325,
+        0.00008,
+        0.00004,
+        0.00002,
+        0.00236,
+        0.0036,
+        0.00186,
         0.00001,
         0,
-        0.00014,
+        0.0004,
+        0.00353,
+        0.0031,
+        0.00002,
+        0.00001,
+        0,
+        0.00254,
+        0.00397,
+        0.00015,
+        0.00002,
+        0,
+        0.00068,
+        0.00242,
+        0.0089,
+        0.00539,
+        0.00342,
+        0.00023,
+        0.00249,
+        0.0038,
+        0.00058,
+        0.00006,
+        0.0025,
+        0.00002,
+        0.00331,
+        0.00208,
+        0.00021,
+        0.00005,
+        0.00254,
+        0.00395,
+        0.00003,
+        0.00029,
+        0.00254,
+        0.00393,
+        0.00004,
+        0,
+        0.00252,
+        0.00791,
+        0.00632,
+        0.00369,
+        0.00044,
+        0.00005,
+        0.00002,
+        0.0003,
+        0.00259,
+        0.00013,
+        0.00001,
+        0,
+        0,
+        0.0087,
+        0.00576,
+        0.00444,
+        0.00033,
+        0.00002,
+        0,
+        0.00032,
+        0.0001,
+        0.00002,
+        0.00001,
+        0,
+        0,
+        0.00037,
+        0.00027,
+        0.00013,
+        0.00007,
+        0.00003,
+        0.00013,
         0.0003,
         0.00012,
         0.00004,
         0.00001,
         0,
-        0.00022,
-        0.00025,
-        0.00006,
-        0.00002,
-        0,
-        0,
-        0.00025,
-        0.00033,
+        0.00374,
+        0.00811,
+        0.00552,
+        0.00839,
+        0.0072,
+        0.00707,
+        0.00543,
+        0.00542,
+        0.00127,
         0.00021,
+        0.00003,
+        0,
+        0.00026,
+        0.00032,
+        0.00022,
         0.0001,
         0.00005,
         0.00003,
-        0.00027,
-        0.0002,
-        0.00011,
-        0.00002,
-        0,
-        0,
-        0.00863,
-        0.00555,
-        0.00766,
-        0.0078,
-        0.00723,
-        0.00559,
-        0.00545,
-        0.00171,
         0.00028,
-        0.00005,
+        0.00018,
+        0.00004,
+        0.00001,
+        0,
+        0,
+        0.00029,
+        0.00016,
+        0.00004,
+        0.00001,
         0,
         0,
         0.00031,
+        0.00015,
+        0.00009,
+        0.00001,
+        0,
+        0,
         0.00032,
-        0.00017,
+        0.00031,
+        0.00015,
         0.00008,
         0.00004,
         0.00002,
@@ -941,79 +964,71 @@
         0,
         0,
         0.00032,
-        0.0001,
-        0.00002,
-        0.00001,
-        0,
-        0.00003,
-        0.00032,
         0.00013,
-        0.00004,
+        0.00005,
         0.00001,
         0,
-        0.00015,
+        0.00007,
+        0.00032,
+        0.00008,
+        0.00002,
+        0,
+        0,
+        0.0002,
         0.00036,
         0.00023,
-        0.00012,
+        0.00011,
         0.00006,
-        0.00003,
-        0.00021,
-        0.00026,
-        0.00006,
-        0.00002,
-        0,
-        0,
-        0.00025,
-        0.00022
+        0.00004
       ],
       "peakWindows": [
         {
           "startMs": 4500,
-          "rms": 0.00738
-        },
-        {
-          "startMs": 4600,
-          "rms": 0.00588
+          "rms": 0.0089
         },
         {
           "startMs": 6800,
-          "rms": 0.00645
+          "rms": 0.00791
         },
         {
           "startMs": 6900,
-          "rms": 0.00656
+          "rms": 0.00632
         },
         {
-          "startMs": 7000,
-          "rms": 0.00578
+          "startMs": 8000,
+          "rms": 0.0087
         },
         {
-          "startMs": 7300,
-          "rms": 0.00857
+          "startMs": 8100,
+          "rms": 0.00576
         },
         {
           "startMs": 10400,
-          "rms": 0.00863
+          "rms": 0.00811
         },
         {
           "startMs": 10500,
-          "rms": 0.00555
+          "rms": 0.00552
         },
         {
           "startMs": 10600,
-          "rms": 0.00766
+          "rms": 0.00839
         },
         {
           "startMs": 10700,
-          "rms": 0.0078
+          "rms": 0.0072
         },
         {
           "startMs": 10800,
-          "rms": 0.00723
+          "rms": 0.00707
         },
         {
           "startMs": 10900,
-          "rms": 0.00559
+          "rms": 0.00543
+        },
+        {
+          "startMs": 11000,
+          "rms": 0.00542
         }
       ]
     }

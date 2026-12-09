@@ -91,18 +91,18 @@
       },
       "after": {
         "file": "nut-sort-go/research/mobile-review-2026-12-09/pass-15/pass15-level4-source-52s-local-392x854.png",
-        "sha256": "9629ec8f04fe2a2935243207808739880c1ddce667cf9c74aae2912dbf06075d",
+        "sha256": "c98cb1b106454b37cd194c231435e764b16ed9a8f7392dca08173c791e2edc56",
         "rgb_mae_0_255": {
-          "full_frame": 10.7903,
-          "board": 24.4651,
+          "full_frame": 10.7906,
+          "board": 24.4668,
           "hud": 11.813,
           "tools": 13.9512,
           "result_title": 8.6436
         }
       },
       "change_in_mae": {
-        "full_frame": 0.2745,
-        "board": 1.0609,
+        "full_frame": 0.2748,
+        "board": 1.0626,
         "hud": -0.0383,
         "tools": 0.0,
         "result_title": 0.0
@@ -128,21 +128,21 @@
       },
       "after": {
         "file": "nut-sort-go/research/mobile-review-2026-12-09/pass-15/pass15-level4-source-54s-local-392x854.png",
-        "sha256": "88355360c8cbb4f9fa24b8d64102dd0e07f9a95e06bb2518ff28ca7d40094b38",
+        "sha256": "50314dce61fe85b50ab98a4212ea5798c9d65f2aed9ef231b187162001e3cb05",
         "rgb_mae_0_255": {
-          "full_frame": 12.8086,
-          "board": 32.99,
+          "full_frame": 12.7386,
+          "board": 32.4596,
           "hud": 11.4409,
           "tools": 13.9307,
-          "result_title": 19.613
+          "result_title": 19.1056
         }
       },
       "change_in_mae": {
-        "full_frame": 0.2215,
-        "board": 0.9507,
+        "full_frame": 0.1515,
+        "board": 0.4203,
         "hud": -0.0383,
         "tools": 0.0,
-        "result_title": 0.7615
+        "result_title": 0.2541
       }
     },
     {
@@ -165,21 +165,21 @@
       },
       "after": {
         "file": "nut-sort-go/research/mobile-review-2026-12-09/pass-15/pass15-level4-clear-local-392x854.png",
-        "sha256": "4b950e8cc0498de91d54ed6711227369c14284934d05fd2b8eec84ec7f075b57",
+        "sha256": "1bd8bfd50adb4022b62477938eb7131820bb2d666c3efd49a7e42ccc2029eae2",
         "rgb_mae_0_255": {
-          "full_frame": 25.0504,
-          "board": 41.0906,
-          "hud": 18.3056,
-          "tools": 16.3326,
-          "result_title": 28.1756
+          "full_frame": 24.0068,
+          "board": 40.9595,
+          "hud": 16.1909,
+          "tools": 16.621,
+          "result_title": 27.4448
         }
       },
       "change_in_mae": {
-        "full_frame": -0.2555,
-        "board": 0.617,
-        "hud": -0.7268,
-        "tools": -0.9866,
-        "result_title": -0.1166
+        "full_frame": -1.2991,
+        "board": 0.4859,
+        "hud": -2.8415,
+        "tools": -0.6982,
+        "result_title": -0.8474
       }
     },
     {
