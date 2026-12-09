@@ -188,6 +188,14 @@ body { color:var(--ink); } button { color:inherit;font:inherit;touch-action:mani
 .text-button { min-height:36px;margin-top:7px;padding:7px 12px;border:0;background:transparent;color:#acdffc;font-size:11px;font-weight:850;text-decoration:underline;text-underline-offset:3px;cursor:pointer; }
 .setting-row { display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;margin:8px 0;padding:7px 11px;border:1px solid rgba(117,185,245,.24);border-radius:9px;background:rgba(45,59,119,.62);color:#e8f3ff;text-align:left;font-size:13px;font-weight:800;cursor:pointer; }.setting-row b { min-width:40px;padding:4px 7px;border-radius:10px;background:#4dcc43;color:white;font-size:9px;text-align:center; }.setting-row[aria-pressed="false"] b { background:#556183; }
 .win-card { position:absolute;inset:0;width:100%;height:100%;max-height:none;overflow:hidden;padding:0;border:0;border-radius:0;background:radial-gradient(ellipse 48% 35% at 49% 11%,rgba(208,255,209,.97),rgba(118,247,220,.64) 38%,transparent 100%),linear-gradient(180deg,#12a8d6 0%,#0c69a9 36%,#064aa2 100%);box-shadow:none;text-align:center; }
+.source-result-capture { position:absolute;z-index:3;inset:0;display:none;background-position:center;background-size:100% 100%;background-repeat:no-repeat;pointer-events:none; }
+.win-card.has-source-result .source-result-capture { display:block; }
+.win-card.has-source-result::before,.win-card.has-source-result::after { display:none; }
+.win-card.has-source-result .win-wallet,.win-card.has-source-result h1,.win-card.has-source-result .screw-reward { visibility:hidden; }
+.win-card.has-source-result .win-actions { z-index:4;left:48px;right:32px;opacity:0; }
+.win-card.has-source-result .result-home { width:80px;height:70px;flex-basis:80px; }
+.win-card.has-source-result .result-next { width:207px;height:70px;flex-basis:207px; }
+.win-card.has-source-result .win-pointer { display:none; }
 .win-card::before { position:absolute;inset:0;background-image:radial-gradient(circle at 5% 47%,rgba(180,242,255,.2) 0 43px,transparent 44px),radial-gradient(circle at 73% 47%,rgba(160,235,255,.18) 0 34px,transparent 35px),radial-gradient(circle at 98% 61%,rgba(142,218,255,.16) 0 46px,transparent 47px),radial-gradient(circle at 15% 25%,#fff9 0 2px,transparent 3px),radial-gradient(circle at 70% 20%,#fff 0 1.5px,transparent 2.5px),radial-gradient(circle at 47% 31%,#ffe653 0 2px,transparent 3px),radial-gradient(ellipse 2px 12px at 10% 27%,rgba(255,247,131,.98) 0 55%,transparent 100%),radial-gradient(ellipse 12px 2px at 10% 27%,rgba(255,247,131,.98) 0 55%,transparent 100%),radial-gradient(ellipse 2px 11px at 73% 29%,rgba(255,250,187,.96) 0 55%,transparent 100%),radial-gradient(ellipse 11px 2px at 73% 29%,rgba(255,250,187,.96) 0 55%,transparent 100%),radial-gradient(ellipse 2px 10px at 52% 40%,rgba(255,246,127,.96) 0 55%,transparent 100%),radial-gradient(ellipse 10px 2px at 52% 40%,rgba(255,246,127,.96) 0 55%,transparent 100%);content:"";pointer-events:none; }
 .win-card .win-confetti,.win-card .dialog-kicker,.win-card .win-board { display:none; }
 .win-card .win-wallet { position:absolute;top:6%;left:5%;z-index:2;gap:23px;padding-left:0;background:transparent; }
@@ -211,9 +219,10 @@ body { color:var(--ink); } button { color:inherit;font:inherit;touch-action:mani
 .win-card.early-result h1 { top:25.06%;right:auto;left:50%;width:min(329px,84vw);height:min(141px,16.51vh);transform:translateX(-50%);background:url("./assets/nut-sort/result-wordmark-wallet12.png") center/100% 100% no-repeat;color:transparent;font-size:0;text-shadow:none; }
 .win-card.early-result h1 > * { visibility:hidden;animation:none!important; }
 .win-card.first-room-result::after { position:absolute;z-index:3;inset:0;background:rgba(3,12,36,.62);content:"";pointer-events:none; }
+.win-card.has-source-result.first-room-result::after { display:none; }
 .win-card.first-room-result .result-home { z-index:4; }
 .win-card.first-room-result .result-next { position:relative;z-index:2; }
-.win-card.first-room-result .win-pointer { top:84px;left:-3px;z-index:5;width:134px;height:77px;transform:rotate(-12deg); }
+.win-card.first-room-result .win-pointer { top:84px;left:-3px;z-index:5;width:134px;height:77px;transform:rotate(-12deg);opacity:0;animation:win-pointer-appear .1s ease-out .3s both,hand-tap .7s ease-in-out .4s infinite alternate; }
 .win-card.level-three-result .win-pointer { display:none; }
 .win-card.reward-settled.level-four-result h1 { background-image:url("./assets/nut-sort/result-wordmark-wallet28.png"); }
 .win-card.level-four-result::before { background-image:radial-gradient(circle at 5% 47%,rgba(180,242,255,.2) 0 43px,transparent 44px),radial-gradient(circle at 73% 47%,rgba(160,235,255,.18) 0 34px,transparent 35px),radial-gradient(circle at 98% 61%,rgba(142,218,255,.16) 0 46px,transparent 47px),radial-gradient(circle at 70% 20%,#fff 0 1.5px,transparent 2.5px); }
@@ -244,6 +253,7 @@ body { color:var(--ink); } button { color:inherit;font:inherit;touch-action:mani
 @keyframes sparkle { 50% { opacity:.1;transform:scale(.8); } }
 @keyframes confetti-bob { to { transform:translateY(-4px) scale(1.05); } }
 @keyframes hand-tap { to { margin-top:5px; } }
+@keyframes win-pointer-appear { from { opacity:0; } to { opacity:1; } }
 @keyframes clear-banner-in { 0% { transform:translateY(-17px) scale(.82);opacity:0; } 68% { transform:translateY(-32px) scale(1.035);opacity:1; } 100% { transform:translateY(-30px) scale(1);opacity:1; } }
 @keyframes early-clear-plate-in { 0%,50% { transform:translateY(-30px) scale(1);opacity:1;border-color:transparent;background:linear-gradient(180deg,transparent 0 52%,#78ee63 52%,#32b83b 100%);box-shadow:none; } 100% { transform:translateY(-30px) scale(1);opacity:1;border-color:#168834;background:linear-gradient(180deg,#78ee63 0%,#54da47 48%,#32b83b 100%);box-shadow:0 4px 0 #14802f,0 0 14px rgba(84,233,88,.42),inset 0 2px rgba(255,255,255,.5); } }
 @keyframes early-clear-label-in { 0%,65% { opacity:0; } 100% { opacity:1; } }

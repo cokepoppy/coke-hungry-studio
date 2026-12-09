@@ -1,0 +1,50 @@
+[
+  {
+    "comparison": "Level 1-2 result reveal, source 20.6 s",
+    "sourceFile": "../pass-19/source-frames/l12-result-reveal-20.6.png",
+    "localFile": "pass21-level1-392x854-online-frame-result-reveal.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "meanAbsoluteRGBError": 6.605,
+    "interpretation": "localized image-distance diagnostic; not a fidelity percentage",
+    "pass19MeanAbsoluteRGBError": 18.029,
+    "deltaFromPass19": -11.424
+  },
+  {
+    "comparison": "Level 1-2 Home tutorial, source 21.0 s",
+    "sourceFile": "../pass-19/source-frames/l12-result-home-tutorial-21.0.png",
+    "localFile": "pass21-level1-392x854-online-frame-result-home-tutorial.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "meanAbsoluteRGBError": 4.462,
+    "interpretation": "localized image-distance diagnostic; not a fidelity percentage"
+  },
+  {
+    "comparison": "Level 3 result reveal, source 43.5 s",
+    "sourceFile": "../pass-19/source-frames/l3-result-reveal-43.5.png",
+    "localFile": "pass21-level3-392x854-online-frame-result-reveal.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "meanAbsoluteRGBError": 6.726,
+    "interpretation": "localized image-distance diagnostic; not a fidelity percentage",
+    "pass19MeanAbsoluteRGBError": 29.122,
+    "deltaFromPass19": -22.396
+  },
+  {
+    "comparison": "Level 3 result screen, source 44.0 s",
+    "sourceFile": "../pass-19/source-frames/l3-result-home-tutorial-44.0.png",
+    "localFile": "pass21-level3-392x854-online-frame-result-home-tutorial.png",
+    "dimensions": [
+      392,
+      854
+    ],
+    "meanAbsoluteRGBError": 6.867,
+    "interpretation": "localized image-distance diagnostic; not a fidelity percentage"
+  }
+]

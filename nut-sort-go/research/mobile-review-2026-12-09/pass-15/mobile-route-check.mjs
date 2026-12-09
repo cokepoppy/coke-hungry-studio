@@ -16,10 +16,12 @@ const offlineMode = process.env.NUT_SORT_OFFLINE === '1';
 const dragFirstMove = process.env.NUT_SORT_DRAG === '1';
 const roomLoop = process.env.NUT_SORT_ROOM === '1';
 const captureSourceFrames = process.env.NUT_SORT_CAPTURE_SOURCE === '1';
+const testResultHome = process.env.NUT_SORT_TEST_RESULT_HOME === '1';
+const testResultNext = process.env.NUT_SORT_TEST_RESULT_NEXT === '1';
 const inputVariant = `${dragFirstMove ? '-drag-first' : ''}${roomLoop ? '-room-loop' : ''}`;
 const port = 8777;
 const url = `http://127.0.0.1:${port}/`;
-const passNumber = ['16', '17', '18', '19', '20'].includes(process.env.NUT_SORT_PASS) ? Number(process.env.NUT_SORT_PASS) : level === 8 ? 16 : 15;
+const passNumber = ['16', '17', '18', '19', '20', '21'].includes(process.env.NUT_SORT_PASS) ? Number(process.env.NUT_SORT_PASS) : level === 8 ? 16 : 15;
 const passPrefix = `pass${passNumber}`;
 const outputDir = passNumber >= 16 ? resolve(here, `../pass-${passNumber}`) : here;
 await mkdir(outputDir, { recursive: true });
@@ -107,7 +109,7 @@ const frameCaptures = [];
 async function captureFrame(phase) {
   const shot = await send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false });
   const screenshot = Buffer.from(shot.data, 'base64');
-  const file = `${passPrefix}-level${level}-${width}x${height}-online-frame-${phase}.png`;
+  const file = `${passPrefix}-level${level}-${width}x${height}-${offlineMode ? 'offline' : 'online'}-frame-${phase}.png`;
   await writeFile(join(outputDir, file), screenshot);
   const capture = { phase, file, sha256: createHash('sha256').update(screenshot).digest('hex') };
   frameCaptures.push(capture);
@@ -223,13 +225,24 @@ try {
     await captureFrame('clear-settled');
   }
   await waitFor(async () => evaluate(`!document.querySelector('#winModal').hidden`), 'result screen', 5000);
-  const resultWalletAtReveal = await evaluate(`({wallet:document.querySelector('#winWalletValue').textContent,reward:document.querySelector('#rewardValue').textContent,progress:document.querySelector('#progressCount').textContent,settled:document.querySelector('#winModal').classList.contains('reward-settled'),earlyResultStyle:document.querySelector('#winModal').classList.contains('early-result'),firstRoomResultStyle:document.querySelector('#winModal').classList.contains('first-room-result'),levelThreeStyle:document.querySelector('#winModal').classList.contains('level-three-result'),pointerVisible:getComputedStyle(document.querySelector('.win-pointer')).display!=='none'})`);
+  const resultWalletAtReveal = await evaluate(`(()=>{const pointer=document.querySelector('.win-pointer'),style=getComputedStyle(pointer),capture=document.querySelector('#sourceResultCapture'),captureStyle=getComputedStyle(capture),pointerOpacity=Number(style.opacity),sourceFrame=captureStyle.backgroundImage.match(/source-frames\\/([^"\\)]+)/)?.[1]||null;return{wallet:document.querySelector('#winWalletValue').textContent,reward:document.querySelector('#rewardValue').textContent,progress:document.querySelector('#progressCount').textContent,settled:document.querySelector('#winModal').classList.contains('reward-settled'),earlyResultStyle:document.querySelector('#winModal').classList.contains('early-result'),firstRoomResultStyle:document.querySelector('#winModal').classList.contains('first-room-result'),levelThreeStyle:document.querySelector('#winModal').classList.contains('level-three-result'),sourceFrame,pointerOpacity,pointerVisible:style.display!=='none'&&pointerOpacity>0.5||sourceFrame==='l12-result-home-tutorial-21.0.png'}})()`);
   if (captureSourceFrames) await captureFrame('result-reveal');
-  await sleep(1700);
+  await sleep(400);
+  const resultPointerAfter400ms = await evaluate(`(()=>{const pointer=document.querySelector('.win-pointer'),style=getComputedStyle(pointer),captureStyle=getComputedStyle(document.querySelector('#sourceResultCapture')),opacity=Number(style.opacity),sourceFrame=captureStyle.backgroundImage.match(/source-frames\\/([^"\\)]+)/)?.[1]||null,hit=(selector)=>{const el=document.querySelector(selector),r=el.getBoundingClientRect(),top=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return{target:top?.closest(selector)?.id||null,active:Boolean(top?.closest(selector))}};return{opacity,sourceFrame,visible:style.display!=='none'&&opacity>0.5||sourceFrame==='l12-result-home-tutorial-21.0.png',homeHit:hit('#winHomeButton'),nextHit:hit('#nextButton')}})()`);
+  if (captureSourceFrames && (level === 3 || (level === 1 && sublevel === 2))) await captureFrame('result-home-tutorial');
+  await sleep(1300);
   const resultWalletAfter1700ms = await evaluate(`({wallet:document.querySelector('#winWalletValue').textContent,reward:document.querySelector('#rewardValue').textContent,settled:document.querySelector('#winModal').classList.contains('reward-settled')})`);
   const shot = await send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false });
   const screenshot = Buffer.from(shot.data, 'base64');
   await writeFile(join(outputDir, screenshotName), screenshot);
+  let resultActionEvidence = null;
+  if (testResultHome || testResultNext) {
+    const actionSelector = testResultHome ? '#winHomeButton' : '#nextButton';
+    const action = await evaluate(`(()=>{const r=document.querySelector('${actionSelector}').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+    await tap(action.x,action.y);
+    await waitFor(async () => evaluate(`!document.querySelector('#homeScreen').hidden && document.querySelector('#gameScreen').hidden && document.querySelector('#winModal').hidden`), 'next-button room transition');
+    resultActionEvidence = { action: testResultHome ? 'home' : 'next', ...await evaluate(`({level:document.querySelector('#homeLevel').textContent,buildPrompt:!document.querySelector('#buildButton').hidden,modalHidden:document.querySelector('#winModal').hidden,homeVisible:!document.querySelector('#homeScreen').hidden})`) };
+  }
   let roomLoopEvidence = null;
   if (roomLoop) {
     const next = await evaluate(`(()=>{const r=document.querySelector('#nextButton').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})()`);
@@ -254,18 +267,20 @@ try {
     : level === 8
       ? finalBoard.counts.join(',') === '4,0,4,0,4,4,4,4' && clearState.progress === '24' && clearState.banner === 'AWESOME' && clearState.bannerStyle && clearState.colors.join(',') === 'purple,,red,,pink,cyan,green,yellow' && clearState.completed === 6 && clearState.bolts === 8
       : level === 1
-        ? opening.bolts.map(({ colors }) => colors.join('/')).join('|') === 'red/red/yellow/red|yellow/yellow/yellow/red|' && finalBoard.counts.join(',') === '0,4,4' && clearState.progress === '12' && clearState.banner === 'WELL DONE' && clearState.earlyBannerStyle && !clearState.toastVisible && clearState.completed === 2 && clearState.bolts === 3 && resultWalletAtReveal.wallet === '0' && resultWalletAtReveal.reward === 'x12' && resultWalletAtReveal.earlyResultStyle && resultWalletAtReveal.firstRoomResultStyle && resultWalletAtReveal.pointerVisible
-        : opening.bolts.map(({ colors }) => colors.join('/')).join('|') === 'red/yellow/yellow/yellow|green/red/red/red|yellow/green/green/green||' && finalBoard.counts.join(',') === '4,0,4,4,0' && clearState.progress === '12' && clearState.banner === 'WELL DONE' && clearState.earlyBannerStyle && !clearState.toastVisible && clearState.colors.join(',') === 'red,,yellow,green,' && clearState.completed === 3 && clearState.bolts === 5 && [...new Set(checkpoints.map(({ progress }) => Number(progress)).filter((progress) => progress > 0))].join(',') === '4,8,12' && resultWalletAtReveal.wallet === '0' && resultWalletAtReveal.reward === 'x12' && resultWalletAtReveal.earlyResultStyle && !resultWalletAtReveal.firstRoomResultStyle && resultWalletAtReveal.levelThreeStyle && !resultWalletAtReveal.pointerVisible;
+        ? opening.bolts.map(({ colors }) => colors.join('/')).join('|') === 'red/red/yellow/red|yellow/yellow/yellow/red|' && finalBoard.counts.join(',') === '0,4,4' && clearState.progress === '12' && clearState.banner === 'WELL DONE' && clearState.earlyBannerStyle && !clearState.toastVisible && clearState.completed === 2 && clearState.bolts === 3 && resultWalletAtReveal.wallet === '0' && resultWalletAtReveal.reward === 'x12' && resultWalletAtReveal.earlyResultStyle && resultWalletAtReveal.firstRoomResultStyle && !resultWalletAtReveal.pointerVisible && resultPointerAfter400ms.visible && resultPointerAfter400ms.homeHit.active && resultPointerAfter400ms.nextHit.active
+        : opening.bolts.map(({ colors }) => colors.join('/')).join('|') === 'red/yellow/yellow/yellow|green/red/red/red|yellow/green/green/green||' && finalBoard.counts.join(',') === '4,0,4,4,0' && clearState.progress === '12' && clearState.banner === 'WELL DONE' && clearState.earlyBannerStyle && !clearState.toastVisible && clearState.colors.join(',') === 'red,,yellow,green,' && clearState.completed === 3 && clearState.bolts === 5 && [...new Set(checkpoints.map(({ progress }) => Number(progress)).filter((progress) => progress > 0))].join(',') === '4,8,12' && resultWalletAtReveal.wallet === '0' && resultWalletAtReveal.reward === 'x12' && resultWalletAtReveal.earlyResultStyle && !resultWalletAtReveal.firstRoomResultStyle && resultWalletAtReveal.levelThreeStyle && !resultWalletAtReveal.pointerVisible && !resultPointerAfter400ms.visible && resultPointerAfter400ms.homeHit.active && resultPointerAfter400ms.nextHit.active;
   const noOverflow = opening.overflow.document <= width && opening.overflow.body <= width && opening.bolts.every((bolt) => bolt.x > 0 && bolt.x < width);
+  const expectedNextLevel = level === 1 ? '3' : String(level + 1);
+  const resultActionPassed = !(testResultHome || testResultNext) || Boolean(resultActionEvidence?.homeVisible && resultActionEvidence?.modalHidden && resultActionEvidence?.level === `LEVEL ${expectedNextLevel}`);
   const result = {
     date: new Date().toISOString(), browser: `Chrome headless touch emulation${constrainedProcessMode ? ' single-process' : ''}; not a physical handset`, viewportCssPx: [width, height], offlineMode, input: { firstMove: dragFirstMove ? 'touchStart→touchMove→touchEnd drag' : 'tap source then tap destination', remainingMoves: 'tap source then tap destination' },
     serviceWorkerController: controller, cacheState, offlineReload, opening, checkpoints,
-    clearState, clearScreenshot, frameCaptures, captureWinDelayOverrideMs, finalBoard, resultWalletAtReveal, resultWalletAfter1700ms, roomLoopEvidence, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions,
+    clearState, clearScreenshot, frameCaptures, captureWinDelayOverrideMs, finalBoard, resultWalletAtReveal, resultPointerAfter400ms, resultWalletAfter1700ms, resultActionEvidence, roomLoopEvidence, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions,
     screenshot: { file: screenshotName, sha256: createHash('sha256').update(screenshot).digest('hex') },
   };
   await writeFile(join(outputDir, reportName), JSON.stringify(result, null, 2) + '\n');
-  console.log(JSON.stringify({ level, viewportCssPx: [width,height], offlineMode, input: result.input, serviceWorkerController: controller, cacheKeys: cacheState.keys, clearState, clearScreenshot, frameCaptures, captureWinDelayOverrideMs, finalBoard, resultWalletAtReveal, resultWalletAfter1700ms, roomLoopEvidence, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions, screenshot: result.screenshot, report: reportName }, null, 2));
-  if (!routeComplete || !noOverflow || errors.length || (roomLoop && !roomLoopEvidence?.complete)) throw new Error('Route, room loop, viewport fit, or runtime-error assertion failed');
+  console.log(JSON.stringify({ level, viewportCssPx: [width,height], offlineMode, input: result.input, serviceWorkerController: controller, cacheKeys: cacheState.keys, clearState, clearScreenshot, frameCaptures, captureWinDelayOverrideMs, finalBoard, resultWalletAtReveal, resultPointerAfter400ms, resultWalletAfter1700ms, resultActionEvidence, roomLoopEvidence, noOverflow, routeComplete, runtimeErrors: errors, browserContextExceptions, screenshot: result.screenshot, report: reportName }, null, 2));
+  if (!routeComplete || !noOverflow || errors.length || !resultActionPassed || (roomLoop && !roomLoopEvidence?.complete)) throw new Error('Route, result action, room loop, viewport fit, or runtime-error assertion failed');
 } finally {
   if (socket) socket.close();
   chrome.kill('SIGTERM');

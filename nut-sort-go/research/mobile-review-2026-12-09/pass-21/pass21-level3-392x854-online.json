@@ -1,0 +1,424 @@
+{
+  "date": "2026-12-09T07:06:18.657Z",
+  "browser": "Chrome headless touch emulation; not a physical handset",
+  "viewportCssPx": [
+    392,
+    854
+  ],
+  "offlineMode": false,
+  "input": {
+    "firstMove": "tap source then tap destination",
+    "remainingMoves": "tap source then tap destination"
+  },
+  "serviceWorkerController": "http://127.0.0.1:8777/sw.js",
+  "cacheState": {
+    "keys": [
+      "nut-sort-go-v57"
+    ],
+    "css": true,
+    "game": true,
+    "cacheVersion": "nut-sort-go-v57",
+    "assets": [
+      {
+        "name": "bolt-hardware.png",
+        "ok": true
+      },
+      {
+        "name": "bolt-tip.png",
+        "ok": true
+      },
+      {
+        "name": "progress-token.png",
+        "ok": true
+      },
+      {
+        "name": "nut-red.png",
+        "ok": true
+      },
+      {
+        "name": "nut-yellow.png",
+        "ok": true
+      },
+      {
+        "name": "nut-green.png",
+        "ok": true
+      },
+      {
+        "name": "nut-cyan.png",
+        "ok": true
+      },
+      {
+        "name": "tool-undo.png",
+        "ok": true
+      },
+      {
+        "name": "tool-hint.png",
+        "ok": true
+      },
+      {
+        "name": "tool-add-bolt.png",
+        "ok": true
+      },
+      {
+        "name": "reward-wheel.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet12.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet28.png",
+        "ok": true
+      }
+    ]
+  },
+  "offlineReload": null,
+  "opening": {
+    "title": "LEVEL 3",
+    "viewport": [
+      392,
+      854,
+      1
+    ],
+    "bolts": [
+      {
+        "i": 0,
+        "x": 154.59,
+        "y": 354,
+        "count": 4,
+        "colors": [
+          "red",
+          "yellow",
+          "yellow",
+          "yellow"
+        ]
+      },
+      {
+        "i": 1,
+        "x": 232.98,
+        "y": 354,
+        "count": 4,
+        "colors": [
+          "green",
+          "red",
+          "red",
+          "red"
+        ]
+      },
+      {
+        "i": 2,
+        "x": 117.59,
+        "y": 489,
+        "count": 4,
+        "colors": [
+          "yellow",
+          "green",
+          "green",
+          "green"
+        ]
+      },
+      {
+        "i": 3,
+        "x": 195.98,
+        "y": 489,
+        "count": 0,
+        "colors": []
+      },
+      {
+        "i": 4,
+        "x": 274.39,
+        "y": 489,
+        "count": 0,
+        "colors": []
+      }
+    ],
+    "overflow": {
+      "document": 392,
+      "body": 392
+    }
+  },
+  "checkpoints": [
+    {
+      "move": 1,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        3,
+        1,
+        0
+      ]
+    },
+    {
+      "move": 2,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "move": 3,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 4,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 5,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        3,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 6,
+      "progress": "4",
+      "counts": [
+        1,
+        4,
+        4,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 7,
+      "progress": "4",
+      "counts": [
+        2,
+        3,
+        4,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 8,
+      "progress": "4",
+      "counts": [
+        3,
+        2,
+        4,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 9,
+      "progress": "8",
+      "counts": [
+        4,
+        1,
+        4,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 10,
+      "progress": "12",
+      "counts": [
+        4,
+        0,
+        4,
+        4,
+        0
+      ]
+    }
+  ],
+  "clearState": {
+    "progress": "12",
+    "banner": "WELL DONE",
+    "bannerStyle": false,
+    "earlyBannerStyle": true,
+    "bannerVisual": {
+      "opacity": "1",
+      "display": "grid",
+      "transform": "matrix(1, 0, 0, 1, 0, -30)",
+      "animationName": "early-clear-plate-in",
+      "animationDuration": "0.42s",
+      "animationCurrentTime": 0,
+      "animationPlayState": "running",
+      "rect": [
+        15.7,
+        361,
+        360.6,
+        72
+      ]
+    },
+    "clearHidden": false,
+    "winModalHidden": true,
+    "toastVisible": false,
+    "toastText": "",
+    "colors": [
+      "red",
+      null,
+      "yellow",
+      "green",
+      null
+    ],
+    "completed": 3,
+    "bolts": 5
+  },
+  "clearScreenshot": {
+    "file": "pass21-level3-392x854-online-clear.png",
+    "sha256": "3ec1518e259c3892bffa03b2a2b5f733b5eb23d69dbf47506930cd7f33d4e7f0"
+  },
+  "frameCaptures": [
+    {
+      "phase": "opening",
+      "file": "pass21-level3-392x854-online-frame-opening.png",
+      "sha256": "06b92b7ca68431ebdc068242c511f1f129e07821073bac5b26a2aa86d0ccc618"
+    },
+    {
+      "phase": "move-01",
+      "file": "pass21-level3-392x854-online-frame-move-01.png",
+      "sha256": "027048959712a3913b9f7595cbb24547170ff1df98f2da721a01d33cd317fedd"
+    },
+    {
+      "phase": "move-02",
+      "file": "pass21-level3-392x854-online-frame-move-02.png",
+      "sha256": "06b8d726e4776740d58099ddfdef08d007c17151e876c550e3dc42dc59643b28"
+    },
+    {
+      "phase": "move-03",
+      "file": "pass21-level3-392x854-online-frame-move-03.png",
+      "sha256": "27439550f619879e699d2841ade9fcca0c341079a8e405ac194cfa1d19f7ffc9"
+    },
+    {
+      "phase": "move-04",
+      "file": "pass21-level3-392x854-online-frame-move-04.png",
+      "sha256": "6e74f594e06542e022a67ce6b4767a69782cb198f2d9e0a021aae804e4f93ee6"
+    },
+    {
+      "phase": "move-05",
+      "file": "pass21-level3-392x854-online-frame-move-05.png",
+      "sha256": "ef215ac88d13227f3e354673cfb049f4c2d3fdd7e4f10995be86fe63dc9399b1"
+    },
+    {
+      "phase": "move-06",
+      "file": "pass21-level3-392x854-online-frame-move-06.png",
+      "sha256": "aaed457daa13f5f98de250363b92a3f9a03624ea3cbae2e6a150715a5350c273"
+    },
+    {
+      "phase": "move-07",
+      "file": "pass21-level3-392x854-online-frame-move-07.png",
+      "sha256": "5a03b85e5d93edcfb386020df21a30ca43789e6c5d9905de08af0e416223dd43"
+    },
+    {
+      "phase": "move-08",
+      "file": "pass21-level3-392x854-online-frame-move-08.png",
+      "sha256": "8c4c04eb1fc4db2752332f7f4105df998b4e188818c16cb4a632a278afafc5ac"
+    },
+    {
+      "phase": "move-09",
+      "file": "pass21-level3-392x854-online-frame-move-09.png",
+      "sha256": "44963698b3f7e811ca4eadd10253673e6ad3ea973f4560582b97e20c70fc05d6"
+    },
+    {
+      "phase": "clear-animation-expanded-50ms",
+      "file": "pass21-level3-392x854-online-frame-clear-animation-expanded-50ms.png",
+      "sha256": "afb340120fe9ae269cd0af7a3c1c75b27682a543005faf42e0bdd17ce8c202e3"
+    },
+    {
+      "phase": "clear-animation-settled-420ms",
+      "file": "pass21-level3-392x854-online-frame-clear-animation-settled-420ms.png",
+      "sha256": "1c80ac70e9332aa067c2c1af7b890511067f54ff76048db16b2183849baf5c8b"
+    },
+    {
+      "phase": "clear",
+      "file": "pass21-level3-392x854-online-clear.png",
+      "sha256": "3ec1518e259c3892bffa03b2a2b5f733b5eb23d69dbf47506930cd7f33d4e7f0"
+    },
+    {
+      "phase": "clear-settled",
+      "file": "pass21-level3-392x854-online-frame-clear-settled.png",
+      "sha256": "3d1736ef676f49df3d87212c9bd7465bbc151124df5a11952e2d457aba9924f4"
+    },
+    {
+      "phase": "result-reveal",
+      "file": "pass21-level3-392x854-online-frame-result-reveal.png",
+      "sha256": "c82290dfcba330243cc8f514d4ef5986bd867e8cd27a91d3a07f442bf492a95d"
+    },
+    {
+      "phase": "result-home-tutorial",
+      "file": "pass21-level3-392x854-online-frame-result-home-tutorial.png",
+      "sha256": "2f62eff1d748e28a31f4d64e23c17302c9caaf8a8d2daa6ee0dda2460234813e"
+    }
+  ],
+  "captureWinDelayOverrideMs": 3000,
+  "finalBoard": {
+    "move": 10,
+    "progress": "12",
+    "counts": [
+      4,
+      0,
+      4,
+      4,
+      0
+    ]
+  },
+  "resultWalletAtReveal": {
+    "wallet": "0",
+    "reward": "x12",
+    "progress": "12",
+    "settled": false,
+    "earlyResultStyle": true,
+    "firstRoomResultStyle": false,
+    "levelThreeStyle": true,
+    "sourceFrame": "l3-result-reveal-43.5.png",
+    "pointerOpacity": 1,
+    "pointerVisible": false
+  },
+  "resultPointerAfter400ms": {
+    "opacity": 1,
+    "sourceFrame": "l3-result-home-tutorial-44.0.png",
+    "visible": false,
+    "homeHit": {
+      "target": "winHomeButton",
+      "active": true
+    },
+    "nextHit": {
+      "target": "nextButton",
+      "active": true
+    }
+  },
+  "resultWalletAfter1700ms": {
+    "wallet": "0",
+    "reward": "x12",
+    "settled": false
+  },
+  "roomLoopEvidence": null,
+  "noOverflow": true,
+  "routeComplete": true,
+  "runtimeErrors": [],
+  "browserContextExceptions": [],
+  "screenshot": {
+    "file": "pass21-level3-392x854-online.png",
+    "sha256": "2f62eff1d748e28a31f4d64e23c17302c9caaf8a8d2daa6ee0dda2460234813e"
+  }
+}

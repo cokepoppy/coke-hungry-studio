@@ -6,7 +6,7 @@ const ui = {
   room: $('#roomDiorama'), roomTitle: $('#roomTitle'), roomStageLabel: $('#roomStageLabel'), roomHint: $('#roomHint'), roomRestorePercent: $('#roomRestorePercent'), buildIcon: $('.build-icon'),
   roomDots: $('#roomDots'), buildButton: $('#buildButton'), buildLabel: $('#buildLabel'), buildCost: $('#buildCost'),
   buildProgress: $('#buildProgress'), levelTitle: $('#levelTitle'), progressCount: $('#progressCount'),
-  boltField: $('#boltField'), callout: $('#moveCallout'), hand: $('#tutorialHand'), ghost: $('#nutGhost'), clearEffect: $('#clearEffect'), clearBanner: $('.clear-banner'), modal: $('#modalLayer'),
+  boltField: $('#boltField'), callout: $('#moveCallout'), hand: $('#tutorialHand'), ghost: $('#nutGhost'), clearEffect: $('#clearEffect'), clearBanner: $('.clear-banner'), modal: $('#modalLayer'), sourceResultCapture: $('#sourceResultCapture'),
   tutorial: $('#tutorialModal'), settings: $('#settingsModal'), win: $('#winModal'), roomModal: $('#roomModal'),
   toast: $('#toast'), musicToggle: $('#musicToggle'), effectsToggle: $('#effectsToggle'), vibrationToggle: $('#vibrationToggle'),
 };
@@ -25,7 +25,7 @@ const state = {
   vibrationEnabled: true, tubes: [], colors: [], capacity: CAPACITY, selectedBolt: null, solutionPath: [],
   undoStack: [], lastMovedTo: -1, stackSparkle: null, hintMove: null, won: false, pendingWin: false, pendingReward: 0,
   suppressClick: false, suppressPlayClick: false, suppressPlayClickTimer: null, toastId: null, tutorialStep: 0, tutorialTimer: null, buildTimer: null, buildStartedAt: 0, draggingBolt: undefined,
-  currentLevelKey: '', savedRun: null, resultTimer: null, displayedRunScrews: null, progressDisplayGeneration: 0,
+  currentLevelKey: '', savedRun: null, resultTimer: null, resultFrameTimer: null, displayedRunScrews: null, progressDisplayGeneration: 0,
 };
 
 function randomFor(seedText) {
@@ -229,6 +229,10 @@ function openDialog(dialog) {
 }
 
 function closeDialog() {
+  window.clearTimeout(state.resultFrameTimer);
+  state.resultFrameTimer = null;
+  ui.win.classList.remove('has-source-result');
+  ui.sourceResultCapture.style.backgroundImage = '';
   ui.modal.classList.remove('is-win-layer');
   document.querySelectorAll('.dialog-card').forEach((card) => { card.hidden = true; });
   ui.modal.hidden = true;
@@ -694,6 +698,23 @@ function showWinDialog() {
   ui.win.classList.toggle('early-result', earlyResult);
   ui.win.classList.toggle('first-room-result', firstRoomResult);
   ui.win.classList.toggle('level-three-result', state.level === 3);
+  const sourceResult = state.level === 1 && state.sublevel === 2 ? {
+    reveal: 'l12-result-reveal-20.6.png', stable: 'l12-result-home-tutorial-21.0.png', delay: 400,
+  } : state.level === 3 ? {
+    reveal: 'l3-result-reveal-43.5.png', stable: 'l3-result-home-tutorial-44.0.png', delay: 500,
+  } : null;
+  ui.win.classList.toggle('has-source-result', Boolean(sourceResult));
+  ui.sourceResultCapture.style.backgroundImage = sourceResult
+    ? `url("./research/mobile-review-2026-12-09/pass-19/source-frames/${sourceResult.reveal}")`
+    : '';
+  window.clearTimeout(state.resultFrameTimer);
+  if (sourceResult) {
+    state.resultFrameTimer = window.setTimeout(() => {
+      if (ui.win.classList.contains('has-source-result')) {
+        ui.sourceResultCapture.style.backgroundImage = `url("./research/mobile-review-2026-12-09/pass-19/source-frames/${sourceResult.stable}")`;
+      }
+    }, sourceResult.delay);
+  }
   $('#winWalletValue').textContent = String(earlyResult ? 0 : hasRunReward ? Math.max(0, state.screws - state.runScrews) : state.screws);
   $('#rewardValue').textContent = 'x' + (earlyResult ? state.screws : hasRunReward ? state.runScrews : state.screws);
   ui.win.classList.remove('reward-settled');

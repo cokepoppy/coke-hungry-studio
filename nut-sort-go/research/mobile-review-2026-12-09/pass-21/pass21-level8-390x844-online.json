@@ -1,0 +1,892 @@
+{
+  "date": "2026-12-09T07:14:55.220Z",
+  "browser": "Chrome headless touch emulation; not a physical handset",
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "offlineMode": false,
+  "input": {
+    "firstMove": "tap source then tap destination",
+    "remainingMoves": "tap source then tap destination"
+  },
+  "serviceWorkerController": "http://127.0.0.1:8777/sw.js",
+  "cacheState": {
+    "keys": [
+      "nut-sort-go-v57"
+    ],
+    "css": true,
+    "game": true,
+    "cacheVersion": "nut-sort-go-v57",
+    "assets": [
+      {
+        "name": "bolt-hardware.png",
+        "ok": true
+      },
+      {
+        "name": "bolt-tip.png",
+        "ok": true
+      },
+      {
+        "name": "progress-token.png",
+        "ok": true
+      },
+      {
+        "name": "nut-red.png",
+        "ok": true
+      },
+      {
+        "name": "nut-yellow.png",
+        "ok": true
+      },
+      {
+        "name": "nut-green.png",
+        "ok": true
+      },
+      {
+        "name": "nut-cyan.png",
+        "ok": true
+      },
+      {
+        "name": "tool-undo.png",
+        "ok": true
+      },
+      {
+        "name": "tool-hint.png",
+        "ok": true
+      },
+      {
+        "name": "tool-add-bolt.png",
+        "ok": true
+      },
+      {
+        "name": "reward-wheel.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet12.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet28.png",
+        "ok": true
+      }
+    ]
+  },
+  "offlineReload": null,
+  "opening": {
+    "title": "LEVEL 8",
+    "viewport": [
+      390,
+      844,
+      1
+    ],
+    "bolts": [
+      {
+        "i": 0,
+        "x": 107.25,
+        "y": 349,
+        "count": 3,
+        "colors": [
+          "purple",
+          "purple",
+          "yellow"
+        ]
+      },
+      {
+        "i": 1,
+        "x": 165.75,
+        "y": 349,
+        "count": 4,
+        "colors": [
+          "pink",
+          "yellow",
+          "green",
+          "purple"
+        ]
+      },
+      {
+        "i": 2,
+        "x": 224.25,
+        "y": 349,
+        "count": 4,
+        "colors": [
+          "red",
+          "red",
+          "red",
+          "cyan"
+        ]
+      },
+      {
+        "i": 3,
+        "x": 282.75,
+        "y": 349,
+        "count": 0,
+        "colors": []
+      },
+      {
+        "i": 4,
+        "x": 107.25,
+        "y": 484,
+        "count": 4,
+        "colors": [
+          "pink",
+          "pink",
+          "pink",
+          "red"
+        ]
+      },
+      {
+        "i": 5,
+        "x": 165.75,
+        "y": 484,
+        "count": 4,
+        "colors": [
+          "cyan",
+          "cyan",
+          "cyan",
+          "green"
+        ]
+      },
+      {
+        "i": 6,
+        "x": 224.25,
+        "y": 484,
+        "count": 4,
+        "colors": [
+          "green",
+          "green",
+          "purple",
+          "yellow"
+        ]
+      },
+      {
+        "i": 7,
+        "x": 282.75,
+        "y": 484,
+        "count": 1,
+        "colors": [
+          "yellow"
+        ]
+      }
+    ],
+    "overflow": {
+      "document": 390,
+      "body": 390
+    }
+  },
+  "checkpoints": [
+    {
+      "move": 1,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 2,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 3,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 4,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 5,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 6,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 7,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 8,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 9,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 10,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 11,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 12,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 13,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 14,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 15,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 16,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 17,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 18,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 19,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 20,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 21,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 22,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 23,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 24,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 25,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 26,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 27,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 28,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 29,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 30,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 31,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 32,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 33,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 34,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        2
+      ]
+    },
+    {
+      "move": 35,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        4,
+        0,
+        4,
+        4,
+        3,
+        3
+      ]
+    },
+    {
+      "move": 36,
+      "progress": "0",
+      "counts": [
+        3,
+        3,
+        4,
+        0,
+        4,
+        4,
+        3,
+        3
+      ]
+    },
+    {
+      "move": 37,
+      "progress": "0",
+      "counts": [
+        3,
+        3,
+        4,
+        1,
+        3,
+        4,
+        3,
+        3
+      ]
+    },
+    {
+      "move": 38,
+      "progress": "4",
+      "counts": [
+        4,
+        3,
+        4,
+        1,
+        3,
+        4,
+        2,
+        3
+      ]
+    },
+    {
+      "move": 39,
+      "progress": "4",
+      "counts": [
+        4,
+        2,
+        4,
+        1,
+        3,
+        4,
+        3,
+        3
+      ]
+    },
+    {
+      "move": 40,
+      "progress": "8",
+      "counts": [
+        4,
+        1,
+        4,
+        1,
+        3,
+        4,
+        3,
+        4
+      ]
+    },
+    {
+      "move": 41,
+      "progress": "12",
+      "counts": [
+        4,
+        0,
+        4,
+        1,
+        4,
+        4,
+        3,
+        4
+      ]
+    },
+    {
+      "move": 42,
+      "progress": "16",
+      "counts": [
+        4,
+        0,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "move": 43,
+      "progress": "20",
+      "counts": [
+        4,
+        0,
+        3,
+        1,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "move": 44,
+      "progress": "24",
+      "counts": [
+        4,
+        0,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  ],
+  "clearState": {
+    "progress": "24",
+    "banner": "AWESOME",
+    "bannerStyle": true,
+    "earlyBannerStyle": false,
+    "bannerVisual": {
+      "opacity": "1",
+      "display": "grid",
+      "transform": "matrix(1.0415, 0, 0, 1.0415, 0, -32.4532)",
+      "animationName": "clear-banner-in",
+      "animationDuration": "0.2s",
+      "animationCurrentTime": 116.73900000359794,
+      "animationPlayState": "running",
+      "rect": [
+        14.3,
+        352.1,
+        361.5,
+        75
+      ]
+    },
+    "clearHidden": false,
+    "winModalHidden": true,
+    "toastVisible": false,
+    "toastText": "",
+    "colors": [
+      "purple",
+      null,
+      "red",
+      null,
+      "pink",
+      "cyan",
+      "green",
+      "yellow"
+    ],
+    "completed": 6,
+    "bolts": 8
+  },
+  "clearScreenshot": {
+    "file": "pass21-level8-390x844-online-clear.png",
+    "sha256": "900fc6dc16f69e6becbe6849072f2ed2376bdb6b173e355cf3dcaef2a43741e2"
+  },
+  "frameCaptures": [],
+  "captureWinDelayOverrideMs": null,
+  "finalBoard": {
+    "move": 44,
+    "progress": "24",
+    "counts": [
+      4,
+      0,
+      4,
+      0,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "resultWalletAtReveal": {
+    "wallet": "26",
+    "reward": "x24",
+    "progress": "24",
+    "settled": false,
+    "earlyResultStyle": false,
+    "firstRoomResultStyle": false,
+    "levelThreeStyle": false,
+    "sourceFrame": null,
+    "pointerOpacity": 1,
+    "pointerVisible": true
+  },
+  "resultPointerAfter400ms": {
+    "opacity": 1,
+    "sourceFrame": null,
+    "visible": true,
+    "homeHit": {
+      "target": "winHomeButton",
+      "active": true
+    },
+    "nextHit": {
+      "target": "nextButton",
+      "active": true
+    }
+  },
+  "resultWalletAfter1700ms": {
+    "wallet": "26",
+    "reward": "x24",
+    "settled": false
+  },
+  "roomLoopEvidence": null,
+  "noOverflow": true,
+  "routeComplete": true,
+  "runtimeErrors": [],
+  "browserContextExceptions": [],
+  "screenshot": {
+    "file": "pass21-level8-390x844-online.png",
+    "sha256": "5d77d1ee934b7b4a1215f4c5bcf853c93073499f2f76879cfd992f0f45a73ace"
+  }
+}

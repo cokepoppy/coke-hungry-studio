@@ -1,0 +1,443 @@
+{
+  "date": "2026-12-09T07:24:37.478Z",
+  "browser": "Chrome headless touch emulation; not a physical handset",
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "offlineMode": true,
+  "input": {
+    "firstMove": "tap source then tap destination",
+    "remainingMoves": "tap source then tap destination"
+  },
+  "serviceWorkerController": "http://127.0.0.1:8777/sw.js",
+  "cacheState": {
+    "keys": [
+      "nut-sort-go-v57"
+    ],
+    "css": true,
+    "game": true,
+    "cacheVersion": "nut-sort-go-v57",
+    "assets": [
+      {
+        "name": "bolt-hardware.png",
+        "ok": true
+      },
+      {
+        "name": "bolt-tip.png",
+        "ok": true
+      },
+      {
+        "name": "progress-token.png",
+        "ok": true
+      },
+      {
+        "name": "nut-red.png",
+        "ok": true
+      },
+      {
+        "name": "nut-yellow.png",
+        "ok": true
+      },
+      {
+        "name": "nut-green.png",
+        "ok": true
+      },
+      {
+        "name": "nut-cyan.png",
+        "ok": true
+      },
+      {
+        "name": "tool-undo.png",
+        "ok": true
+      },
+      {
+        "name": "tool-hint.png",
+        "ok": true
+      },
+      {
+        "name": "tool-add-bolt.png",
+        "ok": true
+      },
+      {
+        "name": "reward-wheel.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet12.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet28.png",
+        "ok": true
+      }
+    ]
+  },
+  "offlineReload": {
+    "href": "http://127.0.0.1:8777/",
+    "css": true,
+    "gameScript": true,
+    "controller": "http://127.0.0.1:8777/sw.js"
+  },
+  "opening": {
+    "title": "LEVEL 3",
+    "viewport": [
+      390,
+      844,
+      1
+    ],
+    "bolts": [
+      {
+        "i": 0,
+        "x": 154,
+        "y": 349,
+        "count": 4,
+        "colors": [
+          "red",
+          "yellow",
+          "yellow",
+          "yellow"
+        ]
+      },
+      {
+        "i": 1,
+        "x": 232,
+        "y": 349,
+        "count": 4,
+        "colors": [
+          "green",
+          "red",
+          "red",
+          "red"
+        ]
+      },
+      {
+        "i": 2,
+        "x": 117,
+        "y": 484,
+        "count": 4,
+        "colors": [
+          "yellow",
+          "green",
+          "green",
+          "green"
+        ]
+      },
+      {
+        "i": 3,
+        "x": 195,
+        "y": 484,
+        "count": 0,
+        "colors": []
+      },
+      {
+        "i": 4,
+        "x": 273,
+        "y": 484,
+        "count": 0,
+        "colors": []
+      }
+    ],
+    "overflow": {
+      "document": 390,
+      "body": 390
+    }
+  },
+  "checkpoints": [
+    {
+      "move": 1,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        3,
+        1,
+        0
+      ]
+    },
+    {
+      "move": 2,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "move": 3,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 4,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 5,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        3,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 6,
+      "progress": "4",
+      "counts": [
+        1,
+        4,
+        4,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 7,
+      "progress": "4",
+      "counts": [
+        2,
+        3,
+        4,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 8,
+      "progress": "4",
+      "counts": [
+        3,
+        2,
+        4,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 9,
+      "progress": "8",
+      "counts": [
+        4,
+        1,
+        4,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 10,
+      "progress": "12",
+      "counts": [
+        4,
+        0,
+        4,
+        4,
+        0
+      ]
+    }
+  ],
+  "clearState": {
+    "progress": "12",
+    "banner": "WELL DONE",
+    "bannerStyle": false,
+    "earlyBannerStyle": true,
+    "bannerVisual": {
+      "opacity": "1",
+      "display": "grid",
+      "transform": "matrix(1, 0, 0, 1, 0, -30)",
+      "animationName": "early-clear-plate-in",
+      "animationDuration": "0.42s",
+      "animationCurrentTime": 0,
+      "animationPlayState": "running",
+      "rect": [
+        15.6,
+        356,
+        358.8,
+        72
+      ]
+    },
+    "clearHidden": false,
+    "winModalHidden": true,
+    "toastVisible": false,
+    "toastText": "",
+    "colors": [
+      "red",
+      null,
+      "yellow",
+      "green",
+      null
+    ],
+    "completed": 3,
+    "bolts": 5
+  },
+  "clearScreenshot": {
+    "file": "pass21-level3-390x844-offline-clear.png",
+    "sha256": "7f5b0bc2f425a378bbf2e32440c989a007c861e223833ef55dc041f8830eb7d3"
+  },
+  "frameCaptures": [
+    {
+      "phase": "opening",
+      "file": "pass21-level3-390x844-offline-frame-opening.png",
+      "sha256": "916a7a46fdbd19c6bcae50c2d5738ca2a9d6bac377d5fefe48195a2993ac4193"
+    },
+    {
+      "phase": "move-01",
+      "file": "pass21-level3-390x844-offline-frame-move-01.png",
+      "sha256": "36b789bdfe6e5c948d07aacf1b1b30a0a2d1ae791476c5c4880bb8bbf08fe470"
+    },
+    {
+      "phase": "move-02",
+      "file": "pass21-level3-390x844-offline-frame-move-02.png",
+      "sha256": "45161ad4c3e58e992c1dd55f383085f0af4f28ea7c895b9e624cb1f8507e2031"
+    },
+    {
+      "phase": "move-03",
+      "file": "pass21-level3-390x844-offline-frame-move-03.png",
+      "sha256": "64f01e6b48cbd61531c95ff6daf906ca7730c385c1e55bce2dc7ac44e045695a"
+    },
+    {
+      "phase": "move-04",
+      "file": "pass21-level3-390x844-offline-frame-move-04.png",
+      "sha256": "35e113e45b68aa45cdf750415751f4cfaf2ed8e868faf4f130110c98b7f75438"
+    },
+    {
+      "phase": "move-05",
+      "file": "pass21-level3-390x844-offline-frame-move-05.png",
+      "sha256": "38bfff41dfb105dda0521ce8385a31aabc5e717312466a4007bde4181af2f781"
+    },
+    {
+      "phase": "move-06",
+      "file": "pass21-level3-390x844-offline-frame-move-06.png",
+      "sha256": "b0b743de550d24df7add881e00508fd79ddc798b65bc38358972acfa5745b7b5"
+    },
+    {
+      "phase": "move-07",
+      "file": "pass21-level3-390x844-offline-frame-move-07.png",
+      "sha256": "bcf44f9851d1640c6488575b8cb6402a01782d79b4636779c4fd017062deafa3"
+    },
+    {
+      "phase": "move-08",
+      "file": "pass21-level3-390x844-offline-frame-move-08.png",
+      "sha256": "7d7f1153939c33a26ada865106a8404421cb61ed0db2d3dc07878971f7b20b66"
+    },
+    {
+      "phase": "move-09",
+      "file": "pass21-level3-390x844-offline-frame-move-09.png",
+      "sha256": "2a8d35a21a1e8a8ba39a9a758233572d43b1b179dea11da18d0532b96afdb411"
+    },
+    {
+      "phase": "clear-animation-expanded-50ms",
+      "file": "pass21-level3-390x844-offline-frame-clear-animation-expanded-50ms.png",
+      "sha256": "812e4aec9556e59c31f152adcb1dbab2caccfb1d89c8844a80074e9a12989dfb"
+    },
+    {
+      "phase": "clear-animation-settled-420ms",
+      "file": "pass21-level3-390x844-offline-frame-clear-animation-settled-420ms.png",
+      "sha256": "fc149cc562270d0090544da12753328e31cc563bf65c933d23226aee843f4354"
+    },
+    {
+      "phase": "clear",
+      "file": "pass21-level3-390x844-offline-clear.png",
+      "sha256": "7f5b0bc2f425a378bbf2e32440c989a007c861e223833ef55dc041f8830eb7d3"
+    },
+    {
+      "phase": "clear-settled",
+      "file": "pass21-level3-390x844-offline-frame-clear-settled.png",
+      "sha256": "7a49d8786d4cb929bf211e7f1c92ddc6079fd76015027a51d091cddc071301bc"
+    },
+    {
+      "phase": "result-reveal",
+      "file": "pass21-level3-390x844-offline-frame-result-reveal.png",
+      "sha256": "9a31e91890663c267602c9ff176827c16641ae7a65e6797d5eaa9d4ab1b75005"
+    },
+    {
+      "phase": "result-home-tutorial",
+      "file": "pass21-level3-390x844-offline-frame-result-home-tutorial.png",
+      "sha256": "f51c72eb5191582ca4dd2c3cec62a320c9a4c1135be416c8fa36b17290c2fa0e"
+    }
+  ],
+  "captureWinDelayOverrideMs": 3000,
+  "finalBoard": {
+    "move": 10,
+    "progress": "12",
+    "counts": [
+      4,
+      0,
+      4,
+      4,
+      0
+    ]
+  },
+  "resultWalletAtReveal": {
+    "wallet": "0",
+    "reward": "x12",
+    "progress": "12",
+    "settled": false,
+    "earlyResultStyle": true,
+    "firstRoomResultStyle": false,
+    "levelThreeStyle": true,
+    "sourceFrame": "l3-result-reveal-43.5.png",
+    "pointerOpacity": 1,
+    "pointerVisible": false
+  },
+  "resultPointerAfter400ms": {
+    "opacity": 1,
+    "sourceFrame": "l3-result-home-tutorial-44.0.png",
+    "visible": false,
+    "homeHit": {
+      "target": "winHomeButton",
+      "active": true
+    },
+    "nextHit": {
+      "target": "nextButton",
+      "active": true
+    }
+  },
+  "resultWalletAfter1700ms": {
+    "wallet": "0",
+    "reward": "x12",
+    "settled": false
+  },
+  "resultActionEvidence": {
+    "action": "next",
+    "level": "LEVEL 4",
+    "buildPrompt": true,
+    "modalHidden": true,
+    "homeVisible": true
+  },
+  "roomLoopEvidence": null,
+  "noOverflow": true,
+  "routeComplete": true,
+  "runtimeErrors": [],
+  "browserContextExceptions": [
+    {
+      "text": "Uncaught",
+      "exception": "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.",
+      "line": 0,
+      "url": "chrome-error://chromewebdata/"
+    }
+  ],
+  "screenshot": {
+    "file": "pass21-level3-390x844-offline.png",
+    "sha256": "f51c72eb5191582ca4dd2c3cec62a320c9a4c1135be416c8fa36b17290c2fa0e"
+  }
+}
