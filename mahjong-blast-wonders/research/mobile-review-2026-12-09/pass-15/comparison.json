@@ -1,0 +1,110 @@
+{
+  "method": "Same-size unregistered RGB comparison against a third-party 2025 gameplay frame; this pass tests only Level 2 booster silhouette. MAE and threshold fractions are diagnostics, not perceptual similarity percentages.",
+  "source": {
+    "file": "mahjong-blast-wonders/research/mobile-review-2026-12-04/pass-10/source-39.000s.png",
+    "sha256": "b0a63cf3aa5acf3b229a24ed5537e936d11edcd6eeb63033b7f6ffc06f08ba63",
+    "size_px": [
+      294,
+      640
+    ]
+  },
+  "before": {
+    "file": "mahjong-blast-wonders/research/mobile-review-2026-12-08/pass-14/offline-level-2-opening-294x640.png",
+    "sha256": "61729694bcd114dea7c2f0ebe8f854ab228d2b36191ac814c4632fdcb81db1ed",
+    "regions": {
+      "full_frame": {
+        "rgb_mae_0_255": 31.1315,
+        "pixels_max_channel_delta_le_16": 0.376881
+      },
+      "board": {
+        "rgb_mae_0_255": 46.847,
+        "pixels_max_channel_delta_le_16": 0.224772
+      },
+      "hud": {
+        "rgb_mae_0_255": 22.0498,
+        "pixels_max_channel_delta_le_16": 0.074773
+      },
+      "powerups": {
+        "rgb_mae_0_255": 13.1825,
+        "pixels_max_channel_delta_le_16": 0.812358
+      },
+      "left_booster": {
+        "rgb_mae_0_255": 26.6352,
+        "pixels_max_channel_delta_le_16": 0.522655
+      },
+      "right_booster": {
+        "rgb_mae_0_255": 28.0837,
+        "pixels_max_channel_delta_le_16": 0.517488
+      }
+    }
+  },
+  "after": {
+    "file": "offline-level-2-opening-294x640.png",
+    "sha256": "8fec656c45856d3316958c1cf35390de942aca03e8c56254924876214bc58542",
+    "regions": {
+      "full_frame": {
+        "rgb_mae_0_255": 31.0714,
+        "pixels_max_channel_delta_le_16": 0.377275
+      },
+      "board": {
+        "rgb_mae_0_255": 46.847,
+        "pixels_max_channel_delta_le_16": 0.224772
+      },
+      "hud": {
+        "rgb_mae_0_255": 22.0498,
+        "pixels_max_channel_delta_le_16": 0.074773
+      },
+      "powerups": {
+        "rgb_mae_0_255": 12.7551,
+        "pixels_max_channel_delta_le_16": 0.815155
+      },
+      "left_booster": {
+        "rgb_mae_0_255": 24.6744,
+        "pixels_max_channel_delta_le_16": 0.533784
+      },
+      "right_booster": {
+        "rgb_mae_0_255": 27.7973,
+        "pixels_max_channel_delta_le_16": 0.521065
+      }
+    }
+  },
+  "regions_xyxy": {
+    "full_frame": [
+      0,
+      0,
+      294,
+      640
+    ],
+    "board": [
+      25,
+      105,
+      270,
+      510
+    ],
+    "hud": [
+      0,
+      35,
+      294,
+      95
+    ],
+    "powerups": [
+      0,
+      500,
+      294,
+      590
+    ],
+    "left_booster": [
+      43,
+      507,
+      111,
+      581
+    ],
+    "right_booster": [
+      182,
+      507,
+      250,
+      581
+    ]
+  },
+  "change": "Reference Level 2 booster icon border radius changed from 10px rounded square to 50% circle. All other game rendering and logic are unchanged."
+}

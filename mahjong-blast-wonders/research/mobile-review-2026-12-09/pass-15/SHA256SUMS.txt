@@ -1,0 +1,14 @@
+0e8c8de1779dcaf490def541f680f8eb7203a9fa540d542e6ad202a9aab5e999  ./README.md
+8852d9b960272bc71dba7edb8ec72824707c2b5976280587d2ca50c37e37292f  ./compare_powerups.py
+a53ce59c0f1b1674a2a9bf7fde049ab314a7fe706a1847f59f57bd77bc051acc  ./comparison.json
+069f2daa6bb9f854b7e881c0624727cb65fe5fb2ecd3ebe775a936339c59712e  ./offline-home-294x640.png
+1ba999c6f65f3e25e34105bc3f9b4a10b090fdad93ae343ff6df7b1742528fd4  ./offline-home-390x844.png
+9d9ffcab2c6d0e91c3d4890d244b0f98e10e581d99b565f6b7b33dc62cf97be1  ./offline-level-2-after-first-match-294x640.png
+4c7928058b4ccd0eb7fc3eda9494c21f189eba20987ec60a49e48a5459d3b210  ./offline-level-2-after-first-match-390x844.png
+8fec656c45856d3316958c1cf35390de942aca03e8c56254924876214bc58542  ./offline-level-2-opening-294x640.png
+2b59d90a5bab035186d5deed6d8772661dd69e4dee849f4fe8c796a56de4d565  ./offline-level-2-opening-390x844.png
+093e622702ba5b6ba1b396baa688b79bdd34ff45cd7d5e52dd569d43728b0932  ./offline-touch-replay-294x640.json
+ae9158a08b489444b0050f27388ba02590c07b6f4549e95e0dd4442870b1ab4b  ./offline-touch-replay-390x844.json
+25870e6c4e05bedcf4d650262383b21bc33964a948fa23e1231cfc81f520b62e  ./offline-touch-replay.mjs
+61729694bcd114dea7c2f0ebe8f854ab228d2b36191ac814c4632fdcb81db1ed  ./pass15-before-opening-294x640.png
+10170a1705eda341408fcc9afc3555d1b67ad438891f64425901cd9a632d2fb7  ./source-local-comparison.png

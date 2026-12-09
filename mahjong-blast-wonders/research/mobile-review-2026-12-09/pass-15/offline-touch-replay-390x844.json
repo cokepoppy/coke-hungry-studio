@@ -1,0 +1,96 @@
+{
+  "browser": "Chrome 158 headless mobile emulation",
+  "viewportCssPx": [
+    390,
+    844
+  ],
+  "networkCacheDisabled": true,
+  "serviceWorker": {
+    "controller": true,
+    "activeState": "activated",
+    "activeScript": "http://127.0.0.1:4286/mahjong-blast-wonders/sw.js",
+    "caches": [
+      "mahjong-blast-wonders-v25"
+    ]
+  },
+  "seededHome": {
+    "level": "Level 2",
+    "controller": false
+  },
+  "offlineReloadSucceeded": true,
+  "offlineHome": {
+    "url": "http://127.0.0.1:4286/mahjong-blast-wonders/",
+    "title": "Mahjong Blast — Wonders Solitaire",
+    "controller": "http://127.0.0.1:4286/mahjong-blast-wonders/sw.js",
+    "css": true,
+    "gameScript": "./game.js?v=25",
+    "gameModuleLoaded": true,
+    "cachedFiles": [
+      "/mahjong-blast-wonders/",
+      "/mahjong-blast-wonders/index.html",
+      "/mahjong-blast-wonders/styles.css",
+      "/mahjong-blast-wonders/game.js?v=25",
+      "/mahjong-blast-wonders/audio.js",
+      "/mahjong-blast-wonders/manifest.webmanifest",
+      "/mahjong-blast-wonders/assets/icon.svg"
+    ]
+  },
+  "offlineDocumentResponses": [
+    {
+      "url": "http://127.0.0.1:4286/mahjong-blast-wonders/",
+      "fromServiceWorker": false,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4286/mahjong-blast-wonders/",
+      "fromServiceWorker": false,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4286/mahjong-blast-wonders/",
+      "fromServiceWorker": true,
+      "status": 200
+    }
+  ],
+  "level2Opening": {
+    "level": "2",
+    "score": "0",
+    "matches": "2",
+    "tileCount": 96,
+    "freeCount": 22,
+    "boardBounds": {
+      "x": 62.515625,
+      "y": 160.5802459716797,
+      "width": 264.953125,
+      "height": 495.8238525390625
+    },
+    "tileUnion": {
+      "left": 61.125,
+      "top": 169.40673828125,
+      "right": 328.859375,
+      "bottom": 657.7217407226562
+    }
+  },
+  "firstMatch": {
+    "score": "30",
+    "matches": "3",
+    "remainingTiles": 94,
+    "freeCount": 23
+  },
+  "controlledWorkerAfterOfflineMove": "http://127.0.0.1:4286/mahjong-blast-wonders/sw.js",
+  "screenshots": [
+    {
+      "file": "offline-home-390x844.png",
+      "sha256": "1ba999c6f65f3e25e34105bc3f9b4a10b090fdad93ae343ff6df7b1742528fd4"
+    },
+    {
+      "file": "offline-level-2-opening-390x844.png",
+      "sha256": "2b59d90a5bab035186d5deed6d8772661dd69e4dee849f4fe8c796a56de4d565"
+    },
+    {
+      "file": "offline-level-2-after-first-match-390x844.png",
+      "sha256": "4c7928058b4ccd0eb7fc3eda9494c21f189eba20987ec60a49e48a5459d3b210"
+    }
+  ],
+  "runtimeErrors": []
+}

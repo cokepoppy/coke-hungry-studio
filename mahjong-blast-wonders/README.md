@@ -65,3 +65,8 @@ Pass 14 matched the Level 2 metric label/value colors more closely to the 39.000
 The project keeps the directory title `Mahjong Blast — Wonders Solitaire`. The current Google Play listing is `Mahjong Blast` by Nebula Studio (package `com.nebula.mahjongtile`); the iOS-era title and sampled gameplay video use `Mahjong Wonders`. The Hungry Studio collection name remains the user's catalogue label; these publisher names are not represented as the same studio.
 
 See [research/REFERENCE_NOTES.md](research/REFERENCE_NOTES.md) for official source links, sampled video timing, frame and audio hashes, observed rules, and fidelity gaps. The layouts are representative boards, not the original level data. The video is a third-party 2025 capture and its audio mixes game cues with a soundtrack, so the original recording and full music track were not extracted or reused.
+
+
+## Level 2 booster silhouette, 2026-12-09
+
+Pass 15 restores the circular Level 2 booster buttons visible in the 39.000s Mahjong Wonders gameplay frame. At 294×640, full-frame RGB MAE changes 31.1315→31.0714 and the booster ROI changes 13.1825→12.7551; the tile board remains unchanged at 46.8470. Fresh v25 offline touch-emulation replays at 294×640 and 390×844 open the 96-tile board and clear one pair without app runtime errors. These are localized pixel diagnostics, not a whole-game fidelity score; the current-build boundary, board faces/layout, full result flow, physical Android and isolated source audio remain open. **NOT PASSED; not deployed.** See [Pass 15](research/mobile-review-2026-12-09/pass-15/README.md).

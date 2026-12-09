@@ -154,7 +154,7 @@ button:focus-visible { outline: 3px solid #fff3a8; outline-offset: 3px; }
 .hint-icon { font-size: 23px; }.shuffle-icon { font-size: 27px; }
 .game-screen.is-reference-level .powerups { bottom: calc(72px + env(safe-area-inset-bottom)); gap: clamp(45px,32vw,180px); min-height: 56px; transform: translateX(4px); }
 .game-screen.is-reference-level .tool-button { width: 54px; height: 56px; }
-.game-screen.is-reference-level .tool-icon { width: 48px; height: 48px; border-radius: 10px; }
+.game-screen.is-reference-level .tool-icon { width: 48px; height: 48px; border-radius: 50%; }
 .game-screen.is-reference-level .tool-icon svg { width: 26px; height: 26px; }
 .game-screen.is-reference-level .hint-icon { font-size: 26px; }
 .game-screen.is-reference-level .shuffle-icon { font-size: 28px; }
