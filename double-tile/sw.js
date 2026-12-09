@@ -1,5 +1,5 @@
-const CACHE = 'double-tile-shell-v44';
-const SHELL = ['./', './index.html', './styles.css?v=44', './game.js?v=44', './audio.js', './manifest.webmanifest', './assets/icon.svg', './assets/source-level2/tile-40.png', './assets/source-level2/tile-41.png', './assets/source-level2/tile-42.png', './assets/source-level2/tile-43.png', './assets/source-level2/tile-52.png', './assets/source-level2/tile-53.png', './assets/source-level2/tile-54.png', './assets/source-level2/tile-55.png', './assets/source-level2/frame-12.6817s.png'];
+const CACHE = 'double-tile-shell-v45';
+const SHELL = ['./', './index.html', './styles.css?v=45', './game.js?v=45', './audio.js', './manifest.webmanifest', './assets/icon.svg', './assets/source-level2/tile-40.png', './assets/source-level2/tile-41.png', './assets/source-level2/tile-42.png', './assets/source-level2/tile-43.png', './assets/source-level2/tile-52.png', './assets/source-level2/tile-53.png', './assets/source-level2/tile-54.png', './assets/source-level2/tile-55.png', './assets/source-level2/frame-12.6817s.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));

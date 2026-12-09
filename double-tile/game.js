@@ -67,6 +67,18 @@ const LEVEL_TWO_SOURCE_RECTS = new Map([
   [50, [143, 317, 191, 370]], [51, [197, 324, 245, 377]],
   [52, [96, 123, 144, 177]], [53, [143, 123, 191, 177]],
   [54, [190, 123, 238, 177]], [55, [237, 123, 285, 177]],
+  // These remaining base-layer fixtures use the visible five-column source
+  // grid. Their face identities are unreadable in the recording and are not
+  // inferred; the rectangles only align the local hit targets to source pixels.
+  [2, [150, 95, 198, 148]], [3, [198, 95, 246, 148]],
+  [5, [52, 155, 100, 208]], [6, [101, 155, 149, 208]],
+  [7, [150, 155, 198, 208]], [8, [198, 155, 246, 208]],
+  [9, [249, 155, 297, 208]], [11, [101, 215, 149, 268]],
+  [17, [150, 275, 198, 328]], [18, [198, 275, 246, 328]],
+  [20, [52, 335, 100, 388]], [21, [101, 335, 149, 388]],
+  [22, [150, 335, 198, 388]], [23, [198, 335, 246, 388]],
+  [25, [52, 395, 100, 448]], [26, [101, 395, 149, 448]],
+  [29, [249, 395, 297, 448]],
   [16, [120, 273, 168, 326]], [24, [247, 326, 295, 379]],
   [28, [190, 376, 238, 429]], [30, [52, 443, 100, 496]],
   [31, [74, 490, 122, 543]], [32, [149, 477, 197, 530]],
@@ -75,12 +87,12 @@ const LEVEL_TWO_SOURCE_RECTS = new Map([
   [36, [101, 515, 149, 568]], [37, [150, 515, 198, 568]],
   [38, [199, 515, 247, 568]], [39, [249, 515, 297, 568]]
 ]);
-// Thirty-one visible fixture cards use pixel crops from the exact source frame;
-// the other eight mapped cards use isolated crops. IDs remain local fixtures.
-// Frame crops may include overlapping pixels because the reference is a full
-// screenshot rather than original per-card source art.
-const LEVEL_TWO_SOURCE_ART = new Set([0, 1, 4, 10, 12, 13, 14, 15, 16, 19, 24, 27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55]);
-const LEVEL_TWO_SOURCE_FRAME = new Set([0, 1, 4, 10, 12, 13, 14, 15, 16, 19, 24, 27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 44, 45, 46, 47, 48, 49, 50, 51]);
+// All 56 local fixtures now draw source pixels in the Level 2 opening: 48 are
+// crops of the complete recording frame and 8 use isolated source crops. The
+// local IDs and the 17 regular-grid rectangles are still fixture assumptions,
+// not recovered source-game IDs or original tile assets.
+const LEVEL_TWO_SOURCE_ART = new Set(Array.from({ length: 56 }, (_, id) => id));
+const LEVEL_TWO_SOURCE_FRAME = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 44, 45, 46, 47, 48, 49, 50, 51]);
 
 const LEVEL_TWO_SOURCE_ORIGIN = { x: 50.5, y: 94.1, width: 48, height: 53 };
 
