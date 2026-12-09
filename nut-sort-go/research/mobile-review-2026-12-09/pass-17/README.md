@@ -17,7 +17,7 @@ The clear banner is orange and reads `AWESOME`; the counter shows 24. This is a 
 
 The Level 8 promo also omits the lower tool row visible in the playable local screen and places the board at a different height. We match its verifiable stack order, progress, and banner, but do not claim full-screen pixel alignment to that still.
 
-The Level 4 reference is still the third-party [IOSTouchplayHD YouTube capture](https://www.youtube.com/watch?v=IMDGCcRem4s): its clear banner is blue `EXCELLENT`, and its result sequence shows wallet 12 / x16 followed by wallet 28. No developer-published gameplay walkthrough was found in the publisher site or the sources checked for this pass.
+The third-party [IOSTouchplayHD YouTube capture](https://www.youtube.com/watch?v=IMDGCcRem4s) also contains early gameplay: the tutorial at 4–8 s, Level 1-2 at 11–21 s, room restoration at 24–27 s, Level 3 at 37–44 s, and the Level 4 sequence at 46.3–60 s. The Level 4 segment is the only one with a recent controlled same-frame whole-screen comparison; its clear banner is blue `EXCELLENT`, and its result sequence shows wallet 12 / x16 followed by wallet 28. No developer-published gameplay walkthrough was found in the publisher site or the sources checked for this pass.
 
 ## Pass 17 changes
 
@@ -41,7 +41,7 @@ These runs use desktop Chrome's touch emulation, not a physical Android phone. T
 
 ## Remaining release blockers
 
-- Only the third-party Level 4 clip supplies timestamped gameplay; the tutorial, Levels 1–3, Level 8 opening, full room restoration sequence, and level-result reward mapping still need source-backed validation.
+- Early tutorial, Levels 1–3, and the first room-restoration loop do have timestamped footage, but their current implementation lacks the same level of frame-matched visual and route verification as Level 4. The Level 8 opening/payout, later-level catalog, intermediate room designs, and full room catalog remain unverified or approximated.
 - Bolt/nut materials and geometry, background, particles, and room artwork remain approximations. The available Level 4 RGB comparison shows image error, not a defensible whole-game similarity percentage.
 - The source video audio is mixed and the official gallery has no audio. Music and effects have not been matched cue-by-cue.
 - No physical Android Chrome run has been done.
