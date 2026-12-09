@@ -16,10 +16,11 @@ const roomLoop = process.env.NUT_SORT_ROOM === '1';
 const inputVariant = `${dragFirstMove ? '-drag-first' : ''}${roomLoop ? '-room-loop' : ''}`;
 const port = 8777;
 const url = `http://127.0.0.1:${port}/`;
-const passPrefix = level === 8 || process.env.NUT_SORT_PASS === '16' ? 'pass16' : 'pass15';
-const outputDir = passPrefix === 'pass16' ? resolve(here, '../pass-16') : here;
+const passNumber = ['16', '17'].includes(process.env.NUT_SORT_PASS) ? Number(process.env.NUT_SORT_PASS) : level === 8 ? 16 : 15;
+const passPrefix = `pass${passNumber}`;
+const outputDir = passNumber >= 16 ? resolve(here, `../pass-${passNumber}`) : here;
 await mkdir(outputDir, { recursive: true });
-const profile = `/tmp/nut-sort-pass16-level${level}-mobile-${width}-${offlineMode ? 'offline' : 'online'}-profile`;
+const profile = `/tmp/nut-sort-pass${passNumber}-level${level}-mobile-${width}-${offlineMode ? 'offline' : 'online'}-profile`;
 const screenshotName = `${passPrefix}-level${level}-${width}x${height}-${offlineMode ? 'offline' : 'online'}${inputVariant}.png`;
 const reportName = `${passPrefix}-level${level}-${width}x${height}-${offlineMode ? 'offline' : 'online'}${inputVariant}.json`;
 const moves = [[3,4],[3,4],[0,5],[0,5],[0,5],[0,4],[1,0],[1,0],[1,4],[1,0],[2,1],[2,1],[3,1],[3,0],[2,1],[2,5]];
@@ -170,7 +171,7 @@ try {
     checkpoints.push(await evaluate(`({move:${index+1},progress:document.querySelector('#progressCount').textContent,counts:[...document.querySelectorAll('.bolt')].map(b=>b.querySelectorAll('.nut').length)})`));
   }
   await waitFor(async () => evaluate(`!document.querySelector('#clearEffect').hidden`), 'clear animation');
-  const clearState = await evaluate(`({progress:document.querySelector('#progressCount').textContent,banner:document.querySelector('.clear-banner').textContent,completed:document.querySelectorAll('.bolt.is-complete').length,bolts:document.querySelectorAll('.bolt').length})`);
+  const clearState = await evaluate(`({progress:document.querySelector('#progressCount').textContent,banner:document.querySelector('.clear-banner').textContent,bannerStyle:document.querySelector('.clear-banner').classList.contains('is-level-eight'),colors:[...document.querySelectorAll('.bolt')].map(b=>{const n=b.querySelector('.nut');return n?[...n.classList].find(name=>name.startsWith('color-'))?.slice(6)||null:null}),completed:document.querySelectorAll('.bolt.is-complete').length,bolts:document.querySelectorAll('.bolt').length})`);
   let clearScreenshot = null;
   if (level === 8) {
     const clearShot = await send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false });
@@ -207,7 +208,7 @@ try {
   const finalBoard = checkpoints.at(-1);
   const routeComplete = level === 4
     ? finalBoard.counts.join(',') === '4,4,0,0,4,4' && resultWallet12.reward === 'x16' && resultWallet28.wallet === '28'
-    : finalBoard.counts.join(',') === '4,4,4,4,4,4,0,0' && clearState.progress === '24' && clearState.banner === 'AWESOME' && clearState.completed === 6 && clearState.bolts === 8;
+    : finalBoard.counts.join(',') === '4,0,4,0,4,4,4,4' && clearState.progress === '24' && clearState.banner === 'AWESOME' && clearState.bannerStyle && clearState.colors.join(',') === 'purple,,red,,pink,cyan,green,yellow' && clearState.completed === 6 && clearState.bolts === 8;
   const noOverflow = opening.overflow.document <= width && opening.overflow.body <= width && opening.bolts.every((bolt) => bolt.x > 0 && bolt.x < width);
   const result = {
     date: new Date().toISOString(), browser: `Chrome headless touch emulation${constrainedProcessMode ? ' single-process' : ''}; not a physical handset`, viewportCssPx: [width, height], offlineMode, input: { firstMove: dragFirstMove ? 'touchStart→touchMove→touchEnd drag' : 'tap source then tap destination', remainingMoves: 'tap source then tap destination' },

@@ -108,7 +108,10 @@ function buildPuzzle(level) {
   const emptyCount = emptyCountFor(level);
   const palette = COLORS.slice(0, count);
   const random = randomFor('nut-sort-' + level + '-' + count);
-  const tubes = palette.map((color) => Array(CAPACITY).fill(color.id)).concat(Array.from({ length: emptyCount }, () => []));
+  const solvedOrder = level === 8
+    ? ['purple', null, 'red', null, 'pink', 'cyan', 'green', 'yellow']
+    : palette.map((color) => color.id).concat(Array.from({ length: emptyCount }, () => null));
+  const tubes = solvedOrder.map((color) => color ? Array(CAPACITY).fill(color) : []);
   const reverseSteps = [];
   let lastReverse = null;
   const desiredMoves = Math.min(44, 5 + count * 4 + level * 2);
@@ -659,7 +662,9 @@ function completeLevel() {
   }
   state.won = true;
   state.pendingWin = true;
-  ui.clearBanner.textContent = state.level === 8 ? 'AWESOME' : 'EXCELLENT';
+  const levelEight = state.level === 8;
+  ui.clearBanner.textContent = levelEight ? 'AWESOME' : 'EXCELLENT';
+  ui.clearBanner.classList.toggle('is-level-eight', levelEight);
   ui.clearEffect.hidden = false;
   state.pendingReward = (state.level === 1 && state.sublevel === 2) ? 4 : state.level === 4 ? 12 : 10 + Math.min(36, state.level * 2);
   state.screws += state.pendingReward;
