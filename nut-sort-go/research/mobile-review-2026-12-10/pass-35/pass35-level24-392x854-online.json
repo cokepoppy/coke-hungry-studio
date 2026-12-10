@@ -1,0 +1,941 @@
+{
+  "date": "2026-12-10T06:47:52.515Z",
+  "browser": "Chrome headless touch emulation; not a physical handset",
+  "viewportCssPx": [
+    392,
+    854
+  ],
+  "offlineMode": false,
+  "sourceTimedRoute": false,
+  "directCapture": false,
+  "routeStepDelayMs": null,
+  "routeSource": "saved-run",
+  "input": {
+    "firstMove": "tap source then tap destination",
+    "remainingMoves": "tap source then tap destination"
+  },
+  "serviceWorkerController": "http://127.0.0.1:8777/sw.js",
+  "cacheState": {
+    "keys": [
+      "nut-sort-go-v99"
+    ],
+    "css": true,
+    "game": true,
+    "cacheVersion": "nut-sort-go-v99",
+    "assets": [
+      {
+        "name": "bolt-hardware.png",
+        "ok": true
+      },
+      {
+        "name": "bolt-tip.png",
+        "ok": true
+      },
+      {
+        "name": "nut-mask.svg",
+        "ok": true
+      },
+      {
+        "name": "progress-token.png",
+        "ok": true
+      },
+      {
+        "name": "nut-red.png",
+        "ok": true
+      },
+      {
+        "name": "nut-yellow.png",
+        "ok": true
+      },
+      {
+        "name": "nut-green.png",
+        "ok": true
+      },
+      {
+        "name": "nut-cyan.png",
+        "ok": true
+      },
+      {
+        "name": "tool-undo.png",
+        "ok": true
+      },
+      {
+        "name": "tool-hint.png",
+        "ok": true
+      },
+      {
+        "name": "tool-add-bolt.png",
+        "ok": true
+      },
+      {
+        "name": "reward-wheel.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet12.png",
+        "ok": true
+      },
+      {
+        "name": "result-wordmark-wallet28.png",
+        "ok": true
+      }
+    ]
+  },
+  "offlineReload": null,
+  "opening": {
+    "title": "LEVEL 24",
+    "viewport": [
+      392,
+      854,
+      1
+    ],
+    "bolts": [
+      {
+        "i": 0,
+        "x": 78.4,
+        "y": 419.06,
+        "count": 3,
+        "colors": [
+          "red",
+          "green",
+          "green"
+        ]
+      },
+      {
+        "i": 1,
+        "x": 156.8,
+        "y": 419.06,
+        "count": 4,
+        "colors": [
+          "yellow",
+          "yellow",
+          "yellow",
+          "red"
+        ]
+      },
+      {
+        "i": 2,
+        "x": 235.2,
+        "y": 419.06,
+        "count": 1,
+        "colors": [
+          "green"
+        ]
+      },
+      {
+        "i": 3,
+        "x": 313.59,
+        "y": 419.06,
+        "count": 4,
+        "colors": [
+          "cyan",
+          "cyan",
+          "cyan",
+          "red"
+        ]
+      },
+      {
+        "i": 4,
+        "x": 78.4,
+        "y": 606.94,
+        "count": 4,
+        "colors": [
+          "pink",
+          "pink",
+          "pink",
+          "red"
+        ]
+      },
+      {
+        "i": 5,
+        "x": 156.8,
+        "y": 606.94,
+        "count": 4,
+        "colors": [
+          "purple",
+          "purple",
+          "purple",
+          "pink"
+        ]
+      },
+      {
+        "i": 6,
+        "x": 235.2,
+        "y": 606.94,
+        "count": 4,
+        "colors": [
+          "purple",
+          "yellow",
+          "cyan",
+          "green"
+        ]
+      },
+      {
+        "i": 7,
+        "x": 313.59,
+        "y": 606.94,
+        "count": 0,
+        "colors": []
+      }
+    ],
+    "tutorialGuide": {
+      "message": "",
+      "visible": false,
+      "handVisible": false,
+      "handDisplay": "none",
+      "handOpacity": "1",
+      "handRect": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rect": [
+        6.4,
+        625.5,
+        379.3,
+        0
+      ]
+    },
+    "overflow": {
+      "document": 392,
+      "body": 392
+    }
+  },
+  "checkpoints": [
+    {
+      "move": 1,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 2,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 3,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 4,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 5,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 6,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4,
+        2
+      ]
+    },
+    {
+      "move": 7,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 8,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 9,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        2,
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 10,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 11,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 12,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 13,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 14,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 15,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4,
+        2
+      ]
+    },
+    {
+      "move": 16,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 17,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 18,
+      "progress": "0",
+      "counts": [
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 19,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 20,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 21,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        2,
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 22,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 23,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 24,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        2,
+        4,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "move": 25,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 26,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 27,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4,
+        2
+      ]
+    },
+    {
+      "move": 28,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 29,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 30,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4,
+        2
+      ]
+    },
+    {
+      "move": 31,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 32,
+      "progress": "0",
+      "counts": [
+        3,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 33,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4,
+        2
+      ]
+    },
+    {
+      "move": 34,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "move": 35,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        2,
+        4,
+        4,
+        4,
+        3,
+        1
+      ]
+    },
+    {
+      "move": 36,
+      "progress": "0",
+      "counts": [
+        2,
+        4,
+        3,
+        4,
+        4,
+        4,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 37,
+      "progress": "4",
+      "counts": [
+        1,
+        4,
+        4,
+        4,
+        4,
+        4,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 38,
+      "progress": "4",
+      "counts": [
+        2,
+        4,
+        4,
+        3,
+        4,
+        4,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 39,
+      "progress": "4",
+      "counts": [
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        3,
+        0
+      ]
+    },
+    {
+      "move": 40,
+      "progress": "8",
+      "counts": [
+        3,
+        4,
+        4,
+        4,
+        3,
+        4,
+        2,
+        0
+      ]
+    },
+    {
+      "move": 41,
+      "progress": "12",
+      "counts": [
+        4,
+        3,
+        4,
+        4,
+        3,
+        4,
+        2,
+        0
+      ]
+    },
+    {
+      "move": 42,
+      "progress": "16",
+      "counts": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ]
+    },
+    {
+      "move": 43,
+      "progress": "20",
+      "counts": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        0
+      ]
+    },
+    {
+      "move": 44,
+      "progress": "24",
+      "counts": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        0,
+        0
+      ]
+    }
+  ],
+  "routeMoveCount": 44,
+  "clearState": {
+    "progress": "24",
+    "banner": "EXCELLENT",
+    "bannerStyle": false,
+    "earlyBannerStyle": false,
+    "bannerVisual": {
+      "opacity": "0.540631",
+      "display": "grid",
+      "transform": "matrix(0.936236, 0, 0, 0.936236, 0, -25.1095)",
+      "animationName": "clear-banner-in",
+      "animationDuration": "0.2s",
+      "animationCurrentTime": 16.608999957330894,
+      "animationPlayState": "running",
+      "rect": [
+        32.7,
+        368.2,
+        326.6,
+        67.4
+      ]
+    },
+    "clearHidden": false,
+    "winModalHidden": true,
+    "clearStartMs": null,
+    "toastVisible": false,
+    "toastText": "",
+    "colors": [
+      "red",
+      "yellow",
+      "green",
+      "cyan",
+      "pink",
+      "purple",
+      null,
+      null
+    ],
+    "completed": 6,
+    "bolts": 8
+  },
+  "clearScreenshot": null,
+  "clearTimingSamples": [],
+  "clearScorePacing": false,
+  "boardOpeningMs": 568.1999999880791,
+  "finalMoveElapsedMs": null,
+  "finalTutorialCheckpoint": null,
+  "frameCaptures": [],
+  "captureWinDelayOverrideMs": null,
+  "captureClearDelayOverrideMs": null,
+  "finalBoard": {
+    "move": 44,
+    "progress": "24",
+    "counts": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      0,
+      0
+    ]
+  },
+  "resultWalletAtReveal": {
+    "wallet": "46",
+    "walletVisible": false,
+    "wordmarkVisible": false,
+    "rewardRect": [
+      157,
+      98.2,
+      78,
+      107
+    ],
+    "actionsRect": [
+      35.3,
+      510.7,
+      321.5,
+      70
+    ],
+    "reward": "x24",
+    "progress": "24",
+    "settled": false,
+    "earlyResultStyle": false,
+    "lateResultStyle": true,
+    "firstRoomResultStyle": false,
+    "levelThreeStyle": false,
+    "sourceFrame": null,
+    "pointerOpacity": 1,
+    "pointerVisible": false
+  },
+  "resultPointerAfter400ms": {
+    "opacity": 1,
+    "sourceFrame": null,
+    "visible": false,
+    "homeHit": {
+      "target": "winHomeButton",
+      "active": true
+    },
+    "nextHit": {
+      "target": "nextButton",
+      "active": true
+    }
+  },
+  "resultWalletAfter1700ms": {
+    "wallet": "46",
+    "walletVisible": false,
+    "reward": "x24",
+    "settled": false
+  },
+  "resultActionEvidence": null,
+  "roomLoopEvidence": null,
+  "noOverflow": true,
+  "routeComplete": true,
+  "runtimeErrors": [],
+  "browserContextExceptions": [],
+  "screenshot": {
+    "file": "pass35-level24-392x854-online.png",
+    "sha256": "8e096f6ccd58bc31abd7c0e6062ac98be3f6a37ef09f881c08f12f5b0befde7b"
+  }
+}

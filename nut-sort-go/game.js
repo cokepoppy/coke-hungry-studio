@@ -872,8 +872,10 @@ function showWinDialog() {
   const levelFour = state.level === 4;
   const hasRunReward = state.level >= 4;
   const earlyResult = state.level <= 3;
+  const lateResult = state.level >= 5;
   const firstRoomResult = state.level === 1 && state.sublevel === 2;
   ui.win.classList.toggle('early-result', earlyResult);
+  ui.win.classList.toggle('late-result', lateResult);
   ui.win.classList.toggle('first-room-result', firstRoomResult);
   ui.win.classList.toggle('level-three-result', state.level === 3);
   const sourceResult = state.level === 1 && state.sublevel === 2 ? {
