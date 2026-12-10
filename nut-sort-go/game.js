@@ -915,6 +915,16 @@ function continueToRoom() {
   awardPendingReward();
   window.clearTimeout(state.resultTimer);
   closeDialog();
+  prepareNextLevel();
+  state.roomBuildPrompt = true;
+  ui.game.hidden = true;
+  ui.home.hidden = false;
+  updateHome();
+  saveState();
+  flashToast('Room supplies collected!');
+}
+
+function prepareNextLevel() {
   state.level += state.level === 1 ? 2 : 1;
   state.sublevel = 1;
   state.runScrews = 0;
@@ -922,17 +932,20 @@ function continueToRoom() {
   state.pendingWin = false;
   state.pendingReward = 0;
   state.won = false;
-  state.roomBuildPrompt = true;
+  state.roomBuildPrompt = false;
   state.tubes = [];
   state.colors = [];
   state.solutionPath = [];
   state.savedRun = null;
   state.currentLevelKey = '';
-  ui.game.hidden = true;
-  ui.home.hidden = false;
-  updateHome();
-  saveState();
-  flashToast('Room supplies collected!');
+}
+
+function advanceToNextLevel() {
+  awardPendingReward();
+  window.clearTimeout(state.resultTimer);
+  closeDialog();
+  prepareNextLevel();
+  beginLevel(false);
 }
 
 function resetCurrentLevel() {
@@ -1134,7 +1147,7 @@ $('#buildCloseButton').addEventListener('click', dismissBuildPrompt);
 $('#homeSettingsNav').addEventListener('click', () => openDialog(ui.settings));
 $('#screwInfo').addEventListener('click', () => openDialog(ui.roomModal));
 $('#roomsButton').addEventListener('click', () => openDialog(ui.roomModal));
-$('#nextButton').addEventListener('click', continueToRoom);
+$('#nextButton').addEventListener('click', advanceToNextLevel);
 $('#winHomeButton').addEventListener('click', goHome);
 $('#musicToggle').addEventListener('click', () => toggleAudio('music'));
 $('#effectsToggle').addEventListener('click', () => toggleAudio('effects'));
